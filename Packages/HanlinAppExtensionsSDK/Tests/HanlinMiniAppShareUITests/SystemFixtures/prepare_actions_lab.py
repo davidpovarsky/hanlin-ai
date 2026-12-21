@@ -52,9 +52,18 @@ SDK4CF_INPUTS = {
     **SDK16_INPUTS,
     "HostIntegration/install.py": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
 }
+# Both genuine duplicate-ID QA arms retain this one complete original project profile.
+SDK_QA44_INPUTS = {
+    **SDK4CF_INPUTS,
+    "Examples/ActionsLab/project.yml": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+}
 SDK12_QA_BINDING = {
     "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
     "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+}
+SDK_QA44_BINDING = {
+    **SDK12_QA_BINDING,
+    "appBundleIdentifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
 }
 # Match one complete original input profile; never combine hashes across releases.
 # The second profile is canonical SDK580beb56669020ad9771ee669d3dd78df8c791a9.
@@ -68,6 +77,7 @@ SDK_INPUT_PROFILES = (
     SDK12_INPUTS,
     SDK16_INPUTS,
     SDK4CF_INPUTS,
+    SDK_QA44_INPUTS,
 )
 FIXTURE_INPUTS = {
     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
@@ -176,7 +186,11 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
             raise ValueError("Unsupported or missing canonical fixture: " + relative)
 
     fixture = hanlin_root / FIXTURE
-    sdk16 = any(
+    sdk_qa44 = all(
+        sdk_inputs.get(relative, {}).get("sha256") == expected
+        for relative, expected in SDK_QA44_INPUTS.items()
+    )
+    sdk16 = sdk_qa44 or any(
         all(sdk_inputs.get(relative, {}).get("sha256") == expected
             for relative, expected in profile.items())
         for profile in (SDK16_INPUTS, SDK4CF_INPUTS)
@@ -196,9 +210,10 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
         sdk_inputs.get(relative, {}).get("sha256") == expected
         for relative, expected in SDK12_INPUTS.items()
     )
+    qa_binding = SDK_QA44_BINDING if sdk_qa44 else SDK12_QA_BINDING
     if sdk12_qa:
         configuration = dict(configuration,
-                             AppGroupIdentifier=SDK12_QA_BINDING["appGroupIdentifier"])
+                             AppGroupIdentifier=qa_binding["appGroupIdentifier"])
         qa_info["HanlinExtensionHost"] = configuration
     host_info["HanlinExtensionHost"] = configuration
 
@@ -282,7 +297,7 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
     # Bind only owned derived metadata/source; every canonical fixture stays exact.
     qa_files = {}
     if sdk12_qa:
-        bundle = SDK12_QA_BINDING["appBundleIdentifier"]
+        bundle = qa_binding["appBundleIdentifier"]
         original_tests = (fixture / "HanlinShareSystemTests/HanlinShareSystemTests.swift").read_bytes()
         old_bundle = b'"com.itorah.shortcuts.kit.actionslab"'
         new_bundle = ('"' + bundle + '"').encode("utf-8")
