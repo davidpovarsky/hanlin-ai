@@ -529,10 +529,6 @@
 			isa = PBXBuildFile;
 			productRef = AC1900000000000000000003;
 		};
-		AC190000000000000000000E = {
-			isa = PBXBuildFile;
-			productRef = AC1900000000000000000002;
-		};
 		AC190000000000000000000F = {
 			isa = PBXBuildFile;
 			productRef = AC1900000000000000000003;
@@ -2981,7 +2977,6 @@
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
 			files = (
-				"AC190000000000000000000E" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -3390,7 +3385,6 @@
 			"fileSystemSynchronizedGroups" = ("B10000000000000000000003", );
 			"name" = "AI_HLYTests";
 			packageProductDependencies = (
-				"AC1900000000000000000002" ,
 			);
 			"productName" = "AI_HLYTests";
 			"productReference" = "B10000000000000000000002";
