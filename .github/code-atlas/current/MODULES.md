@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/chatgpt-wave15-hanlin-expo-materialization-20261216)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-hanlin-expo-materialization-20261216` · גרסה `e37adf5841` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-hanlin-expo-materialization-20261216` · גרסה `676fc0981a` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
