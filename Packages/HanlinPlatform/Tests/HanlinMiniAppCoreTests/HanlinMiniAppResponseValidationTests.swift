@@ -276,4 +276,44 @@ struct HanlinMiniAppResponseValidationTests {
         let encodedAudit = try JSONEncoder().encode(events)
         #expect(!String(decoding: encodedAudit, as: UTF8.self).contains(failure.marker))
     }
+
+    @Test(arguments: ["inter-app.share", "inter-app.reply"])
+    func capabilitySetPreservesValidatedResponses(selectedCapability: String) async throws {
+        let broker = HanlinMiniAppRequestBroker(limits: .personalHost)
+        let template = try request(.string("valid capability-set response"))
+        let capability = try HanlinCapabilityID(validating: selectedCapability)
+        let accepted = HanlinMiniAppRequest(
+            caller: template.caller, target: template.target, action: template.action,
+            capability: capability, payload: template.payload
+        )
+        let rejected = HanlinMiniAppRequest(
+            caller: template.caller, target: template.target, action: template.action,
+            capability: capability, payload: .string("invalid capability-set response")
+        )
+        let capabilities: Set<HanlinCapabilityID> = [
+            try HanlinCapabilityID(validating: "inter-app.share"),
+            try HanlinCapabilityID(validating: "inter-app.reply")
+        ]
+        await broker.registerCapabilities(
+            target: accepted.target, action: accepted.action, capabilities: capabilities,
+            prepareResponseValidation: {
+                { value in
+                    guard value == accepted.payload else { throw ResponseContractFailure.rejected }
+                }
+            }
+        ) { $0.payload }
+
+        let response = try await broker.request(accepted)
+        #expect(response.requestID == accepted.id)
+        #expect(response.value == accepted.payload)
+        await #expect(throws: ResponseContractFailure.rejected) {
+            try await broker.request(rejected)
+        }
+        let events = await broker.auditEvents()
+        #expect(events.count == 2)
+        #expect(events.first?.requestID == accepted.id)
+        #expect(events.first?.outcome == "success")
+        #expect(events.last?.requestID == rejected.id)
+        #expect(events.last?.outcome == "failure: action_failed")
+    }
 }

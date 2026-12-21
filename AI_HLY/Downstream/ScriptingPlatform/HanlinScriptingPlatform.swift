@@ -1,6 +1,5 @@
 import SwiftUI
 import HanlinLocalization
-import CryptoKit
 import CoreFoundation
 import Foundation
 import HanlinPlatformContracts
@@ -43,7 +42,7 @@ extension HanlinScriptingApplicationServices {
 @Observable
 final class HanlinScriptingPlatform {
     var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? {
-        applicationServices?.assistantServiceFactory
+        currentApplicationServices?.assistantServiceFactory
     }
 
     /// Production defaults preserve bootstrap behavior; unit fixtures own their store and queue.
@@ -169,7 +168,14 @@ final class HanlinScriptingPlatform {
         }
     }
 
-    private(set) var installedPackages: [HanlinStoredPackageSnapshot] = []
+    private var ownedInstalledPackages: [HanlinStoredPackageSnapshot] = []
+    private(set) var installedPackages: [HanlinStoredPackageSnapshot] {
+        get { miniAppSessionOwner?.installedPackages ?? ownedInstalledPackages }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.installedPackages = newValue }
+            else { ownedInstalledPackages = newValue }
+        }
+    }
     private(set) var bootstrapError: String?
     private(set) var pendingResumeCommands: [HanlinScriptResumeCommand] = []
     private(set) var resumeCommandRejections: [HanlinInvocationQueueRejection] = []
@@ -205,7 +211,8 @@ final class HanlinScriptingPlatform {
                                    command: HanlinScriptResumeCommand,
                                    store: HanlinScriptExtensionStore) throws {
         try Task.checkCancellation()
-        guard actionPresentationAllowed, platform.actionPresentationAllowed,
+        guard miniAppSessionOwner == nil,
+              actionPresentationAllowed, platform.actionPresentationAllowed,
               command.invocation.delivery?.source == .shortcuts,
               command.invocation.delivery?.canPresentUI == true,
               command.invocation.continueInForeground,
@@ -269,7 +276,11 @@ final class HanlinScriptingPlatform {
     private var analyzer: HanlinScriptAnalyzer?
     private var store: HanlinAtomicScriptStore?
     private var bundler: HanlinScriptingBundler?
-    private var extensionStore: HanlinScriptExtensionStore?
+    private var ownedExtensionStore: HanlinScriptExtensionStore?
+    private var extensionStore: HanlinScriptExtensionStore? {
+        if let miniAppSessionOwner { return miniAppSessionOwner.extensionStore }
+        return ownedExtensionStore
+    }
     private var invocationExecutor: HanlinInvocationExecutor?
     /// Supplied by the owning MiniApps scene; never a process-global current request.
     var externalMiniAppOperation: HanlinMiniAppExternalOperation?
@@ -277,6 +288,7 @@ final class HanlinScriptingPlatform {
 
     func requireLaunchAdmission() throws {
         try Task.checkCancellation()
+        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         if let externalMiniAppCanLaunch, !externalMiniAppCanLaunch() {
             throw CancellationError()
         }
@@ -293,12 +305,30 @@ final class HanlinScriptingPlatform {
     }
     private var expoSession: HanlinExpoSession?
     private var expoHostServices: ExpoHostServicesAdapter?
-    private(set) var isTransferringProductData = false
-    private var activeStoreOperations = 0
+    private var localProductTransferActive = false
+    private(set) var isTransferringProductData: Bool {
+        get { miniAppSessionOwner?.isTransferringProductData ?? localProductTransferActive }
+        set { localProductTransferActive = newValue }
+    }
+    private var localActiveStoreOperations = 0
+    private var activeStoreOperations: Int {
+        get { miniAppSessionOwner?.activeStoreOperations ?? localActiveStoreOperations }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.activeStoreOperations = newValue }
+            else { localActiveStoreOperations = newValue }
+        }
+    }
     private var scriptingStorageCheckpoint: UUID?
     // Native engine teardown can finish on another thread.
     // A fresh process gives transfer an observable quiescence boundary.
-    private var needsFreshProcessForTransfer = false
+    private var localNeedsFreshProcessForTransfer = false
+    private var needsFreshProcessForTransfer: Bool {
+        get { miniAppSessionOwner?.needsFreshProcessForTransfer ?? localNeedsFreshProcessForTransfer }
+        set {
+            if let miniAppSessionOwner { miniAppSessionOwner.needsFreshProcessForTransfer = newValue }
+            else { localNeedsFreshProcessForTransfer = newValue }
+        }
+    }
     private var isLaunching = false
     private var isExecutingHeadlessNativeScriptAction = false
     private var isProcessingResumeCommands = false
@@ -307,6 +337,19 @@ final class HanlinScriptingPlatform {
     private var queuedNativeScriptAdmissions: Set<UUID> = []
     private var systemUIContinuation: CheckedContinuation<HanlinScriptingSystemUIResult, any Error>?
     private var applicationServices: (any HanlinScriptingApplicationServices)?
+    // Only the composition owner configures application services and owns the
+    // durable foreground queue. A presentation session follows current service
+    // replacement/revocation without retaining an obsolete configuration.
+    private let miniAppSessionOwner: HanlinScriptingPlatform?
+    private final class MiniAppSessionReference {
+        weak var platform: HanlinScriptingPlatform?
+        init(_ platform: HanlinScriptingPlatform) { self.platform = platform }
+    }
+    private var miniAppSessions: [MiniAppSessionReference] = []
+    private var currentApplicationServices: (any HanlinScriptingApplicationServices)? {
+        if let miniAppSessionOwner { return miniAppSessionOwner.currentApplicationServices }
+        return applicationServices
+    }
     private var applicationServicesGeneration = UUID()
     private let initialization: Initialization
     private let actionPresentationAllowed: Bool
@@ -321,6 +364,7 @@ final class HanlinScriptingPlatform {
 
     init(rootOverride: URL? = nil, initialization: Initialization = .live,
          actionPresentationAllowed: Bool = true, registersForegroundContinuation: Bool = true) {
+        self.miniAppSessionOwner = nil
         self.initialization = initialization
         self.actionPresentationAllowed = actionPresentationAllowed
         self.registersForegroundContinuation = registersForegroundContinuation
@@ -378,11 +422,11 @@ final class HanlinScriptingPlatform {
             store = try HanlinAtomicScriptStore(root: installed)
             do {
                 let sharedStore = try initialization.makeExtensionStore()
-                extensionStore = sharedStore
+                ownedExtensionStore = sharedStore
                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
             } catch {
                 Self.logger.warning("extension_unavailable: App Group extension store unavailable: \(Self.safeMessage(error), privacy: .public)")
-                extensionStore = nil
+                ownedExtensionStore = nil
             }
             stagingRoot = staging
         } catch {
@@ -390,6 +434,31 @@ final class HanlinScriptingPlatform {
             bootstrapError = Self.safeMessage(error)
         }
         registerWidgetHostActionContinuation()
+    }
+
+    /// A note or external invocation owns its controllers and callbacks while
+    /// retaining the original configured store and application lifetime.
+    func makeMiniAppSession() -> HanlinScriptingPlatform {
+        let owner = miniAppSessionOwner ?? self
+        let session = HanlinScriptingPlatform(miniAppSessionOwner: owner)
+        owner.miniAppSessions.removeAll { $0.platform == nil }
+        owner.miniAppSessions.append(MiniAppSessionReference(session))
+        return session
+    }
+
+    private init(miniAppSessionOwner owner: HanlinScriptingPlatform) {
+        miniAppSessionOwner = owner
+        initialization = owner.initialization
+        actionPresentationAllowed = owner.actionPresentationAllowed
+        registersForegroundContinuation = false
+        analyzer = owner.analyzer
+        bundler = owner.bundler
+        store = owner.store
+        stagingRoot = owner.stagingRoot
+        installedRoot = owner.installedRoot
+        bootstrapError = owner.bootstrapError
+        // Do not construct another store, executor, engine or foreground
+        // registration. The original launch methods create this session's UI.
     }
 
     private func registerWidgetHostActionContinuation() {
@@ -422,6 +491,21 @@ final class HanlinScriptingPlatform {
     }
 
     #if DEBUG || HANLIN_TESTING
+    /// Read-only identity and accounting for the original shared store lifetime.
+    var miniAppSessionStorageState: (
+        storeIdentity: ObjectIdentifier?, activeOperations: Int, requiresFreshProcess: Bool,
+        pendingNotificationEventIDs: Set<UUID>, ownsInvocationExecutor: Bool,
+        transferPresentationsIdle: Bool
+    ) {
+        (store.map { ObjectIdentifier($0) }, activeStoreOperations, needsFreshProcessForTransfer,
+         Set(pendingNotificationEvents.keys), invocationExecutor != nil,
+         (miniAppSessionOwner ?? self).productTransferPresentationsAreIdle)
+    }
+
+    /// The actual runtime reference lets native acceptance observe shutdown;
+    /// tests cannot install a substitute session or controller through this seam.
+    var miniAppActiveExpoSession: HanlinExpoSession? { expoSession }
+
     /// Observe the rejecting MainActor turn without draining or changing any owner.
     private func traceProductTransferRejection(
         _ phase: String, idle: Bool, checkpointBusy: Bool = false
@@ -451,7 +535,30 @@ final class HanlinScriptingPlatform {
     }
     #endif
 
+    /// The original local transfer lifetime applies to every live presentation,
+    /// including a completed import whose preview remains open after its await.
+    private var localProductTransferPresentationIsIdle: Bool {
+        let idle: Bool
+        switch activity {
+        case .idle, .failed: idle = true
+        case .importing, .previewReady, .installing: idle = false
+        }
+        return idle && !isLaunching && !isExecutingHeadlessNativeScriptAction
+            && !isProcessingResumeCommands && queuedNativeScriptAdmissions.isEmpty
+            && activeApplicationID == nil && shortcutPresentation == nil
+            && applicationSession == nil && !hasNativeScriptApplicationSession
+            && expoSession == nil && systemUIContinuation == nil
+    }
+
+    private var productTransferPresentationsAreIdle: Bool {
+        localProductTransferPresentationIsIdle && miniAppSessions.allSatisfy {
+            $0.platform?.localProductTransferPresentationIsIdle ?? true
+        }
+    }
+
     private func beginProductTransfer() throws {
+        // Presentation sessions cannot transfer the composition owner's store.
+        guard miniAppSessionOwner == nil else { throw HanlinProductTransferError.busy }
         try HanlinMiniAppHost.shared.validateVisibilityStorage()
         guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }
         let idle: Bool
@@ -459,13 +566,11 @@ final class HanlinScriptingPlatform {
         case .idle, .failed: idle = true
         case .importing, .previewReady, .installing: idle = false
         }
-        guard idle, !isTransferringProductData, activeStoreOperations == 0,
+        miniAppSessions.removeAll { $0.platform == nil }
+        guard productTransferPresentationsAreIdle,
+              !isTransferringProductData, activeStoreOperations == 0,
               !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,
-              !HanlinScriptingApplicationSession.hasPendingDisposals,
-              !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,
-              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,
-              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,
-              systemUIContinuation == nil else {
+              !HanlinScriptingApplicationSession.hasPendingDisposals else {
             #if DEBUG || HANLIN_TESTING
             traceProductTransferRejection("combined-guard", idle: idle)
             #endif
@@ -582,28 +687,39 @@ final class HanlinScriptingPlatform {
         defer { trace("exit") }
         #endif
         guard !isTransferringProductData else { return }
-        #if DEBUG || HANLIN_TESTING
-        trace("notification-events.persist.begin")
-        #endif
-        persistPendingNotificationEvents()
-        #if DEBUG || HANLIN_TESTING
-        trace("notification-events.persist.end")
-        #endif
+        if miniAppSessionOwner == nil {
+            #if DEBUG || HANLIN_TESTING
+            trace("notification-events.persist.begin")
+            #endif
+            persistPendingNotificationEvents()
+            #if DEBUG || HANLIN_TESTING
+            trace("notification-events.persist.end")
+            #endif
+        }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
         guard let store else { return }
         do {
+            if miniAppSessionOwner == nil {
+                #if DEBUG || HANLIN_TESTING
+                trace("grant-store.bind.begin")
+                #endif
+                await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
+                #if DEBUG || HANLIN_TESTING
+                trace("grant-store.bind.end")
+                #endif
+            }
             #if DEBUG || HANLIN_TESTING
-            trace("grant-store.bind.begin")
-            #endif
-            await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)
-            #if DEBUG || HANLIN_TESTING
-            trace("grant-store.bind.end")
             trace("package-store.restore.begin")
             #endif
             installedPackages = try await store.restore()
             #if DEBUG || HANLIN_TESTING
             trace("package-store.restore.end")
+            #endif
+            // Restoring a note's catalog is not foreground-queue admission.
+            // Snapshot publication and durable queue draining stay with owner.
+            guard miniAppSessionOwner == nil else { return }
+            #if DEBUG || HANLIN_TESTING
             trace("pending-commands.scan.begin")
             #endif
             let scan = try extensionStore?.scanPendingCommands(limit: 128)
@@ -727,6 +843,10 @@ final class HanlinScriptingPlatform {
     }
 
     func submitResumeCommand(_ command: HanlinScriptResumeCommand) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.submitResumeCommand(command)
+            return
+        }
         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
         try extensionStore.enqueue(command)
         try reloadPendingResumeCommands()
@@ -737,6 +857,10 @@ final class HanlinScriptingPlatform {
     /// retaining transient failures for retry; action execution continues apart
     /// from the notification presentation deadline and obeys Host admission.
     func receiveNotificationEvent(_ event: HanlinNotificationEvent) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.receiveNotificationEvent(event)
+            return
+        }
         if let previous = pendingNotificationEvents[event.id], previous != event {
             throw HanlinInvocationQueueError.duplicateIdentity
         }
@@ -748,11 +872,12 @@ final class HanlinScriptingPlatform {
     }
 
     private func persistPendingNotificationEvents() {
+        guard miniAppSessionOwner == nil else { return }
         guard !pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }
         if extensionStore == nil {
             do {
                 let sharedStore = try initialization.makeExtensionStore()
-                extensionStore = sharedStore
+                ownedExtensionStore = sharedStore
                 invocationExecutor = HanlinInvocationExecutor(store: sharedStore)
                 registerWidgetHostActionContinuation()
             } catch {
@@ -779,6 +904,7 @@ final class HanlinScriptingPlatform {
     /// Called by both products' existing foreground lifecycle. Persisted
     /// extension events remain queued while the Host is inactive/unavailable.
     func resumePendingInvocations(recoverDeliveredNotifications: Bool = false) async {
+        guard miniAppSessionOwner == nil else { return }
         guard UIApplication.shared.applicationState == .active, !isTransferringProductData else { return }
         persistPendingNotificationEvents()
         if recoverDeliveredNotifications {
@@ -857,7 +983,10 @@ final class HanlinScriptingPlatform {
     }
 
     private func prepareShortcutDispatch(_ command: HanlinScriptResumeCommand, allowsUI: Bool) async throws {
-        guard command.invocation.delivery?.source == .shortcuts,
+        // The original Shortcuts provider owns its own durable lease. A note's
+        // presentation session is never another executor for that global queue.
+        guard miniAppSessionOwner == nil,
+              command.invocation.delivery?.source == .shortcuts,
               command.invocation.delivery?.canPresentUI == allowsUI,
               command.invocation.continueInForeground == allowsUI,
               actionPresentationAllowed == allowsUI,
@@ -887,18 +1016,24 @@ final class HanlinScriptingPlatform {
     }
 
     func cancelResumeCommand(_ id: UUID) throws {
+        if let miniAppSessionOwner {
+            try miniAppSessionOwner.cancelResumeCommand(id)
+            return
+        }
         guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }
         _ = try extensionStore.requestCancellation(id)
         try reloadPendingResumeCommands()
     }
 
     private func reloadPendingResumeCommands() throws {
+        guard miniAppSessionOwner == nil else { return }
         let scan = try extensionStore?.scanPendingCommands(limit: 128)
         pendingResumeCommands = scan?.commands ?? []
         resumeCommandRejections = scan?.rejections ?? []
     }
 
     func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {
+        guard miniAppSessionOwner == nil else { return }
         self.applicationServices = applicationServices
         let generation = UUID()
         applicationServicesGeneration = generation
@@ -910,6 +1045,10 @@ final class HanlinScriptingPlatform {
     }
 
     func acknowledgeResumeCommand(_ command: HanlinScriptResumeCommand) {
+        if let miniAppSessionOwner {
+            miniAppSessionOwner.acknowledgeResumeCommand(command)
+            return
+        }
         do {
             try extensionStore?.acknowledge(command.id)
             pendingResumeCommands.removeAll { $0.id == command.id }
@@ -1236,6 +1375,17 @@ final class HanlinScriptingPlatform {
         if case .failed = activity { activity = .idle }
     }
 
+    private func dismissInstalledPackagePresentations(_ id: HanlinInstalledPackageID) {
+        let owner = miniAppSessionOwner ?? self
+        if owner.activeApplicationID == id { owner.dismissActiveApplication() }
+        owner.miniAppSessions.removeAll { $0.platform == nil }
+        for reference in owner.miniAppSessions {
+            if let platform = reference.platform, platform.activeApplicationID == id {
+                platform.dismissActiveApplication()
+            }
+        }
+    }
+
     func uninstall(_ id: HanlinInstalledPackageID) async {
         guard !isTransferringProductData else { return }
         activeStoreOperations += 1
@@ -1243,7 +1393,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if activeApplicationID == id { dismissActiveApplication() }
+            dismissInstalledPackagePresentations(id)
             try await store.uninstall(id)
             widgetPublicationDiagnostics[id] = nil
             installedPackages = try await store.snapshots()
@@ -1260,7 +1410,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if activeApplicationID == id { dismissActiveApplication() }
+            dismissInstalledPackagePresentations(id)
             _ = try await store.rollback(id, to: generation)
             installedPackages = try await store.snapshots()
             try await refreshExtensionSnapshot()
@@ -1276,7 +1426,7 @@ final class HanlinScriptingPlatform {
         guard let store else { return }
         do {
             try invalidateExtensionWidgets(for: id)
-            if !enabled, activeApplicationID == id { dismissActiveApplication() }
+            if !enabled { dismissInstalledPackagePresentations(id) }
             try await store.setEnabled(enabled, for: id)
             if !enabled { widgetPublicationDiagnostics[id] = nil }
             installedPackages = try await store.snapshots()
@@ -1394,7 +1544,9 @@ final class HanlinScriptingPlatform {
         guard !isLaunching else { return }
         if activeApplicationID == id { return }
         isLaunching = true
+        activeStoreOperations += 1
         defer {
+            activeStoreOperations -= 1
             isLaunching = false
             Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }
         }
@@ -2077,7 +2229,18 @@ final class HanlinScriptingPlatform {
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         activeStoreOperations += 1
         defer { activeStoreOperations -= 1 }
-        guard let store, let extensionStore else { return }
+        guard let store else { return }
+        if let miniAppSessionOwner {
+            // A session can mutate the original catalog through the existing
+            // install/capability APIs. Publish its current authoritative store
+            // through the composition owner, never from a stale session copy.
+            miniAppSessionOwner.installedPackages = try await store.snapshots()
+            try await miniAppSessionOwner.refreshExtensionSnapshot()
+            widgetPublicationDiagnostics = miniAppSessionOwner.widgetPublicationDiagnostics
+            lastWidgetStorageDiagnostic = miniAppSessionOwner.lastWidgetStorageDiagnostic
+            return
+        }
+        guard let extensionStore else { return }
 
         // Original Expo registrations share the same installed catalog lifecycle.
         // Keep disabled choices, remove uninstalled data, and invalidate old
@@ -2668,6 +2831,10 @@ final class HanlinScriptingPlatform {
     }
 
     func publishCompactAgentConfig() async {
+        if let miniAppSessionOwner {
+            await miniAppSessionOwner.publishCompactAgentConfig()
+            return
+        }
         guard let applicationServices else { return }
         commitCompactAgentConfig(using: applicationServices)
     }
@@ -2682,6 +2849,7 @@ final class HanlinScriptingPlatform {
     }
 
     private func processPendingResumeCommands() async throws {
+        guard miniAppSessionOwner == nil else { return }
         guard !isTransferringProductData, shortcutPresentation == nil else { return }
         guard let invocationExecutor else { return }
         guard !isProcessingResumeCommands else {
@@ -2983,99 +3151,6 @@ final class HanlinScriptingPlatform {
         return value
     }
 
-    private func performSystemOperation(
-        _ operation: String,
-        payloadJSON: String
-    ) async throws -> HanlinScriptingSystemResult {
-        if operation.hasPrefix("miniapps."), let externalMiniAppOperation {
-            return .string(try await externalMiniAppOperation(operation, payloadJSON))
-        }
-        guard payloadJSON.utf8.count <= 24 * 1_024 * 1_024,
-              let data = payloadJSON.data(using: .utf8),
-              let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        let pasteboard = UIPasteboard.general
-        switch operation {
-        case "pasteboard.changeCount": return .integer(pasteboard.changeCount)
-        case "pasteboard.hasStrings": return .bool(pasteboard.hasStrings)
-        case "pasteboard.hasImages": return .bool(pasteboard.hasImages)
-        case "pasteboard.hasURLs": return .bool(pasteboard.hasURLs)
-        case "pasteboard.numberOfItems": return .integer(pasteboard.numberOfItems)
-        case "pasteboard.getString": return .string(pasteboard.string)
-        case "pasteboard.getStrings": return .strings(pasteboard.strings)
-        case "pasteboard.getURL": return .string(pasteboard.url?.absoluteString)
-        case "pasteboard.getURLs": return .strings(pasteboard.urls?.map(\.absoluteString))
-        case "pasteboard.getImage":
-            return .string(try pasteboard.image.map(Self.encodedPasteboardImage)?.base64EncodedString())
-        case "pasteboard.getImages":
-            return .strings(try pasteboard.images?.prefix(16).map {
-                try Self.encodedPasteboardImage($0).base64EncodedString()
-            })
-        case "pasteboard.setString":
-            pasteboard.string = try Self.optionalBoundedString(payload["value"], limit: 1_048_576)
-            return .null
-        case "pasteboard.setStrings":
-            pasteboard.strings = try Self.optionalBoundedStrings(payload["value"])
-            return .null
-        case "pasteboard.setURL":
-            pasteboard.url = try Self.optionalURL(payload["value"])
-            return .null
-        case "pasteboard.setURLs":
-            pasteboard.urls = try Self.optionalURLs(payload["value"])
-            return .null
-        case "pasteboard.setImage":
-            pasteboard.image = try Self.optionalPasteboardImage(payload["value"])
-            return .null
-        case "pasteboard.setImages":
-            guard let values = payload["values"] else {
-                pasteboard.images = nil
-                return .null
-            }
-            guard let values = values as? [Any], values.count <= 16 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            var totalBytes = 0
-            pasteboard.images = try values.map { value in
-                guard let encoded = value as? String,
-                      encoded.utf8.count <= 24 * 1_024 * 1_024,
-                      let data = Data(base64Encoded: encoded) else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                totalBytes += data.count
-                guard totalBytes <= 16 * 1_024 * 1_024, let image = UIImage(data: data) else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                return image
-            }
-            return .null
-        case "pasteboard.addItems":
-            pasteboard.addItems(try Self.pasteboardItems(from: payload["items"]))
-            return .null
-        case "pasteboard.setItems":
-            let items = try Self.pasteboardItems(from: payload["items"])
-            var options: [UIPasteboard.OptionsKey: Any] = [:]
-            if let localOnly = try Self.optionalBoolean(payload["localOnly"]) {
-                options[.localOnly] = localOnly
-            }
-            if let milliseconds = try Self.optionalFiniteNumber(payload["expirationMilliseconds"]) {
-                options[.expirationDate] = Date(timeIntervalSince1970: milliseconds / 1_000)
-            }
-            pasteboard.setItems(items, options: options)
-            return .null
-        case "pasteboard.getItems":
-            return .pasteboardItems(try Self.encodedPasteboardItems(pasteboard.items))
-        case "safari.openURL":
-            guard let urlString = try Self.optionalBoundedString(payload["url"], limit: 8_192),
-                  let url = URL(string: urlString), url.scheme != nil else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return .bool(await UIApplication.shared.open(url, options: [:]))
-        default:
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-    }
-
     private static func encodeJPEG(_ encodedImage: Data, compressionQuality: Double) throws -> Data {
         guard let image = UIImage(data: encodedImage),
               let data = image.jpegData(compressionQuality: compressionQuality) else {
@@ -3085,176 +3160,6 @@ final class HanlinScriptingPlatform {
             )
         }
         return data
-    }
-
-    private static func encodedPasteboardImage(_ image: UIImage) throws -> Data {
-        guard let data = image.pngData(), data.count <= 16 * 1_024 * 1_024 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return data
-    }
-
-    private static func optionalPasteboardImage(_ value: Any?) throws -> UIImage? {
-        guard let value, !(value is NSNull) else { return nil }
-        guard let encoded = value as? String,
-              encoded.utf8.count <= 24 * 1_024 * 1_024,
-              let data = Data(base64Encoded: encoded), data.count <= 16 * 1_024 * 1_024,
-              let image = UIImage(data: data) else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return image
-    }
-
-    private static func pasteboardItems(from value: Any?) throws -> [[String: Any]] {
-        guard let wireItems = value as? [Any], wireItems.count <= 64 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        var totalBytes = 0
-        return try wireItems.map { wireItem in
-            guard let representations = wireItem as? [String: Any], representations.count <= 64 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return try representations.reduce(into: [String: Any]()) { item, entry in
-                let identifier = entry.key
-                guard !identifier.isEmpty, identifier.utf8.count <= 512, !identifier.contains("\0"),
-                      let wireValue = entry.value as? [String: Any],
-                      let kind = wireValue["kind"] as? String,
-                      let encodedValue = wireValue["value"] as? String else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                switch kind {
-                case "string":
-                    let byteCount = encodedValue.utf8.count
-                    guard byteCount <= 1_048_576 else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += byteCount
-                    item[identifier] = encodedValue
-                case "data", "image":
-                    guard encodedValue.utf8.count <= 24 * 1_024 * 1_024,
-                          let data = Data(base64Encoded: encodedValue) else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += data.count
-                    if kind == "image" {
-                        guard let image = UIImage(data: data) else {
-                            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                        }
-                        item[identifier] = image
-                    } else {
-                        item[identifier] = data
-                    }
-                default:
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                guard totalBytes <= 16 * 1_024 * 1_024 else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-            }
-        }
-    }
-
-    private static func encodedPasteboardItems(
-        _ items: [[String: Any]]
-    ) throws -> [HanlinScriptingPasteboardItem] {
-        guard items.count <= 64 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        var totalBytes = 0
-        return try items.map { item in
-            guard item.count <= 64 else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            var representations: [String: HanlinScriptingPasteboardItem.Representation] = [:]
-            for (identifier, value) in item {
-                guard !identifier.isEmpty, identifier.utf8.count <= 512, !identifier.contains("\0") else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                let representation: HanlinScriptingPasteboardItem.Representation?
-                if let string = value as? String {
-                    let byteCount = string.utf8.count
-                    guard byteCount <= 1_048_576 else {
-                        throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                    }
-                    totalBytes += byteCount
-                    representation = .string(string)
-                } else if let image = value as? UIImage {
-                    let data = try encodedPasteboardImage(image)
-                    totalBytes += data.count
-                    representation = .image(data)
-                } else if let data = value as? Data {
-                    totalBytes += data.count
-                    representation = .data(data)
-                } else if let url = value as? URL {
-                    let string = url.absoluteString
-                    totalBytes += string.utf8.count
-                    representation = .string(string)
-                } else {
-                    representation = nil
-                }
-                guard totalBytes <= 16 * 1_024 * 1_024 else {
-                    throw HanlinScriptingPlatformError.invalidSystemServicePayload
-                }
-                if let representation { representations[identifier] = representation }
-            }
-            return HanlinScriptingPasteboardItem(representations: representations)
-        }
-    }
-
-    private static func optionalBoolean(_ value: Any?) throws -> Bool? {
-        if value == nil || value is NSNull { return nil }
-        guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return number.boolValue
-    }
-
-    private static func optionalFiniteNumber(_ value: Any?) throws -> Double? {
-        if value == nil || value is NSNull { return nil }
-        guard let number = value as? NSNumber,
-              CFGetTypeID(number) != CFBooleanGetTypeID(), number.doubleValue.isFinite else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return number.doubleValue
-    }
-
-    nonisolated private static func optionalBoundedString(_ value: Any?, limit: Int) throws -> String? {
-        if value == nil || value is NSNull { return nil }
-        guard let value = value as? String, value.utf8.count <= limit, !value.contains("\0") else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return value
-    }
-
-    nonisolated private static func optionalBoundedStrings(_ value: Any?) throws -> [String]? {
-        if value == nil || value is NSNull { return nil }
-        guard let values = value as? [Any], values.count <= 128 else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return try values.map {
-            guard let value = try optionalBoundedString($0, limit: 1_048_576) else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return value
-        }
-    }
-
-    nonisolated private static func optionalURL(_ value: Any?) throws -> URL? {
-        guard let string = try optionalBoundedString(value, limit: 8_192) else { return nil }
-        guard let url = URL(string: string), url.scheme != nil else {
-            throw HanlinScriptingPlatformError.invalidSystemServicePayload
-        }
-        return url
-    }
-
-    nonisolated private static func optionalURLs(_ value: Any?) throws -> [URL]? {
-        guard let strings = try optionalBoundedStrings(value) else { return nil }
-        return try strings.map {
-            guard $0.utf8.count <= 8_192, let url = URL(string: $0), url.scheme != nil else {
-                throw HanlinScriptingPlatformError.invalidSystemServicePayload
-            }
-            return url
-        }
     }
 
     private func performLocation(
@@ -3295,7 +3200,7 @@ final class HanlinScriptingPlatform {
     func performAssistant(
         _ request: HanlinScriptingAssistantRequest
     ) async throws -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error> {
-        guard let applicationServices else {
+        guard let applicationServices = currentApplicationServices else {
             throw HanlinScriptingNativeError(
                 name: "Error",
                 code: "assistant_configuration_unavailable",
@@ -3731,18 +3636,6 @@ final class HanlinScriptingPlatform {
 #endif
     }
 
-    nonisolated static func stablePackageID(for manifest: HanlinScriptingManifest) throws -> HanlinPackageID {
-        if let explicitID = manifest.hanlinAppID {
-            return try HanlinPackageID(validating: explicitID)
-        }
-        if case let .string(explicitID)? = manifest.unknownFields["hanlinAppID"] {
-            return try HanlinPackageID(validating: explicitID)
-        }
-        let digest = SHA256.hash(data: Data(manifest.name.precomposedStringWithCanonicalMapping.utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        return try HanlinPackageID(validating: "script-\(digest.prefix(24))")
-    }
-
     private static func applicationSupportDirectory() throws -> URL {
         guard let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
             throw HanlinPackageCenterError.stagingFailed
@@ -3761,117 +3654,9 @@ final class HanlinScriptingPlatform {
         }
         return String(String(describing: error).prefix(512))
     }
-
-    nonisolated private static func compiledPath(for sourcePath: String) throws -> String {
-        guard sourcePath.hasPrefix("source/"), !sourcePath.contains(".."), !sourcePath.contains("\\") else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        let relative = String(sourcePath.dropFirst("source/".count))
-        guard let dot = relative.lastIndex(of: "."), dot > relative.startIndex else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        let extensionName = relative[relative.index(after: dot)...].lowercased()
-        guard ["ts", "tsx", "js", "jsx"].contains(extensionName) else {
-            throw HanlinScriptingPlatformError.invalidEntrypointPath
-        }
-        return "compiled/\(relative[..<dot]).js"
-    }
-
-    nonisolated private static func pythonSourceBundle(
-        preview: HanlinImportPreview
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let optionsHash = SHA256.hash(data: Data("python-source-v1".utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            "CPython-3.14.6",
-            "200ef60eb67be0483ceb638daa9048f84f41a9a952707a5ad4c3198037c7b583",
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: "CPython-3.14.6",
-                compilerIntegrity: "200ef60eb67be0483ceb638daa9048f84f41a9a952707a5ad4c3198037c7b583",
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
-
-    nonisolated private static func nativeScriptSourceBundle(
-        preview: HanlinImportPreview
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let runtimeIdentity = "NativeScript-\(HanlinMiniAppHostVersions.nativeScriptRuntimeVersion)"
-        let optionsHash = SHA256.hash(data: Data("nativescript-source-v1".utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            runtimeIdentity,
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: "\(runtimeIdentity)-prepared",
-                compilerIntegrity: preview.source.contentSHA256,
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
-
-    nonisolated private static func preparedSourceBundle(
-        preview: HanlinImportPreview,
-        compilerVersion: String
-    ) throws -> HanlinScriptingBundle {
-        let metadata = try HanlinScriptingSDK.metadata()
-        let optionsHash = SHA256.hash(data: Data(compilerVersion.utf8))
-            .map { String(format: "%02x", $0) }.joined()
-        let fingerprint = SHA256.hash(data: Data([
-            preview.source.contentSHA256,
-            compilerVersion,
-            metadata.baselineID,
-            metadata.baselineDigest,
-            optionsHash,
-        ].joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
-        return .init(
-            manifest: .init(
-                compilerVersion: compilerVersion,
-                compilerIntegrity: preview.source.contentSHA256,
-                compilerOptionsHash: optionsHash,
-                baselineID: metadata.baselineID,
-                baselineDigest: metadata.baselineDigest,
-                hanlinABIVersion: HanlinScriptContractSupport.multiRuntime.abiVersion.description,
-                packageContentDigest: preview.source.contentSHA256,
-                cacheFingerprint: fingerprint,
-                files: []
-            ),
-            modules: [],
-            diagnostics: []
-        )
-    }
 }
 
-private enum HanlinScriptingPlatformError: Error {
+enum HanlinScriptingPlatformError: Error {
     case artifactEnumerationFailed
     case compiledEntrypointTooLarge
     case invalidEntrypointPath

@@ -31,8 +31,9 @@ async function diagnostics(source, declarationsRoot = sdk) {
 
 test('generated API inventory agrees with actual installed native exports and original catalog provenance', async () => {
   const result = await generateScriptWidgetServiceTypes({root, check: true});
-  assert.equal(result.nativeObjects, 24);
-  assert.equal(result.nativeMethods, 118);
+  assert.equal(result.nativeObjects, 25);
+  assert.equal(result.nativeMethods, 125);
+  assert.equal(result.globals, 43);
   const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
   const methods = manifest.bindings.flatMap(binding => binding.methods.map(method => binding.global + '.' + method.name));
   const errors = await diagnostics(methods.map(method => 'void ' + method + ';').join('\n'));
@@ -372,4 +373,147 @@ test('unrefined optional synchronous native results require an explicit result s
         'const result: string = $weather.newlyAddedNativeResult();\nvoid result;', output), []);
     });
   } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('runtime 1.10 exports preserve native settings, audio nullability and catalog availability', async () => {
+  assert.deepEqual(await diagnostics([
+    'async function currentAPIs() {',
+    '  const settings: ScriptWidgetSettings = {enabled: true, amount: 1.5, label: "שלום", date: null, place: {name: "Home", latitude: 31.8, longitude: 35.2}, missing: undefined};',
+    '  const value: ScriptWidgetSettingValue | undefined = $settings.place;',
+    '  if (value !== null && typeof value === "object") { const latitude: number = value.latitude; void latitude; }',
+    '  const absent: ReturnType<typeof $system.audioOutput> = null;',
+    '  const unknown: ReturnType<typeof $system.audioOutput> = {name: "Speakers", kind: "speaker", volume: null, muted: null};',
+    '  const output = $system.audioOutput();',
+    '  if (output) { const volume: number | null = output.volume; const muted: boolean | null = output.muted; void [volume, muted]; }',
+    '  const devices = await $bluetooth.devices();',
+    '  const status: "ok" = devices.status;',
+    '  const level: number = devices.items[0].battery.level;',
+    '  const charging: boolean | null = devices.items[0].charging;',
+    '  const available: boolean = $bluetooth.isAvailable();',
+    '  const permission: string = $bluetooth.authorizationStatus();',
+    '  const cpu: number = $system.cpuUsage();',
+    '  const network: number = $system.networkThroughput().receivedBytesPerSecond;',
+    '  const supported: boolean = $system.supports("audioOutput");',
+    '  const futureName: boolean = $system.supports("future-api");',
+    '  void [settings, absent, unknown, status, level, charging, available, permission, cpu, network, supported, futureName];',
+    '}',
+    'void currentAPIs;'
+  ].join('\n')), []);
+  const manifest = JSON.parse(await readFile(path.join(sdk, 'native-api.json'), 'utf8'));
+  const {dataAPICatalog} = await import(pathToFileURL(path.join(sdk, 'upstream/dataAPICatalog.js')).href);
+  const method = id => {
+    const [global, name] = id.split('.');
+    return manifest.bindings.find(item => item.global === global)?.methods.find(item => item.name === name);
+  };
+  for (const id of ['$bluetooth.isAvailable', '$bluetooth.authorizationStatus', '$bluetooth.devices',
+    '$system.cpuUsage', '$system.networkThroughput', '$system.audioOutput', '$system.supports']) {
+    const original = dataAPICatalog.find(item => item.id === id);
+    assert.ok(original, id);
+    assert.deepEqual(method(id)?.availability, Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']
+      .filter(key => original[key] !== undefined).map(key => [key, original[key]])), id);
+  }
+  for (const id of ['$bluetooth.devices', '$system.cpuUsage', '$system.networkThroughput'])
+    assert.deepEqual(method(id).availability.platforms, ['macos'], id);
+  assert.equal(method('$bluetooth.devices').availability.minimumRuntimeVersion, '1.9');
+  assert.equal(method('$system.audioOutput').availability.minimumRuntimeVersion, '1.10');
+  assert.equal(method('$system.audioOutput').availability.operation, 'read');
+  assert.ok(manifest.globals.includes('$settings'));
+  assert.ok(!manifest.globals.includes('$settings_resolve'));
+  assert.deepEqual(manifest.valueBindings.map(({global, returnType, readOnly, lazy, minimumRuntimeVersion}) =>
+    ({global, returnType, readOnly, lazy, minimumRuntimeVersion})), [
+    {global: '$settings', returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true, minimumRuntimeVersion: '1.7'}
+  ]);
+});
+
+test('runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio', async () => {
+  const cases = [
+    ['$settings.enabled = false;', [2542]],
+    ['const place = $settings.place; if (place !== null && typeof place === "object") place.latitude = 0;', [2540]],
+    ['const output: ScriptWidgetAudioOutput = $system.audioOutput();', [2322]],
+    ['const volume: number = $system.audioOutput()!.volume;', [2322]],
+    ['const muted: boolean = $system.audioOutput()!.muted;', [2322]],
+    ['const devices: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Mouse", kind: "mouse", battery: {level: 0.5}, charging: "unknown"}]};', [2322]],
+    ['const devices2: ScriptWidgetBluetoothDevices = {status: "ok", items: [{name: "Headphones", kind: "headphones", battery: {left: 0.5}, charging: null}]};', [2353]],
+    ['$system.setVolume(0.5);', [2339]],
+    ['$bluetooth.connect("device");', [2339]],
+    ['$settings_resolve();', [2304]]
+  ];
+  const errors = await diagnostics(cases.map(([source]) => source).join('\n'));
+  for (const [index, [, codes]] of cases.entries())
+    assert.ok(errors.some(error => error.line === index + 1 && codes.includes(error.code)),
+      'Missing real compiler diagnostic for line ' + (index + 1) + ': ' + JSON.stringify(errors));
+  assert.equal(errors.length, cases.length, JSON.stringify(errors));
+});
+
+test('settings declarations reject drift in the original lazy readonly resolver', async t => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-settings-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget'])
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift');
+    const source = await readFile(file, 'utf8');
+    for (const [name, before, after] of [
+      ['lazy caching', 'if (cached === undefined)', 'if (true)'],
+      ['root freezing', 'cached = Object.freeze(values);', 'cached = values;'],
+      ['place freezing', 'Object.freeze(values[key])', 'values[key]'],
+      ['immutable global', 'configurable: false, enumerable: false, get()', 'configurable: true, enumerable: false, get()'],
+      ['saved value resolution', 'WidgetPackageSettings.resolve(declarations, saved: saved)', 'WidgetPackageSettings.resolve(declarations, saved: nil)'],
+      ['private resolver removal', 'delete globalThis.$settings_resolve;', 'void globalThis.$settings_resolve;']
+    ]) {
+      await t.test(name, async () => {
+        assert.ok(source.includes(before), name);
+        await writeFile(file, source.replace(before, after));
+        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+          /Original settings value or read-only lazy binding changed/);
+      });
+    }
+    await writeFile(file, source);
+    const metadataFile = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift');
+    const metadata = await readFile(metadataFile, 'utf8');
+    assert.ok(metadata.includes('case number(Double)'));
+    await writeFile(metadataFile, metadata.replace('case number(Double)', 'case number(Int)'));
+    await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output: path.join(temporary, 'generated')}),
+      /Original settings value or read-only lazy binding changed/);
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
+
+test('the original compiler checks both exact contextual snippet result examples from the public guide', async () => {
+  const guide = await readFile(path.join(root, 'docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md'), 'utf8');
+  function fragment(id) {
+    const marker = '<!-- miniapp-snippet: ' + id + ' -->\n~~~ts\n';
+    const start = guide.indexOf(marker);
+    assert.ok(start >= 0, 'Missing labelled guide fragment: ' + id);
+    assert.equal(guide.indexOf(marker, start + marker.length), -1);
+    const end = guide.indexOf('\n~~~', start + marker.length);
+    assert.ok(end > start, 'Missing closing guide fence: ' + id);
+    return guide.slice(start + marker.length, end + 1);
+  }
+  const result = fragment('widget.snippet-result');
+  const effect = fragment('widget.expo-result-effect');
+  const effectModule = JSON.stringify(path.join(root, 'Scripts/MiniApps/native-presentations.d.ts'));
+  // Supply only the callback's typed inputs/return context; retain the guide body verbatim.
+  const callback = body => [
+    'import type {NativePresentationPropsEffect, WidgetActionJSON} from ' + effectModule + ';',
+    'function select(props: Record<string, WidgetActionJSON>, value: WidgetActionJSON): NativePresentationPropsEffect & {selected: WidgetActionJSON} {',
+    body,
+    '}'
+  ].join('\n');
+  assert.deepEqual(await diagnostics(result), []);
+  assert.deepEqual(await diagnostics(callback(effect)), []);
+
+  const invalidResult = result.replace('accepted: true', 'accepted: () => true');
+  assert.notEqual(invalidResult, result);
+  const resultErrors = await diagnostics(invalidResult);
+  assert.equal(resultErrors.length, 1, JSON.stringify(resultErrors));
+  assert.ok(resultErrors.every(item => item.code === 2345 || item.code === 2322));
+
+  const invalidEffect = effect.replace('output: { selected: value }', 'output: { selected: () => value }');
+  assert.notEqual(invalidEffect, effect);
+  const effectErrors = await diagnostics(callback(invalidEffect));
+  assert.equal(effectErrors.length, 1, JSON.stringify(effectErrors));
+  assert.ok(effectErrors.every(item => item.code === 2345 || item.code === 2322));
 });

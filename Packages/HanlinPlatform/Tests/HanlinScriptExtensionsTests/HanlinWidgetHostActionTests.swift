@@ -1,3 +1,5 @@
+import AppIntents
+import HanlinExtensionContracts
 import Foundation
 import HanlinPlatformContracts
 import HanlinScriptContracts
@@ -345,4 +347,71 @@ private struct HostActionFixture: Sendable {
     }
 
     func remove() { try? FileManager.default.removeItem(at: root) }
+}
+
+extension HanlinWidgetHostActionTests {
+    @Test func preCancelledRunScriptActionPreservesInputValidationBeforeHostResolution() async throws {
+        try #require(!Task.isCancelled)
+        // The original package test process has no app-owned host configuration.
+        try #require(Bundle.main.object(
+            forInfoDictionaryKey: HanlinExtensionHostConfiguration.infoDictionaryKey) == nil)
+        let identity = HanlinScriptExtensionIdentity(
+            installedPackageID: try .init(validating: "installed.host-widget"),
+            packageID: try .init(validating: "package.host-widget"),
+            generation: 1, entrypointID: "intent.runtime")
+        let parameters = #"{"text":"שלום","items":[null,true,42,1.25]}"#
+        do {
+            _ = try await HanlinInvokeScriptActionIntent(
+                identity: identity, actionName: "runRuntime", parametersJSON: parameters).perform()
+            Issue.record("An unconfigured package test host unexpectedly ran a public Script action.")
+            return
+        } catch HanlinExtensionConfigurationError.notConfigured {}
+
+        let invalidJSONRequest = Task<Void, Error> {
+            let intent = HanlinInvokeScriptActionIntent(
+                identity: identity, actionName: "runRuntime", parametersJSON: "{")
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await invalidJSONRequest.value
+            Issue.record("A pre-cancelled public Script action accepted invalid JSON.")
+        } catch let error as HanlinContractError {
+            guard case .invalidJSON = error else { throw error }
+        }
+        try #require(!Task.isCancelled)
+
+        let invalidIdentityRequest = Task<Void, Error> {
+            var intent = HanlinInvokeScriptActionIntent(
+                identity: identity, actionName: "runRuntime", parametersJSON: parameters)
+            intent.installedPackageID = "../Installed"
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await invalidIdentityRequest.value
+            Issue.record("A pre-cancelled public Script action accepted an invalid installed package.")
+        } catch let error as HanlinContractError {
+            guard case .invalidIdentifier(let kind, let value, _) = error else { throw error }
+            #expect(kind == HanlinInstalledPackageID.identifierKind)
+            #expect(value == "../Installed")
+        }
+        try #require(!Task.isCancelled)
+
+        let request = Task<Void, Error> {
+            let intent = HanlinInvokeScriptActionIntent(
+                identity: identity, actionName: "runRuntime", parametersJSON: parameters)
+            // Cancel this task before its first public perform await; no scheduling race.
+            withUnsafeCurrentTask { $0?.cancel() }
+            try #require(Task.isCancelled)
+            _ = try await intent.perform()
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled public Script action returned an invocation identifier.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+    }
 }

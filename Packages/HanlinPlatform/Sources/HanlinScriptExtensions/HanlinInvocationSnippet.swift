@@ -149,6 +149,7 @@ public struct HanlinAwaitInvocationResultIntent: AppIntent {
         guard let id = UUID(uuidString: invocationID) else {
             throw HanlinInvocationSnippetError.invalidInvocation
         }
+        try Task.checkCancellation()
         let store = try HanlinScriptExtensionStore()
         let result = try await Self.waitForResult(id, from: store)
         return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))

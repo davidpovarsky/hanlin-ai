@@ -23,6 +23,7 @@ public struct HanlinCancelInvocationIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
+        try Task.checkCancellation()
         let store = try HanlinScriptExtensionStore()
         return .result(value: try Self.requestCancellation(id, from: store))
     }

@@ -268,7 +268,7 @@ test('original comments and diagnostic multiplicity survive accepted edits and r
 test('the same original service restores exact source and version after accepted failed and cancelled proposal analysis', async t => {
   const f = await fixture(t), source = prefix + 'layout.width={unit:"dip",value:1};';
   const before = await f.query(source), target = property(before), dip = branch(target, 'dip');
-  const filename = path.join(f.project, f.file);
+  const filename = await fs.realpath(path.join(f.project, f.file));
   for (const mode of ['accepted', 'failure', 'cancellation']) {
     let restored, version, changed = false, services = 0;
     const instrumented = {...compiler, createLanguageService(host) {

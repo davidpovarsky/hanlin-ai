@@ -247,7 +247,7 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
         var packageActions: [HanlinActionDescriptor] = []
         if let actionsField = manifest?.unknownFields["actions"],
            case let .array(actionItems) = actionsField {
-            for item in actionItems {
+            for (actionIndex, item) in actionItems.enumerated() {
                 if case let .object(actionObj) = item,
                    case let .string(actionIDStr) = actionObj["id"],
                    let actionID = try? HanlinActionID(validating: actionIDStr) {
@@ -255,12 +255,33 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
                         if case let .string(s) = actionObj["title"] { return s }
                         return actionIDStr
                     }()
-                    let capIDStr: String = {
-                        if case let .string(s) = actionObj["capability"] { return s }
-                        return "inter-app.share"
-                    }()
-                    let capID = (try? HanlinCapabilityID(validating: capIDStr))
-                        ?? (try! HanlinCapabilityID(validating: "inter-app.share"))
+                    let actionCapabilities: [HanlinCapabilityID]
+                    if let capabilitiesField = actionObj["capabilities"] {
+                        guard case let .array(values) = capabilitiesField else {
+                            throw HanlinContractError.invalidManifest([
+                                .init(code: .invalidSchema, path: "actions[\(actionIndex)].capabilities",
+                                      message: "Action capabilities must be an array of capability identifiers.")
+                            ])
+                        }
+                        actionCapabilities = try values.enumerated().map { index, value in
+                            guard case let .string(rawValue) = value else {
+                                throw HanlinContractError.invalidManifest([
+                                    .init(code: .invalidSchema,
+                                          path: "actions[\(actionIndex)].capabilities[\(index)]",
+                                          message: "Action capability must be a string.")
+                                ])
+                            }
+                            return try HanlinCapabilityID(validating: rawValue)
+                        }
+                    } else {
+                        let capIDStr: String = {
+                            if case let .string(s) = actionObj["capability"] { return s }
+                            return "inter-app.share"
+                        }()
+                        let capID = (try? HanlinCapabilityID(validating: capIDStr))
+                            ?? (try! HanlinCapabilityID(validating: "inter-app.share"))
+                        actionCapabilities = [capID]
+                    }
                     let handler: String? = {
                         let declared: String?
                         if case let .string(value) = actionObj["handler"] { declared = value }
@@ -285,7 +306,7 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
                         title: titleVal,
                         inputSchema: inputSchema,
                         outputSchema: outputSchema,
-                        capabilities: [capID],
+                        capabilities: actionCapabilities,
                         handler: handler,
                         risk: .read
                     ))

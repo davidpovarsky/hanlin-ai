@@ -141,6 +141,18 @@
           "language": "bash",
           "kind": "excluded",
           "reason": "Repository shell instructions; not executed by the snippet checker"
+        },
+        {
+          "id": "widget.snippet-result",
+          "language": "ts",
+          "kind": "excluded",
+          "reason": "Contextual ScriptWidget native-presentation result call. Assigned to the original scriptwidget-services.test.mjs compiler fixture, which extracts this exact labelled guide body; not independently typechecked or executed by the guide checker."
+        },
+        {
+          "id": "widget.expo-result-effect",
+          "language": "ts",
+          "kind": "excluded",
+          "reason": "Return-body excerpt from an existing Expo Widgets callback whose props and value are supplied by that callback. Assigned to the original scriptwidget-services.test.mjs compiler fixture with the actual NativePresentationPropsEffect and WidgetActionJSON types; not independently typechecked or executed by the guide checker."
         }
       ]
     },

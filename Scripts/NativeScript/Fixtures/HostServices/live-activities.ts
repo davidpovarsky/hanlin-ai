@@ -31,3 +31,12 @@ void host.liveActivities.start({
 void host.liveActivities.start({title: 'Missing source'});
 // @ts-expect-error ScriptWidget state is a JSON object, not an arbitrary scalar.
 void host.liveActivities.start({scriptWidgetEntrypointID: 'scriptWidget', state: 3});
+
+// ScriptWidget selectors must not borrow the native-root branch's scalar state.
+void host.liveActivities.start({root, state: 3});
+const mixedEntrypointStart = {root, scriptWidgetEntrypointID: 'scriptWidget', state: 3};
+// @ts-expect-error A ScriptWidget entrypoint selects object state even when a root is also supplied.
+void host.liveActivities.start(mixedEntrypointStart);
+const mixedInstanceStart = {root, widgetInstanceID: 'scriptWidget-instance', state: 3};
+// @ts-expect-error A ScriptWidget instance cannot use the native-root scalar-state branch.
+void host.liveActivities.start(mixedInstanceStart);

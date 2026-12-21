@@ -1,6 +1,8 @@
 import Foundation
 import Testing
 #if canImport(HanlinScriptWidgetOriginal)
+import HanlinPlatformContracts
+import JavaScriptCore
 @testable import HanlinScriptWidgetOriginal
 
 @Suite("Original widget execution ownership")
@@ -96,6 +98,88 @@ struct HanlinOriginalWidgetSessionTests {
         #expect(logs.first == "0:" + long)
         #expect(logs.last == "599:" + long)
     }
+    @Test
+    func originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits() throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("HanlinWidgetSettings-" + UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let context = try #require(JSContext())
+        let manifest = Data("""
+        {
+          "formatVersion": 2, "id": "local.settingsregression", "name": "Settings regression",
+          "version": "1.0.0", "runtimeVersion": "1.0", "minimumRuntimeVersion": "1.7",
+          "entry": "main.jsx", "supportedFamilies": ["systemSmall"],
+          "permissions": ["storage"], "networkDomains": [],
+          "settings": [
+            {"key": "greeting", "type": "text", "title": "Greeting", "default": "Default"},
+            {"key": "enabled", "type": "toggle", "title": "Enabled", "default": true},
+            {"key": "home", "type": "place", "title": "Home"}
+          ]
+        }
+        """.utf8)
+        let session = try HanlinOriginalScriptWidgetSession(
+            context: context, root: root, identity: UUID().uuidString,
+            preparedJavaScript: "void 0;", files: ["widget.json": manifest],
+            values: ["settings.v1": ["formatVersion": 1, "values": ["greeting": "Before installation"]]],
+            environment: [:], isUserInitiatedAction: false,
+            limits: HanlinScriptExecutionLimits(maximumSourceBytes: 64))
+        defer { session.finish() }
+        try session.onJavaScriptQueue {
+            session.installAPIs()
+            #expect(context.exception == nil)
+            #expect(HanlinOriginalScriptWidgetSession.globalAPIs.contains("$settings"))
+            #expect(HanlinOriginalScriptWidgetSession.globalAPIs.contains("$bluetooth"))
+            #expect(context.evaluateScript("typeof $bluetooth !== 'undefined'")?.toBool() == true)
+            #expect(context.evaluateScript("""
+                (function () {
+                  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "$settings");
+                  return !!descriptor && typeof descriptor.get === "function" &&
+                    descriptor.set === undefined && !descriptor.configurable && !descriptor.enumerable;
+                })()
+                """)?.toBool() == true)
+
+            // The original namespaced record changes before first access, so
+            // resolving eagerly during installAPIs would return the wrong value.
+            try session.setValue([
+                "formatVersion": 1,
+                "values": [
+                    "greeting": "After installation שלום",
+                    "enabled": "not a toggle",
+                    "home": ["name": "Home", "latitude": 31.5, "longitude": 35.0],
+                    "undeclared": "must not escape"
+                ]
+            ], forKey: "settings.v1")
+            let settings = try #require(context.evaluateScript("$settings"))
+            try #require(settings.isObject)
+            #expect(settings.forProperty("greeting")?.toString() == "After installation שלום")
+            #expect(settings.forProperty("enabled")?.toBool() == true)
+            #expect(settings.forProperty("home")?.forProperty("latitude")?.toDouble() == 31.5)
+            #expect(settings.forProperty("undeclared")?.isUndefined == true)
+            #expect(context.evaluateScript("""
+                Object.isFrozen($settings) && Object.isFrozen($settings.home) &&
+                !Object.prototype.hasOwnProperty.call(globalThis, "$settings_resolve")
+                """)?.toBool() == true)
+            #expect(context.evaluateScript("""
+                (function () {
+                  "use strict";
+                  try { $settings.greeting = "mutated"; return false; }
+                  catch (error) { return error instanceof TypeError; }
+                })()
+                """)?.toBool() == true)
+            try session.setValue(["formatVersion": 1, "values": ["greeting": "Later record"]],
+                                 forKey: "settings.v1")
+            #expect(context.evaluateScript("$settings.greeting")?.toString() == "After installation שלום")
+
+            #expect(context.evaluateScript("JSON.parse($xml_parse('<root/>')).ok")?.toBool() == true)
+            let oversizedXML = try #require(context.evaluateScript(
+                "JSON.parse($xml_parse('<root>' + 'x'.repeat(64) + '</root>'))"))
+            #expect(oversizedXML.forProperty("ok")?.toBool() == false)
+            #expect(oversizedXML.forProperty("error")?.toString() ==
+                    "XML exceeds the caller-selected source byte limit")
+            #expect(context.exception == nil)
+        }
+    }
+
 }
 
 private final class WidgetSessionRecords: @unchecked Sendable {

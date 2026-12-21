@@ -29,7 +29,26 @@
     {
       "id": "hostServicesEcho",
       "title": "Host Services roundtrip",
-      "capability": "inter-app.share",
+      "capabilities": [
+        "storage",
+        "inter-app.share"
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "computed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "storageVerified": {
+            "const": true
+          }
+        },
+        "required": [
+          "computed",
+          "storageVerified"
+        ]
+      },
       "handler": "bundle.js"
     },
     {

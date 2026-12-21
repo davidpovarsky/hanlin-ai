@@ -65,6 +65,7 @@ public struct HanlinInvokeScriptActionIntent: AppIntent {
             parameters: parameters,
             continueInForeground: true
         ))
+        try Task.checkCancellation()
         let store = try HanlinScriptExtensionStore()
         try store.enqueue(command)
         await HanlinWidgetHostActionContinuation.resume(storeRoot: store.root)
