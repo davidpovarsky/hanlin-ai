@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/shortcuts-sdk-ingress-20261209-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/shortcuts-sdk-ingress-20261209-3be487f3` · גרסה `5a35e20e5e` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/shortcuts-sdk-ingress-20261209-3be487f3` · גרסה `f4f1576cf4` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
