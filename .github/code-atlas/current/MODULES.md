@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/chatgpt-wave15-embedded-miniapps-sdk-20261217)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-embedded-miniapps-sdk-20261217` · גרסה `978c2aef83` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-embedded-miniapps-sdk-20261217` · גרסה `aad36f287f` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
