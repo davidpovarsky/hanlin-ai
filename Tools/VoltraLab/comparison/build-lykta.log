@@ -1,7 +1,0 @@
-Benchmark.swift:49:52: error: type 'Version?' has no member 'compactSince'
-47 |             let layout = try bytes(c["lykta"]!)
-48 |             let legacy = try LyktaActivity.ContentState(title: title, layout: Array(layout))
-49 |             let compact = try legacy.encoded(for: .compactSince)
-   |                                                    `- error: type 'Version?' has no member 'compactSince'
-50 |             for (name,content) in [("Lykta legacy",legacy),("Lykta compact",compact)] {
-51 |                 let wire = try encoder.encode(content)
