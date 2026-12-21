@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/pinkha-v3-noga-local-activity-strip-20261213)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/pinkha-v3-noga-local-activity-strip-20261213` · גרסה `58a3ade735` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/pinkha-v3-noga-local-activity-strip-20261213` · גרסה `6fe6fd17e6` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
