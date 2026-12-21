@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (test/saved-snippet-confirmation-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/saved-snippet-confirmation-20261213-3be487f3` · גרסה `632e3d0790` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/saved-snippet-confirmation-20261213-3be487f3` · גרסה `6c2d1f8596` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
