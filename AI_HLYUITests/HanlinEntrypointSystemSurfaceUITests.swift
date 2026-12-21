@@ -2444,6 +2444,329 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     }
 
 
+    // Separate public Run Snippet cases. Apple-owned confirmation controls must
+    // come from a matched-host public AX observation; no label or carrier is guessed.
+    func testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult() throws {
+        try observeNativeSnippet(confirm: true)
+    }
+
+    func testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain() throws {
+        try observeNativeSnippet(confirm: false)
+    }
+
+    private func observeNativeSnippet(confirm: Bool) throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 420
+        deadline = Date().addingTimeInterval(420)
+        let runID = UUID().uuidString.lowercased()
+        let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)
+        let root = documents.appendingPathComponent("HanlinSystemSurfaceObservation", isDirectory: true)
+        let directory = root.appendingPathComponent(runID, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        exchange = root
+        runDirectory = directory
+        record = ["schema": 1, "runID": runID, "engine": "expo", "surface": "nativeSnippet",
+                  "fixtureAppID": Engine.expo.appID, "fixtureTitle": Engine.expo.title,
+                  "status": "RUNNING", "test": name, "startedAt": timestamp(), "phase": "preparing",
+                  "decision": confirm ? "confirm" : "cancel", "shortcutIntent": "Run MiniApp Snippet",
+                  "selectedMethod": "AI_HLYUITests/HanlinEntrypointSystemSurfaceUITests/" +
+                    (confirm ? "testExpoRunMiniAppSnippetSavedConfirmationReturnsTypedResult" :
+                               "testExpoRunMiniAppSnippetSavedCancellationDoesNotRunResultChain"),
+                  "systemLaunchObserved": false, "publicConfirmationAcceptance": "NOT_RUN"]
+        try checkpoint("preparing")
+        defer {
+            capture(shortcuts, "snippet-final-shortcuts")
+            record["finishedAt"] = timestamp()
+            try? writeJSON(record, filename: "case.json")
+            try? checkpoint("finished")
+        }
+        do {
+            mini.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            mini.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+            mini.launch()
+            try openInstalledFixture(.expo)
+            let status = mini.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "App ID:")).firstMatch
+            try require(wait(20) { status.exists && self.stateFields(status.label)["App ID"] == Engine.expo.appID },
+                        "The real Expo fixture did not expose its installed identity.")
+            let previousStatus = status.label
+            let previousChallenge = stateFields(previousStatus)["Challenge"]
+            let prepare = mini.buttons["Prepare challenge"].firstMatch
+            try tap(prepare, "Prepare a fresh challenge through the original fixture UI.")
+            try require(wait(20) {
+                guard status.exists else { return false }
+                let fields = self.stateFields(status.label)
+                guard let challenge = fields["Challenge"], !challenge.isEmpty,
+                      challenge != "not-prepared", challenge != previousChallenge else { return false }
+                return fields["App ID"] == Engine.expo.appID && fields["Counter"] == "0" && prepare.isEnabled
+            }, "The actual private challenge must finish changing with counter zero.")
+            let challenge = try XCTUnwrap(stateFields(status.label)["Challenge"])
+            let parameters: [String: Any] = [
+                "runID": runID, "decision": confirm ? "confirm" : "cancel",
+                "typed": ["text": "שלום עולם", "integer": 42, "enabled": true, "empty": NSNull()] as [String: Any]
+            ]
+            record["challenge"] = challenge
+            record["baselineCounter"] = 0
+            record["visibleStateBeforePreparation"] = previousStatus
+            record["visibleStateBefore"] = status.label
+            record["configuredParameters"] = parameters
+            record["configuredParametersJSON"] = try jsonString(parameters)
+            capture(mini, "snippet-prepared-fixture")
+            try checkpoint("prepared")
+            let identity = try response("identity.json", timeout: 30)
+            try require(identity["status"] as? String == "READY" &&
+                        identity["appID"] as? String == Engine.expo.appID,
+                        "The observer did not bind this installed native presentation.")
+            let contract = try XCTUnwrap(identity["systemAXContract"] as? [String: Any])
+            let carrierBundle = try string(contract, "carrierBundleIdentifier")
+            record["installedIdentity"] = identity
+            try createSavedNativeSnippet(identity: identity)
+            record["systemLaunchObserved"] = true
+
+            // This observes the actual carrier chosen by the system. It does not
+            // launch that app or synthesize a confirmation sheet.
+            let carrier = XCUIApplication(bundleIdentifier: carrierBundle)
+            let snippet = carrier.descendants(matching: .any)
+                .matching(identifier: "hanlin.nativePresentation.snippet").firstMatch
+            try require(snippet.waitForExistence(timeout: bounded(30)),
+                        "The genuine Run intent did not mount its source-declared native snippet.")
+            let sessions = carrier.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Snippet session: "))
+            try require(sessions.count == 1, "The displayed native session is absent or ambiguous.")
+            let sessionID = String(sessions.element(boundBy: 0).label.dropFirst("Snippet session: ".count))
+            try require(UUID(uuidString: sessionID)?.uuidString == sessionID,
+                        "The mounted layout did not expose the actual canonical session UUID.")
+            try require(carrier.staticTexts["Snippet challenge: " + challenge].firstMatch.exists &&
+                        carrier.staticTexts["Snippet choice count: 0"].firstMatch.exists,
+                        "The mounted session did not start with this fresh input and no local choice.")
+            record["sessionID"] = sessionID
+            capture(carrier, "snippet-mounted-initial")
+            try checkpoint("snippet-rendered")
+            let initial = try response("presentation-0.json", timeout: 20)
+            try require(initial["status"] as? String == "INITIAL_DRAFT" &&
+                        initial["sessionID"] as? String == sessionID &&
+                        initial["outputPresent"] as? Bool == false,
+                        "A new actual confirmed session must have no prepublished output.")
+            record["initialPresentation"] = initial
+
+            let choices = carrier.buttons.matching(identifier: "hanlin.nativePresentation.action.choose")
+            try require(choices.count == 1, "The declared original local choose action is ambiguous.")
+            try tap(choices.element(boundBy: 0), "Invoke the original local AppIntent from the mounted snippet.")
+            try require(wait(20) { carrier.staticTexts["Snippet choice count: 1"].firstMatch.exists },
+                        "The actual local action did not rerender one committed choice.")
+            capture(carrier, "snippet-local-choice")
+            try checkpoint("snippet-choice-sent")
+            let draft = try response("presentation-1.json", timeout: 20)
+            let expected: [String: Any] = [
+                "surface": "nativeSnippet", "sessionID": sessionID, "challenge": challenge,
+                "parameters": parameters,
+                "selection": ["text": "שלום עולם", "count": 1, "integer": 42,
+                              "enabled": true, "empty": NSNull()] as [String: Any]
+            ]
+            try require(draft["status"] as? String == "LOCAL_DRAFT_ACK" &&
+                        draft["sessionID"] as? String == sessionID &&
+                        equalTypedJSON(try XCTUnwrap(draft["output"]), expected),
+                        "The real draft must preserve every typed value before system confirmation.")
+            record["localPresentationACK"] = draft
+            record["expectedOutput"] = expected
+            try tapNativeSnippetSystemDecision(confirm: confirm, contract: contract, carrier: carrier)
+            try checkpoint("system-decision-sent")
+            let completion = try response("completion.json", timeout: 30)
+            try require(completion["status"] as? String == "NATIVE_TERMINAL_OBSERVED" &&
+                        completion["sessionID"] as? String == sessionID &&
+                        completion["terminal"] as? String == (confirm ? "completed" : "cancelled") &&
+                        equalTypedJSON(try XCTUnwrap(completion["output"]), expected),
+                        "The actual terminal session must retain the exact displayed draft and decision.")
+            record["observerCompletion"] = completion
+            try observeNativeSnippetResult(confirm: confirm, expected: expected, carrier: carrier)
+            record["publicConfirmationAcceptance"] = "UI_ORACLES_SATISFIED_XCTEST_FINAL_PENDING"
+            try writeJSON(record, filename: "native-snippet-ui.json")
+            try checkpoint("snippet-ui-verified")
+            let captured = try response("presentation-2.json", timeout: 20)
+            try require(captured["status"] as? String == "CASE_CAPTURES_RETAINED" &&
+                        captured["sessionID"] as? String == sessionID,
+                        "The exact case-associated PNG/AX evidence was not retained by the original observer.")
+            record["captureACK"] = captured
+            record["publicConfirmationAcceptance"] = "EXECUTED_PASS"
+            record["status"] = "EXECUTED_PASS"
+        } catch let skipped as XCTSkip {
+            record["status"] = "BLOCKED"
+            record["reason"] = String(describing: skipped)
+            throw skipped
+        } catch {
+            record["status"] = "FAILED"
+            record["reason"] = String(describing: error)
+            throw error
+        }
+    }
+
+    private func createSavedNativeSnippet(identity: [String: Any]) throws {
+        try requireSystemApp("shortcuts", identity: identity)
+        shortcuts.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        shortcuts.launch()
+        try createSystemShortcut("Create an actual system Shortcut for the original Run Snippet intent.")
+        let monitor = addUIInterruptionMonitor(
+            withDescription: "Deny the observed Shortcuts Contacts suggestion request"
+        ) { alert in self.denyObservedShortcutsContactsSuggestion(alert) }
+        defer { removeUIInterruptionMonitor(monitor) }
+        let search = try findShortcutActionSearch("Search the real indexed MiniApps actions.")
+        search.typeText("Hanlin MiniApps")
+        try tap(shortcuts.staticTexts["Hanlin MiniApps"].firstMatch,
+                "Open the actual installed MiniApps action gallery.")
+        try tap(shortcuts.staticTexts["Run MiniApp Snippet"].firstMatch,
+                "The original source-declared Run MiniApp Snippet action must be indexed.")
+        try tap(shortcuts.buttons["MiniApp"].firstMatch,
+                "Open the original native Snippet entity picker.")
+        // This entity has a title only. The existing Action entity's package
+        // subtitle is deliberately not assumed for the separate Snippet type.
+        let title = try string(identity, "actionDisplayName")
+        let candidates = shortcuts.collectionViews.buttons.matching(NSPredicate(format: "label == %@", title))
+        try require(wait(15) {
+            candidates.count == 1 && candidates.element(boundBy: 0).isEnabled &&
+                candidates.element(boundBy: 0).isHittable
+        }, "The one current native Snippet entity must have its exact published title.")
+        candidates.element(boundBy: 0).tap()
+        let challenge = try string(record, "challenge")
+        let parameters = try string(record, "configuredParametersJSON")
+        try fillShortcutParameter("Text", value: challenge)
+        try fillShortcutParameter("Parameters JSON", value: parameters)
+        try addShortcutAction("Get Text from Input")
+        try addShortcutAction("Show Result")
+        let shortcutName = "Hanlin-Snippet-" + (try string(record, "decision")) + "-" +
+            String(try string(record, "runID").prefix(8))
+        try tap(firstButton(shortcuts, ["New Shortcut", "Run MiniApp Snippet"]),
+                "Open this actual Snippet Shortcut's title menu.")
+        try tap(firstButton(shortcuts, ["Rename"]), "Give the saved Snippet Shortcut its unique run name.")
+        let field = shortcuts.textFields.firstMatch
+        try tap(field, "Edit the actual saved Shortcut name.")
+        if let value = field.value as? String, !value.isEmpty {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: value.count))
+        }
+        field.typeText(shortcutName + "\n")
+        record["savedShortcutName"] = shortcutName
+        try tap(firstButton(shortcuts, ["Done"]), "Save the original intent and real next-action chain.")
+        capture(shortcuts, "snippet-shortcut-saved")
+        shortcuts.terminate()
+        mini.terminate()
+        shortcuts.launch()
+        let saved = shortcuts.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", shortcutName)).firstMatch
+        try require(saved.waitForExistence(timeout: bounded(15)),
+                    "The actual Snippet Shortcut was not retained across process restart.")
+        saved.press(forDuration: 1.2)
+        try tap(firstButton(shortcuts, ["Edit", "Edit Shortcut"]), "Reopen the saved Shortcut without running it.")
+        if shortcuts.buttons["Show More"].firstMatch.exists {
+            try tap(shortcuts.buttons["Show More"].firstMatch, "Expose the saved original intent parameters.")
+        }
+        try require(shortcuts.staticTexts["Run MiniApp Snippet"].firstMatch.exists,
+                    "The saved action must still be the original Run Snippet intent.")
+        try requireSavedNativeSnippetValue(title: "Text", value: challenge)
+        try requireSavedNativeSnippetValue(title: "Parameters JSON", value: parameters)
+        try require(shortcuts.staticTexts["Get Text from Input"].firstMatch.exists &&
+                    shortcuts.staticTexts["Show Result"].firstMatch.exists,
+                    "Both real built-in following actions must survive save and reopen.")
+        record["savedParametersVerified"] = true
+        capture(shortcuts, "snippet-shortcut-reopened")
+        try require(shortcuts.state == .runningForeground && mini.state != .runningForeground,
+                    "Shortcuts must own execution after both real products were restarted.")
+        try checkpoint("before-system-action")
+        try tap(firstButton(shortcuts, ["Run Shortcut", "Run"]), "Run the saved Snippet through the actual system UI.")
+    }
+
+    private func requireSavedNativeSnippetValue(title: String, value: String) throws {
+        let field = shortcuts.textFields[title].firstMatch
+        let exact = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label == %@", value))
+        try require(wait(10) {
+            (field.exists && (field.value as? String)?.utf8.elementsEqual(value.utf8) == true) ||
+                exact.allElementsBoundByIndex.contains { $0.exists && $0.isHittable }
+        }, "The saved original " + title + " parameter does not contain its exact configured bytes.")
+    }
+
+    private func tapNativeSnippetSystemDecision(confirm: Bool, contract: [String: Any],
+                                                 carrier: XCUIApplication) throws {
+        let decision = confirm ? "confirm" : "cancel"
+        let binding = try XCTUnwrap(contract[decision] as? [String: Any])
+        let identifier = try XCTUnwrap(binding["identifier"] as? String)
+        let label = try XCTUnwrap(binding["label"] as? String)
+        try require((binding["type"] as? NSNumber)?.uintValue == XCUIElement.ElementType.button.rawValue &&
+                    (!identifier.isEmpty || !label.isEmpty),
+                    "A prior actual public AX identity is mandatory; there is no guessed confirmation selector.")
+        let bundle = try string(contract, "carrierBundleIdentifier")
+        let observation = try appearanceObserve(carrier, bundle: bundle, label: "snippet-before-" + decision)
+        let nodes = observation.nodes.filter {
+            $0.type == .button && $0.identifier.utf8.elementsEqual(identifier.utf8) &&
+                $0.label.utf8.elementsEqual(label.utf8) && $0.enabled
+        }
+        let query = carrier.buttons.matching(NSPredicate(format: "identifier == %@ AND label == %@", identifier, label))
+        try require(nodes.count == 1 && query.count == 1,
+                    "The actual system decision button differs from the independently observed host contract.")
+        let button = query.element(boundBy: 0)
+        try require(button.exists && button.isEnabled && button.isHittable &&
+                    button.frame == nodes[0].frame && Date() < deadline,
+                    "The qualified system control is not the current unique hittable public AX button.")
+        record["systemDecisionControl"] = [
+            "decision": decision, "carrierBundleIdentifier": bundle, "processID": observation.processID,
+            "identifier": identifier, "label": label, "node": appearanceNodeJSON(nodes[0]),
+            "qualificationSHA256": try string(contract, "qualificationSHA256"),
+            "observation": observation.label, "observedAt": timestamp()
+        ]
+        try checkpoint("before-system-" + decision)
+        button.tap()
+        record["systemDecisionTapObserved"] = true
+        record["systemDecisionTappedAt"] = timestamp()
+    }
+
+    private func observeNativeSnippetResult(confirm: Bool, expected: [String: Any],
+                                              carrier: XCUIApplication) throws {
+        let challenge = try string(record, "challenge")
+        let sessionID = try string(record, "sessionID")
+        func result() -> [String: Any]? {
+            let texts = shortcuts.staticTexts.allElementsBoundByIndex.map(\.label) +
+                shortcuts.textViews.allElementsBoundByIndex.compactMap { $0.value as? String }
+            for text in texts where text.contains(challenge) && text.contains(sessionID) {
+                if let data = text.data(using: .utf8),
+                   let value = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   value["sessionID"] as? String == sessionID && value["challenge"] as? String == challenge {
+                    return value
+                }
+            }
+            return nil
+        }
+        if confirm {
+            var actual: [String: Any]?
+            try require(wait(30) {
+                guard self.shortcuts.state == .runningForeground, let value = result() else { return false }
+                actual = value
+                return true
+            }, "The real Get Text from Input → Show Result chain did not consume this confirmed session's JSON.")
+            try require(equalTypedJSON(try XCTUnwrap(actual), expected),
+                        "The actual following-action result changed a typed value or session/input identity.")
+            record["systemChainedResult"] = try XCTUnwrap(actual)
+            capture(shortcuts, "snippet-confirmed-chained-json")
+        } else {
+            let snippet = carrier.descendants(matching: .any)
+                .matching(identifier: "hanlin.nativePresentation.snippet").firstMatch
+            try require(wait(15) { !snippet.exists },
+                        "The observed cancel decision did not dismiss the real system snippet.")
+            // Positive evidence is the qualified tap plus the observer's cancelled
+            // terminal. This finite absence window alone is never a cancel oracle.
+            try require(deadline.timeIntervalSinceNow >= 8, "The cancellation result observation has no full window.")
+            let started = Date()
+            let end = started.addingTimeInterval(8)
+            var samples = 0
+            repeat {
+                try require(result() == nil, "The cancelled Snippet unexpectedly ran its following result chain.")
+                samples += 1
+                RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            } while Date() < end
+            record["cancelledResultObservation"] = [
+                "startedAt": ISO8601DateFormatter().string(from: started), "finishedAt": timestamp(),
+                "seconds": Date().timeIntervalSince(started), "samples": samples,
+                "matchingResultObserved": false,
+                "scope": "Eight-second observation after a positive system cancel tap and exact cancelled terminal"
+            ]
+            capture(shortcuts, "snippet-cancelled-no-chained-result")
+        }
+    }
+
     private func observe(_ engine: Engine, _ surface: Surface, canPresentUI: Bool? = nil) throws {
         continueAfterFailure = false
         let allowance: TimeInterval = surface == .miniAppShortcut ? 360 : 240
