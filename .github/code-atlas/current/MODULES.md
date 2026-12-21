@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (audit/share-pr68-source-authority-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `audit/share-pr68-source-authority-20261213-3be487f3` · גרסה `a2b301e26e` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `audit/share-pr68-source-authority-20261213-3be487f3` · גרסה `a2cbe69de7` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
