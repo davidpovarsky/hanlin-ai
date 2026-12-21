@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/browser-page-adapter-v4-20261214-cbd5a77e)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/browser-page-adapter-v4-20261214-cbd5a77e` · גרסה `38afe571a5` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/browser-page-adapter-v4-20261214-cbd5a77e` · גרסה `65cc3c80f0` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
