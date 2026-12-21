@@ -9,7 +9,7 @@ if let local = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_PATH"], 
     kitIdentity = URL(fileURLWithPath: local).lastPathComponent
 } else {
     kitDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                             revision: "47fa5ef5d1b897251653918513c53249410843b3")
+                             revision: "900870075d52478cf96a4f92c78c3bf718f3fe15")
     kitIdentity = "TorahInspectorKit"
 }
 
