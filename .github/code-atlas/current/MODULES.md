@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/invocation-precancel-20261211-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/invocation-precancel-20261211-3be487f3` · גרסה `bec6a1925e` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/invocation-precancel-20261211-3be487f3` · גרסה `16b895a447` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
