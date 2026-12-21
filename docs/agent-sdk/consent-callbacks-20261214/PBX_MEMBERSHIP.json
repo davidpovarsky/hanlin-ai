@@ -1,0 +1,9 @@
+{
+  "revision": "3ef963d26b718128738a3d13817b4ca29a5dcf74",
+  "path": "AI_HLY.xcodeproj/project.pbxproj",
+  "gitBlob": "464968aef76b4b550b7e1b97445aca08757d43b6",
+  "group": "B10000000000000000000003",
+  "groupDeclaration": "\t\tB10000000000000000000003 /* AI_HLYTests */ = {\n\t\t\tisa = PBXFileSystemSynchronizedRootGroup;\n\t\t\tpath = AI_HLYTests;\n\t\t\tsourceTree = \"<group>\";\n\t\t};",
+  "targetDeclaration": "\t\t};\n\t\tB10000000000000000000007 = {\n\t\t\t\"isa\" = \"PBXNativeTarget\";\n\t\t\t\"buildConfigurationList\" = \"B1000000000000000000000A\";\n\t\t\tbuildPhases = (\n\t\t\t\t\"B10000000000000000000005\" ,\n\t\t\t\t\"B10000000000000000000004\" ,\n\t\t\t\t\"B10000000000000000000006\" ,\n\t\t\t\t\"AC1F52E937C84F936FC95C9E\" ,\n\t\t\t);\n\t\t\t\"buildRules\" = ();\n\t\t\t\"dependencies\" = (\"B1000000000000000000000C\", );\n\t\t\t\"fileSystemSynchronizedGroups\" = (\"B10000000000000000000003\", );\n\t\t\t\"name\" = \"AI_HLYTests\";\n\t\t\tpackageProductDependencies = (\n\t\t\t\t\"AC1900000000000000000002\" ,\n\t\t\t);\n\t\t\t\"productName\" = \"AI_HLYTests\";\n\t\t\t\"productReference\" = \"B10000000000000000000002\";\n\t\t\t\"productType\" = \"com.apple.product-type.bundle.unit-test\";\n\t\t};\n\t\tE30000000000000000000003 /* AI_HLYUITests */ = {",
+  "conclusion": "AI_HLYTests is a PBXFileSystemSynchronizedRootGroup linked by the original AI_HLYTests target; no membership exception is declared for the group. New suite is included by filesystem synchronization. No project file changed; full app build not run."
+}

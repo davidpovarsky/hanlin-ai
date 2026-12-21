@@ -1,0 +1,114 @@
+Building for debugging...
+[0/12] /Users/m1/builds/naama-consent-cbd5a77e-v2/.build/arm64-apple-macosx/debug/HanlinOriginalConsentFixturePackageTests.derived/runner.swift
+[1/12] Write swift-version--58304C5D6DBC2206.txt
+[2/12] Write sources
+[3/12] Copying HanlinAppManifest.schema.json
+[4/12] Write sources
+[7/13] Emitting module HanlinPlatformContracts
+[8/31] Compiling HanlinPlatformContracts HanlinAgentWorkspaceIdentity.swift
+[9/31] Compiling HanlinPlatformContracts HanlinAssistantToolDeclaration.swift
+[10/31] Compiling HanlinPlatformContracts HanlinCapabilityAttachment.swift
+[11/31] Compiling HanlinPlatformContracts HanlinCatalogContracts.swift
+[12/31] Compiling HanlinPlatformContracts HanlinChatStructuredPart.swift
+[13/31] Compiling HanlinPlatformContracts HanlinComposerConfiguration.swift
+[14/31] Compiling HanlinPlatformContracts HanlinComposerTemporalValue.swift
+[15/31] Compiling HanlinPlatformContracts HanlinContractError.swift
+[16/31] Compiling HanlinPlatformContracts HanlinDescriptors.swift
+[17/31] Compiling HanlinPlatformContracts HanlinExposureContracts.swift
+[18/31] Compiling HanlinPlatformContracts HanlinIdentifiers.swift
+[19/31] Compiling HanlinPlatformContracts HanlinJSONSchemaDocument.swift
+[20/31] Compiling HanlinPlatformContracts HanlinManifestJSONValue.swift
+[21/31] Compiling HanlinPlatformContracts HanlinManifestSchema.swift
+[22/31] Compiling HanlinPlatformContracts HanlinMiniAppAuthoring.swift
+[23/31] Compiling HanlinPlatformContracts HanlinMiniAppContracts.swift
+[24/31] Compiling HanlinPlatformContracts HanlinModelAttempt.swift
+[25/31] Compiling HanlinPlatformContracts HanlinPackagePath.swift
+[26/48] Compiling HanlinPlatformContracts HanlinPermissionContracts.swift
+[27/48] Compiling HanlinPlatformContracts HanlinPreparedRuntimeVersion.swift
+[28/48] Compiling HanlinPlatformContracts HanlinPresentationContracts.swift
+[29/48] Compiling HanlinPlatformContracts HanlinRuntimeProfiles.swift
+[30/48] Compiling HanlinPlatformContracts HanlinScriptContracts.swift
+[31/48] Compiling HanlinPlatformContracts HanlinSessionContracts.swift
+[32/48] Compiling HanlinPlatformContracts HanlinShortcutProgress.swift
+[33/48] Compiling HanlinPlatformContracts HanlinShortcutValueCodec.swift
+[34/48] Compiling HanlinPlatformContracts HanlinSkillContracts.swift
+[35/48] Compiling HanlinPlatformContracts HanlinStoreFileAccess.swift
+[36/48] Compiling HanlinPlatformContracts HanlinToolApprovalDescriptor.swift
+[37/48] Compiling HanlinPlatformContracts HanlinToolContracts.swift
+[38/48] Compiling HanlinPlatformContracts HanlinToolIconSet.swift
+[39/48] Compiling HanlinPlatformContracts HanlinValue.swift
+[40/48] Compiling HanlinPlatformContracts HanlinVersions.swift
+[41/48] Compiling HanlinPlatformContracts HanlinWireProtocol.swift
+[42/48] Compiling HanlinPlatformContracts resource_bundle_accessor.swift
+[42/48] Write sources
+[44/49] Emitting module HanlinHostContracts
+[45/67] Compiling HanlinHostContracts HanlinAgentAuthoring.swift
+[46/67] Compiling HanlinHostContracts HanlinAgentHomeState.swift
+[47/67] Compiling HanlinHostContracts HanlinAgentIntervention.swift
+[48/67] Compiling HanlinHostContracts HanlinAgentProfile.swift
+[49/67] Compiling HanlinHostContracts HanlinAgentProfileHistory.swift
+[50/67] Compiling HanlinHostContracts HanlinAgentRunLineage.swift
+[51/67] Compiling HanlinHostContracts HanlinAgentTeam.swift
+[52/67] Compiling HanlinHostContracts HanlinAgentToolScope.swift
+[53/67] Compiling HanlinHostContracts HanlinAgentTrigger.swift
+[54/67] Compiling HanlinHostContracts HanlinAgentWorkflow.swift
+[55/67] Compiling HanlinHostContracts HanlinConversationStore.swift
+[56/67] Compiling HanlinHostContracts HanlinHostContext.swift
+[57/67] Compiling HanlinHostContracts HanlinHostEvents.swift
+[58/67] Compiling HanlinHostContracts HanlinHostIntegration.swift
+[59/67] Compiling HanlinHostContracts HanlinHostInteraction.swift
+[60/67] Compiling HanlinHostContracts HanlinHostNavigationTransition.swift
+[61/67] Compiling HanlinHostContracts HanlinSharedConversation.swift
+[62/67] Compiling HanlinHostContracts HanlinSharedConversationStore.swift
+[63/68] Emitting module HanlinChatCore
+[64/69] Compiling HanlinChatCore ApprovalDTO.swift
+[64/69] Write sources
+[67/70] Emitting module HanlinAgentCore
+[68/71] Compiling HanlinAgentCore ApprovalDTO.swift
+[68/71] Write sources
+[70/72] Emitting module AI_Hanlin
+[71/74] Compiling AI_Hanlin HanlinAppToolConsent.swift
+[72/74] Compiling AI_Hanlin HanlinToolApprovalStore.swift
+[73/75] Emitting module ConsentTests
+[74/76] Compiling ConsentTests HanlinAppToolConsentTests.swift
+[75/77] Emitting module HanlinOriginalConsentFixturePackageTests
+[76/78] Compiling HanlinOriginalConsentFixturePackageTests runner.swift
+[76/78] Write Objects.LinkFileList
+[77/78] Linking HanlinOriginalConsentFixturePackageTests
+Build complete! (33.17s)
+warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite HanlinAppToolConsentTests started.
+◇ Test taskCancellationResolvesOnceWithoutRememberingApproval() started.
+◇ Test expiredRequestDoesNotPresentOrCreateAGrant() started.
+◇ Test terminalObserverRevokeDoesNotReplaceAnAcceptedReply() started.
+◇ Test synchronousAdmissionAnswerAllowsTheNextOriginalRequest() started.
+◇ Test oldAnswerDoesNotResolveOrClearTheNextPendingInvocation() started.
+◇ Test terminalObserverCannotTurnDenialIntoADurableGrant() started.
+✔ Test expiredRequestDoesNotPresentOrCreateAGrant() passed after 0.007 seconds.
+✔ Test synchronousAdmissionAnswerAllowsTheNextOriginalRequest() passed after 0.009 seconds.
+✘ Test terminalObserverRevokeDoesNotReplaceAnAcceptedReply() recorded an issue at HanlinAppToolConsentTests.swift:56:9: Expectation failed: accepted
+↳ accepted → <not evaluated>
+✘ Test terminalObserverRevokeDoesNotReplaceAnAcceptedReply() recorded an issue at HanlinAppToolConsentTests.swift:57:9: Expectation failed: decisions == [true]
+↳ decisions == [true] → false
+↳   decisions → [true, false]
+✘ Test terminalObserverRevokeDoesNotReplaceAnAcceptedReply() failed after 0.016 seconds with 2 issues.
+✘ Test terminalObserverCannotTurnDenialIntoADurableGrant() recorded an issue at HanlinAppToolConsentTests.swift:79:9: Expectation failed: !accepted
+↳ !accepted → <not evaluated>
+↳   accepted → <not evaluated>
+✘ Test terminalObserverCannotTurnDenialIntoADurableGrant() recorded an issue at HanlinAppToolConsentTests.swift:80:9: Expectation failed: decisions == [false]
+↳ decisions == [false] → false
+↳   decisions → [false, true]
+✘ Test terminalObserverCannotTurnDenialIntoADurableGrant() recorded an issue at HanlinAppToolConsentTests.swift:82:9: Expectation failed: store.grants.isEmpty
+↳ store.grants.isEmpty → false
+↳   store.grants → [AI_Hanlin.HanlinToolApprovalStore.Grant(id: CAE351F7-F022-4F34-B286-10FDFE3422D4, scope: AI_Hanlin.HanlinToolApprovalScope(app: "consent-fixture", account: "account", workspace: "workspace", providerID: "fixture", toolID: "original-write", manifestFingerprint: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", permissionFingerprint: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"), toolTitle: "original_write", createdAt: 2026-12-14 01:32:09 +0000)]
+↳   isEmpty → false
+✘ Test terminalObserverCannotTurnDenialIntoADurableGrant() failed after 0.025 seconds with 3 issues.
+✔ Test taskCancellationResolvesOnceWithoutRememberingApproval() passed after 0.026 seconds.
+✔ Test oldAnswerDoesNotResolveOrClearTheNextPendingInvocation() passed after 0.026 seconds.
+✘ Suite HanlinAppToolConsentTests failed after 0.026 seconds with 5 issues.
+✘ Test run with 6 tests in 1 suite failed after 0.026 seconds with 5 issues.
+Note: Some test targets reported failures:
+  - HanlinOriginalConsentFixturePackageTests (Swift Testing)

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_bc83ee0f4d22",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797211387.0347252,
+    "started_at": "2026-12-14T01:23:07.097949+00:00",
+    "finished_at": "2026-12-14T01:23:14.625228+00:00",
+    "duration_s": 7.53,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 340,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"scope\": \"whole original Consent/Store; original Contracts; approval DTO-only ChatCore/AgentCore dependencies\", \"limits\": {\"seconds\": 300, \"sampledAggregateRSSBytes\": 1610612736, \"newWorkspaceBytes\": 805306368, \"osReserveBytes\": 2147483648, \"peerRAMBytes\": 536870912, \"peerDiskBytes\": 67108864, \"uncertaintyRAMBytes\": 1073741824, \"uncertaintyDiskBytes\": 1073741824}, \"phases\": [], \"ok\": false, \"preflight\": {\"utc\": \"2026-12-14T01:23:07.185827+00:00\", \"memoryPressure\": \"The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 51%\\n\", \"physicalBytes\": 17179869184, \"memoryFreeEstimateBytes\": 8761733283, \"diskFreeBytes\": 24060395520, \"nativeCompilers\": []}, \"archiveSHA256\": \"5954dec5c3bfb852f966678a6d04e028128a7e179db232421d83a10a6dfb8fbb\", \"inputReceiptSHA256\": \"6583a1cca26fa9be021c025ebd00a063d8b66148b9bd8c1fe8c02493da970b72\", \"baselineSourceSHA256\": \"f1b7ce20573f0744f955f055d278613a2d27356f3ade0cfa20ffb2973b43f9f0\", \"testSHA256\": \"e12b23cff7028dbf32795f1ef7e0d611495ba9b724e945eec18d49477cf2d17a\", \"swiftVersion\": \"Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\\nTarget: arm64-apple-macosx27.0.0\\n\", \"enteredAt\": \"2026-12-14T01:23:07.488660+00:00\", \"error\": \"PermissionError: [Errno 1] Operation not permitted\", \"completedAt\": \"2026-12-14T01:23:14.516794+00:00\", \"durationSeconds\": 7.339, \"ownedProcessesAtReturn\": [], \"workspaceBytes\": 39746440384}"
+  }
+}
