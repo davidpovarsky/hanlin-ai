@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-with patch.dict(os.environ, {"SPLIT_EVIDENCE": tempfile.gettempdir()}):
+with patch.dict(os.environ, {"SPLIT_EVIDENCE": tempfile.gettempdir(), "PAIRED_TEST_SCOPE": "cross_product"}):
     spec = importlib.util.spec_from_file_location("paired_command_runner", HERE / "run_paired_acceptance.py")
     runner = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runner)
@@ -323,7 +323,7 @@ class PairedSwiftTestingSelectorTests(unittest.TestCase):
         selectors, expected = runner.TEST_PLANS["miniapp_complete"]
         methods = [value.split("/") for value in selectors
                    if len(value.split("/")) == 3 and value.split("/")[1] in source_files]
-        self.assertEqual(expected, 29)
+        self.assertEqual(expected, 30)
         self.assertEqual(len(methods), 6)
         for target, suite, method in methods:
             with self.subTest(suite=suite, method=method):
@@ -345,26 +345,114 @@ class PairedSwiftTestingSelectorTests(unittest.TestCase):
         self.assertEqual(len(old_runtime), 25)
         self.assertEqual(original["miniapps"]["expectedInvocations"], 25)
         self.assertEqual(runner.TEST_PLANS["miniapp_complete"],
-                         (original["hanlin"]["selectors"], 29))
+                         (original["hanlin"]["selectors"], 30))
         added = ("HanlinMiniAppsTests/CrossAppInvocationTests/"
                  "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
         self.assertNotIn(added, old_runtime)
         test_source = (runner.ROOT / "HanlinMiniAppsTests/CrossAppInvocationTests.swift").read_text()
         method = added.rsplit("/", 1)[1]
         self.assertRegex(test_source, r"func\s+" + re.escape(method) + r"\(\)\s+async\s+throws")
+        direct_methods = [
+            "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+            "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+            "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+            "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+            "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain",
+            "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+        ]
+        direct_selectors = ["HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/" + method
+                            for method in direct_methods]
+        direct_source = (runner.ROOT / "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift").read_text()
+        self.assertRegex(direct_source,
+                         r"final\s+class\s+NativeScriptShortcutConcurrencyTests:\s*XCTestCase")
+        self.assertEqual(re.findall(r"^    func (test\w+)\(\) async throws \{", direct_source, re.MULTILINE),
+                         direct_methods)
+        self.assertTrue(all(selector not in old_runtime for selector in direct_selectors))
         for scope, extra26, previous_count, expected_count in (
-            ("miniapp_authoring", False, 17, 18),
-            ("miniapp_complete", False, 25, 26),
+            ("miniapp_authoring", False, 17, 24),
+            ("miniapp_complete", False, 25, 32),
             ("miniapp_complete", True, 25, 25),
         ):
             with self.subTest(scope=scope, extra26=extra26):
                 selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
                 unchanged = old_runtime[:previous_count]
-                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])
+                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added] + direct_selectors)
                 self.assertEqual(expected, expected_count)
                 self.assertEqual(len(selectors), expected_count)
                 self.assertEqual(selectors.count(added), 0 if extra26 else 1)
-        self.assertEqual(runner.TEST_PLANS["miniapp_authoring"][1], 27)
+                for selector in direct_selectors:
+                    self.assertEqual(selectors.count(selector), 0 if extra26 else 1)
+        self.assertEqual(runner.TEST_PLANS["miniapp_authoring"][1], 28)
+
+        with patch.dict(os.environ, {"SPLIT_EVIDENCE": tempfile.gettempdir(),
+                                     "PAIRED_TEST_SCOPE": "miniapp_complete_with_extra26"}):
+            frozen_spec = importlib.util.spec_from_file_location(
+                "paired_frozen_selector_runner", HERE / "run_paired_acceptance.py")
+            frozen_runner = importlib.util.module_from_spec(frozen_spec)
+            frozen_spec.loader.exec_module(frozen_runner)
+        self.assertTrue(frozen_runner.RUN_EXTRA26)
+        self.assertEqual(frozen_runner.TEST_PLANS["miniapp_authoring"][1], 27)
+        self.assertEqual(frozen_runner.TEST_PLANS["miniapp_complete"],
+                         (original["hanlin"]["selectors"], 29))
+        self.assertEqual(frozen_runner.select_original_runtime_tests(
+            frozen_runner.TEST_SCOPE, run_extra26=frozen_runner.RUN_EXTRA26),
+            (old_runtime, 25))
+
+    def test_frozen_extra26_rejects_changed_test_source_before_native_work(self):
+        import paired_extra26 as extra
+
+        # Exercise the original hash reader on isolated metadata fixtures only.
+        # The Git responses are unit inputs; no product, native or Git command runs.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = "HanlinMiniAppsTests/OriginalFrozenTests.swift"
+            original_bytes = b"original frozen test source\n"
+            expected = hashlib.sha256(original_bytes).hexdigest()
+            scope = {
+                "exactMethods": [{"sourceFile": source}],
+                "currentSourcePaths": [source],
+                "currentSourceBindings": {
+                    source: expected,
+                    "Scripts/ProductSplit/run_paired_acceptance.py": "0" * 64,
+                },
+            }
+            paths = {
+                source, "Scripts/ProductSplit/run_paired_acceptance.py",
+                "Scripts/ProductSplit/paired_extra26.py", "Scripts/CI/verify_selected_tests.py",
+                "AI_HLY.xcodeproj/project.pbxproj", "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+                "AI_HLY/AI_HLY.entitlements", extra.INVENTORY,
+            }
+            for name in paths:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(original_bytes if name == source else b"unchanged metadata fixture\n")
+
+            def git_output(argv, **options):
+                self.assertEqual(argv[:3], ["git", "-C", str(root)])
+                self.assertEqual(options, {"timeout": 120})
+                arguments = argv[3:]
+                if arguments == ["rev-parse", "HEAD"]:
+                    return b"a" * 40 + b"\n"
+                if arguments == ["diff", "--binary", "--no-ext-diff", "HEAD", "--"]:
+                    return b""
+                if arguments in (["ls-files", "--others", "--exclude-standard", "-z"],
+                                 ["ls-files", "--stage", "-z"]):
+                    return b""
+                self.fail("Unexpected original Git query: " + repr(arguments))
+
+            with patch.object(extra.subprocess, "check_output", side_effect=git_output):
+                before = extra.source_snapshot(root, scope)
+                self.assertEqual(before["selectedInputs"][source], expected)
+                self.assertNotEqual(before["selectedInputs"]["Scripts/ProductSplit/run_paired_acceptance.py"],
+                                    scope["currentSourceBindings"]["Scripts/ProductSplit/run_paired_acceptance.py"])
+                (root / source).write_bytes(original_bytes + b"new wildcard test member\n")
+                with self.assertRaisesRegex(RuntimeError,
+                                            "Frozen original paired54/extra26 test source changed"):
+                    extra.source_snapshot(root, scope)
+
+        document = json.loads((runner.ROOT / extra.INVENTORY).read_text())
+        self.assertEqual(extra.inventory(runner.ROOT)["currentSourceBindings"],
+                         document["currentPendingSourceBindings"])
 
 
 if __name__ == "__main__":

@@ -120,6 +120,7 @@ def inventory(root):
             "The original six selectors / 22 definitions / 26 invocations changed")
     scope["originalPaired"] = document["paired"]
     scope["currentSourcePaths"] = list(document["currentPendingSourceBindings"])
+    scope["currentSourceBindings"] = document["currentPendingSourceBindings"]
     return scope
 
 
@@ -138,11 +139,16 @@ def source_snapshot(root, scope):
         "AI_HLY/AI_HLY.entitlements", INVENTORY})
     untracked = [name for name in git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
                  if name and Path(name).suffix in {".swift", ".m", ".mm", ".h", ".c", ".cpp", ".pbxproj", ".entitlements"}]
-    return {"head": head, "canonicalWorkingPatchSHA256": hashlib.sha256(patch).hexdigest(),
+    snapshot = {"head": head, "canonicalWorkingPatchSHA256": hashlib.sha256(patch).hexdigest(),
             "canonicalWorkingPatchBytes": len(patch),
             "indexSHA256": hashlib.sha256(git("ls-files", "--stage", "-z")).hexdigest(),
             "untrackedNativeInputs": {name: sha256(root / name) for name in sorted(untracked)},
             "selectedInputs": {name: sha256(root / name) for name in selected}}
+    for name, expected in scope["currentSourceBindings"].items():
+        if name.endswith(".swift"):
+            require(snapshot["selectedInputs"][name] == expected,
+                    "Frozen original paired54/extra26 test source changed: " + name)
+    return snapshot
 
 
 def observe_inputs(root, evidence, state, command, phase):
