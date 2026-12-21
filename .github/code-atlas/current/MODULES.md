@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (test/portable-runtime-mock-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/portable-runtime-mock-20261213-3be487f3` · גרסה `818c4ed627` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/portable-runtime-mock-20261213-3be487f3` · גרסה `93a1d49c11` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
