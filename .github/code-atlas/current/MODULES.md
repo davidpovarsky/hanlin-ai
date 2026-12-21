@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/pinkha-hanlin-native-close-1218)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/pinkha-hanlin-native-close-1218` · גרסה `c27c1f8813` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/pinkha-hanlin-native-close-1218` · גרסה `f77a50ed96` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
