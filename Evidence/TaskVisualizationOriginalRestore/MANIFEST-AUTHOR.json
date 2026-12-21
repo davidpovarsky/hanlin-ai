@@ -1,0 +1,113 @@
+{
+  "schema": "HANLIN_TASKVIZ_ORIGINAL_MANIFEST_DATA_BINDING_PLAN_AUTHOR.v1",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FINAL_DATA_PLAN_ORIGINAL_STAGER_SOURCE_AND_PHYSICAL_ADMISSION_PENDING",
+  "plan": {
+    "git": "88bfe6cad298b13ff49be4be78da48041f26f5b7",
+    "bytes": 58325,
+    "sha256": "0f830a292e61387cc29cad18f5e0881ef2fdf22df06164730d03b21617095f42"
+  },
+  "complete836": {
+    "git": "12d753fbc28da071641253f9763e8fa04b21ee9a",
+    "bytes": 128795,
+    "sha256": "91662f5476a6394d66ddf92be07eb73b9a162c4c35f00adffc4f33947ab578c6"
+  },
+  "candidateSource": {
+    "git": "babff6da0848c4c50a68adf242626ec8ca5de8b7",
+    "bytes": 59832,
+    "sha256": "67d370fbf47d9cd5786209d60ce64cd903e4d2e0b8b55aa9836a5db9cccb0895"
+  },
+  "candidateSourceAuthor": {
+    "git": "2069b879ab643c2c3efa6120cdebab74b29e3422",
+    "bytes": 8491,
+    "sha256": "9c3368aa0f5075f5abc39e5ab73821152d639f84ca3d8eee504cf65d564132c7"
+  },
+  "candidate834": {
+    "git": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+    "bytes": 128556,
+    "sha256": "9fcb717cc1c17d13fa8b5bb9b622170b9b2e5bb2a2e1205ac8b6d09863877487"
+  },
+  "wholeReadback": {
+    "payloads": 2,
+    "totalBytes": 187120,
+    "rows": [
+      {
+        "role": "plan",
+        "git": "88bfe6cad298b13ff49be4be78da48041f26f5b7",
+        "bytes": 58325,
+        "sha256": "0f830a292e61387cc29cad18f5e0881ef2fdf22df06164730d03b21617095f42"
+      },
+      {
+        "role": "inputs836",
+        "git": "12d753fbc28da071641253f9763e8fa04b21ee9a",
+        "bytes": 128795,
+        "sha256": "91662f5476a6394d66ddf92be07eb73b9a162c4c35f00adffc4f33947ab578c6"
+      }
+    ],
+    "completeUTF8GitSHA256Equality": true
+  },
+  "exactMap": {
+    "sourceFiles": 834,
+    "outputPreimages": 2,
+    "totalFiles": 836,
+    "logicalBytes": 10762006,
+    "retainedFinalTupleCopies": 831,
+    "retainedLogicalBytes": 10225178,
+    "immutableGitFiles": 5,
+    "uniqueGitBlobs": 5,
+    "gitLogicalBytes": 536828,
+    "sourceDirectories": 160,
+    "nonrootSourceMembers": 996
+  },
+  "originalAuthorities": {
+    "executionController": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+    "controllerPeer": "ad645c59dcfc88a3261c4c22d5c28e68eaae2dec",
+    "retainedFinalReceipt": "3bfce3fd097d701d269877569a75534a8681ef0d",
+    "independentReturn": "8caf0277d41f684eec8213e2e5cf8ce7094fbd5a",
+    "oldStageReceipt": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+    "environment": "1d862e14adbbbb5fa45ead318feb82cd3341a813"
+  },
+  "sourceDerivation": {
+    "onlyCandidateManifestChangedAmong26Manifests": true,
+    "originalManifestLogicalBytes": 63229,
+    "candidateManifestLogicalBytes": 64211,
+    "all26SourceEffectRowsRetainedWithOnlyOnePinChange": true,
+    "controllerFunctionsRecorded": 17,
+    "controllerOrStagerPostimageAuthored": false,
+    "originalCommandsAndLimitsUnchanged": true
+  },
+  "outstanding": {
+    "authenticOriginalStagerSource": null,
+    "originalStagerProvider": null,
+    "receivingCommit": null,
+    "observedAbsentNewNamespace": null,
+    "newPhysicalRootAndParents": null,
+    "currentOldSourceIdentityObservation": null,
+    "currentSwiftIdentityObservation": null,
+    "currentAggregateAdmission": null,
+    "currentControllerProviderAllowance": null,
+    "actualStageReceipt": null,
+    "sourceIndependentPeer": "Pending; freeze source candidate and apply any required correction before final run."
+  },
+  "clarifications": {
+    "RootAllowedReadOnlyReuseOfClosedManifestSubjectToFreshChecks": true,
+    "noOldRootOverwriteOrExecution": true,
+    "MayaOriginalToolRequiresFreshIdentity": true,
+    "originalGeneratorEntryRAMBytes": 10737418240,
+    "lastRootReportedAvailableBytes": 9250435072,
+    "lastRootReportedSampleIsNotAdmission": true,
+    "foreignThreeGiBFutureAllowanceNotReturned": true
+  },
+  "operations": {
+    "dataOnly": true,
+    "immutableGitBlobPublicationAndReadback": true,
+    "host": false,
+    "resourcePoll": false,
+    "newNamespace": false,
+    "sourceOrControlExecution": false,
+    "compilerOrTests": false,
+    "workflowOrRefMutation": false,
+    "newHarness": false
+  }
+}

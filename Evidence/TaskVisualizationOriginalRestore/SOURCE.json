@@ -1,0 +1,1295 @@
+{
+  "schema": "HANLIN_TASKVIZ_ORIGINAL_SIX_PATH_SOURCE.v1",
+  "status": "AUTHORED_SOURCE_ONLY_GENERATOR_SYNTAX_COMPILE_PACKAGE_AND_MOUNTED_TESTS_NOT_RUN",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "summary": "Restore four byte-exact PR60 adapter/test files, four original Presentation manifest declarations and the separately coordinated original renderer-capability method. All current dependencies and other source bytes remain preserved.",
+  "current": {
+    "commit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+    "tree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+    "parent": "818c4ed62740e68416e4a992baab4ba08c984cdc",
+    "basis": "Immutable receiving source used by the accepted a9a08 and 553085 qualifications."
+  },
+  "donor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "tree": "d5fef7333fbcc36da577350da37462635247cd85",
+    "pullRequest": 60,
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3"
+  },
+  "computedSourceOnlyTree": "9ed6144446e4382e63b9c2e01f1c1c49e585a7e4",
+  "computedTreeCreated": false,
+  "actualReceivingCommit": null,
+  "paths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      },
+      "after": {
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+      },
+      "groupNames": [
+        "product",
+        "dependency",
+        "target",
+        "testTarget"
+      ],
+      "groupCount": 4
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "after": {
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "groupNames": [
+        "rendererCapabilitiesJSON original method and comment"
+      ],
+      "groupCount": 1
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      "groupNames": [
+        "whole exact original file"
+      ],
+      "groupCount": 1
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      "groupNames": [
+        "whole exact original file"
+      ],
+      "groupCount": 1
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      "groupNames": [
+        "whole exact original file"
+      ],
+      "groupCount": 1
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "groupNames": [
+        "whole exact original file"
+      ],
+      "groupCount": 1
+    }
+  ],
+  "mechanics": {
+    "inverse": {
+      "git": "8f0a7148a6224cf37660eede52d7066975d9c6fb",
+      "bytes": 61536,
+      "sha256": "3e8b2689a92d9e60f64a433196e5a561fb12deee8ca17ff317c2d382849f458e"
+    },
+    "patch": {
+      "git": "e5ee47a6976e562fbcb5fef06ce4ea3f2b8beaa4",
+      "bytes": 50234,
+      "sha256": "47016e97cb53a0ddb84bcde9dabbf8597f5b3fbb8810a0d737cd1e5f88021840"
+    },
+    "treeProof": {
+      "git": "8f2678a1cc1a6c1ca4e7add7da535f7ae306961e",
+      "bytes": 92712,
+      "sha256": "7398aa7142971da6569066b2cdc845d49ebaa0f0f38690e342f877f01bad962f"
+    },
+    "completeGroups": 9,
+    "strictHunks": 8,
+    "wholeForwardAndReverseExact": true,
+    "strictPatchFuzz": 0,
+    "totalLogicalByteIncrease": 44366,
+    "manifest": {
+      "before": {
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      },
+      "after": {
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+      },
+      "insertedBytes": 982,
+      "all6639CurrentBytesPreservedInOrder": true,
+      "originalDonorGroupHashes": [
+        {
+          "kind": "product",
+          "bytes": 93,
+          "sha256": "cd3e14062af1575ca1bc996cfb3d61f947ac2286ed40cb0a415d1207717afd79"
+        },
+        {
+          "kind": "dependency",
+          "bytes": 153,
+          "sha256": "49e16911710561f72dd697405bba0d416ed3d4b3b03be23bc9e25dc0c88aadfc"
+        },
+        {
+          "kind": "target",
+          "bytes": 360,
+          "sha256": "5acb8860a38835bec5aa9ee864af7fc2ed376fa310c7b2e99c9144569e13d4b9"
+        },
+        {
+          "kind": "testTarget",
+          "bytes": 376,
+          "sha256": "3e6bebce3d3d91218bfc2c937637bab75882c00d883b09252f3792a41e351571"
+        }
+      ],
+      "anchors": [
+        "after the HanlinA2UI library and before current HanlinA2UIAgentPresentation library",
+        "after the unchanged A2UI dependency",
+        "after the current HanlinA2UIAgentPresentation target and before test targets",
+        "after the restored optional target and before the current test targets"
+      ],
+      "preserve": [
+        "All 6,639 current manifest bytes and their order",
+        "HanlinA2UIAgentPresentation product/target",
+        "hanlin-streaming-markdown104aebfa14f30c6e516fff446e39d4e9d5ebd04b",
+        "swift-markdown exact0.7.3",
+        "SwiftSoup exact2.14.4",
+        "all existing targets, conditions, resources, package pins, localization and platforms"
+      ],
+      "wholeDonorReplacement": false
+    },
+    "capability": {
+      "before": {
+        "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "after": {
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "insertedNetBytes": 205,
+      "protectedPrefix": {
+        "git": "cc91fcc8f1edab6ca81a276d43b7311d004569ed",
+        "bytes": 4551,
+        "sha256": "782f5d75d49d799d70cc102900e1d64d4ef4b6e75a17937ed7366612d8243a0e"
+      },
+      "protectedSuffix": {
+        "git": "47c594fa7d06f6e2038034395348716db5818a3c",
+        "bytes": 786,
+        "sha256": "7b18bcfde685e2d64eae892ee9ec9df6d3d29d12dd9055744f8d113571982c2e"
+      },
+      "totalProtectedBytes": 5337,
+      "wholeResultEqualsDonor": true,
+      "changedMethod": "rendererCapabilitiesJSON(includeInlineCatalogs:)",
+      "separatelyCoordinated": true
+    },
+    "originalWholeFiles": {
+      "count": 4,
+      "bytes": 43179,
+      "allWholeDonorBytesExact": true,
+      "allCurrentParentsProvePathsAbsent": true,
+      "newDirectoriesExactlyOriginalTrees": [
+        "1bcc2f186fb7a3be67dddb68cd7c7eb3de95e89a",
+        "81975d898fb15e1e7193e5867305b99e4efbfef3"
+      ]
+    },
+    "tree": {
+      "currentDirectoryBodies": 7,
+      "newDirectoryBodies": 2,
+      "computedAfterBodies": 9,
+      "donorDirectoryBodies": 7,
+      "allCanonicalBodiesReconstructed": true,
+      "allReceivingFrontiersReverseExactly": true,
+      "allModes": "100644",
+      "allOtherCurrentPathSubtreesPreserved": true
+    }
+  },
+  "functionAndAPIReuse": {
+    "wholeFilePolicy": "Every declaration, function, guard, assertion and helper in each of the four restored files is identical to its original donor body. No duplicate renderer, test implementation, runtime or store has been introduced.",
+    "originalAPI": {
+      "kit": {
+        "repository": "davidpovarsky/task-visualization-kit",
+        "revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "package": {
+          "git": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+          "bytes": 1112,
+          "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+        },
+        "view": {
+          "git": "c34585ab16dbce12aeca4e5d754eb30f92575850",
+          "bytes": 12975,
+          "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab"
+        },
+        "models": {
+          "git": "408d524a46ba65f49f77013111563aacbc7e7c8c",
+          "bytes": 4169,
+          "sha256": "6da941144bcda6871b6820b372c4d97104e6b5e7a05227fd636f217b3632efeb"
+        },
+        "presentationState": {
+          "git": "1162e3798ef5836eb975e94bc5fad126841c8449",
+          "bytes": 7916,
+          "sha256": "7fee02ba95803ee4a8b9b83bf0a2e7d6b7296eb6a49babea95b86566c1daa4cb"
+        },
+        "publicConsumedInitializer": "TaskWorkspaceView(snapshot:presentation:Binding<TaskWorkspacePresentation>,presentationState:graphBottomOverlayExclusionFrame:onAction:)",
+        "legacyInitializerPreserved": true,
+        "upstreamPins": {
+          "SwiftFlow": "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280",
+          "AdvancedKanban": "17c093670ca6198c9b86ed22cf9c7b0d5f527df9",
+          "ForceGraph": "55354c76d179a3ebbe58199544442d5f5f10765c"
+        },
+        "currentKitMainNotARepinAuthority": true
+      },
+      "a2uiRevision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "sessionWholeIdentical": {
+        "git": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+        "bytes": 11142,
+        "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+      },
+      "consumedTypeSpanEquality": [
+        {
+          "name": "PresentationMessageIdentity",
+          "bytes": 341,
+          "sha256": "d9c5c3cf80d0b6d2c22af1c0c80aadd54317a3876a1a0f2bfba2e188bb17d107",
+          "current": {
+            "git": "b258a5bdae5a15f023458e5d8365f2274401fc24",
+            "bytes": 10007,
+            "sha256": "ae660b6616bcbc169cbe66ca104c46f94c47ba2441c394a32f04b2adbde0550d"
+          },
+          "donor": {
+            "git": "7d5dee585b84118808448a85792d5e84bb2dedeb",
+            "bytes": 7649,
+            "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+          },
+          "wholeFileSame": false,
+          "consumedTypeWholeSame": true
+        },
+        {
+          "name": "PresentationReference",
+          "bytes": 275,
+          "sha256": "08a55edbabea16d0a5dc4f373052e310455ca7aa07398ba63bc9e7d787195595",
+          "current": {
+            "git": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+            "bytes": 13985,
+            "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4"
+          },
+          "donor": {
+            "git": "1d9bf8373409888d6423c7fe35c26a8a9dc84e67",
+            "bytes": 14178,
+            "sha256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6"
+          },
+          "wholeFileSame": false,
+          "consumedTypeWholeSame": true
+        }
+      ],
+      "catalogID": "https://hanlin.ai/a2ui/catalogs/task-workspace/v1",
+      "reference": {
+        "id": "hanlin.a2ui.task-workspace",
+        "version": 1
+      },
+      "behavior": [
+        "One original schema and native ComponentImplementation supplied by an explicit host-installed extension.",
+        "Model input contains exact host-issued workspaceID and original @path presentation binding only, never task records, callbacks or stores.",
+        "Host supplies original TaskWorkspaceSnapshot, message identity, current authority and awaited original domain handler; a queued A2UI event is not a durable commit acknowledgment.",
+        "Node/workspace/path/owner/snapshot checks plus fresh mount/enable lease fence stale bindings and actions.",
+        "Cancellation is checked before work; a successful original committed handler result is preserved after later cancellation or retirement.",
+        "Task records, persistence, permissions and graph/board/timeline/network/table renderers remain with their original owners."
+      ],
+      "limitations": "This is source/API qualification of the consumed surface, not compilation, mounted UI, real domain persistence or system-surface acceptance."
+    },
+    "capabilityReason": "The original fixture requires supportedCatalogIds and inline schemas to equal actual platform native builders. Current session-based serialization uses schemaCatalogs and includes Media on macOS although nativeCatalogs excludes it. The donor method serializes the native catalog list through the original disposable MessageProcessor; legacy wire admission and HanlinA2UISession remain untouched.",
+    "capabilityReasonIsSourceInferenceNotObservedCurrentFailure": true,
+    "unchangedFullSession": {
+      "git": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+      "bytes": 11142,
+      "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+    },
+    "defaultCatalogAndProfileExposureUnchanged": true,
+    "fixture": {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "body": {
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "methodNames": [
+        "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+        "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+        "originalValidatorRejectsUndeclaredShapes",
+        "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+        "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+        "retainedActionCannotAdoptAnotherSourceOrLeaf",
+        "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+        "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+        "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+        "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+        "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+        "actualHostFailureIsPropagatedWithoutReportingACommit",
+        "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+        "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+        "alreadyCancelledCallerNeverEntersTheOriginalHandler"
+      ],
+      "methods": 15,
+      "expandedCases": 28,
+      "wholeFileUnchanged": true,
+      "newCurrentResult": "NOT_RUN"
+    },
+    "proofBoundaries": "The existing fixture checks original in-process source/schema/mount/ack/cancellation behavior. It is not a real GSD/Lorvex durable-store or system-surface result."
+  },
+  "sourceOwnership": {
+    "authoringAuthority": "Root explicitly authorized these exact six source postimages after receiving both current original-inbox writer dispositions.",
+    "evidenceAttribution": "The following native mailbox messages are Root-received and reported to this author; no new mailbox probe or independent replay of those messages was performed here.",
+    "core": {
+      "message": "b73f0a255ee7453985ee5e9ae79a7a48",
+      "reportedActors": "Root/H/B/M",
+      "disposition": "NONE",
+      "scope": "All six exact paths/groups, including the separate rendererCapabilitiesJSON/comment seam."
+    },
+    "main": {
+      "message": "c3d769a5ada64d29aa0e9ee1f1097552",
+      "reportedActors": "root/A/B/C",
+      "disposition": "NO_OVERLAP",
+      "scope": "All six exact paths/groups."
+    },
+    "sourceLane": "NONE active/pending/unpublished/equivalent writer reported before this authoring; now sole independent peer assigned after its hosted Share17 work.",
+    "shareLane": "NONE active/pending/unpublished/equivalent writer reported for these exact seams.",
+    "historicalAdapterTask": "1221269337137494",
+    "historicalBindingTask": "1221245275211889",
+    "capabilityGrantNotInferredFromHistoricalAdapter": true,
+    "noSemanticNativeAccessOrAdoptionGrantInferred": true,
+    "kitOwnerAndNoOverlap": {
+      "calendarAuthor": "Aviv agent-d6e1c2f1abc64dbd8ee2c0199c4a44bf",
+      "coordinator": "Shachar conv-04512a606ee34f0d8c66e8c229c6e6e1",
+      "stories": [
+        "1221442985407354",
+        "1221443177355705",
+        "1221443301104410"
+      ],
+      "scope": "Calendar only; no Kit edit or repin in this plan"
+    },
+    "separateMountedProposal": {
+      "task": "1221269337137494",
+      "story": "1221442472090626",
+      "sourcePacket": "eeef5b51f74f3bbdde349af4b3d4d4b419712f53",
+      "peer": "89f37c2dfe99c1ff755ade85a7869ee62f11acd2",
+      "evidenceCommit": "7c855eebb6c70f0c02172f1291866f0343e01074",
+      "paths": [
+        "docs/a2ui/TaskWorkspaceReplayUI/App.swift",
+        "docs/a2ui/TaskWorkspaceReplayUI/README.md"
+      ],
+      "cases": 12,
+      "status": "AUTHORED_NOT_RUN; source publication not entered in latest task note; Main/PRO unanswered",
+      "disposition": "Retain the existing proposal and owner. Do not create a competing harness."
+    },
+    "sourcePeer": {
+      "agent": "/root/shortcuts_source",
+      "status": "PENDING_AT_AUTHOR_SEAL"
+    }
+  },
+  "generation": {
+    "qualification": {
+      "git": "553085cac8de08aae159c6c5267e23947e330568",
+      "bytes": 35035,
+      "sha256": "6e862b04432280c0f72e79878f545b42edee974c7ee62864e44fed0a16f81ab2"
+    },
+    "qualificationAuthor": {
+      "git": "128e81dbe448126f78f61dfb2aea1fd24150c99d",
+      "bytes": 3069,
+      "sha256": "9094d326d51b98cba95eecf6a82505b51ebddd2c77b61f7e3d0f491ec0ae2cd9"
+    },
+    "currentVector": {
+      "git": "0d3cce7497b692939a00d8b94a1af6880ae0ce14",
+      "bytes": 128556,
+      "sha256": "7a7e3bcde5de719d5517b097676a1da1c4d3ec4b35e8c3b5a7394de506833884"
+    },
+    "candidateVector": {
+      "git": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+      "bytes": 128556,
+      "sha256": "9fcb717cc1c17d13fa8b5bb9b622170b9b2e5bb2a2e1205ac8b6d09863877487"
+    },
+    "totals": {
+      "currentCount": 834,
+      "currentLogicalBytes": 10647962,
+      "candidateCount": 834,
+      "candidateLogicalBytes": 10648944,
+      "changedRows": 1,
+      "unchangedRows": 833,
+      "packageSizeIncrease": 982,
+      "physicalMaterialization": "NOT_RUN",
+      "finalReceivingCommit": null
+    },
+    "fullDataChanges": [
+      {
+        "ordinal": 818,
+        "before": {
+          "path": "Packages/HanlinPresentationSDK/Package.swift",
+          "mode": "100644",
+          "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+          "bytes": 6639
+        },
+        "after": {
+          "path": "Packages/HanlinPresentationSDK/Package.swift",
+          "mode": "100644",
+          "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+          "bytes": 7621
+        }
+      }
+    ],
+    "wholeVectorForwardReverse": true,
+    "all833OtherRowsExact": true,
+    "consumedManifestPostimage": {
+      "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+      "bytes": 7621,
+      "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+    },
+    "scope": "This is the original generator's 834-file source closure, not the later native package-test closure. The five Swift source/fixture paths below Packages are not new direct generator reads; the actual manifest declarations are consumed by the unchanged Swift dump-package route.",
+    "producer": {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "profile": "default",
+      "selectedProducts": null,
+      "commands": [
+        {
+          "label": "swift-version",
+          "argv": [
+            "<original qualified Swift633 bin>/swift",
+            "--version"
+          ],
+          "originalOuterSeconds": 20
+        },
+        {
+          "label": "generate",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/SDK/generate_manifest.py"
+          ],
+          "originalOuterSeconds": 300
+        },
+        {
+          "label": "check",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/SDK/generate_manifest.py",
+            "--check"
+          ],
+          "originalOuterSeconds": 180
+        }
+      ],
+      "childCommand": [
+        "swift",
+        "package",
+        "--package-path",
+        "<real owned canonical package directory>",
+        "dump-package"
+      ],
+      "topLevelManifestCount": 21,
+      "topLevelConcurrency": 2,
+      "nestedManifestCount": 5,
+      "evaluationsPerProducerInvocation": 26,
+      "originalPerChildTimeout": null,
+      "rootExpression": "Path(__file__).resolve().parents[2]",
+      "importClosure": [
+        "Scripts/CI/IntegrationValidation/project_graph.py",
+        "Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "ordinaryImports": "Python standard library only; project_graph imports extension_inventory and declares parser/validator functions. The generator calls parse_project, not the unrelated project-validator methods.",
+      "evaluation": "Genuine Swift compiles/evaluates the original PackageDescription programs. This is not parse-only work and is not product compilation.",
+      "environment": "get_manifests removes only TORAH_INSPECTOR_KIT_PATH from its copied environment; the five retained nested evaluations inherit the parent. Preserve the original cache/config/temp setup and explicit override refusals.",
+      "resolutionBoundary": "The qualified original SwiftPM DumpPackage command loads/evaluates root manifests without the dependency resolver. Declaring the fixed Kit URL is not a new dependency clone/build. SwiftPM's original optional HOME .netrc read, Git metadata attempts and Linux sandbox pass-through remain; no general network/filesystem isolation claim."
+    },
+    "generatedOutputs": {
+      "preimages": [
+        {
+          "path": "Package.swift",
+          "git": "6db48c23d6799f833f97e76697d43a293d283052",
+          "bytes": 105651,
+          "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+        },
+        {
+          "path": "docs/agent-sdk/unified-package-manifest.json",
+          "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+          "bytes": 7411,
+          "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+        }
+      ],
+      "preimageBytes": 113062,
+      "currentInputPlusPreimagesFiles": 836,
+      "currentInputPlusPreimagesLogicalBytes": 10761024,
+      "candidateForecastInputPlusPreimagesLogicalBytes": 10762006,
+      "writeOrder": [
+        "Package.swift",
+        "docs/agent-sdk/unified-package-manifest.json"
+      ],
+      "transactional": false,
+      "checkContract": "Re-evaluate all real manifests and presence inputs; compare entire Package.swift text and complete parsed provenance object. --check writes neither output and the controller requires every source/output physical identity to remain exactly as after generation.",
+      "expectedSemanticChanges": [
+        "Add the HanlinTaskVisualizationUI product",
+        "Add its original target and original HanlinTaskVisualizationUITests target",
+        "Add the fixed TaskVisualizationKit c26ea9b07345e0950d2849830bb6e8883016d626 dependency",
+        "Update only the Presentation manifest input digest in provenance, subject to full actual output review"
+      ],
+      "expectedCountsAsSourceInference": {
+        "productsBefore": 60,
+        "productsAfter": 61,
+        "targetsBefore": 132,
+        "targetsAfter": 134,
+        "applicationSources": 766,
+        "retainedNestedPackages": 5
+      },
+      "noPrecomputedOutput": true,
+      "noManualManifestOrLock": true,
+      "otherDrift": "Any additional actual output delta must be explained from current original inputs before acceptance; this forecast is not an oracle replacing real producer execution.",
+      "appPBX": "The optional product is not an automatic app/PBX membership grant. No project updater invocation is required by this source plan; any separate app integration remains separately owned.",
+      "candidateInputPlusPreimagesLogicalBytes": 10762006,
+      "postimages": null,
+      "status": "NOT_RUN",
+      "preimagesRemainByteExactInComputedSourceTree": true
+    },
+    "existingOriginalController": {
+      "git": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+      "bytes": 18585,
+      "sha256": "825ecf4762c464b69e96acad837f332e8e1fbfc778acb89f3368a0dff6f490fd"
+    },
+    "originalReadinessReference": "438805400e5620d78e21fbbbae2290ad82832d4d",
+    "originalEnvironmentAuthority": {
+      "git": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "bytes": 36475,
+      "sha256": "33cc61508aae8c48440c6057815d93b0c4ed6865f41e5be87d361f8d6fb7631a"
+    },
+    "originalEnvelope": {
+      "entryMemoryAvailableBytes": 10737418240,
+      "descendantSampledRSSAbortBytes": 2147483648,
+      "incrementalNamespaceNEWBytes": 2147483648,
+      "receiptReserveWithinNEWBytes": 8388608,
+      "freeDiskGateBytes": 6442450944,
+      "diskMarginBytes": 4294967296,
+      "prospectivePhaseSeconds": 550,
+      "commandSeconds": [
+        20,
+        300,
+        180
+      ],
+      "mergedLogCapPerCommandBytes": 16777216
+    },
+    "preciseEnvelopeLimits": [
+      "RSS excludes the Python controller; Root must retain a separate current controller/provider allowance.",
+      "NEW is allocated(ROOT)-start_alloc plus the final8MiB receipt reserve, not a full namespace quota. The materialized source itself is retained separately.",
+      "The550s decision clock begins after preparation/tool hashing; it is not an all-path hard deadline. The original children have no timeout argument.",
+      "No count-based process admission cap exists in this original controller; PID/birth lineage, subreaper and bounded original cleanup remain.",
+      "Original historical named-peer forecasts are not current owner allocations; Root must refresh aggregate admission without silently lowering the10GiB entry floor.",
+      "Only source-generation/check custody is accepted by the controller. Semantic output review and independent process/lock return are separate.",
+      "The retained original stage had128MiB RAM/64MiB NEW forecast; those are historical, not a newly granted stage allocation."
+    ],
+    "futureBindings": [
+      "fresh current receiving source commit/tree",
+      "one actual candidate Presentation manifest and its complete834-row vector",
+      "fresh owned source/evidence/cache/config/tmp roots and their tuples",
+      "actual836-file materialization receipt and every complete input/output preimage tuple",
+      "current owner-authorized Swift633 toolchain identities and unchanged ambient-override guards",
+      "fresh aggregate admission and controller allowance",
+      "independent own-process/group/lock/source return after execution"
+    ],
+    "preservedClosedRootRule": "No historical closed materialization/controller root is reopened, mutated or replayed. Root must bind a fresh owned materialization and retain all original owner/tool/process/physical checks.",
+    "existingWorkflowAlternative": {
+      "workflow": {
+        "git": "0669a6807674bbc119a9d1d85e79df5010d03d56",
+        "bytes": 2613,
+        "sha256": "9f6e634971239c0d5cbb9d058269a1c33676aa455f66fffbc1fe453c70eef365"
+      },
+      "path": ".github/workflows/h6-original-sdk-generation.yml",
+      "declaredLauncher": "Tools/H6OriginalGenerator/launch.py",
+      "launcherAtCurrentF87": "ABSENT",
+      "fileFetch": "Official immutable-ref file fetch404",
+      "completeToolsTree": {
+        "git": "65a99baa78f5a793e655a59c006890433f58404f",
+        "children": [
+          "SwiftUIBridge",
+          "ai-team"
+        ]
+      },
+      "disposition": "This existing Pinkha H6 route is not a runnable currentf87 TaskViz regeneration route as checked; no launcher repair, owner transfer or workflow change proposed."
+    },
+    "runStatus": "NOT_RUN",
+    "hostOrProviderAllocation": null,
+    "expectedOutputChangesAreSourceForecastOnly": true
+  },
+  "acceptance": {
+    "packageRoute": {
+      "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "workflowIdentity": {
+        "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+        "bytes": 230967,
+        "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+      },
+      "inputs": {
+        "target_validation_group": "agent_sdk_session_only_proof",
+        "exact_test_selector": "HanlinPresentationSDK",
+        "scripting_package_test_filter": "HanlinTaskWorkspaceCatalogTests",
+        "testflight_upload": false,
+        "otherBooleans": "retain their false defaults"
+      },
+      "selectedJob": "presentation-sdk-proof",
+      "runner": {
+        "git": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+        "bytes": 3025,
+        "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9"
+      },
+      "runnerPath": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+      "exactSourceCommand": "bash Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+      "originalCoreCommand": "xcrun swift test --package-path <original fresh archived package> --filter HanlinTaskWorkspaceCatalogTests",
+      "originalAdditionalGate": "The unchanged runner also runs xcodebuild build -scheme HanlinChatUI -destination generic/platform=iOS Simulator with the original flags. This is part of the route and is not silently skipped.",
+      "routeQualification": "The HanlinPresentationSDK selector excludes agent-sdk-proof. Other current conditions are false for this group/default flags or depend on the skipped planner. This is source reasoning, not an observed job selection.",
+      "methods": [
+        "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+        "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+        "originalValidatorRejectsUndeclaredShapes",
+        "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+        "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+        "retainedActionCannotAdoptAnotherSourceOrLeaf",
+        "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+        "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+        "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+        "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+        "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+        "actualHostFailureIsPropagatedWithoutReportingACommit",
+        "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+        "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+        "alreadyCancelledCallerNeverEntersTheOriginalHandler"
+      ],
+      "methodCount": 15,
+      "expandedCaseCount": 28,
+      "fixture": {
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "currentInputClosure": "Must be freshly materialized from the eventual committed candidate by the original archive/SwiftPM path, including current sibling package manifests, original resources and actual resolver output. The old550-file/16-pin closure is not relabeled as current.",
+      "currentResult": "NOT_RUN",
+      "prerequisites": [
+        "Exact six-path writer dispositions are held as Root-attributed original inbox replies; independent source peer and actual committed receiving join remain required.",
+        "Fresh owner/resource-compatible Apple entry and genuine current tool observations",
+        "Authorized access to the fixed private TaskVisualizationKit repository; GitHub source-reader access is not a workflow clone credential",
+        "Original resolver must produce and retain the actual current lock; no old lock seeded or hand-rewritten"
+      ],
+      "evidence": [
+        "exact candidate commit/tree and archived source hashes",
+        "original compiler/test stdout and stderr, every15method/28case outcome with no skips",
+        "actual Package.resolved and workspace-state outputs",
+        "generic iOS build exit/result",
+        "owned process/temporary resource return under the owner's original controls"
+      ]
+    },
+    "historicalMac": {
+      "source": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+      "kit": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "evidenceCommit": "878ea23bc2894f0cd2fad8d2fd580caf65daa1e6",
+      "result": {
+        "methods": 15,
+        "expandedCases": 28,
+        "failures": 0,
+        "skips": 0,
+        "suiteSeconds": 0.39,
+        "buildSeconds": 178.82,
+        "nativeExit": 0
+      },
+      "scope": "HISTORICAL_ONLY; no current composition credit.",
+      "originalArgv": "UNKNOWN in retained historical evidence",
+      "independentReturn": "UNKNOWN in retained historical evidence"
+    },
+    "mountedUI": {
+      "status": "NOT_RUN_CURRENT_AND_EXCLUDED_FROM_THIS_SOURCE_PACKET",
+      "originalRunner": {
+        "git": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+        "bytes": 9701,
+        "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+      },
+      "selectors": [
+        "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+        "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+        "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+        "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+        "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+        "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+      ],
+      "prerequisitePaths": [
+        "docs/a2ui/prepare_media_replay_ui.py",
+        "docs/a2ui/MediaReplayUI/App.swift",
+        "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift"
+      ],
+      "swiftSoupCompatibilityHold": {
+        "reason": "The original donor preparer requires SwiftSoup revision bba848 in Presentation Package.swift and app Package.resolved, but current f87 declares exact2.14.4 / resolved8397a860c6955924b584c50c5265c6aac0970015. Unchanged donor preparation would refuse current source.",
+        "currentLock": {
+          "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+          "bytes": 11530,
+          "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd"
+        },
+        "donorLock": {
+          "git": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+          "bytes": 11500,
+          "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+        },
+        "requiredNextStep": "Separately qualify a narrow original preparer compatibility amendment against the current manifest/actual resolver constraint. Preserve current SwiftSoup; do not replace the whole package manifest or guess XcodeGen schema."
+      },
+      "priorActualFailure": {
+        "run": 48948741841,
+        "job": 150550670334,
+        "source": "3657b16492ab3309b52c689d56a984369c449c11",
+        "status": "INFRA_ERROR_AT_PRIVATE_KIT_RESOLUTION",
+        "exit": 74,
+        "executedCases": 0,
+        "compile": "NOT_STARTED",
+        "xcTest": "NOT_STARTED",
+        "evidenceCommit": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+        "rootAcceptance": "957381ceecb7e6dc3680a3c222f574f025c00f0b"
+      },
+      "authProposal": {
+        "pullRequest": 61,
+        "head": "d6938b37da499188c37fad875bf991bc119a837b",
+        "state": "open",
+        "draft": true,
+        "readKeyName": "TASK_VISUALIZATION_KIT_READ_KEY",
+        "grant": "UNGRANTED in latest positively held source/task/PR evidence",
+        "sourceHelperTests": "12 historical Node passes do not prove private dependency access"
+      },
+      "scope": "The original mounted host deliberately uses a typed fixture acknowledgment, not a real GSD/Lorvex durable commit. Actual current six-method outcomes, raw xcresult/attachments and return remain future gates."
+    },
+    "latestAccessComment": {
+      "task": "1220883442886052",
+      "story": "1221438355919530",
+      "status": "Kit read-key access remains PENDING in the latest positively held task comment. Current exact source-writer replies do not supply repository credentials or native allocation."
+    },
+    "syntax": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "swiftCompilation": "NOT_RUN",
+    "original15Methods28Cases": "NOT_RUN_CURRENT",
+    "sixMountedUI": "NOT_RUN_CURRENT",
+    "domainPersistence": "NOT_RUN",
+    "nativeSystemSurfaces": "NOT_RUN"
+  },
+  "readset": {
+    "qualification": {
+      "git": "a9a08b5813d9dba1551b51ef41a826fd4007a926",
+      "bytes": 101806,
+      "sha256": "78688ce206e9f714c8f288ebc448f117a31f651bfd21fcb782a2cfdd31d267f9"
+    },
+    "qualificationAuthor": {
+      "git": "66e140f444b736624f00369f45c79066ba13324b",
+      "bytes": 3531,
+      "sha256": "0421043913fc2108fe2cfe5e0315ca6a594427dfba12f5f1f36c7ab076fd0836"
+    },
+    "wholeOriginalRecords": 36,
+    "logicalReadBytes": 693349,
+    "allCompleteRetainedBodiesRehashedAgainstPublishedIDs": true,
+    "readTiming": "Original full official reads from the immediately preceding qualification, rehashed here; no new semantics inferred from names or prefixes.",
+    "rows": [
+      {
+        "key": "currentPackage",
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      },
+      {
+        "key": "donorPackage",
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+        "bytes": 6947,
+        "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+      },
+      {
+        "key": "currentCatalogConfig",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      {
+        "key": "donorCatalogConfig",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      {
+        "key": "currentSession",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+        "bytes": 11142,
+        "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+      },
+      {
+        "key": "donorSession",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+        "bytes": 11142,
+        "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d"
+      },
+      {
+        "key": "currentIdentityStore",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "b258a5bdae5a15f023458e5d8365f2274401fc24",
+        "bytes": 10007,
+        "sha256": "ae660b6616bcbc169cbe66ca104c46f94c47ba2441c394a32f04b2adbde0550d"
+      },
+      {
+        "key": "currentPresentationProfile",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+        "bytes": 13985,
+        "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4"
+      },
+      {
+        "key": "currentGenerator",
+        "path": "Scripts/SDK/generate_manifest.py",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "64082e5c9d42031335e609381aee48f329b3671c",
+        "bytes": 27167,
+        "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448"
+      },
+      {
+        "key": "currentInstaller",
+        "path": "Scripts/SDK/install.py",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+        "bytes": 28245,
+        "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7"
+      },
+      {
+        "key": "currentWorkflow",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+        "bytes": 230967,
+        "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+      },
+      {
+        "key": "currentUIPreparer",
+        "path": "docs/a2ui/prepare_media_replay_ui.py",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "aacb4a8688b0420909b57f81f7f32ddca93fc2b2",
+        "bytes": 5408,
+        "sha256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853"
+      },
+      {
+        "key": "donorUIPreparer",
+        "path": "docs/a2ui/prepare_media_replay_ui.py",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "d15d2bba827033a33e6ebb7b4cb5dd45eda8cbe3",
+        "bytes": 9340,
+        "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+      },
+      {
+        "key": "currentUIRunner",
+        "path": "docs/a2ui/run_media_replay_ui.sh",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+        "bytes": 9701,
+        "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd"
+      },
+      {
+        "key": "adapterView",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      {
+        "key": "adapterCatalog",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      {
+        "key": "adapterSource",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      {
+        "key": "fixture",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      {
+        "key": "kitPackage",
+        "path": "Package.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "repository": "davidpovarsky/task-visualization-kit",
+        "git": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+        "bytes": 1112,
+        "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67"
+      },
+      {
+        "key": "kitFile:TaskWorkspaceView.swift",
+        "path": "Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "repository": "davidpovarsky/task-visualization-kit",
+        "git": "c34585ab16dbce12aeca4e5d754eb30f92575850",
+        "bytes": 12975,
+        "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab"
+      },
+      {
+        "key": "kitFile:TaskWorkspaceModels.swift",
+        "path": "Sources/TaskVisualizationKit/TaskWorkspaceModels.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "repository": "davidpovarsky/task-visualization-kit",
+        "git": "408d524a46ba65f49f77013111563aacbc7e7c8c",
+        "bytes": 4169,
+        "sha256": "6da941144bcda6871b6820b372c4d97104e6b5e7a05227fd636f217b3632efeb"
+      },
+      {
+        "key": "kitFile:TaskWorkspacePresentationState.swift",
+        "path": "Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift",
+        "ref": "c26ea9b07345e0950d2849830bb6e8883016d626",
+        "repository": "davidpovarsky/task-visualization-kit",
+        "git": "1162e3798ef5836eb975e94bc5fad126841c8449",
+        "bytes": 7916,
+        "sha256": "7fee02ba95803ee4a8b9b83bf0a2e7d6b7296eb6a49babea95b86566c1daa4cb"
+      },
+      {
+        "key": "currentAccept:docs/a2ui/MediaReplayUI/App.swift",
+        "path": "docs/a2ui/MediaReplayUI/App.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "df11eb67ed202a2e4a8206b9810c8275e8bbc19c",
+        "bytes": 10033,
+        "sha256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9"
+      },
+      {
+        "key": "currentAccept:docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "56d2c4fad59b5b3a6ad20a1d9c90846f36e1a914",
+        "bytes": 18557,
+        "sha256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f"
+      },
+      {
+        "key": "currentAccept:docs/a2ui/prepare_exact_pin_proof.py",
+        "path": "docs/a2ui/prepare_exact_pin_proof.py",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "535922286f4bf20c57555609ec66f931fac89507",
+        "bytes": 21695,
+        "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606"
+      },
+      {
+        "key": "currentAccept:AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "469feea120e1311eb05d50adc6102ad9dc915089",
+        "bytes": 11530,
+        "sha256": "f1acadd0a380a09a02a37397e03778d0008a17ce256621e81fdc8b229d7f07dd"
+      },
+      {
+        "key": "currentAccept:Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+        "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+        "ref": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+        "bytes": 3025,
+        "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9"
+      },
+      {
+        "key": "donorAccept:docs/a2ui/MediaReplayUI/App.swift",
+        "path": "docs/a2ui/MediaReplayUI/App.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "6288ec767d992f99e49d54e1cba7d69b18f8c01b",
+        "bytes": 23181,
+        "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da"
+      },
+      {
+        "key": "donorAccept:docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "2bd865e450069757e922e218e1a973f03c6f0401",
+        "bytes": 34241,
+        "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927"
+      },
+      {
+        "key": "donorAccept:docs/a2ui/prepare_exact_pin_proof.py",
+        "path": "docs/a2ui/prepare_exact_pin_proof.py",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "535922286f4bf20c57555609ec66f931fac89507",
+        "bytes": 21695,
+        "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606"
+      },
+      {
+        "key": "donorAccept:AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992"
+      },
+      {
+        "key": "donorAccept:Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+        "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+        "bytes": 3025,
+        "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9"
+      },
+      {
+        "key": "donorAccept:Scripts/SDK/generate_manifest.py",
+        "path": "Scripts/SDK/generate_manifest.py",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+      },
+      {
+        "key": "donorAccept:Scripts/SDK/install.py",
+        "path": "Scripts/SDK/install.py",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "586300f213d332fe0401a6e05743872d0a54e934",
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+      },
+      {
+        "key": "donorFile:Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "7d5dee585b84118808448a85792d5e84bb2dedeb",
+        "bytes": 7649,
+        "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+      },
+      {
+        "key": "donorFile:Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "ref": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "1d9bf8373409888d6423c7fe35c26a8a9dc84e67",
+        "bytes": 14178,
+        "sha256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6"
+      }
+    ]
+  },
+  "notChanged": [
+    "TaskVisualizationKit source or pin changes",
+    "GSD/Lorvex store, consumer or package-lock changes",
+    "SDK installer/generator source changes",
+    "MediaReplayUI host/tests/preparer",
+    "TaskWorkspaceReplayUI 12-case proposal",
+    "App target/PBX membership",
+    "default catalog/profile/TS/JS/Share/Snippet exposure",
+    "manual generated manifests or locks"
+  ],
+  "members": [
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+      "bytes": 7621,
+      "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+    },
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+    },
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+      "bytes": 7787,
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+    },
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+      "bytes": 3283,
+      "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+    },
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+      "bytes": 2271,
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+    },
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+    },
+    {
+      "role": "inverse",
+      "git": "8f0a7148a6224cf37660eede52d7066975d9c6fb",
+      "bytes": 61536,
+      "sha256": "3e8b2689a92d9e60f64a433196e5a561fb12deee8ca17ff317c2d382849f458e"
+    },
+    {
+      "role": "patch",
+      "git": "e5ee47a6976e562fbcb5fef06ce4ea3f2b8beaa4",
+      "bytes": 50234,
+      "sha256": "47016e97cb53a0ddb84bcde9dabbf8597f5b3fbb8810a0d737cd1e5f88021840"
+    },
+    {
+      "role": "tree",
+      "git": "8f2678a1cc1a6c1ca4e7add7da535f7ae306961e",
+      "bytes": 92712,
+      "sha256": "7398aa7142971da6569066b2cdc845d49ebaa0f0f38690e342f877f01bad962f"
+    },
+    {
+      "role": "input",
+      "git": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+      "bytes": 128556,
+      "sha256": "9fcb717cc1c17d13fa8b5bb9b622170b9b2e5bb2a2e1205ac8b6d09863877487"
+    },
+    {
+      "role": "readme",
+      "git": "f6d1080858aa3613e9ecd46988cb91ff70a6bdf5",
+      "bytes": 7088,
+      "sha256": "f24f0ccf49784d45be6ce34f71489b0a17a627a15a4a865df69f7cb41fe48bb0"
+    }
+  ],
+  "memberSummary": {
+    "payloadsBeforeSource": 11,
+    "payloadBytesBeforeSource": 396989,
+    "uniqueObjectsBeforeSource": 11,
+    "allPublishedAndWholeReadback": true
+  },
+  "proposedMinimalEvidencePaths": {
+    "directory": "Evidence/TaskVisualizationOriginalRestore",
+    "files": {
+      "SOURCE.json": "this object",
+      "AUTHOR.json": "author seal follows",
+      "INVERSE.json": "8f0a7148a6224cf37660eede52d7066975d9c6fb",
+      "SOURCE.patch": "e5ee47a6976e562fbcb5fef06ce4ea3f2b8beaa4",
+      "TREES.json": "8f2678a1cc1a6c1ca4e7add7da535f7ae306961e",
+      "INPUTS834.json": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+      "README.md": "f6d1080858aa3613e9ecd46988cb91ff70a6bdf5"
+    },
+    "note": "Root owns final evidence-path choice, tree/commit creation and receiving integration. No duplicate product source copy is required in evidence."
+  },
+  "operations": {
+    "onlyImmutableSourceDataTransformsAndGitBlobPublication": true,
+    "sourceExecuted": false,
+    "testsExecuted": false,
+    "compilerInvoked": false,
+    "hostCalls": false,
+    "resourceSampling": false,
+    "dependencyInstall": false,
+    "privateAccessGranted": false,
+    "treeObjectCreation": false,
+    "commitOrRefMutation": false,
+    "mainWorkspaceChanged": false
+  },
+  "documentationCorrection": {
+    "priorSource": {
+      "git": "427ccc322066d8eb691f2423adc185e9495e5b6c",
+      "bytes": 58357,
+      "sha256": "360b3b801446cc98c142a8c55a43887e775a503ee994c4bd096a3e35d9ce4589"
+    },
+    "priorAuthor": {
+      "git": "91ca561c10f860e13fd9b2ec91e15eea47ef0ff2",
+      "bytes": 7402,
+      "sha256": "3b96830bcbd19e4220d59162340523389c3f2c5b60eecb1b4fe9fb7f4d8465c5"
+    },
+    "priorTreeProof": {
+      "git": "cbd4e0a2b19781b78ce398f3f85614145a232e9b",
+      "bytes": 84129,
+      "sha256": "497c5a5cbed6084cbec98fb1f709a7e7ccc3dfeea7e5b3599312f40ea29ed639"
+    },
+    "correctedTreeProof": {
+      "git": "8f2678a1cc1a6c1ca4e7add7da535f7ae306961e",
+      "bytes": 92712,
+      "sha256": "7398aa7142971da6569066b2cdc845d49ebaa0f0f38690e342f877f01bad962f"
+    },
+    "finding": "Source's independent peer identified all23 raw canonical tree SHA256 fields as decimal-text hashes. The corrected proof now hashes the raw byte arrays. Git tree SHA1s, canonical lengths, all entry rows, all six operative bodies, inverse, strict patch, README and candidate834 are unchanged.",
+    "mechanicalInverse": "Remove metadataCorrection from the corrected tree proof and restore each prior canonicalBodySHA256 from its23 complete before/after correction rows; serialization restores the entire original cbd4e0a2 body exactly.",
+    "wholeMetadataReverseVerified": true,
+    "peer": "/root/shortcuts_source",
+    "sourceSemanticCorrection": false
+  }
+}
