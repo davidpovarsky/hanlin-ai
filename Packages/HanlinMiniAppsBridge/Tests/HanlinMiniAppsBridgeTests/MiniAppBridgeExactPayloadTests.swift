@@ -131,3 +131,60 @@ struct MiniAppBridgeExactPayloadTests {
         #expect(Data(try #require(try cold.result(id: original.id)).text.utf8) == Data(first.utf8))
     }
 }
+
+extension MiniAppBridgeExactPayloadTests {
+    @Test func insertRejectsChangedSelectionBytesAndPreservesExistingAdmission() throws {
+        let prefix = "א 🙂 "
+        let suffix = " סוף"
+        let selected = "שלום"
+        let insertion = " חדש"
+        let original = prefix + selected + suffix
+        let changed = prefix + "אחרר" + suffix
+        let selection = MiniAppTextSelection(location: prefix.utf16.count,
+                                            length: selected.utf16.count, text: selected)
+        let result = MiniAppResult(requestID: UUID(), operation: .insert,
+                                   items: [.init(kind: .text, text: insertion)])
+        #expect(original.utf16.count == changed.utf16.count)
+        #expect(throws: MiniAppBridgeError.selectionChanged) {
+            try MiniAppTextEditing.applying(result, to: changed, selection: selection)
+        }
+
+        let canonicalOriginal = prefix + first + suffix
+        let canonicalChanged = prefix + reordered + suffix
+        #expect(canonicalOriginal == canonicalChanged)
+        #expect(canonicalOriginal.utf16.count == canonicalChanged.utf16.count)
+        #expect(Data(canonicalOriginal.utf8) != Data(canonicalChanged.utf8))
+        let canonicalSelection = MiniAppTextSelection(location: prefix.utf16.count,
+                                                     length: first.utf16.count, text: first)
+        #expect(throws: MiniAppBridgeError.selectionChanged) {
+            try MiniAppTextEditing.applying(result, to: canonicalChanged,
+                                            selection: canonicalSelection)
+        }
+
+        let inserted = try MiniAppTextEditing.applying(result, to: original, selection: selection)
+        #expect(Data(inserted.utf8) == Data((prefix + selected + insertion + suffix).utf8))
+        let canonicalInserted = try MiniAppTextEditing.applying(result, to: canonicalOriginal,
+                                                                selection: canonicalSelection)
+        #expect(Data(canonicalInserted.utf8) == Data((prefix + first + insertion + suffix).utf8))
+        let appended = try MiniAppTextEditing.applying(result, to: original, selection: nil)
+        #expect(Data(appended.utf8) == Data((original + insertion).utf8))
+        let caret = MiniAppTextSelection(location: prefix.utf16.count, length: 0, text: "")
+        let caretInserted = try MiniAppTextEditing.applying(result, to: original, selection: caret)
+        #expect(Data(caretInserted.utf8) == Data((prefix + insertion + selected + suffix).utf8))
+
+        let invalid = MiniAppTextSelection(location: -1, length: selected.utf16.count,
+                                           text: "not the selected text")
+        #expect(throws: MiniAppBridgeError.invalidSelection) {
+            try MiniAppTextEditing.applying(result, to: changed, selection: invalid)
+        }
+        for status in [MiniAppResult.Status.cancelled, .error] {
+            let ignored = MiniAppResult(requestID: result.requestID, status: status,
+                                        operation: .insert, items: result.items)
+            for captured in [selection, invalid] {
+                let unchanged = try MiniAppTextEditing.applying(ignored, to: changed,
+                                                                selection: captured)
+                #expect(Data(unchanged.utf8) == Data(changed.utf8))
+            }
+        }
+    }
+}

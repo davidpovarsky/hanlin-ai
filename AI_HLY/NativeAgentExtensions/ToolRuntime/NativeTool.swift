@@ -9,6 +9,7 @@
 import Foundation
 import SwiftData
 import HanlinPlatformContracts
+import HanlinHostContracts
 
 @MainActor
 protocol NativeTool {
@@ -26,6 +27,8 @@ struct NativeToolExecutionContext {
     var localeIdentifier: String
     var modelContext: ModelContext?
     var toolCallID: String?
+    /// Original ephemeral Host correlation, not a grant to execute or present UI.
+    let originalHostInvocation: HanlinHostInvocation?
     var chatID: String?
     var isTemporaryChat: Bool
     var requestID: String?
@@ -49,11 +52,13 @@ struct NativeToolExecutionContext {
         composerConfiguration: HanlinJSONValue? = nil,
         attachmentResolver: (@Sendable (String) async throws -> Data)? = nil,
         attachmentFileResolver: (@Sendable (String) async throws -> AuthorizedAttachmentRegistry.FileAccess)? = nil,
-        progressHandler: (@MainActor @Sendable (String) -> Void)? = nil
+        progressHandler: (@MainActor @Sendable (String) -> Void)? = nil,
+        originalHostInvocation: HanlinHostInvocation? = nil
     ) {
         self.localeIdentifier = localeIdentifier
         self.modelContext = modelContext
         self.toolCallID = toolCallID
+        self.originalHostInvocation = originalHostInvocation
         self.chatID = chatID
         self.isTemporaryChat = isTemporaryChat
         self.requestID = requestID

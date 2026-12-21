@@ -54,8 +54,21 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> Int {
+        #if HANLIN_MINIAPPS_SHORTCUTS
+        // Snapshot value types before entering the original Bridge actor.
+        let shortcutsIdentifier = notification.request.identifier
+        let shortcutsHasSound = notification.request.content.sound != nil
+        #endif
         await receive(notification.request.content.userInfo)
         await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
+        #if HANLIN_MINIAPPS_SHORTCUTS
+        // The original SDK recognizes only its own request identifiers.
+        // Unrelated notifications retain the existing Hanlin/delegate decision.
+        if let options = await MiniAppsShortcutsNotificationPolicy.presentationOptions(
+            notificationIdentifier: shortcutsIdentifier, hasSound: shortcutsHasSound) {
+            return options
+        }
+        #endif
         // No original delegate meant no foreground presentation. Preserve that
         // behavior and any installed delegate's actual presentation decision.
         guard let previous,
