@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `it01/launcher-glass-213` |
+| Parent commit before offload | `8f80b3253a4f00a3db0183ecaed798283d3a1353` |
+| Files offloaded | 9 (58,564 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__launcher-glass-213/deduplicated-in-repo-blob-index-and-git-parent` |
+| Archive SHA256 | `deduplicated-in-repo-blob-index` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__launcher-glass-213/MANIFEST.tsv` |
+
+Restore: `git checkout 8f80b3253a4f00a3db0183ecaed798283d3a1353 -- <path>` or extract the archive above.
