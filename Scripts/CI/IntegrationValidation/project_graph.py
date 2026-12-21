@@ -223,6 +223,19 @@ def validate_shipping_extension_inventory(project):
     assert "HanlinCameraCaptureUI" not in {
         objects[key]["productName"] for key in legacy_widgets["packageProductDependencies"]
     }, "New camera controls must remain in MiniApps Widgets"
+    # Optional MiniApps adapters must not become a requirement of legacy hosts.
+    for spec in EXTENSIONS:
+        if spec.mini_product == spec.sdk_product:
+            continue
+        for owner in SIGNING_TARGETS:
+            products = [objects[key]["productName"] for key in
+                        targets[owner.target][1].get("packageProductDependencies", [])]
+            expected = 1 if owner.target == spec.mini_target else 0
+            assert products.count(spec.mini_product) == expected,                 "Optional MiniApps adapter must remain in its owned extension"
+        if spec.ai_target is not None:
+            legacy = [objects[key]["productName"] for key in
+                      targets[spec.ai_target][1]["packageProductDependencies"]]
+            assert legacy.count(spec.sdk_product) == 1,                 "Legacy extension must retain its original lightweight SDK product"
     return {"applications": 2, "extensions": 11, "shippingTargets": 13}
 
 
