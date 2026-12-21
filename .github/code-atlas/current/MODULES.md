@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (feature/installed-presentation-risk-20261214-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feature/installed-presentation-risk-20261214-3be487f3` · גרסה `d809812833` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feature/installed-presentation-risk-20261214-3be487f3` · גרסה `5bc4920341` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
