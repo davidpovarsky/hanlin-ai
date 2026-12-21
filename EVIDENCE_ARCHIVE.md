@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `cov05/routes-pagination-v2` |
+| Parent commit before offload | `1767b8a1bd2c764ca2dd257d0febdda6161872a2` |
+| Files offloaded | 1 (2,118 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/cov05__routes-pagination-v2/deduplicated-in-repo-blob-index-and-git-parent` |
+| Archive SHA256 | `deduplicated-in-repo-blob-index` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/cov05__routes-pagination-v2/MANIFEST.tsv` |
+
+Restore: `git checkout 1767b8a1bd2c764ca2dd257d0febdda6161872a2 -- <path>` or extract the archive above.
