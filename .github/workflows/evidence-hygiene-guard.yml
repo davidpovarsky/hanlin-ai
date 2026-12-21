@@ -1,0 +1,94 @@
+name: Evidence Hygiene Guard
+
+# Code repositories hold product code, tests and real documentation only.
+# Agent evidence, validation captures, run logs, duplicate root files and new
+# top-level case collisions are rejected on both pull requests and direct pushes.
+# See EVIDENCE_ARCHIVE.md and CODE_ATLAS.md.
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-hygiene:
+    name: Reject evidence, logs, duplicates and new case collisions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Check newly added paths
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          ZERO="0000000000000000000000000000000000000000"
+          BASE_REF=""
+          RANGE=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE_SHA" ] && [ "$PR_BASE_SHA" != "$ZERO" ]; then
+            BASE_REF="$PR_BASE_SHA"
+            RANGE="$PR_BASE_SHA...HEAD"
+          elif [ -n "$PUSH_BEFORE_SHA" ] && [ "$PUSH_BEFORE_SHA" != "$ZERO" ] && git cat-file -e "$PUSH_BEFORE_SHA^{commit}" 2>/dev/null; then
+            BASE_REF="$PUSH_BEFORE_SHA"
+            RANGE="$PUSH_BEFORE_SHA..HEAD"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            BASE_REF="HEAD~1"
+            RANGE="HEAD~1..HEAD"
+          fi
+
+          if [ -n "$RANGE" ]; then
+            added="$(git diff --name-only --diff-filter=A "$RANGE" || true)"
+          else
+            added="$(git ls-files)"
+          fi
+
+          bad_ev="$(printf '%s\n' "$added" \
+            | grep -E '(^|/)(evidence|Evidence|Verification|artifacts|reports)/|^docs/(.*/)?(validation|Validation)/|^Documentation/(Validation|QA)/|\.(log|stdout|stderr|ips)$|\.xcresult/' \
+            | grep -Ev '(^|/)(Tests|tests|Fixtures|fixtures|testdata|test-data)/' || true)"
+
+          bad_dup="$(printf '%s\n' "$added" \
+            | grep -E '^[^/]+ \([0-9]+\)\.[^/]+$' || true)"
+
+          bad_case=""
+          if [ -n "$BASE_REF" ] && [ -n "$added" ]; then
+            base_tops="$(git ls-tree --name-only "$BASE_REF" | sort -u)"
+            head_tops="$(git ls-tree --name-only HEAD | sort -u)"
+            new_tops="$(comm -13 <(printf '%s\n' "$base_tops") <(printf '%s\n' "$head_tops") || true)"
+            if [ -n "$new_tops" ]; then
+              base_lowers="$(printf '%s\n' "$base_tops" | tr '[:upper:]' '[:lower:]' | sort -u)"
+              while IFS= read -r nt; do
+                [ -z "$nt" ] && continue
+                nl="$(printf '%s' "$nt" | tr '[:upper:]' '[:lower:]')"
+                if printf '%s\n' "$base_lowers" | grep -qxF "$nl"; then
+                  bad_case="${bad_case}${nt} (collides with existing top-level entry)"$'\n'
+                fi
+              done <<< "$new_tops"
+            fi
+          fi
+
+          fail=0
+          if [ -n "$bad_ev" ]; then
+            echo "::error::Evidence, validation captures and run logs must be stored outside the code repository (see EVIDENCE_ARCHIVE.md):"
+            printf '%s\n' "$bad_ev"
+            fail=1
+          fi
+          if [ -n "$bad_dup" ]; then
+            echo "::error::Duplicate root files (* (2).*) are forbidden in code repositories:"
+            printf '%s\n' "$bad_dup"
+            fail=1
+          fi
+          if [ -n "$bad_case" ]; then
+            echo "::error::Newly added top-level entry introduces a case-sensitivity collision:"
+            printf '%s\n' "$bad_case"
+            fail=1
+          fi
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "Evidence & structure hygiene: OK"
