@@ -55,6 +55,7 @@ final class HanlinOriginalToolExecution {
     @MainActor private final class ExecutionObservation {
         var outcome: NativeToolExecutionOutcome?
         var enteredExecutor = false
+        var contributionApproval: HanlinToolApprovalScope?
         var denial: HanlinPlatformError?
         var progress: UInt64 = 0
     }
@@ -261,6 +262,7 @@ final class HanlinOriginalToolExecution {
     /// aggregate catalog. Domain execution returns its own original effect receipt.
     func executeContribution(_ invocation: HanlinHostInvocation, tool entry: HanlinHostTool,
                              validateSource: @escaping @MainActor @Sendable () async throws -> Void,
+                             validateReadDelivery: @MainActor @Sendable () throws -> Void,
                              operation: @escaping @MainActor @Sendable (@escaping ContributionValidation) async throws
                                 -> HanlinHostExecutionResult) async -> HanlinHostExecutionResult {
         guard executions[invocation.request.id] == nil,
@@ -296,6 +298,7 @@ final class HanlinOriginalToolExecution {
             if let approvalScope {
                 guard await confirmInvocation(invocation, approvalScope) else { throw HanlinHostError.denied }
             }
+            observation.contributionApproval = approvalScope
             let validate: ContributionValidation = { [weak self] in
                 guard let self else { throw HanlinHostError.cancelled }
                 try await self.requireContribution(invocation, tool: entry,
@@ -342,8 +345,25 @@ final class HanlinOriginalToolExecution {
             }
         }
         do {
-            return try await withTaskCancellationHandler(operation: { try await task.value },
+            let receipt = try await withTaskCancellationHandler(operation: { try await task.value },
                 onCancel: { task.cancel() })
+            // Resuming the caller after task.value is another suspension. Keep
+            // the final read check synchronous all the way to the return.
+            if entry.writeGuarantee == .readOnly, case .completed = receipt.result.outcome {
+                try requireContributionExecution(invocation.request.id, token: token)
+                try validateCurrent(invocation.session)
+                guard let deadline = invocation.request.deadline, deadline > Date() else {
+                    throw HanlinHostError.staleContext
+                }
+                let effective = try HanlinToolApprovalScopeFactory.scope(for: invocation, tool: entry,
+                    source: nil, remoteConsent: nil)
+                guard effective == observation.contributionApproval,
+                      effective.map({ HanlinToolApprovalStore.shared.allows($0) }) ?? true else {
+                    throw HanlinHostError.denied
+                }
+                try validateReadDelivery()
+            }
+            return receipt
         } catch {
             if !observation.enteredExecutor { return Self.noDispatch(invocation, error: error) }
             let uncertain = entry.writeGuarantee != .readOnly

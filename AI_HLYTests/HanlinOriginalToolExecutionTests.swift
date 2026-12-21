@@ -73,7 +73,7 @@ struct OriginalLocalExecutionFixture {
             Issue.record("Read-only local execution must not synthesize an approval.")
             return false
         })
-        let request = HanlinToolInvocationRequest(id: try .init(validating: UUID().uuidString),
+        let request = HanlinToolInvocationRequest(id: try .init(validating: UUID().uuidString.lowercased()),
             logicalToolID: logicalID, aliasUsed: "local_receipt", descriptorRevision: revision,
             routingTableRevision: catalog.revision, arguments: .object(["text": .string("hello")]),
             origin: .assistantModel, deadline: Date().addingTimeInterval(30), limits: try .init())
