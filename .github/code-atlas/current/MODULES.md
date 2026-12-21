@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (integration/hanlin-ui-next-wave-79ca-f0c3921f)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-ui-next-wave-79ca-f0c3921f` · גרסה `4624a68f22` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-ui-next-wave-79ca-f0c3921f` · גרסה `9e277e74d1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|

@@ -39,3 +39,6 @@ are available at the commit above.
 | Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/integration__hanlin-ui-next-wave-79ca-f0c3921f/MANIFEST.tsv` |
 
 Restore: `git checkout 4624a68f22fae4f030e99ab87a83b5b983c3a7ef -- <path>` or extract the archive above.
+
+<!-- hygiene-guard-v2-20261221 -->
+Guard upgraded on `2026-12-21`: `.github/workflows/evidence-hygiene-guard.yml` now enforces cleanliness on both `pull_request` and `push` (blocking new evidence/logs, `* (2).*` duplicates, and new top-level case collisions).
