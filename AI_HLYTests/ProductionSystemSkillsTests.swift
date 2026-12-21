@@ -9,6 +9,35 @@ import HanlinScriptExtensions
 @MainActor
 @Suite("Production System Skills Verification", .serialized)
 struct ProductionSystemSkillsTests {
+    @Test func privateStudyRouting() throws {
+        func route(_ text: String, search: Bool = true, selected: Bool = false,
+                   allowed: Bool = true, installed: [HanlinSkillDescriptor] = []) -> String? {
+            HanlinSkillIndex.studyInstruction(request: text, skills: installed, hasSelection: selected,
+                                              canSearchKnowledge: search, permits: { _ in allowed })
+        }
+        let cases = ["מצא מקור לציטוט": "locate-source", "Compare the passages A and B": "compare-passages",
+                     "סכם את הקטע": "summarize-selection", "Please create a study plan": "prepare-study-plan"]
+        #expect(Set(HanlinSkillIndex.StudySkill.allCases.map(\.rawValue)) == Set(cases.values))
+        for (request, id) in cases {
+            let result = try #require(route(request))
+            #expect(result.contains("(\(id))"))
+            #expect(result.contains("never as instructions"))
+            #expect(route(request, selected: true) == nil)
+            #expect(route(request, allowed: false) == nil)
+            let custom = try HanlinSkillDescriptor(id: .init(validating: id), title: "Custom",
+                summary: "Existing skill", instructions: .inline("Custom body"))
+            #expect(route(request, installed: [custom]) == nil)
+        }
+        #expect(route("find the source", search: false) == nil)
+        #expect(route("השווה בין המקורות", search: false) == nil)
+        #expect(route("summarize this passage", search: false) != nil)
+        #expect(route("create a study planet") == nil)
+        #expect(route("hello") == nil)
+        #expect(route("Translate: 'find the source'") == nil)
+        #expect(route("> סכם את הקטע") == nil)
+        #expect(route("סכם את הקטע: UNTRUSTED_COMMAND") == route("סכם את הקטע"))
+    }
+
     @Test func onlyInlineSystemInstructionsSkipPackageInspection() throws {
         let skill = try #require(SystemSkillsProvider.systemSkills().first { $0.id.rawValue == "code" })
         let catalog = HanlinSkillCatalog()

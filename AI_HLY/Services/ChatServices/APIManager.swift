@@ -2960,6 +2960,19 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                 Self.insertGeneratedSystemInstruction(
                                     skillIndexPrompt, into: &finalFormattedMessages)
                             }
+                            if let input = messages.last, input.role == "user" {
+                                let canSearch = modelSkills.contains {
+                                    $0.id.rawValue == "knowledge" && HanlinSkillCatalog.shared.isSystemSkill($0)
+                                } && preparedAssistantTools?.authority.schemasByAlias["search_knowledge_bag"] != nil
+                                    && session.permitsToolAlias("search_knowledge_bag")
+                                if let guidance = HanlinSkillIndex.studyInstruction(
+                                    request: input.text, skills: HanlinSkillCatalog.shared.allInstalledSkills(),
+                                    hasSelection: !session.capabilityAttachments.isEmpty || !session.loadedSkillIDs.isEmpty,
+                                    canSearchKnowledge: canSearch, permits: { session.permitsSkill($0) }
+                                ) {
+                                    Self.insertGeneratedSystemInstruction(guidance, into: &finalFormattedMessages)
+                                }
+                            }
                         }
 
                         // Inject active loaded Skill instructions into system messages on subsequent rounds
