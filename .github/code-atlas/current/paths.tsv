@@ -1,0 +1,440 @@
+path	size	category
+.agents/agents/dana.md	860	תיעוד
+.agents/agents/eitan.md	860	תיעוד
+.agents/agents/maya.md	829	תיעוד
+.agents/agents/noam.md	838	תיעוד
+.agents/agents/roni.md	862	תיעוד
+.agents/agents/tomer.md	840	תיעוד
+.agents/agents/yael.md	829	תיעוד
+.agents/roles/dana.md	859	תיעוד
+.agents/roles/eitan.md	841	תיעוד
+.agents/roles/maya.md	844	תיעוד
+.agents/roles/noam.md	844	תיעוד
+.agents/roles/roni.md	868	תיעוד
+.agents/roles/tomer.md	837	תיעוד
+.agents/roles/yael.md	846	תיעוד
+.agents/rules/ai-team-router.md	2053	תיעוד
+.agents/skills/asana-team-coordination/SKILL.md	2196	תיעוד
+.codex/agents/dana.toml	749	בנייה וכלים
+.codex/agents/eitan.toml	766	בנייה וכלים
+.codex/agents/maya.toml	707	בנייה וכלים
+.codex/agents/noam.toml	728	בנייה וכלים
+.codex/agents/roni.toml	762	בנייה וכלים
+.codex/agents/tomer.toml	730	בנייה וכלים
+.codex/agents/yael.toml	737	בנייה וכלים
+.github/workflows/build-ios26-unsigned-ipa.yml	18124	בנייה וכלים
+.github/workflows/build-runtime-bundle.yml	99988	בנייה וכלים
+.github/workflows/check-runtime-dependency-updates.yml	6227	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/h6-original-sdk-generation.yml	2613	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1350	בנייה וכלים
+.github/workflows/lorvex-apple-account-preflight.yml	3695	בנייה וכלים
+.github/workflows/lorvex-apple-provision-profiles.yml	6739	בנייה וכלים
+.github/workflows/lorvex-apple-register-identifiers.yml	4444	בנייה וכלים
+.github/workflows/lorvex-beta-internal.yml	5443	בנייה וכלים
+.github/workflows/lorvex-secure-secret-transfer.yml	2174	בנייה וכלים
+.github/workflows/lorvex-signed-testflight.yml	14253	בנייה וכלים
+.github/workflows/lorvex-tester-account-probe.yml	2922	בנייה וכלים
+.github/workflows/publish-sdk-native-artifacts.yml	4039	בנייה וכלים
+.github/workflows/upstream-candidate-proof.yml	2556	בנייה וכלים
+.github/workflows/validate-original-agent-adapters.yml	2135	בנייה וכלים
+.github/workflows/validate-original-application-models.yml	3836	בנייה וכלים
+.gitignore	3097	משאבים ונכסים
+AGENTS.md	8714	תיעוד
+AI-HLY-Info.plist	1520	בנייה וכלים
+AI_HLY.xcodeproj/project.pbxproj	23196	בנייה וכלים
+AI_HLY.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
+AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings	181	משאבים ונכסים
+AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	3621	משאבים ונכסים
+AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme	3168	בנייה וכלים
+AI_HLY/AI_HLY.entitlements	543	בנייה וכלים
+AI_HLY/AI_HLY.swift	2801	מימוש
+AI_HLY/Assets.xcassets/AccentColor.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/AppIcon.appiconset/Contents.json	721	משאבים ונכסים
+AI_HLY/Assets.xcassets/AppIcon.appiconset/logo_3_0 1.png	225416	משאבים ונכסים
+AI_HLY/Assets.xcassets/AppIcon.appiconset/logo_origanal.jpg	176374	משאבים ונכסים
+AI_HLY/Assets.xcassets/AppIcon.appiconset/logo_white.png	43004	משאבים ונכסים
+AI_HLY/Assets.xcassets/Contents.json	63	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLAutumn.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLAzure.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLBlue.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLBluefont.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLBrown.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLCyanite.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLGray.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLGreen.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLIndigo.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLNavy.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLOrange.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLPink.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLPlum.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLPurple.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLRed.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLSpring.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLTeal.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/HLYellow.colorset/Contents.json	701	משאבים ונכסים
+AI_HLY/Assets.xcassets/ai302.imageset/Contents.json	389	משאבים ונכסים
+AI_HLY/Assets.xcassets/ai302.imageset/ai302-color 1.png	58641	משאבים ונכסים
+AI_HLY/Assets.xcassets/ai302.imageset/ai302-color 2.png	58641	משאבים ונכסים
+AI_HLY/Assets.xcassets/ai302.imageset/ai302-color.png	58641	משאבים ונכסים
+AI_HLY/Assets.xcassets/aihubmix.imageset/Contents.json	398	משאבים ונכסים
+AI_HLY/Assets.xcassets/aihubmix.imageset/aihubmix-color 1.png	53838	משאבים ונכסים
+AI_HLY/Assets.xcassets/aihubmix.imageset/aihubmix-color 2.png	53838	משאבים ונכסים
+AI_HLY/Assets.xcassets/aihubmix.imageset/aihubmix-color.png	53838	משאבים ונכסים
+AI_HLY/Assets.xcassets/amap.imageset/Contents.json	452	משאבים ונכסים
+AI_HLY/Assets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7 1.png	363379	משאבים ונכסים
+AI_HLY/Assets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7 2.png	363379	משאבים ונכסים
+AI_HLY/Assets.xcassets/amap.imageset/c28b713232a745b497a3d136b38e15c7.png	363379	משאבים ונכסים
+AI_HLY/Assets.xcassets/applemap.imageset/Contents.json	458	משאבים ונכסים
+AI_HLY/Assets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x 1.png	32259	משאבים ונכסים
+AI_HLY/Assets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x 2.png	32259	משאבים ונכסים
+AI_HLY/Assets.xcassets/applemap.imageset/footer_icon__pr1hkqvdj7e6_large_2x.png	32259	משאבים ונכסים
+AI_HLY/Assets.xcassets/applogo.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/applogo.imageset/logo_3_0 1.png	225416	משאבים ונכסים
+AI_HLY/Assets.xcassets/applogo.imageset/logo_3_0 2.png	225416	משאבים ונכסים
+AI_HLY/Assets.xcassets/applogo.imageset/logo_3_0.png	225416	משאבים ונכסים
+AI_HLY/Assets.xcassets/arxiv.imageset/Contents.json	425	משאבים ונכסים
+AI_HLY/Assets.xcassets/arxiv.imageset/arxiv-logomark-small@2x 1.png	2066	משאבים ונכסים
+AI_HLY/Assets.xcassets/arxiv.imageset/arxiv-logomark-small@2x 2.png	2066	משאבים ונכסים
+AI_HLY/Assets.xcassets/arxiv.imageset/arxiv-logomark-small@2x.png	2066	משאבים ונכסים
+AI_HLY/Assets.xcassets/assistant.imageset/Contents.json	365	משאבים ונכסים
+AI_HLY/Assets.xcassets/assistant.imageset/cpu 1.png	7997	משאבים ונכסים
+AI_HLY/Assets.xcassets/assistant.imageset/cpu 2.png	7997	משאבים ונכסים
+AI_HLY/Assets.xcassets/assistant.imageset/cpu.png	7997	משאבים ונכסים
+AI_HLY/Assets.xcassets/baidumap.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/baidumap.imageset/baidu-copy 1.png	5951	משאבים ונכסים
+AI_HLY/Assets.xcassets/baidumap.imageset/baidu-copy 2.png	5951	משאבים ונכסים
+AI_HLY/Assets.xcassets/baidumap.imageset/baidu-copy.png	5951	משאבים ונכסים
+AI_HLY/Assets.xcassets/bing.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/bing.imageset/bing-color 1.png	49912	משאבים ונכסים
+AI_HLY/Assets.xcassets/bing.imageset/bing-color 2.png	49912	משאבים ונכסים
+AI_HLY/Assets.xcassets/bing.imageset/bing-color.png	49912	משאבים ונכסים
+AI_HLY/Assets.xcassets/bochaai.imageset/Contents.json	368	משאבים ונכסים
+AI_HLY/Assets.xcassets/bochaai.imageset/icon 1.png	147949	משאבים ונכסים
+AI_HLY/Assets.xcassets/bochaai.imageset/icon 2.png	147949	משאבים ונכסים
+AI_HLY/Assets.xcassets/bochaai.imageset/icon.png	147949	משאבים ונכסים
+AI_HLY/Assets.xcassets/brave.imageset/Contents.json	371	משאבים ונכסים
+AI_HLY/Assets.xcassets/brave.imageset/brave 1.png	513467	משאבים ונכסים
+AI_HLY/Assets.xcassets/brave.imageset/brave 2.png	513467	משאבים ונכסים
+AI_HLY/Assets.xcassets/brave.imageset/brave.png	513467	משאבים ונכסים
+AI_HLY/Assets.xcassets/cherry.imageset/Contents.json	383	משאבים ונכסים
+AI_HLY/Assets.xcassets/cherry.imageset/cherry_in 1.png	37164	משאבים ונכסים
+AI_HLY/Assets.xcassets/cherry.imageset/cherry_in 2.png	37164	משאבים ונכסים
+AI_HLY/Assets.xcassets/cherry.imageset/cherry_in.png	37164	משאבים ונכסים
+AI_HLY/Assets.xcassets/claude.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/claude.imageset/claude-color 1.png	54846	משאבים ונכסים
+AI_HLY/Assets.xcassets/claude.imageset/claude-color 2.png	54846	משאבים ונכסים
+AI_HLY/Assets.xcassets/claude.imageset/claude-color.png	54846	משאבים ונכסים
+AI_HLY/Assets.xcassets/deepseek.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/deepseek.imageset/deepseek 1.svg	3296	משאבים ונכסים
+AI_HLY/Assets.xcassets/deepseek.imageset/deepseek 2.svg	3296	משאבים ונכסים
+AI_HLY/Assets.xcassets/deepseek.imageset/deepseek.svg	3296	משאבים ונכסים
+AI_HLY/Assets.xcassets/defaultIcon.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/defaultIcon.imageset/sparkles 1.png	10176	משאבים ונכסים
+AI_HLY/Assets.xcassets/defaultIcon.imageset/sparkles 2.png	10176	משאבים ונכסים
+AI_HLY/Assets.xcassets/defaultIcon.imageset/sparkles.png	10176	משאבים ונכסים
+AI_HLY/Assets.xcassets/doubao.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/doubao.imageset/doubao-color 1.png	43417	משאבים ונכסים
+AI_HLY/Assets.xcassets/doubao.imageset/doubao-color 2.png	43417	משאבים ונכסים
+AI_HLY/Assets.xcassets/doubao.imageset/doubao-color.png	43417	משאבים ונכסים
+AI_HLY/Assets.xcassets/exa.imageset/Contents.json	371	משאבים ונכסים
+AI_HLY/Assets.xcassets/exa.imageset/light 1.png	122762	משאבים ונכסים
+AI_HLY/Assets.xcassets/exa.imageset/light 2.png	122762	משאבים ונכסים
+AI_HLY/Assets.xcassets/exa.imageset/light.png	122762	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee.imageset/Contents.json	377	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee.imageset/giteeai 1.png	40315	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee.imageset/giteeai 2.png	40315	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee.imageset/giteeai.png	40315	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee_dark.imageset/Contents.json	383	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee_dark.imageset/giteeai-2 1.png	40235	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee_dark.imageset/giteeai-2 2.png	40235	משאבים ונכסים
+AI_HLY/Assets.xcassets/gitee_dark.imageset/giteeai-2.png	40235	משאבים ונכסים
+AI_HLY/Assets.xcassets/github.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/github.imageset/github-2 1.png	31445	משאבים ונכסים
+AI_HLY/Assets.xcassets/github.imageset/github-2 2.png	31445	משאבים ונכסים
+AI_HLY/Assets.xcassets/github.imageset/github-2.png	31445	משאבים ונכסים
+AI_HLY/Assets.xcassets/github_dark.imageset/Contents.json	374	משאבים ונכסים
+AI_HLY/Assets.xcassets/github_dark.imageset/github 1.png	31107	משאבים ונכסים
+AI_HLY/Assets.xcassets/github_dark.imageset/github 2.png	31107	משאבים ונכסים
+AI_HLY/Assets.xcassets/github_dark.imageset/github.png	31107	משאבים ונכסים
+AI_HLY/Assets.xcassets/google.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/google.imageset/gemini-color 1.png	240400	משאבים ונכסים
+AI_HLY/Assets.xcassets/google.imageset/gemini-color 2.png	240400	משאבים ונכסים
+AI_HLY/Assets.xcassets/google.imageset/gemini-color.png	240400	משאבים ונכסים
+AI_HLY/Assets.xcassets/google_search.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/google_search.imageset/google-color 1.png	37557	משאבים ונכסים
+AI_HLY/Assets.xcassets/google_search.imageset/google-color 2.png	37557	משאבים ונכסים
+AI_HLY/Assets.xcassets/google_search.imageset/google-color.png	37557	משאבים ונכסים
+AI_HLY/Assets.xcassets/googlemap.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/googlemap.imageset/a-GoogleMaps 1.png	6196	משאבים ונכסים
+AI_HLY/Assets.xcassets/googlemap.imageset/a-GoogleMaps 2.png	6196	משאבים ונכסים
+AI_HLY/Assets.xcassets/googlemap.imageset/a-GoogleMaps.png	6196	משאבים ונכסים
+AI_HLY/Assets.xcassets/hanlin.imageset/Contents.json	359	משאבים ונכסים
+AI_HLY/Assets.xcassets/hanlin.imageset/h 1.png	83407	משאבים ונכסים
+AI_HLY/Assets.xcassets/hanlin.imageset/h 2.png	83407	משאבים ונכסים
+AI_HLY/Assets.xcassets/hanlin.imageset/h.png	83407	משאבים ונכסים
+AI_HLY/Assets.xcassets/huggingface.imageset/Contents.json	407	משאבים ונכסים
+AI_HLY/Assets.xcassets/huggingface.imageset/huggingface-color 1.png	61054	משאבים ונכסים
+AI_HLY/Assets.xcassets/huggingface.imageset/huggingface-color 2.png	61054	משאבים ונכסים
+AI_HLY/Assets.xcassets/huggingface.imageset/huggingface-color.png	61054	משאבים ונכסים
+AI_HLY/Assets.xcassets/hunyuan.imageset/Contents.json	383	משאבים ונכסים
+AI_HLY/Assets.xcassets/hunyuan.imageset/a-yemian1 1.png	7558	משאבים ונכסים
+AI_HLY/Assets.xcassets/hunyuan.imageset/a-yemian1 2.png	7558	משאבים ונכסים
+AI_HLY/Assets.xcassets/hunyuan.imageset/a-yemian1.png	7558	משאבים ונכסים
+AI_HLY/Assets.xcassets/iflow.imageset/Contents.json	512	משאבים ונכסים
+AI_HLY/Assets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 1.svg	4217	משאבים ונכסים
+AI_HLY/Assets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 2.svg	4217	משאבים ונכסים
+AI_HLY/Assets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32.svg	4217	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi.imageset/kimi-color-2 1.png	22348	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi.imageset/kimi-color-2 2.png	22348	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi.imageset/kimi-color-2.png	22348	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi_dark.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi_dark.imageset/kimi-color 1.png	21725	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi_dark.imageset/kimi-color 2.png	21725	משאבים ונכסים
+AI_HLY/Assets.xcassets/kimi_dark.imageset/kimi-color.png	21725	משאבים ונכסים
+AI_HLY/Assets.xcassets/knowledge_bag.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/knowledge_bag.imageset/know_bag 1.png	303971	משאבים ונכסים
+AI_HLY/Assets.xcassets/knowledge_bag.imageset/know_bag 2.png	303971	משאבים ונכסים
+AI_HLY/Assets.xcassets/knowledge_bag.imageset/know_bag.png	303971	משאבים ונכסים
+AI_HLY/Assets.xcassets/langsearch.imageset/Contents.json	377	משאבים ונכסים
+AI_HLY/Assets.xcassets/langsearch.imageset/unnamed 1.png	6480	משאבים ונכסים
+AI_HLY/Assets.xcassets/langsearch.imageset/unnamed 2.png	6480	משאבים ונכסים
+AI_HLY/Assets.xcassets/langsearch.imageset/unnamed.png	6480	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio.imageset/lmstudio 1.png	18907	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio.imageset/lmstudio 2.png	18907	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio.imageset/lmstudio.png	18907	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio_dark.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio_dark.imageset/lmstudio-2 1.png	18853	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio_dark.imageset/lmstudio-2 2.png	18853	משאבים ונכסים
+AI_HLY/Assets.xcassets/lm_studio_dark.imageset/lmstudio-2.png	18853	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat.imageset/Contents.json	407	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat.imageset/longcat-color (1) 1.png	35062	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat.imageset/longcat-color (1) 2.png	35062	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat.imageset/longcat-color (1).png	35062	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat_dark.imageset/Contents.json	395	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat_dark.imageset/longcat-color 1.png	35495	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat_dark.imageset/longcat-color 2.png	35495	משאבים ונכסים
+AI_HLY/Assets.xcassets/longcat_dark.imageset/longcat-color.png	35495	משאבים ונכסים
+AI_HLY/Assets.xcassets/meta.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/meta.imageset/meta-color 1.png	50138	משאבים ונכסים
+AI_HLY/Assets.xcassets/meta.imageset/meta-color 2.png	50138	משאבים ונכסים
+AI_HLY/Assets.xcassets/meta.imageset/meta-color.png	50138	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo.imageset/Contents.json	398	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo.imageset/xiaomimimo (1) 1.png	37389	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo.imageset/xiaomimimo (1) 2.png	37389	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo.imageset/xiaomimimo (1).png	37389	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo_dark.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo_dark.imageset/xiaomimimo 1.png	36311	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo_dark.imageset/xiaomimimo 2.png	36311	משאבים ונכסים
+AI_HLY/Assets.xcassets/mimo_dark.imageset/xiaomimimo.png	36311	משאבים ונכסים
+AI_HLY/Assets.xcassets/minimax.imageset/Contents.json	395	משאבים ונכסים
+AI_HLY/Assets.xcassets/minimax.imageset/minimax-color 1.png	40634	משאבים ונכסים
+AI_HLY/Assets.xcassets/minimax.imageset/minimax-color 2.png	40634	משאבים ונכסים
+AI_HLY/Assets.xcassets/minimax.imageset/minimax-color.png	40634	משאבים ונכסים
+AI_HLY/Assets.xcassets/modelscope.imageset/Contents.json	404	מודלים וחוזים
+AI_HLY/Assets.xcassets/modelscope.imageset/modelscope-color 1.png	12740	מודלים וחוזים
+AI_HLY/Assets.xcassets/modelscope.imageset/modelscope-color 2.png	12740	מודלים וחוזים
+AI_HLY/Assets.xcassets/modelscope.imageset/modelscope-color.png	12740	מודלים וחוזים
+AI_HLY/Assets.xcassets/n1n.imageset/Contents.json	365	משאבים ונכסים
+AI_HLY/Assets.xcassets/n1n.imageset/n1n 1.png	8271	משאבים ונכסים
+AI_HLY/Assets.xcassets/n1n.imageset/n1n 2.png	8271	משאבים ונכסים
+AI_HLY/Assets.xcassets/n1n.imageset/n1n.png	8271	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai.imageset/openai-2 1.png	46274	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai.imageset/openai-2 2.png	46274	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai.imageset/openai-2.png	46274	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai_dark.imageset/Contents.json	374	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai_dark.imageset/openai 1.png	45414	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai_dark.imageset/openai 2.png	45414	משאבים ונכסים
+AI_HLY/Assets.xcassets/openai_dark.imageset/openai.png	45414	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter.imageset/openrouter-2 1.png	21996	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter.imageset/openrouter-2 2.png	21996	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter.imageset/openrouter-2.png	21996	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter_dark.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter_dark.imageset/openrouter 1.png	21348	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter_dark.imageset/openrouter 2.png	21348	משאבים ונכסים
+AI_HLY/Assets.xcassets/openrouter_dark.imageset/openrouter.png	21348	משאבים ונכסים
+AI_HLY/Assets.xcassets/openweather.imageset/1743227 1.png	5893	משאבים ונכסים
+AI_HLY/Assets.xcassets/openweather.imageset/1743227 2.png	5893	משאבים ונכסים
+AI_HLY/Assets.xcassets/openweather.imageset/1743227.png	5893	משאבים ונכסים
+AI_HLY/Assets.xcassets/openweather.imageset/Contents.json	377	משאבים ונכסים
+AI_HLY/Assets.xcassets/perplexity.imageset/Contents.json	404	משאבים ונכסים
+AI_HLY/Assets.xcassets/perplexity.imageset/perplexity-color 1.png	43614	משאבים ונכסים
+AI_HLY/Assets.xcassets/perplexity.imageset/perplexity-color 2.png	43614	משאבים ונכסים
+AI_HLY/Assets.xcassets/perplexity.imageset/perplexity-color.png	43614	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe.imageset/Contents.json	383	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe.imageset/poe-color 1.png	44985	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe.imageset/poe-color 2.png	44985	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe.imageset/poe-color.png	44985	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe_dark.imageset/Contents.json	395	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe_dark.imageset/poe-color (1) 1.png	41358	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe_dark.imageset/poe-color (1) 2.png	41358	משאבים ונכסים
+AI_HLY/Assets.xcassets/poe_dark.imageset/poe-color (1).png	41358	משאבים ונכסים
+AI_HLY/Assets.xcassets/prompt.imageset/Contents.json	374	משאבים ונכסים
+AI_HLY/Assets.xcassets/prompt.imageset/prompt 1.png	54509	משאבים ונכסים
+AI_HLY/Assets.xcassets/prompt.imageset/prompt 2.png	54509	משאבים ונכסים
+AI_HLY/Assets.xcassets/prompt.imageset/prompt.png	54509	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather.imageset/qweather 1.png	4857	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather.imageset/qweather 2.png	4857	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather.imageset/qweather.png	4857	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather_dark.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather_dark.imageset/qweather (1) 1.png	4952	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather_dark.imageset/qweather (1) 2.png	4952	משאבים ונכסים
+AI_HLY/Assets.xcassets/qweather_dark.imageset/qweather (1).png	4952	משאבים ונכסים
+AI_HLY/Assets.xcassets/qwen.imageset/Contents.json	368	משאבים ונכסים
+AI_HLY/Assets.xcassets/qwen.imageset/qwen 1.svg	986	משאבים ונכסים
+AI_HLY/Assets.xcassets/qwen.imageset/qwen 2.svg	986	משאבים ונכסים
+AI_HLY/Assets.xcassets/qwen.imageset/qwen.svg	986	משאבים ונכסים
+AI_HLY/Assets.xcassets/siliconflow.imageset/Contents.json	410	משאבים ונכסים
+AI_HLY/Assets.xcassets/siliconflow.imageset/siliconcloud-color 1.png	10774	משאבים ונכסים
+AI_HLY/Assets.xcassets/siliconflow.imageset/siliconcloud-color 2.png	10774	משאבים ונכסים
+AI_HLY/Assets.xcassets/siliconflow.imageset/siliconcloud-color.png	10774	משאבים ונכסים
+AI_HLY/Assets.xcassets/siri.imageset/Contents.json	368	משאבים ונכסים
+AI_HLY/Assets.xcassets/siri.imageset/siri 1.png	603861	משאבים ונכסים
+AI_HLY/Assets.xcassets/siri.imageset/siri 2.png	603861	משאבים ונכסים
+AI_HLY/Assets.xcassets/siri.imageset/siri.png	603861	משאבים ונכסים
+AI_HLY/Assets.xcassets/spark.imageset/Contents.json	389	משאבים ונכסים
+AI_HLY/Assets.xcassets/spark.imageset/spark-color 1.png	46203	משאבים ונכסים
+AI_HLY/Assets.xcassets/spark.imageset/spark-color 2.png	46203	משאבים ונכסים
+AI_HLY/Assets.xcassets/spark.imageset/spark-color.png	46203	משאבים ונכסים
+AI_HLY/Assets.xcassets/step.imageset/Contents.json	395	משאבים ונכסים
+AI_HLY/Assets.xcassets/step.imageset/stepfun-color 1.png	24523	משאבים ונכסים
+AI_HLY/Assets.xcassets/step.imageset/stepfun-color 2.png	24523	משאבים ונכסים
+AI_HLY/Assets.xcassets/step.imageset/stepfun-color.png	24523	משאבים ונכסים
+AI_HLY/Assets.xcassets/tavily.imageset/Contents.json	374	משאבים ונכסים
+AI_HLY/Assets.xcassets/tavily.imageset/tavily 1.png	46137	משאבים ונכסים
+AI_HLY/Assets.xcassets/tavily.imageset/tavily 2.png	46137	משאבים ונכסים
+AI_HLY/Assets.xcassets/tavily.imageset/tavily.png	46137	משאבים ונכסים
+AI_HLY/Assets.xcassets/tiangong.imageset/Contents.json	398	משאבים ונכסים
+AI_HLY/Assets.xcassets/tiangong.imageset/tiangong-color 1.png	59625	משאבים ונכסים
+AI_HLY/Assets.xcassets/tiangong.imageset/tiangong-color 2.png	59625	משאבים ונכסים
+AI_HLY/Assets.xcassets/tiangong.imageset/tiangong-color.png	59625	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate.imageset/Contents.json	434	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate.imageset/translate-bold-svgrepo-com 1.svg	991	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate.imageset/translate-bold-svgrepo-com 2.svg	991	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate.imageset/translate-bold-svgrepo-com.svg	991	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate_circle.imageset/Contents.json	371	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate_circle.imageset/svg-6 1.svg	1298	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate_circle.imageset/svg-6 2.svg	1298	משאבים ונכסים
+AI_HLY/Assets.xcassets/translate_circle.imageset/svg-6.svg	1298	משאבים ונכסים
+AI_HLY/Assets.xcassets/webreader.imageset/Contents.json	365	משאבים ונכסים
+AI_HLY/Assets.xcassets/webreader.imageset/web 1.png	340326	משאבים ונכסים
+AI_HLY/Assets.xcassets/webreader.imageset/web 2.png	340326	משאבים ונכסים
+AI_HLY/Assets.xcassets/webreader.imageset/web.png	340326	משאבים ונכסים
+AI_HLY/Assets.xcassets/wenxin.imageset/Contents.json	392	משאבים ונכסים
+AI_HLY/Assets.xcassets/wenxin.imageset/wenxin-color 1.png	63990	משאבים ונכסים
+AI_HLY/Assets.xcassets/wenxin.imageset/wenxin-color 2.png	63990	משאבים ונכסים
+AI_HLY/Assets.xcassets/wenxin.imageset/wenxin-color.png	63990	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai.imageset/Contents.json	374	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai.imageset/grok-2 1.png	32083	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai.imageset/grok-2 2.png	32083	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai.imageset/grok-2.png	32083	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai_dark.imageset/Contents.json	368	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai_dark.imageset/grok 1.png	32043	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai_dark.imageset/grok 2.png	32043	משאבים ונכסים
+AI_HLY/Assets.xcassets/xai_dark.imageset/grok.png	32043	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi.imageset/Contents.json	386	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi.imageset/yi-color-2 1.png	21528	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi.imageset/yi-color-2 2.png	21528	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi.imageset/yi-color-2.png	21528	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi_dark.imageset/Contents.json	380	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi_dark.imageset/yi-color 1.png	21487	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi_dark.imageset/yi-color 2.png	21487	משאבים ונכסים
+AI_HLY/Assets.xcassets/yi_dark.imageset/yi-color.png	21487	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai.imageset/Contents.json	377	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai.imageset/zai (1) 1.png	24935	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai.imageset/zai (1) 2.png	24935	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai.imageset/zai (1).png	24935	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai_dark.imageset/Contents.json	365	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai_dark.imageset/zai 1.png	17575	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai_dark.imageset/zai 2.png	17575	משאבים ונכסים
+AI_HLY/Assets.xcassets/zhipuai_dark.imageset/zai.png	17575	משאבים ונכסים
+AI_HLY/Base.lproj/Launch Screen.storyboard	3469	מסכים וממשק
+AI_HLY/ChatView.swift	90991	מסכים וממשק
+AI_HLY/KnowledgeListView.swift	16272	מסכים וממשק
+AI_HLY/ListView.swift	22545	מסכים וממשק
+AI_HLY/MainTabView.swift	3231	מסכים וממשק
+AI_HLY/Model/APIKeys.swift	1859	מודלים וחוזים
+AI_HLY/Model/AllModels.swift	2507	מודלים וחוזים
+AI_HLY/Model/ChatMessages.swift	8113	מודלים וחוזים
+AI_HLY/Model/ChatRecords.swift	3005	מודלים וחוזים
+AI_HLY/Model/KnowledgeChunk.swift	1145	מודלים וחוזים
+AI_HLY/Model/KnowledgeRecords.swift	1189	מודלים וחוזים
+AI_HLY/Model/MemoryArchive.swift	459	מודלים וחוזים
+AI_HLY/Model/PromptRepo.swift	621	מודלים וחוזים
+AI_HLY/Model/SearchKeys.swift	974	מודלים וחוזים
+AI_HLY/Model/ToolKeys.swift	1083	מודלים וחוזים
+AI_HLY/Model/TranslationDic.swift	578	מודלים וחוזים
+AI_HLY/Model/UserInfo.swift	4109	מודלים וחוזים
+AI_HLY/ModelsView.swift	18413	מסכים וממשק
+AI_HLY/Resource/Localizable.xcstrings	145418	משאבים ונכסים
+AI_HLY/Resource/Refinement.json	11888	משאבים ונכסים
+AI_HLY/Resource/UpdateNotes.json	56681	משאבים ונכסים
+AI_HLY/Services/APIServices/APIBalance.swift	2715	שירותים וליבה
+AI_HLY/Services/APIServices/APITest.swift	5356	בדיקות
+AI_HLY/Services/APIServices/ModelRefreshService.swift	51028	מודלים וחוזים
+AI_HLY/Services/ChatServices/APIManager.swift	250282	שירותים וליבה
+AI_HLY/Services/ChatServices/CalendarService.swift	14582	שירותים וליבה
+AI_HLY/Services/ChatServices/CanvasServices.swift	19477	שירותים וליבה
+AI_HLY/Services/ChatServices/ChatTools.swift	34707	שירותים וליבה
+AI_HLY/Services/ChatServices/CodeServices.swift	4012	שירותים וליבה
+AI_HLY/Services/ChatServices/FileContentExtraction.swift	6905	שירותים וליבה
+AI_HLY/Services/ChatServices/HealthServices.swift	28758	שירותים וליבה
+AI_HLY/Services/ChatServices/MapServices.swift	52481	שירותים וליבה
+AI_HLY/Services/ChatServices/SystemOptimizer.swift	66165	שירותים וליבה
+AI_HLY/Services/ChatServices/TextToSpeech.swift	17381	שירותים וליבה
+AI_HLY/Services/ChatServices/ToolsAPI.swift	22665	שירותים וליבה
+AI_HLY/Services/ChatServices/WeatherServices.swift	14605	שירותים וליבה
+AI_HLY/Services/ChatServices/WebReadTool.swift	7074	מודלים וחוזים
+AI_HLY/Services/ChatServices/WebSearchTool.swift	24456	שירותים וליבה
+AI_HLY/Services/DataServices/InfoServices.swift	69855	שירותים וליבה
+AI_HLY/Services/DataServices/PreLoad.swift	24403	שירותים וליבה
+AI_HLY/Services/KnowledgeServices/KnowledgeAPI.swift	2660	שירותים וליבה
+AI_HLY/Services/ModelServices/ModelDown.swift	4185	מודלים וחוזים
+AI_HLY/Services/ModelServices/ModelServices.swift	638	מודלים וחוזים
+AI_HLY/Services/VisionServices/VisionAPI.swift	25158	שירותים וליבה
+AI_HLY/SettingsView.swift	10632	מסכים וממשק
+AI_HLY/Views/Components/APISettingView.swift	75805	מסכים וממשק
+AI_HLY/Views/Components/ChatViewBottom.swift	108983	מסכים וממשק
+AI_HLY/Views/Components/ChatViewComponents.swift	226677	מסכים וממשק
+AI_HLY/Views/Components/ChatandFile.swift	1966	מסכים וממשק
+AI_HLY/Views/Components/DocumentPicker.swift	3091	מסכים וממשק
+AI_HLY/Views/Components/ImagePicker.swift	5192	מסכים וממשק
+AI_HLY/Views/Components/KnowledgeWritingView.swift	46112	מסכים וממשק
+AI_HLY/Views/Components/ListViewComponents.swift	11278	מסכים וממשק
+AI_HLY/Views/Components/MemoryArchiveView.swift	14798	מסכים וממשק
+AI_HLY/Views/Components/ModelManagementView.swift	22872	מסכים וממשק
+AI_HLY/Views/Components/ModelsViewComponents.swift	64990	מסכים וממשק
+AI_HLY/Views/Components/PromptRepoView.swift	29634	מסכים וממשק
+AI_HLY/Views/Components/QuickToolsView.swift	59545	מסכים וממשק
+AI_HLY/Views/Components/SettingsViewComponents.swift	44226	מסכים וממשק
+AI_HLY/Views/Components/TranslationDicView.swift	9964	מסכים וממשק
+AI_HLY/Views/Components/VoiceInputView.swift	15553	מסכים וממשק
+AI_HLY/VisionIntent.swift	815	מימוש
+AI_HLY/VisionView.swift	61301	מסכים וממשק
+AI_HLY/mul.lproj/Launch Screen.xcstrings	999	מסכים וממשק
+CLAUDE.md	7189	תיעוד
+CODE_ATLAS.md	8759	תיעוד
+Config.xcconfig.template	256	משאבים ונכסים
+EVIDENCE_ARCHIVE.md	1232	תיעוד
+GEMINI.md	3728	תיעוד
+LICENSE	1064	משאבים ונכסים
+PROJECT_BOARD.md	1330	תיעוד
+README.md	7910	תיעוד
+README_CN.md	8638	תיעוד
+cherry_icon.png	140060	משאבים ונכסים
+docs/ai-team/ASANA_POLICY.md	6375	תיעוד
+docs/ai-team/BRANCH_INTEGRATION.md	1235	תיעוד
+docs/ai-team/PLATFORMS.md	2134	תיעוד
+docs/ai-team/PROJECT_ASSIGNMENTS.md	3692	תיעוד
+docs/ai-team/TASK_HANDOFF_TEMPLATE.md	1418	תיעוד
+docs/ai-team/TEAM.md	6628	תיעוד
+docs/ai-team/VALIDATION.md	1828	תיעוד
+logo_3_0.png	225416	משאבים ונכסים
+package-lock.json	85	משאבים ונכסים
+scripts/validate-project-board.sh	500	מימוש
+tools/ai-team/ensure-team.ps1	1732	משאבים ונכסים

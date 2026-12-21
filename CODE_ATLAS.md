@@ -1,5 +1,55 @@
 # Hanlin · שיחות וסוכנים
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `main` · **בסיס מסונכרן:** `b8b887264ac1` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `439` · **תיקיות קוד:** `10`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .github/  (17)
+  .gitignore
+  AGENTS.md
+  AI-HLY-Info.plist
+  AI_HLY/  (370)
+  AI_HLY.xcodeproj/  (5)
+  CLAUDE.md
+  CODE_ATLAS.md
+  Config.xcconfig.template
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  LICENSE
+  PROJECT_BOARD.md
+  README.md
+  README_CN.md
+  cherry_icon.png
+  docs/  (7)
+  logo_3_0.png
+  package-lock.json
+  scripts/  (1)
+  tools/  (1)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| משאבים ונכסים | 313 | `.gitignore` · `AI_HLY.xcodeproj/project.xcworkspace/contents.xcworkspacedata` |
+| תיעוד | 31 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| בנייה וכלים | 28 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+| מסכים וממשק | 25 | `AI_HLY/Base.lproj/Launch Screen.storyboard` · `AI_HLY/ChatView.swift` |
+| מודלים וחוזים | 20 | `AI_HLY/Assets.xcassets/modelscope.imageset/Contents.json` · `AI_HLY/Assets.xcassets/modelscope.imageset/modelscope-color 1.png` |
+| שירותים וליבה | 18 | `AI_HLY/Services/APIServices/APIBalance.swift` · `AI_HLY/Services/ChatServices/APIManager.swift` |
+| מימוש | 3 | `AI_HLY/AI_HLY.swift` · `AI_HLY/VisionIntent.swift` |
+| בדיקות | 1 | `AI_HLY/Services/APIServices/APITest.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.

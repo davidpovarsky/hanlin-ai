@@ -133,3 +133,24 @@ Config.xcconfig
 
 # Local development
 local.properties
+
+# --- iTorah repository hygiene (2026-12-15) ---
+# Agent evidence, validation captures and run logs live OUTSIDE code repositories:
+#   server: /mnt/development/projects/agent-evidence/<repo>/   local: <worktree>/.reports/
+#   (see EVIDENCE_ARCHIVE.md). Use `git add -f` only for intentional test fixtures.
+*.log
+*.stdout
+*.stderr
+*.ips
+*.xcresult/
+.reports/
+/evidence/
+/Evidence/
+/Verification/
+/artifacts/
+/reports/
+docs/**/evidence/
+docs/**/Evidence/
+docs/**/validation/
+Documentation/Validation/
+Documentation/QA/
