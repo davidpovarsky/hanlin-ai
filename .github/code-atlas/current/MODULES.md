@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/share-inbox-preparation-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/share-inbox-preparation-20261213-3be487f3` · גרסה `cddb8859a1` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/share-inbox-preparation-20261213-3be487f3` · גרסה `f59d362b15` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
