@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "kind": "PR61_REFRESH_ACTUAL_READ_ONLY_METADATA_SNAPSHOT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "initialPR": {
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61",
+    "json": {
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61",
+      "id": 5774648381,
+      "node_id": "PR_kwDOTTRem88AAAABWDIkPQ",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/pull/61",
+      "diff_url": "https://github.com/davidpovarsky/hanlin-ai/pull/61.diff",
+      "patch_url": "https://github.com/davidpovarsky/hanlin-ai/pull/61.patch",
+      "issue_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/61",
+      "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61/commits",
+      "review_comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61/comments",
+      "review_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/comments{/number}",
+      "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/61/comments",
+      "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "number": 61,
+      "state": "open",
+      "locked": false,
+      "title": "Prepare scoped read-only CI access to the private Shortcuts SDK",
+      "user": {
+        "login": "davidpovarsky",
+        "id": 202663769,
+        "node_id": "U_kgDODBRnWQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/davidpovarsky",
+        "html_url": "https://github.com/davidpovarsky",
+        "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+        "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+        "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+        "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+        "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+        "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "## Why this change is needed\n\nThe original App6 run at `e862548` passed the mandatory Host suite (349 passed,0 failed,1 skipped) and then failed to fetch the private iTorahShortcutsKit repository during the original Swift package-resolution step. The current Notebook factory run independently reached the same authentication blocker. Neither result accepts native tests.\n\n## Proposed behavior\n\nBoth existing workflows call the same local action. It prepares a temporary identity for the exact SDK Git read operation, verifies GitHub's pinned host key, preserves existing command-scope Git entries and rejects incompatible preexisting SSH configuration. It registers post cleanup before writing key material and removes the owned directory on setup failure or the normal always-post path.\n\nThe existing package URL, revision `580beb56669020ad9771ee669d3dd78df8c791a9`, locks, original commands, selectors, resource limits and deadlines remain unchanged. The two workflow changes are exact insertions of214 and264 bytes; the signing-preflight-only route stays excluded.\n\nThis draft contains six source files and eight evidence files on top of accepted Share-profile commit `c6c72ef61a434078dc9b91b3620ea273405e7b61` (PR60).\n\n## Verified\n\n- Nine local Node24.22 tests passed, with0 failures/skips/cancellations.\n- Both input bodies remained exact; temporary directories were empty; the child process group was absent twice.\n- The independent source review covers all six bodies, both whole-workflow inverses, the initial `ssh.variant` finding and its exact correction.\n- These tests use an unusable format fixture. They create no credential and perform no SSH/private-repository/native operation.\n- SDK deploy-key metadata was empty at12:05:46UTC. No secret values were retrieved.\n\n## Separate owner approval required before creating access\n\n**No credential, deploy-key grant or encrypted secret has been created.**\n\nThe proposed grant is one **read-only deploy key for the whole private `davidpovarsky/iTorahShortcutsKit` repository**, with its private half installed as encrypted Actions secret **`ITORAH_SHORTCUTS_SDK_READ_KEY`** in public `davidpovarsky/hanlin-ai`. It grants no repository write or GitHub API access. It does allow reading SDK history beyond the pinned commit and does not expire automatically; Root owns later revocation.\n\nThe actual unchanged `xcodebuild -resolvePackageDependencies` command remains the acceptance gate for Xcode/SwiftPM consuming this transport. The local tests do not prove successful package retrieval. Native and device gates remain open. Normal ephemeral-runner teardown remains necessary if the runner is lost before post cleanup.\n\n## Evidence\n\n[Complete proposal, source peer, actual nine-test result and original App6 failure](https://github.com/davidpovarsky/hanlin-ai/tree/11e8959096a59f603e17e8dbec507a867e4d4ec8/docs/miniapp-sdk/evidence/private-sdk-read-access01)\n\nSource receipt `dd323840e6cce7f74d200efed0b0acc933a941fc`; peer `46369db23986ea0eb966add45aeb01a559bb5ed0`; actual local result `bf6a8c7aadbec502011159804019e510da7d8351`.\n\nDraft only; no merge, access grant, native acceptance or distribution.\n",
+      "labels": [],
+      "milestone": null,
+      "active_lock_reason": null,
+      "created_at": "2026-12-11T12:11:39Z",
+      "updated_at": "2026-12-11T12:11:39Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "efb624ffe2b4a230ce845de62bf1e42d474a2ffe",
+      "assignee": null,
+      "assignees": [],
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "head": {
+        "label": "davidpovarsky:fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+        "ref": "fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+        "repo": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": true,
+          "archived": false,
+          "disabled": false,
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "homepage": null,
+          "language": "Swift",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 2,
+          "watchers_count": 2,
+          "watchers": 2,
+          "open_issues_count": 53,
+          "open_issues": 53,
+          "size": 451555,
+          "default_branch": "main",
+          "has_issues": false,
+          "has_projects": true,
+          "has_wiki": false,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-12-12T10:58:08Z",
+          "created_at": "2026-07-09T13:21:17Z",
+          "updated_at": "2026-10-18T22:59:33Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "url": "https://api.github.com/licenses/mit",
+            "spdx_id": "MIT",
+            "node_id": "MDc6TGljZW5zZTEz"
+          },
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_url": "git://github.com/davidpovarsky/hanlin-ai.git",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "ssh_url": "git@github.com:davidpovarsky/hanlin-ai.git",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "clone_url": "https://github.com/davidpovarsky/hanlin-ai.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "svn_url": "https://github.com/davidpovarsky/hanlin-ai"
+        },
+        "sha": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+        "user": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "base": {
+        "label": "davidpovarsky:fix/coherent-widget-runtime-20261211-3be487f3",
+        "ref": "fix/coherent-widget-runtime-20261211-3be487f3",
+        "repo": {
+          "id": 1295277723,
+          "node_id": "R_kgDOTTRemw",
+          "name": "hanlin-ai",
+          "full_name": "davidpovarsky/hanlin-ai",
+          "owner": {
+            "login": "davidpovarsky",
+            "id": 202663769,
+            "node_id": "U_kgDODBRnWQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/davidpovarsky",
+            "html_url": "https://github.com/davidpovarsky",
+            "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+            "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+            "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+            "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+            "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+            "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": true,
+          "archived": false,
+          "disabled": false,
+          "description": "A SwiftUI-based Chat App for LLMs on iOS",
+          "homepage": null,
+          "language": "Swift",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 2,
+          "watchers_count": 2,
+          "watchers": 2,
+          "open_issues_count": 53,
+          "open_issues": 53,
+          "size": 451555,
+          "default_branch": "main",
+          "has_issues": false,
+          "has_projects": true,
+          "has_wiki": false,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-12-12T10:58:08Z",
+          "created_at": "2026-07-09T13:21:17Z",
+          "updated_at": "2026-10-18T22:59:33Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "url": "https://api.github.com/licenses/mit",
+            "spdx_id": "MIT",
+            "node_id": "MDc6TGljZW5zZTEz"
+          },
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai",
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai",
+          "archive_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}",
+          "commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors",
+          "deployments_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments",
+          "downloads_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads",
+          "events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/events",
+          "forks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/forks",
+          "git_commits_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}",
+          "git_url": "git://github.com/davidpovarsky/hanlin-ai.git",
+          "issue_comment_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}",
+          "keys_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}",
+          "languages_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/languages",
+          "merges_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/merges",
+          "milestones_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}",
+          "ssh_url": "git@github.com:davidpovarsky/hanlin-ai.git",
+          "stargazers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers",
+          "statuses_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers",
+          "subscription_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription",
+          "tags_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/tags",
+          "teams_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/teams",
+          "trees_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}",
+          "clone_url": "https://github.com/davidpovarsky/hanlin-ai.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks",
+          "svn_url": "https://github.com/davidpovarsky/hanlin-ai"
+        },
+        "sha": "c6c72ef61a434078dc9b91b3620ea273405e7b61",
+        "user": {
+          "login": "davidpovarsky",
+          "id": 202663769,
+          "node_id": "U_kgDODBRnWQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/davidpovarsky",
+          "html_url": "https://github.com/davidpovarsky",
+          "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+          "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+          "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+          "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+          "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+          "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/61/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61/commits"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/11e8959096a59f603e17e8dbec507a867e4d4ec8"
+        },
+        "html": {
+          "href": "https://github.com/davidpovarsky/hanlin-ai/pull/61"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/61"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61/comments"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/comments{/number}"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls/61"
+        }
+      },
+      "author_association": "OWNER",
+      "auto_merge": null,
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "rebaseable": true,
+      "mergeable_state": "clean",
+      "merged_by": null,
+      "comments": 0,
+      "review_comments": 0,
+      "maintainer_can_modify": false,
+      "commits": 1,
+      "additions": 35839,
+      "deletions": 0,
+      "changed_files": 14
+    }
+  },
+  "originalHeadCommit": {
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "json": {
+      "sha": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "node_id": "C_kwDOTTRem9oAKDExZTg5NTkwOTZhNTlmNjAzZTE3ZThkYmVjNTA3YTg2N2U0ZDRlYzg",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "author": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-11T12:10:15Z"
+      },
+      "committer": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-11T12:10:15Z"
+      },
+      "tree": {
+        "sha": "ee3a58e2180495a485da26f1c947609204e14fdb",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/ee3a58e2180495a485da26f1c947609204e14fdb"
+      },
+      "message": "Prepare reviewed read-only CI access to the private Shortcuts SDK\n\nUse one scoped local action in both original workflows, preserve existing SSH configuration and all original package/build gates, and clean up the owned temporary identity.\n\nRecord nine passing local tests and independent source review. No credential or access grant is included; a dedicated repository-read deploy key and encrypted Actions secret require the owner's separate approval.",
+      "parents": [
+        {
+          "sha": "c6c72ef61a434078dc9b91b3620ea273405e7b61",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/c6c72ef61a434078dc9b91b3620ea273405e7b61",
+          "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/c6c72ef61a434078dc9b91b3620ea273405e7b61"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "initialHeadRef": {
+    "ref": "refs/heads/fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+    "node_id": "REF_kwDOTTRem9oAPXJlZnMvaGVhZHMvZml4L2NpLXNob3J0Y3V0cy1zZGstcmVhZC1hY2Nlc3MtMjAyNjEyMTEtM2JlNDg3ZjM",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+    "object": {
+      "sha": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11e8959096a59f603e17e8dbec507a867e4d4ec8"
+    }
+  },
+  "initialTargetRef": {
+    "ref": "refs/heads/fix/coherent-widget-runtime-20261211-3be487f3",
+    "node_id": "REF_kwDOTTRem9oAOHJlZnMvaGVhZHMvZml4L2NvaGVyZW50LXdpZGdldC1ydW50aW1lLTIwMjYxMjExLTNiZTQ4N2Yz",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/fix/coherent-widget-runtime-20261211-3be487f3",
+    "object": {
+      "sha": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca"
+    }
+  },
+  "comments": [],
+  "original14Files": [
+    {
+      "sha": "79f58e91d2194de45a97949f8bd8a839e610b954",
+      "filename": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "sha": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+      "filename": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "status": "added",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "sha": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+      "filename": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "status": "added",
+      "additions": 263,
+      "deletions": 0,
+      "changes": 263,
+      "previous_filename": null
+    },
+    {
+      "sha": "bb1b2866ad5413346be02f01079387fc09ffd551",
+      "filename": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "sha": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "filename": ".github/workflows/validate-app-split.yml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "sha": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+      "filename": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "status": "added",
+      "additions": 267,
+      "deletions": 0,
+      "changes": 267,
+      "previous_filename": null
+    },
+    {
+      "sha": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "status": "added",
+      "additions": 431,
+      "deletions": 0,
+      "changes": 431,
+      "previous_filename": null
+    },
+    {
+      "sha": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "status": "added",
+      "additions": 1271,
+      "deletions": 0,
+      "changes": 1271,
+      "previous_filename": null
+    },
+    {
+      "sha": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "status": "added",
+      "additions": 31981,
+      "deletions": 0,
+      "changes": 31981,
+      "previous_filename": null
+    },
+    {
+      "sha": "bf6a8c7aadbec502011159804019e510da7d8351",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0,
+      "changes": 73,
+      "previous_filename": null
+    },
+    {
+      "sha": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0,
+      "changes": 40,
+      "previous_filename": null
+    },
+    {
+      "sha": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "status": "added",
+      "additions": 400,
+      "deletions": 0,
+      "changes": 400,
+      "previous_filename": null
+    },
+    {
+      "sha": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "status": "added",
+      "additions": 479,
+      "deletions": 0,
+      "changes": 479,
+      "previous_filename": null
+    },
+    {
+      "sha": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+      "filename": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "status": "added",
+      "additions": 605,
+      "deletions": 0,
+      "changes": 605,
+      "previous_filename": null
+    }
+  ],
+  "originalTargetAttempt": {
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/f3054d83a1a1a0c2bf9bea2d6d53d707542cc79b...11e8959096a59f603e17e8dbec507a867e4d4ec8",
+    "operation": "read-only compare",
+    "status": "TOOL_CALL_REJECTED",
+    "fullErrorNotRetained": true,
+    "retried": false,
+    "usedForAuthority": false
+  },
+  "finalPR61HeadRef": {
+    "ref": "refs/heads/fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+    "node_id": "REF_kwDOTTRem9oAPXJlZnMvaGVhZHMvZml4L2NpLXNob3J0Y3V0cy1zZGstcmVhZC1hY2Nlc3MtMjAyNjEyMTEtM2JlNDg3ZjM",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/fix/ci-shortcuts-sdk-read-access-20261211-3be487f3",
+    "object": {
+      "sha": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11e8959096a59f603e17e8dbec507a867e4d4ec8"
+    }
+  },
+  "finalTargetRef": {
+    "ref": "refs/heads/fix/coherent-widget-runtime-20261211-3be487f3",
+    "node_id": "REF_kwDOTTRem9oAOHJlZnMvaGVhZHMvZml4L2NvaGVyZW50LXdpZGdldC1ydW50aW1lLTIwMjYxMjExLTNiZTQ4N2Yz",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/fix/coherent-widget-runtime-20261211-3be487f3",
+    "object": {
+      "sha": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11d4778d203e714c67e3e0de3c890fd9768e5416"
+    }
+  },
+  "replacementCommit": {
+    "sha": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "node_id": "C_kwDOTTRem9oAKDExZDQ3NzhkMjAzZTcxNGM2N2UzZTBkZTNjODkwZmQ5NzY4ZTU0MTY",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "author": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-12-12T10:52:59Z"
+    },
+    "committer": {
+      "name": "davidpovarsky",
+      "email": "davidpovarski1@gmail.com",
+      "date": "2026-12-12T10:52:59Z"
+    },
+    "tree": {
+      "sha": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/1d503e1b140d7d68f58ee7b28f7d572a3be072e6"
+    },
+    "message": "Compose original owner-backed MiniApp sessions and explicit native instance port\n\nReuse the configured factory, store and queue owner while isolating presentation state. Add the original optional compiled-provider instance contract and its source fixtures without altering capability, schema or delivery acknowledgment handling. Preserve full source review and focused Core acceptance route; native and document integration remain pending.",
+    "parents": [
+      {
+        "sha": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+        "html_url": "https://github.com/davidpovarsky/hanlin-ai/commit/7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "replacementPeer": {
+    "gitBlob": "c9dd188c850559de3527bb06118da812f33ccbfa",
+    "bytes": 6049,
+    "sha256": "d68c7c5df51146a96f62c8cd78e31adb2336f6cc323836067bdad028cb5a01da"
+  },
+  "rootPublicationConfirmation": {
+    "rootReportedPublished": true,
+    "actualCommit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "rootCASFrom": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+    "independentRefReadbackExact": true,
+    "originalF305Ref422Historical": true,
+    "rootReportedOriginalCoreDispatch": {
+      "workflow": 360824688,
+      "start": "11:12:00",
+      "end": "11:12:01",
+      "head": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "filter": "HanlinMiniAppInstancePortTests",
+      "actualResult": "PENDING_NOT_READ_BY_THIS_LANE",
+      "newDispatchByThisLane": false
+    }
+  },
+  "ownershipReports": {
+    "source": "No active writer or superseding source; received explicit Source reply",
+    "presentation": "No active writer or superseding source; received explicit P reply",
+    "rootSolePublisher": true
+  },
+  "originalPR61LeafJoins": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+      "bytes": 229462,
+      "parentTree": "b207824d507135f6cac4e00e81028bdb411f4b16"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+      "bytes": 40026,
+      "parentTree": "b207824d507135f6cac4e00e81028bdb411f4b16"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+      "bytes": 346,
+      "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+      "bytes": 124,
+      "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+      "bytes": 11716,
+      "parentTree": "e22fa5455eb0932e9c49aac3a75da362f7625a2c"
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+      "bytes": 13469,
+      "parentTree": "a400399489c552d754a766f08742ab7b84cf49c2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+      "bytes": 17639,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+      "bytes": 55592,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+      "bytes": 5105144,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+      "bytes": 3805,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+      "bytes": 4041,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+      "bytes": 19634,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+      "bytes": 26280,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+      "bytes": 29306,
+      "parentTree": "793950eb007fb69c7d736ecca4f486f36550062c"
+    }
+  ],
+  "reviewedTargetLeafJoins": [
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+      "absent": true,
+      "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+      "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+      "parentEntryCount": 1
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+      "absent": true,
+      "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+      "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+      "parentEntryCount": 1
+    },
+    {
+      "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+      "absent": true,
+      "parentTree": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+      "missingComponent": ".github/actions/itorah-shortcuts-sdk-read-access",
+      "parentEntryCount": 1
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "parentTree": "a790350a03f8594b63736b855e4c704c39339a41"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+      "bytes": 39762,
+      "parentTree": "a790350a03f8594b63736b855e4c704c39339a41"
+    },
+    {
+      "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "absent": true,
+      "parentTree": "7c7b6d73223bca8fa7c9950708adb0c9e3d93144",
+      "missingComponent": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "parentEntryCount": 72
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+      "absent": true,
+      "parentTree": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+      "missingComponent": "docs/miniapp-sdk/evidence/private-sdk-read-access01",
+      "parentEntryCount": 331
+    }
+  ],
+  "freshTreeReadset": {
+    "originalPR61": [
+      {
+        "sha": "ee3a58e2180495a485da26f1c947609204e14fdb",
+        "prefix": "",
+        "entries": 56
+      },
+      {
+        "sha": "4dc5a58ba2188d1ceb22f9dace884c5f5b9a5a5e",
+        "prefix": "docs/",
+        "entries": 59
+      },
+      {
+        "sha": "c077258d5ba5c2d63c95ee53ac3aa065280942ce",
+        "prefix": "Scripts/",
+        "entries": 22
+      },
+      {
+        "sha": "2c2c60b89d2c952c9d2259a9bfdf06c548d53cb5",
+        "prefix": ".github/",
+        "entries": 2
+      },
+      {
+        "sha": "b207824d507135f6cac4e00e81028bdb411f4b16",
+        "prefix": ".github/workflows/",
+        "entries": 25
+      },
+      {
+        "sha": "c417e4eac3f7a2171cff1b1025d726d94fc21766",
+        "prefix": "docs/miniapp-sdk/",
+        "entries": 29
+      },
+      {
+        "sha": "426dfcfeb30fcadfe3510fc5efbc51c79ec08476",
+        "prefix": "Scripts/CI/",
+        "entries": 63
+      },
+      {
+        "sha": "d685aa5cbd5ada9fe351b52eb6ba4ef2c2431182",
+        "prefix": ".github/actions/",
+        "entries": 2
+      },
+      {
+        "sha": "a400399489c552d754a766f08742ab7b84cf49c2",
+        "prefix": "Scripts/CI/Tests/",
+        "entries": 73
+      },
+      {
+        "sha": "e22fa5455eb0932e9c49aac3a75da362f7625a2c",
+        "prefix": ".github/actions/itorah-shortcuts-sdk-read-access/",
+        "entries": 3
+      },
+      {
+        "sha": "de49cebebcdac39c0941fdd727a9a68f7cb6ef83",
+        "prefix": "docs/miniapp-sdk/evidence/",
+        "entries": 311
+      },
+      {
+        "sha": "793950eb007fb69c7d736ecca4f486f36550062c",
+        "prefix": "docs/miniapp-sdk/evidence/private-sdk-read-access01/",
+        "entries": 8
+      }
+    ],
+    "target": [
+      {
+        "sha": "4b1b9d03b61d7ff39e9475462c4e635439668eb7",
+        "prefix": "docs/",
+        "entries": 59
+      },
+      {
+        "sha": "d8f0920ea2b3144574aa3ceb2f92f7cfa1de16da",
+        "prefix": "Scripts/CI/",
+        "entries": 63
+      },
+      {
+        "sha": "534c55c99afff32308466ae95c3643afd31a3707",
+        "prefix": "docs/miniapp-sdk/",
+        "entries": 29
+      },
+      {
+        "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+        "prefix": ".github/actions/",
+        "entries": 1
+      },
+      {
+        "sha": "7c7b6d73223bca8fa7c9950708adb0c9e3d93144",
+        "prefix": "Scripts/CI/Tests/",
+        "entries": 72
+      },
+      {
+        "sha": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "prefix": "docs/miniapp-sdk/evidence/",
+        "entries": 331
+      }
+    ],
+    "targetUnchangedAncestryReusedFromExactIntegrationPeer": {
+      "gitBlob": "d68e978b309360153bafbbeb7f07c17c9657ab97",
+      "bytes": 44217,
+      "sha256": "17aff52e3671f420dd5cfb4e1b5bf5633f7b92c13c017c5c3a4704ac47c6db08"
+    }
+  },
+  "caveats": [
+    "The initial PR API base.sha is c6c72 while its target branch was already7004; final direct ref readings are used for the source target.",
+    "The compare request failed with no retained full error and was not used or retried.",
+    "Original f305 ref publication failed as Root reported; replacement11d4778 is a different commit with the same reviewed tree/parent.",
+    "This metadata snapshot does not create a refreshed tree, commit, branch move, PR update, credential grant or test result."
+  ]
+}

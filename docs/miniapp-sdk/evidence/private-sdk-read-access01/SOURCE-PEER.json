@@ -1,0 +1,400 @@
+{
+  "schema": "hanlin-sdk-read-access-independent-source-review/v1",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+  "verdict": "CLEAR_SOURCE_ONLY_PENDING_ACCESS_APPROVAL_AND_ACTUAL_PACKAGE_RESOLUTION",
+  "scope": "Independent full source, patch, inverse, fixed-base, primary-document and input/result joins for the final shared local SDK-read action. No credential, host, ref, workflow or native action by the reviewer.",
+  "packet": {
+    "objects": 8,
+    "bytes": 350729,
+    "sources": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "parent": null,
+        "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+        "bytes": 11716,
+        "sha256": "ddb7bdaf13c2ee1a358b67779760e2f5f51703cd0483ba7e3d57a84139f20f54",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "parent": null,
+        "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+        "bytes": 346,
+        "sha256": "9771e45bc0c3a8969bd94716553028407d4ded9993e22206b8fa25b8d6435df5",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "parent": null,
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "bytes": 124,
+        "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "parent": null,
+        "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+        "bytes": 13469,
+        "sha256": "dc6847ad3ab551f13223ca07c97b67103de6666398009fdd5bfe60ac8ad931a8",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "parent": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "bytes": 229462,
+        "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "parent": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "bytes": 40026,
+        "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d",
+        "mode": "100644",
+        "independentlyFullFetchedAndHashExact": true
+      }
+    ],
+    "patch": {
+      "path": "SOURCE.patch",
+      "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+      "bytes": 29306,
+      "sha256": "2fbba18202126b656a362bdf698e7f342b95a8362dc5655469ebeccef4c02439",
+      "fullReadbackExact": true,
+      "independentlyFullFetchedAndHashExact": true
+    },
+    "receipt": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+      "bytes": 26280,
+      "sha256": "d1bfdff9d68ed705584c70c55cb186e58ce72434db894a857cf0f578c92927df",
+      "independentlyFullFetchedAndHashExact": true
+    }
+  },
+  "sourceChecks": {
+    "finalStrictPatch": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "ABSENT"
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "ABSENT"
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "ABSENT"
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "ABSENT"
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "0db884a7fcf4e5da8687bc52e48947276dc30b8d"
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+        "hunks": 1,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "preimage": "3726f6b4f9300e18ff618e0288fb6b6db7636363"
+      }
+    ],
+    "existingWorkflowWholeInverses": [
+      {
+        "role": "appWorkflow",
+        "characterOffset": 141380,
+        "utf8ByteOffset": 141420,
+        "addedBytes": 214,
+        "forward": true,
+        "reverse": true,
+        "parent": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "candidate": "bb1b2866ad5413346be02f01079387fc09ffd551"
+      },
+      {
+        "role": "pairedWorkflow",
+        "characterOffset": 31394,
+        "utf8ByteOffset": 31394,
+        "addedBytes": 264,
+        "forward": true,
+        "reverse": true,
+        "parent": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+        "candidate": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad"
+      }
+    ],
+    "newFileAbsence": {
+      "fixedBase": "e862548ab0e918f0d4de1b195255af0ecb51adcc",
+      "actionDirectory": ".github/actions/itorah-shortcuts-sdk-read-access",
+      "actionDirectoryLookup": "404 at fixed base; all three new action paths absent",
+      "testPath": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+      "testLookup": "404 at fixed base; no existing source overwritten"
+    },
+    "correction": {
+      "groups": [
+        {
+          "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+          "before": "66bf84d5f7f442b6f03a330e620fcccfdb5278c7",
+          "after": "35cb2aa72426f840c26c49fc54308cfa3ccc00be",
+          "byteOffset": 2524,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+          "before": "35cb2aa72426f840c26c49fc54308cfa3ccc00be",
+          "after": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+          "byteOffset": 4928,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+          "before": "0bb19a7751f480aa6a162d805c43830499901771",
+          "after": "b286f35920c7a7e521ca445f196d85b431b099ec",
+          "byteOffset": 352,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+          "before": "b286f35920c7a7e521ca445f196d85b431b099ec",
+          "after": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+          "byteOffset": 5510,
+          "forward": true,
+          "reverse": true
+        }
+      ],
+      "totalCorrectionGroups": 4,
+      "bothWholePreimagesExact": true,
+      "otherHelperTailExactAfterOnlyDeclaredDefaultInspectorRename": true,
+      "allNineNamesUnchanged": true,
+      "totalObjects": 8,
+      "totalBytes": 350729,
+      "reviewerDiagnostic": "A first tail-only equality check included the intentionally renamed setup default inspector and failed. Exact normalization of that already-declared rename proves the rest of the tail unchanged; no additional author defect or source execution."
+    },
+    "preservedWorkflowBehavior": "Only the 214-byte full-app-simulator-smoke insertion and 264-byte paired insertion change existing workflow bytes. The paired insertion retains !inputs.signing_preflight_only. Original build commands, selectors, deadlines, resource gates and delegated/audit/registration jobs remain exact.",
+    "workflowPlacement": "The full-app action runs immediately before original package resolution, after preparation and source export. The paired action runs before the original selected execution block. The two sites share the same local implementation; other workflow paths are not claimed to gain access.",
+    "unchangedConsumer": {
+      "pinPath": "Scripts/SDK/miniapps_shortcuts.json",
+      "pinGit": "54eb018dc1236b251e9a78725667f6294a4d6b95",
+      "projectPath": "AI_HLY.xcodeproj/project.pbxproj",
+      "projectGit": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "url": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "revision": "580beb56669020ad9771ee669d3dd78df8c791a9",
+      "projectAndPinIndependentlyReadAtFixedBase": true,
+      "modules": [
+        "bridge",
+        "pickers",
+        "data",
+        "devices",
+        "spotlight",
+        "diagnostics"
+      ],
+      "namespace": "com.itorah.hanlinminiapps.shortcuts.v1",
+      "appGroup": "group.com.itorah.chavrusachat",
+      "locks": "No lock path occurs in this six-file patch; original workflow bytes outside the two insertions are exact."
+    },
+    "routingMap": {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+    },
+    "methods": {
+      "declared": 9,
+      "names": [
+        "missing and malformed inputs fail before creating credentials or exporting configuration",
+        "setup retains a single owned key and pinned host key while exporting no private contents",
+        "inherited Git entries remain exact and conflicting transports fail before key creation",
+        "a real setup write failure removes material already written and leaves a usable cleanup record",
+        "post cleanup is idempotent and refuses foreign directories and symlinks",
+        "only exact SDK upload-pack operations are admitted, including Git protocol-v2 arguments",
+        "SDK SSH uses the pinned host and owned key without agent, password, proxy or forwarding fallback",
+        "host-key tampering and a symlinked identity are rejected before any SSH invocation",
+        "the checked-in host key is bound to GitHub official Ed25519 fingerprint"
+      ],
+      "allNineNamesPreservedThroughCorrection": true
+    }
+  },
+  "securityAndCompatibility": {
+    "serverScope": "Proposal only: a dedicated read-only deploy key on davidpovarsky/iTorahShortcutsKit, stored only as encrypted Hanlin Actions secret ITORAH_SHORTCUTS_SDK_READ_KEY. The server read grant is repository-wide; it is not a revision-limited permission, does not grant write or REST/GraphQL access, and is not created by this packet.",
+    "secretHandling": "The private input is size/shape checked without logging. A clean environment omits INPUT_READ_KEY before local Git configuration queries. The key is never placed in process argv, GITHUB_ENV or GITHUB_STATE. Only owned paths and appended command-scope configuration are exported.",
+    "transportPreservation": "Existing indexed GIT_CONFIG_COUNT entries are preserved. Incompatible environment transports, nonempty effective core.sshCommand and every configured ssh.variant other than exact ssh fail before key-directory creation. Absent/default and exact ssh remain supported. Non-SDK SSH delegates the original argv without the SDK identity; unrelated HTTPS URLs receive no rewrite.",
+    "destinationGuard": "Git insteadOf is prefix based, so the helper additionally validates the exact SDK alias, git user, optional approved protocol-v2/port arguments and one of four exact read-only git-upload-pack strings before looking up the key. Writes, other repositories, lookalikes, suffixes, traversal, extra arguments and unapproved options are rejected.",
+    "allowedCommands": [
+      "git-upload-pack 'davidpovarsky/iTorahShortcutsKit'",
+      "git-upload-pack 'davidpovarsky/iTorahShortcutsKit.git'",
+      "git-upload-pack '/davidpovarsky/iTorahShortcutsKit'",
+      "git-upload-pack '/davidpovarsky/iTorahShortcutsKit.git'"
+    ],
+    "hostAuthentication": "The SDK transport fixes git@github.com, Ed25519, reviewed known_hosts bytes and strict checking. Ambient SSH config, agent, password, forwarding, proxy and multiplexing fallback are disabled for this transport.",
+    "keyCustody": "Fresh canonical RUNNER_TEMP child, mode0700; exclusive regular same-UID0600 single-link key/known-host files. State records the directory before key writing. Setup rollback removes owned material; post-if always() validates owned parent/name/uid/mode/nonlink identity before idempotent cleanup.",
+    "noGlobalMutation": "No HOME, global Git/SSH configuration, SSH agent, package URL, SDK revision or shared lock rewrite.",
+    "limits": {
+      "localGitConfigQuerySeconds": 3,
+      "localGitConfigQueryCaptureBytes": 65536,
+      "keyInputBytes": 16384,
+      "sshConnectTimeoutSeconds": 15,
+      "sshConnectionAttempts": 1,
+      "transferDeadline": "Existing original workflow/command timeout remains controlling; no native deadline is widened.",
+      "localGitConfigQueryCount": 2,
+      "localGitConfigTotalTimeoutSeconds": 6
+    },
+    "cleanupLimit": "Setup rollback and the always-post action remove owned files within the running Actions lifecycle. Abrupt runner loss or SIGKILL cannot be followed by executing cleanup code; normal ephemeral-runner teardown remains required. No secure-erasure or hostile-same-UID isolation claim."
+  },
+  "primaryEvidence": [
+    {
+      "repository": "github/docs",
+      "path": "data/reusables/ssh/known_hosts.md",
+      "gitBlob": "b5c565e75bb6a8857eb8cb961705f5d9f78adbf5",
+      "independentlyFullFetched": true
+    },
+    {
+      "repository": "github/docs",
+      "path": "data/reusables/ssh/fingerprints.md",
+      "gitBlob": "261eb59e59854e428c7403ab1a4acae8ba210736",
+      "independentlyFullFetched": true
+    },
+    {
+      "repository": "github/docs",
+      "role": "Deploy-key permission and lifecycle documentation",
+      "gitBlob": "dea02a9568388285baaa7784ffcb04e93cb7dc2e",
+      "independentlyFullFetched": true
+    },
+    {
+      "repository": "github/docs",
+      "role": "JavaScript action Node24 and post lifecycle metadata",
+      "gitBlob": "8d9aca01ffea0ad10eb5c0dab50649a5b6dede1a",
+      "independentlyFullFetched": true
+    },
+    {
+      "url": "https://git-scm.com/docs/git-config",
+      "role": "Command-scope indexed configuration and ssh.variant override/argument semantics",
+      "independentlyRead": true
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflow-commands-for-github-actions",
+      "role": "Action input and GITHUB_ENV/GITHUB_STATE boundaries",
+      "independentlyRead": true
+    }
+  ],
+  "hostKey": {
+    "line": "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl",
+    "fingerprint": "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU",
+    "independentDecodedKeyBytes": 51,
+    "independentSHA256": "f83898df0bef57a4ee24985ba598ac17fccb0c0d333cc4af1dd92be14bc23aa5"
+  },
+  "findings": [
+    {
+      "status": "RESOLVED_BY_EXACT_SOURCE_SUCCESSOR",
+      "initialHelper": "66bf84d5f7f442b6f03a330e620fcccfdb5278c7",
+      "initialTest": "0bb19a7751f480aa6a162d805c43830499901771",
+      "initialReceipt": "875f69c2c7e0f8afde0ddebf45d8a5a586ac5677",
+      "finding": "Initial setup appended ssh.variant=ssh without checking the effective inherited variant, potentially changing unrelated Git SSH behavior.",
+      "resolution": "522f checks core.sshCommand and ssh.variant through two bounded queries before writes. 7fe exercises the actual inspector via setup for unset/ssh, six incompatible values and query failure. Four complete sequential groups restore both initial bodies exactly; initial objects remain preserved."
+    }
+  ],
+  "diagnostics": {
+    "author": [
+      {
+        "scope": "metadata only; no operative source change",
+        "priorReceipt": "4a71f0f0f9d29f91408848d436fdcc57ef857d56",
+        "finding": "An initial receipt reused the retained related Notebook c38 map identity. Before handoff, actual e862 directory7e9 and full body were joined; both relevant path patterns are identical.",
+        "correctedCurrentMap": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+        "firstReceiptHandedOffAsFinal": false
+      }
+    ],
+    "reviewer": "A first tail-only equality check included the intentionally renamed setup default inspector and failed. Exact normalization of that already-declared rename proves the rest of the tail unchanged; no additional author defect or source execution.",
+    "noOtherSourceCorrectionRequested": true
+  },
+  "localTests": {
+    "authorReceiptSnapshot": "NOT_RUN at author sealing; preserved unchanged.",
+    "reviewerExecution": "NOT_RUN; the reviewer did not execute/import the candidate or tests.",
+    "rootActualResult": {
+      "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+      "bytes": 3805,
+      "sha256": "abf3d61db8ae402ee126dc4f13049f9a3d7e4c5d2bf1d9e3a7892333c78b2f49",
+      "independentlyFullFetchedAndHashExact": true,
+      "kind": "CI_SDK_READ_ACCESS_LOCAL_NODE_TESTS",
+      "node": "v24.22.0",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs"
+      ],
+      "returncode": 0,
+      "timedOut": false,
+      "allNineExactNamesPresent": true,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceInputRowsExactToFinalReceipt": true,
+      "sourceBytesUnchanged": true,
+      "tmpRemaining": [],
+      "physicalObservations": [
+        {
+          "atUTC": "2026-12-11T12:04:34.735700+00:00",
+          "pid": 1237570,
+          "pidAbsent": true,
+          "pgid": 1237570,
+          "groupAbsent": true
+        },
+        {
+          "atUTC": "2026-12-11T12:04:35.735979+00:00",
+          "pid": 1237570,
+          "pidAbsent": true,
+          "pgid": 1237570,
+          "groupAbsent": true
+        }
+      ]
+    },
+    "attribution": "Execution and physical observations were performed by Root. This reviewer independently read the complete immutable result and joined its two input identities, nine names, counts, empty stderr and cleanup records; no replay.",
+    "limitation": "Local tests use a deliberately unusable OpenSSH-shaped fixture and mocked query/transport dispatch. They do not authenticate a server grant or prove actual Xcode SwiftPM consumption of command-scope Git configuration."
+  },
+  "remainingGates": {
+    "explicitUserAccessApproval": false,
+    "credentialCreated": false,
+    "deployKeyGranted": false,
+    "encryptedSecretInstalled": false,
+    "originalPackageResolution": "PENDING after explicit approval and source integration. The unchanged original -resolvePackageDependencies command must prove Xcode27.2 consumes this environment and fetches the pinned SDK; no alternate SCM provider is forced by this patch.",
+    "nativeAcceptance": "NOT_RUN by this cut. Existing native tests and source-custody gates remain mandatory.",
+    "privilegeChangesByReviewer": false
+  }
+}

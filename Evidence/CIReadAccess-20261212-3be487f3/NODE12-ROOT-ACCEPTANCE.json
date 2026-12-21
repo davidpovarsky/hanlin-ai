@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_NODE12_ACTUAL_LOCAL_REGRESSION_ACCEPTANCE",
+  "status": "PASS_LOCAL_NODE12",
+  "repository": "davidpovarsky/hanlin-ai",
+  "controller": "b83449bc4170c1fcf564740630a0fdb98ba97f86",
+  "inputs": "0e3e2edcb99c1b90df260801049c52b6065d447f",
+  "sourcePeer": "6427caf7d3426f84e7eba143015cf232f31a698a",
+  "entryPeer": "6b0960ce85e49002f914dec9cc1233f6493a3b15",
+  "correctionPeer": "0cf4202962da6c7e4f1992a601c67a4c12ad2aa6",
+  "admission": "84611422dbe96cf41fdeed4cf1e6dc775c6dc596",
+  "failedAttempt01Preserved": "10d7a44bbe335e2968333ebebb1802184b73423e",
+  "evidence": [
+    {
+      "path": "actual-provider.json",
+      "gitBlob": "076136e1611d98a4297b6af85634ded76d3199ff",
+      "bytes": 14310,
+      "sha256": "64afeaf5a85f6fab6ec513e9180e565a1f36d7a7cd9ffe79d43ef69037c52869"
+    },
+    {
+      "path": "physical-RESULT.json",
+      "gitBlob": "89315bdeb2e1cfb70d4f508255e006779df17683",
+      "bytes": 7314,
+      "sha256": "cae3318f2189e744f785877d695caac73827c3ee8d4b87929f224d23e40ac653"
+    },
+    {
+      "path": "postterminal-inspection.py",
+      "gitBlob": "e9defe0d8c4a5accdbd09e16d8553181bb58b508",
+      "bytes": 1847,
+      "sha256": "9a30632ee23aec62f30d5f289434623e645d325386add32b0e03a90d6ebeb305"
+    },
+    {
+      "path": "postterminal-provider.json",
+      "gitBlob": "532b7a2a303fab4915e2384754e1ec71898d085b",
+      "bytes": 30843,
+      "sha256": "fd799cb1cfcf3350a275882960394f5fb068ca5e421a54177ddb04b2e4f54b93"
+    },
+    {
+      "path": "preflight-provider.json",
+      "gitBlob": "f11cba6005b5fe5f75e2dee07a07e9341f0923aa",
+      "bytes": 2145,
+      "sha256": "b1c9a61134cdbce4efc9dafeef81a5aa028193df82524fbc2ff5945f813effdd"
+    }
+  ],
+  "actual": {
+    "node": "v24.22.0",
+    "requested": "/usr/local/bin/node",
+    "resolved": "/opt/nodejs/bin/node",
+    "counts": {
+      "tests": 12,
+      "suites": 0,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourcesUnchangedBeforeAfter": true,
+    "physicalSourceModes": "0600",
+    "temporaryTestFixturesRemaining": [],
+    "versionCommands": 1,
+    "testCommands": 1,
+    "naturalReturncode": 0,
+    "outerDurationSeconds": 1.31,
+    "controllerPID": 1665733,
+    "controllerAndGroupAbsentTwiceUTC": "10:23:45.141502 /10:23:45.341728",
+    "childrenKnownPIDs": [
+      1665734,
+      1665735
+    ],
+    "childrenEachAbsentTwice": true,
+    "completeLogsAndPhysicalResultFullReadback": true
+  },
+  "interpretation": {
+    "physicalResultStatus": "LOCAL_TESTS_PASSED_PENDING_POSTWRITE",
+    "acceptanceBasis": "Actual terminal PASS with postwrite/source/cleanup gates, then independent physical RESULT identity and controller closure; pending physical record alone is not PASS.",
+    "tests": "Nine original SDK regressions plus three new fixed-target/default-compatibility regressions",
+    "noHardOrInclusiveRSSClaim": true
+  },
+  "limits": {
+    "networkOrSSHInvoked": false,
+    "actualCredentialCreated": false,
+    "SDKPermission": "still pending separately; not reasked or changed",
+    "TaskVizPermission": "UNGRANTED",
+    "sixMountedUITests": "NOT_RUN",
+    "nativeAppleAcceptance": false,
+    "releaseAcceptance": false
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "schema": "PR61_REFRESH_INDEPENDENT_INTEGRATION_ONLY_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/miniapps_share",
+  "verdict": "CLEAR_REFRESH_PACKET_INTEGRATION_ONLY_ACTUAL_30_LEAF_TREE_PENDING",
+  "correctionRequested": false,
+  "scope": {
+    "authorshipConflict": "The reviewer authored the shared helper's TaskVisualizationKit extension and related action/test/workflow proposal. This receipt is NOT an independent semantic review of that authored implementation.",
+    "reviewed": "New refresh packet membership, original/current path and mode joins, complete source forward/reverse composition, original evidence preservation, workflow call placement in separate jobs, and proposed ancestry/data-only tree construction.",
+    "independentSemanticAuthority": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "6427caf7d3426f84e7eba143015cf232f31a698a",
+      "bytes": 46447,
+      "sha256": "6973a4cbf014336fb69a36222c3a20d889b237dc351d690d99a4184cdd67bb07"
+    },
+    "actualLocalTestAuthority": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4ac1891b9e367c6e217ede1274ba0ff56e2155c9",
+      "bytes": 3215,
+      "sha256": "ef8e011185ff4acab78a9ee894baaffd49cc5165336b432339de6e5f903f1307"
+    },
+    "actualRootIntegrationTreeReviewed": false,
+    "credentialAuthority": false,
+    "hostOrTestAction": false
+  },
+  "packet": {
+    "fivePayloads": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "56256431b2fb6f25985a11fba3144c8b6a569b98",
+        "bytes": 30464,
+        "sha256": "011eb873138db5c50c832c8937c6a99c4723355de407aeb437871c9b981c56de"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+        "bytes": 24751,
+        "sha256": "54ba58eb62761a633a3481bbd4547933ab7636d90a51f85aea19ac4ec44e13dc"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "c2c9ef1fdad83449a5c2783ce702b5e58681c833",
+        "bytes": 39572,
+        "sha256": "acc5492dc17acbc3d6d0b1f493d1570a1c4f30a95f5aca0565786c2a5db5dc5c"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "434724d85c9000f14809dfdd3f65f01fef06e5a1",
+        "bytes": 55129,
+        "sha256": "715fa72f458f16e49833dcfc9f0eb56304a5b4cd87e254960de058c0611b2296"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "f2d415438deff9c9e008e61b8eaed96c1743886c",
+        "bytes": 46970,
+        "sha256": "2dc1771269b4b51497c5f018e877f23e6ebb6f57a702e6f6e775b08bdf382d37"
+      }
+    ],
+    "authorReadback": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "8f968978cb6af4c1ab5b7b529f78eb628befebd3",
+      "bytes": 2694,
+      "sha256": "f9ea8031a58c91152fa0786ec46d920c7d2c813fb999de87f6c809040592481d"
+    },
+    "payloadBytes": 196886,
+    "totalSixObjects": 199580,
+    "allWholeByteGitSHAJoins": true,
+    "allSixObjectsFullyFetchedAndHashVerified": true,
+    "authorPayloadClaimsMatchIndependentReads": true
+  },
+  "actualImmutableBases": {
+    "originalPR61": {
+      "commit": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "tree": "ee3a58e2180495a485da26f1c947609204e14fdb",
+      "soleParent": "c6c72ef61a434078dc9b91b3620ea273405e7b61",
+      "branch": "fix/ci-shortcuts-sdk-read-access-20261211-3be487f3"
+    },
+    "target": {
+      "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "tree": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+      "soleParent": "7004ca0c7cc46d337a7f3c315101ed1b7a57e3ca",
+      "branch": "fix/coherent-widget-runtime-20261211-3be487f3"
+    },
+    "completeCommitRecordsIndependentlyRead": true,
+    "sourceObservation": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "f2d415438deff9c9e008e61b8eaed96c1743886c",
+      "bytes": 46970,
+      "sha256": "2dc1771269b4b51497c5f018e877f23e6ebb6f57a702e6f6e775b08bdf382d37"
+    },
+    "authorSnapshotDirectRefs": {
+      "PR61": "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "target": "11d4778d203e714c67e3e0de3c890fd9768e5416"
+    },
+    "noFreshPublicationLeaseInferred": "Root must read both actual refs again before any normal branch update. Immutable source joins do not substitute for the write-time expected-old-ref check.",
+    "rejectedF305PublicationPreserved": {
+      "commit": "f3054d83a1a1a0c2bf9bea2d6d53d707542cc79b",
+      "sameTree": true,
+      "originalRef422Preserved": true,
+      "narrowReplacementPeer": {
+        "gitBlob": "c9dd188c850559de3527bb06118da812f33ccbfa",
+        "bytes": 6049,
+        "sha256": "d68c7c5df51146a96f62c8cd78e31adb2336f6cc323836067bdad028cb5a01da"
+      }
+    },
+    "sameReviewedTargetTree": true
+  },
+  "pathReview": {
+    "map": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "d0fa7f2b360895844a5a8140efbb812bfd4f94c9",
+      "bytes": 24751,
+      "sha256": "54ba58eb62761a633a3481bbd4547933ab7636d90a51f85aea19ac4ec44e13dc"
+    },
+    "exactTargetLeafOrAbsenceJoins": 14,
+    "exactOriginalPR61LeafJoins": 14,
+    "modifiedTargetPaths": 2,
+    "createdTargetPaths": 12,
+    "deletedTargetPaths": 0,
+    "allModes": "100644",
+    "sourcePaths": 6,
+    "originalEvidencePaths": 8,
+    "exactRows": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "79f58e91d2194de45a97949f8bd8a839e610b954",
+          "bytes": 346
+        },
+        "after": {
+          "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+          "bytes": 528,
+          "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "522f54d3a53881716e2bb2ebaa76572bd5bc35c8",
+          "bytes": 11716
+        },
+        "after": {
+          "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+          "bytes": 13847,
+          "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+          "bytes": 124
+        },
+        "after": {
+          "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+          "bytes": 124,
+          "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "7fe951715a1ffb9b7ec4fd5a4b2b25500641cc31",
+          "bytes": 13469
+        },
+        "after": {
+          "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+          "bytes": 21588,
+          "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "mode": "100644",
+        "targetBefore": {
+          "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+          "bytes": 229248
+        },
+        "originalPR61": {
+          "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+          "bytes": 229462
+        },
+        "after": {
+          "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+          "bytes": 229721,
+          "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "mode": "100644",
+        "targetBefore": {
+          "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+          "bytes": 39762
+        },
+        "originalPR61": {
+          "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+          "bytes": 40026
+        },
+        "after": {
+          "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+          "bytes": 40026,
+          "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole source blobs fetched; complete mechanical composition and inverses checked. Helper semantics excluded due authorship conflict."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-FAILURE-REVIEW.json",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+          "bytes": 17639
+        },
+        "after": {
+          "gitBlob": "f5d2e221cf7cac5fcc6779b948bdc2b129da4d60",
+          "bytes": 17639
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-PROVIDER.json",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+          "bytes": 55592
+        },
+        "after": {
+          "gitBlob": "ef56e527255970f061cd46b0c031932d34b6fe0e",
+          "bytes": 55592
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/APP6-RAW.log",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+          "bytes": 5105144
+        },
+        "after": {
+          "gitBlob": "52a75b5b95c26914f8f8d9ca652d9cdf40a9af5f",
+          "bytes": 5105144
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/LOCAL-TEST-RESULT.json",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+          "bytes": 3805
+        },
+        "after": {
+          "gitBlob": "bf6a8c7aadbec502011159804019e510da7d8351",
+          "bytes": 3805
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/README.md",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+          "bytes": 4041
+        },
+        "after": {
+          "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+          "bytes": 4041,
+          "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2"
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Whole old README fetched and hash-exact; historical wording preserved."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-PEER.json",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+          "bytes": 19634
+        },
+        "after": {
+          "gitBlob": "46369db23986ea0eb966add45aeb01a559bb5ed0",
+          "bytes": 19634
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE-RECEIPT.json",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+          "bytes": 26280
+        },
+        "after": {
+          "gitBlob": "dd323840e6cce7f74d200efed0b0acc933a941fc",
+          "bytes": 26280
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/private-sdk-read-access01/SOURCE.patch",
+        "mode": "100644",
+        "targetBefore": null,
+        "originalPR61": {
+          "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+          "bytes": 29306
+        },
+        "after": {
+          "gitBlob": "a752f3426fa2d7d5f3fc705add98d50471f5f01f",
+          "bytes": 29306
+        },
+        "targetPathAndOriginalPathIndependentlyJoined": true,
+        "contentReview": "Git blob, mode and size preserved exactly; no new full historical-body or historical-result review."
+      }
+    ],
+    "completeAncestorTrees": [
+      {
+        "sha": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+        "entries": 56,
+        "serializedBytes": 2305,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "ee3a58e2180495a485da26f1c947609204e14fdb",
+        "entries": 56,
+        "serializedBytes": 2305,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "403f6aa401390691025264929c3e8528aa91595b",
+        "entries": 22,
+        "serializedBytes": 817,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "4b1b9d03b61d7ff39e9475462c4e635439668eb7",
+        "entries": 59,
+        "serializedBytes": 2676,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "1e092e445c4cc7ffd4f96a5a91576742fd10ccbc",
+        "entries": 2,
+        "serializedBytes": 70,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "2c2c60b89d2c952c9d2259a9bfdf06c548d53cb5",
+        "entries": 2,
+        "serializedBytes": 70,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "c077258d5ba5c2d63c95ee53ac3aa065280942ce",
+        "entries": 22,
+        "serializedBytes": 817,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "4dc5a58ba2188d1ceb22f9dace884c5f5b9a5a5e",
+        "entries": 59,
+        "serializedBytes": 2676,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "d685aa5cbd5ada9fe351b52eb6ba4ef2c2431182",
+        "entries": 2,
+        "serializedBytes": 120,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "bf66e1206899660f43a17e4e4a4a2527328dfe99",
+        "entries": 1,
+        "serializedBytes": 61,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "d8f0920ea2b3144574aa3ceb2f92f7cfa1de16da",
+        "entries": 63,
+        "serializedBytes": 3564,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "c417e4eac3f7a2171cff1b1025d726d94fc21766",
+        "entries": 29,
+        "serializedBytes": 1625,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "b207824d507135f6cac4e00e81028bdb411f4b16",
+        "entries": 25,
+        "serializedBytes": 1452,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "a790350a03f8594b63736b855e4c704c39339a41",
+        "entries": 25,
+        "serializedBytes": 1452,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "426dfcfeb30fcadfe3510fc5efbc51c79ec08476",
+        "entries": 63,
+        "serializedBytes": 3564,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "534c55c99afff32308466ae95c3643afd31a3707",
+        "entries": 29,
+        "serializedBytes": 1625,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "e22fa5455eb0932e9c49aac3a75da362f7625a2c",
+        "entries": 3,
+        "serializedBytes": 120,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "7c7b6d73223bca8fa7c9950708adb0c9e3d93144",
+        "entries": 72,
+        "serializedBytes": 4279,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "a400399489c552d754a766f08742ab7b84cf49c2",
+        "entries": 73,
+        "serializedBytes": 4338,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "de49cebebcdac39c0941fdd727a9a68f7cb6ef83",
+        "entries": 311,
+        "serializedBytes": 20625,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "28b165167cc3bfb34034915fef2c9a797f9fa139",
+        "entries": 331,
+        "serializedBytes": 21716,
+        "wholeGitTreeIdentityExact": true
+      },
+      {
+        "sha": "793950eb007fb69c7d736ecca4f486f36550062c",
+        "entries": 8,
+        "serializedBytes": 356,
+        "wholeGitTreeIdentityExact": true
+      }
+    ],
+    "all22TreeSerializedGitIdentitiesIndependentlyRecomputed": true,
+    "allTreeResponsesUntruncated": true,
+    "noBroadRecursiveRepositoryScan": true
+  },
+  "completeSourceComposition": {
+    "sevenSequentialGroups": [
+      {
+        "id": "create-0",
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "offsetUTF8": 0,
+        "offsetUTF16": 0,
+        "declaredCharacters": 0,
+        "insertedBytes": 528,
+        "before": null,
+        "after": {
+          "gitBlob": "20c78dc55d1fdb73e1cff8f5a9f4ca112a10d1ad",
+          "bytes": 528,
+          "sha256": "181724b135094ffbb172b17420ef44bae72a4f87bfee2da154f3e7d050b35b18"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "create-1",
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "offsetUTF8": 0,
+        "offsetUTF16": 0,
+        "declaredCharacters": 0,
+        "insertedBytes": 13847,
+        "before": null,
+        "after": {
+          "gitBlob": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+          "bytes": 13847,
+          "sha256": "c59054d9a05ecdae5e372e4ef4aafca377c188112816b5e395277228371ef1c6"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "create-2",
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "offsetUTF8": 0,
+        "offsetUTF16": 0,
+        "declaredCharacters": 0,
+        "insertedBytes": 124,
+        "before": null,
+        "after": {
+          "gitBlob": "35bfb98515f6e33348a1a6c046dee3a1b350e922",
+          "bytes": 124,
+          "sha256": "7242b49089dc7ecc460ee1ca1d5c484ed70b498635f29d46a3ea4abdd26eb4ee"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "create-3",
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "offsetUTF8": 0,
+        "offsetUTF16": 0,
+        "declaredCharacters": 0,
+        "insertedBytes": 21588,
+        "before": null,
+        "after": {
+          "gitBlob": "9296129902058a36bfd5c731c7fc58187909d3c8",
+          "bytes": 21588,
+          "sha256": "f9e7f54cbfa5317d88dfa961d7599469baaa053b0f098ab680e6b919cc601e80"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "main-original-sdk-call",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "offsetUTF8": 141420,
+        "offsetUTF16": 141380,
+        "declaredCharacters": 141380,
+        "insertedBytes": 214,
+        "before": {
+          "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+          "bytes": 229248,
+          "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+        },
+        "after": {
+          "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+          "bytes": 229462,
+          "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "main-selected-taskviz-call",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "offsetUTF8": 16392,
+        "offsetUTF16": 16392,
+        "declaredCharacters": 16392,
+        "insertedBytes": 259,
+        "before": {
+          "gitBlob": "bb1b2866ad5413346be02f01079387fc09ffd551",
+          "bytes": 229462,
+          "sha256": "41989e791d026eab391624499430dd58ccc89f430313662859196de87aebcf99"
+        },
+        "after": {
+          "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+          "bytes": 229721,
+          "sha256": "3679d758112039b5fb0b65b3458e6f22b79258544c777ad1f342c9206c5b9cb2"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      },
+      {
+        "id": "split-original-sdk-call",
+        "path": ".github/workflows/validate-app-split.yml",
+        "offsetUTF8": 31394,
+        "offsetUTF16": 31394,
+        "declaredCharacters": 31394,
+        "insertedBytes": 264,
+        "before": {
+          "gitBlob": "3726f6b4f9300e18ff618e0288fb6b6db7636363",
+          "bytes": 39762,
+          "sha256": "2a1385a5cecaadd87c214ce556526514613faa571653eed8d8d61227c3c0dab4"
+        },
+        "after": {
+          "gitBlob": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+          "bytes": 40026,
+          "sha256": "5d101f8468308474334b5b86648ad54f46cc05d934431c64894cb181bb6a620d"
+        },
+        "wholeForwardExact": true,
+        "wholeReverseExact": true
+      }
+    ],
+    "reverseProof": [
+      {
+        "id": "split-original-sdk-call",
+        "wholeReverseExact": true,
+        "restoredState": "ORIGINAL_BODY"
+      },
+      {
+        "id": "main-selected-taskviz-call",
+        "wholeReverseExact": true,
+        "restoredState": "ORIGINAL_BODY"
+      },
+      {
+        "id": "main-original-sdk-call",
+        "wholeReverseExact": true,
+        "restoredState": "ORIGINAL_BODY"
+      },
+      {
+        "id": "create-3",
+        "wholeReverseExact": true,
+        "restoredState": "ABSENT"
+      },
+      {
+        "id": "create-2",
+        "wholeReverseExact": true,
+        "restoredState": "ABSENT"
+      },
+      {
+        "id": "create-1",
+        "wholeReverseExact": true,
+        "restoredState": "ABSENT"
+      },
+      {
+        "id": "create-0",
+        "wholeReverseExact": true,
+        "restoredState": "ABSENT"
+      }
+    ],
+    "strictSixFilePatches": [
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/action.yml",
+        "hunks": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": true
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/read-access.mjs",
+        "hunks": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": true
+      },
+      {
+        "path": ".github/actions/itorah-shortcuts-sdk-read-access/cleanup.mjs",
+        "hunks": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": true
+      },
+      {
+        "path": "Scripts/CI/Tests/itorah-sdk-read-access.test.mjs",
+        "hunks": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": true
+      },
+      {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "hunks": 2,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": false
+      },
+      {
+        "path": ".github/workflows/validate-app-split.yml",
+        "hunks": 1,
+        "wholeForwardExact": true,
+        "wholeReverseExact": true,
+        "creation": false
+      }
+    ],
+    "strictHunks": 7,
+    "wholeByteIdentityWithPublishedAfterBodies": true,
+    "additionsReverseToPathAbsence": true,
+    "noMutationOfSourceBodies": true,
+    "verificationMethod": "Data-only exact UTF-8 spans and strict unified-diff application in both directions. Zero-length old ranges insert after the declared old line; no host or git apply execution.",
+    "originalSDKMainInsertionBytes": 214,
+    "selectedTaskVizInsertionBytes": 259,
+    "originalSDKSplitInsertionBytes": 264
+  },
+  "jobPlacement": {
+    "mainWorkflow": {
+      "gitBlob": "d8219045454638fffa2d3afc892c78fc689f8b38",
+      "calls": [
+        {
+          "job": "a2ui-media-replay-ui",
+          "line": 294,
+          "span": "      - name: Configure read-only access to pinned TaskVisualizationKit\n        uses: ./.github/actions/itorah-shortcuts-sdk-read-access\n        with:\n          target: task-visualization-kit\n          read_key: ${{ secrets.TASK_VISUALIZATION_KIT_READ_KEY }}\n      - name: Execute selected original media replay controls"
+        },
+        {
+          "job": "full-app-simulator-smoke",
+          "line": 2530,
+          "span": "      - name: Configure read-only access to the pinned Shortcuts SDK\n        uses: ./.github/actions/itorah-shortcuts-sdk-read-access\n        with:\n          read_key: ${{ secrets.ITORAH_SHORTCUTS_SDK_READ_KEY }}\n\n      - name: Resolve Swift Package dependencies"
+        }
+      ]
+    },
+    "distinctJobs": true,
+    "noTwoTargetInstallationsInSameMainWorkflowJob": true,
+    "taskVizTarget": "task-visualization-kit",
+    "taskVizJob": "a2ui-media-replay-ui",
+    "retainedSDKJob": "full-app-simulator-smoke",
+    "retainedOriginalSplitWorkflow": "946dadeef3cc1d6a6d987cd2aeaff54e9627c6ad",
+    "taskVizOnlyWrongWorkflowExcluded": "64d271f11ea0cdc57eaf8b427397f6e4f61cf2da",
+    "allOtherWorkflowBytesPreservedByFullInverse": true,
+    "noEligibilityOrCredentialGrantInferred": true
+  },
+  "originalEvidencePreservation": {
+    "subtree": "793950eb007fb69c7d736ecca4f486f36550062c",
+    "originalEightLeafPathModeGitSizeExact": true,
+    "originalLogicalBytes": 5261441,
+    "recreatedSubtreeHashExactlyOriginal": true,
+    "readme": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "21b73c6d0ee29152c3f97c513a90891d361b816f",
+      "bytes": 4041,
+      "sha256": "3a0a2a157f9784d2e1c8eb39ff61772e379454963c0550218769352dafaac4b2"
+    },
+    "oldReadmeNotRewritten": true,
+    "original5105144ByteLogNotDownloadedByThisPeer": true,
+    "oldHistoricalResultsNotRequalified": true
+  },
+  "dataOnlyTreePlan": {
+    "base": "1d503e1b140d7d68f58ee7b28f7d572a3be072e6",
+    "computedFourteenLeafTree": "66c8942abe64e4acceac823a7bc18bcb9420a123",
+    "expectedGithubSubtree": "b0e0c9fa8aa4d5efa3459f148e59d325e7b327a9",
+    "expectedScriptsSubtree": "bdf1cfe642d92a799ac0c76f244324ff9e6fe7ec",
+    "unchangedOtherRootEntries": 53,
+    "exactEightEvidenceSubtree": "793950eb007fb69c7d736ecca4f486f36550062c",
+    "counts": {
+      "targetOverlay": 14,
+      "modified": 2,
+      "created": 12,
+      "deleted": 0
+    },
+    "noGitTreeCreated": true,
+    "futureAdditionalSixteenEvidenceLeaves": "Root-owned and not yet supplied to this reviewer. A later actual 30-leaf tree must retain the computed .github and Scripts identities and all 53 other roots; only its docs subtree may incorporate that additional evidence.",
+    "proposedParents": [
+      "11e8959096a59f603e17e8dbec507a867e4d4ec8",
+      "11d4778d203e714c67e3e0de3c890fd9768e5416"
+    ],
+    "firstParentPreservesOriginalPR61Ancestry": true,
+    "secondParentIsExactCurrentTarget": true,
+    "normalFastForwardConditionalOnOriginalBranchStillAt11e895": true,
+    "noForceOrPRBaseChangeProposed": true,
+    "actualNewCommit": null,
+    "actualNewTree": null
+  },
+  "priorEvidenceAttribution": {
+    "sourcePeer": "6427caf7d3426f84e7eba143015cf232f31a698a",
+    "sourcePeerHistoricalStatusRetained": "CLEAR_SOURCE_ONLY_TESTS_ACCESS_AND_NATIVE_NOT_RUN",
+    "sourcePeerDescriptiveSixEnvironmentNameCorrectionRetained": true,
+    "actualNode12": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "4ac1891b9e367c6e217ede1274ba0ff56e2155c9",
+      "bytes": 3215,
+      "sha256": "ef8e011185ff4acab78a9ee894baaffd49cc5165336b432339de6e5f903f1307"
+    },
+    "exactSourcePins": {
+      "helper": "b3ea7560c930f7051fe42e4bbf384fb5790c464f",
+      "tests": "9296129902058a36bfd5c731c7fc58187909d3c8"
+    },
+    "wholeSourceObjectsUnchanged": true,
+    "actualCountsAttributedToRoot": {
+      "tests": 12,
+      "suites": 0,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "noLocalTestsReplayed": true,
+    "noIndependentReReviewOfNodeExecutionOrHelperSemantics": true
+  },
+  "permissionAndAcceptanceLimits": {
+    "SDKPermission": "Original separately pending permission remains pending; not repeated or granted here.",
+    "TaskVisualizationKitPermission": "UNGRANTED",
+    "proposedSecretNameOnly": "TASK_VISUALIZATION_KIT_READ_KEY",
+    "proposedRepository": "davidpovarsky/task-visualization-kit",
+    "consumerPinOnly": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "noSecretInventoryOrCredentialRead": true,
+    "noKeyCreation": true,
+    "noRepositoryAccessGrant": true,
+    "noPrivateDependencyRetrieval": true,
+    "noMountedUIAcceptance": true,
+    "noNativeOrReleaseAcceptance": true,
+    "noWorkflowDispatch": true,
+    "noRefOrPRMutation": true
+  },
+  "finalStatement": "The refresh packet is mechanically coherent against the two exact immutable trees. This is an integration-only verdict with an explicit authorship exclusion. The forthcoming actual Root-created 30-leaf tree and its ordered parents remain a separate concrete verification boundary."
+}
