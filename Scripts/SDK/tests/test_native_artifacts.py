@@ -7,6 +7,7 @@ from pathlib import Path
 import plistlib
 import shutil
 import stat
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -94,8 +95,7 @@ class NativeArtifactsTests(unittest.TestCase):
                 native.extract_verified(first, native.digest(first), installed, source.name)
                 native.archive_paths(second, [(installed / source.name, native.PurePosixPath(source.name))])
                 with zipfile.ZipFile(first) as left, zipfile.ZipFile(second) as right:
-                    # Preserve the current producer exclusion while comparing every archived member.
-                    self.assertNotIn("Native.xcframework/Versions/A/.artifact-manifest.json", left.namelist())
+                    self.assertEqual(left.read("Native.xcframework/Versions/A/.artifact-manifest.json"), manifest)
                     left_rows = [(item.filename, item.external_attr, item.create_system,
                                   item.date_time, item.compress_type, left.read(item))
                                  for item in left.infolist()]
@@ -116,6 +116,101 @@ class NativeArtifactsTests(unittest.TestCase):
                             if path.is_dir() and not path.is_symlink():
                                 path.chmod(0o755)
 
+
+    def test_signed_manifest_is_preserved_but_loose_staging_receipt_is_excluded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "ExpoAsset.xcframework"
+            signature = source / "_CodeSignature"
+            signature.mkdir(parents=True)
+            raw = b'{"stagedAt":"original-only"}\n'
+            manifest = source / native.ARTIFACT_MANIFEST
+            manifest.write_bytes(raw)
+            output = root / "asset.zip"
+            roots = [(source, native.PurePosixPath(source.name))]
+            name = source.name + "/" + manifest.name
+            native.archive_paths(output, roots)
+            with zipfile.ZipFile(output) as archive:
+                self.assertNotIn(name, archive.namelist())
+            (signature / "CodeResources").write_bytes(plistlib.dumps({
+                "files2": {manifest.name: {"hash2": hashlib.sha256(raw).digest()}}}))
+            native.archive_paths(output, roots)
+            with zipfile.ZipFile(output) as archive:
+                self.assertEqual(archive.read(name), raw)
+            previous = native.digest(output)
+            manifest.write_bytes(raw.rstrip())
+            with self.assertRaisesRegex(ValueError, "Changed sealed resource"):
+                native.archive_paths(output, roots)
+            manifest.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing sealed resource"):
+                native.archive_paths(output, roots)
+            self.assertEqual(native.digest(output), previous)
+            # A prepared archive can match its own catalog and still omit signed bytes.
+            damaged = root / "damaged.zip"
+            with zipfile.ZipFile(damaged, "w") as archive:
+                archive.write(signature / "CodeResources", source.name + "/_CodeSignature/CodeResources")
+            item = {"root": source.name, "archive": damaged.name, "checksum": native.digest(damaged),
+                    "bytes": damaged.stat().st_size, "kind": "xcframework", "libraries": []}
+            with self.assertRaisesRegex(ValueError, "Missing sealed resource"):
+                native.verify({"artifacts": [item], "supportArtifacts": []}, root)
+
+    def test_cached_libffi_repairs_sparse_checkout_only_from_matching_release(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sdk = root / "sdk"
+            sdk.mkdir()
+            def git(*args):
+                subprocess.run(["git", "-C", str(sdk), *args], check=True, capture_output=True)
+            git("init", "-q")
+            name = native.TARGETS["Libffi"]
+            framework = sdk / name
+            members = {"Info.plist": b"original plist", "ios-arm64/Headers/ffi.h": b"original header"}
+            for key, value in members.items():
+                (framework / key).parent.mkdir(parents=True, exist_ok=True)
+                (framework / key).write_bytes(value)
+            (sdk / ".gitignore").write_text("*.a\n.hanlin-sdk/\n")
+            git("add", ".")
+            git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "source")
+            revision = native.source_commit(sdk)
+            binary = framework / "ios-arm64/libffi.a"
+            binary.write_bytes(b"packaging-only fixture")
+            cache = root / "cache"
+            cache.mkdir()
+            output = cache / "Libffi.xcframework.zip"
+            roots = [(framework, native.PurePosixPath(framework.name))]
+            native.archive_paths(output, roots)
+            item = native.artifact_record("Libffi", output, [
+                {"binary": "ios-arm64/libffi.a", "binarySHA256": native.digest(binary)}])
+            output.rename(cache / (item["checksum"] + "-" + item["archive"]))
+            catalog = {"state": "published", "releaseTag": "fixture", "artifacts": [item], "supportArtifacts": []}
+            native.json_write(sdk / ".hanlin-sdk/native-artifacts-installed.json",
+                              {"paths": {name: item["checksum"]}})
+            git("sparse-checkout", "set", "--no-cone", "/.gitignore")
+            self.assertTrue(binary.is_file())
+            self.assertFalse((framework / "Info.plist").exists())
+            with patch.object(native, "verify_source_inputs", return_value=revision):
+                with self.assertRaisesRegex(ValueError, "Incomplete cached Libffi"):
+                    native.verify_installed_source(catalog, sdk, ["Libffi"], False)
+                native.install(catalog, sdk, cache, ["Libffi"], False)
+                self.assertEqual({key: (framework / key).read_bytes() for key in members}, members)
+                with patch.object(native, "download", side_effect=AssertionError("no repeat download")):
+                    native.install(catalog, sdk, cache, ["Libffi"], False)
+                    native.verify_installed_source(catalog, sdk, ["Libffi"], False)
+                git("status", "--short")
+                git("sparse-checkout", "set", "--no-cone", "/.gitignore")
+                binary.write_bytes(b"changed archive")
+                with self.assertRaisesRegex(ValueError, "modified installed Libffi slice"):
+                    native.install(catalog, sdk, cache, ["Libffi"], False)
+                self.assertFalse((framework / "Info.plist").exists())
+                self.assertEqual(binary.read_bytes(), b"changed archive")
+                binary.write_bytes(b"packaging-only fixture")
+                header = framework / "ios-arm64/Headers/ffi.h"
+                header.parent.mkdir(parents=True, exist_ok=True)
+                header.write_bytes(b"edited")
+                with self.assertRaises(ValueError):
+                    native.install(catalog, sdk, cache, ["Libffi"], False)
+                self.assertFalse((framework / "Info.plist").exists())
+                self.assertEqual(header.read_bytes(), b"edited")
 
     def test_extract_restores_directory_modes_independently_of_umask(self):
         with tempfile.TemporaryDirectory() as directory:

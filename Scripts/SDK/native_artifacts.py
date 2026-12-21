@@ -416,8 +416,49 @@ def support_paths(root: Path, selected: list[str]) -> tuple[dict[str, list[str]]
             raise ValueError("Prepared Python dynamic modules must retain the original FMWK patch")
     return groups, provenance
 
+ARTIFACT_MANIFEST = ".artifact-manifest.json"
+
+
+def sealed_manifest_hash(resources: bytes) -> bytes | None:
+    """Only a signed resource is part of the runtime, not a loose staging receipt."""
+    files = plistlib.loads(resources).get("files2", {})
+    if ARTIFACT_MANIFEST not in files:
+        return None
+    record = files[ARTIFACT_MANIFEST]
+    expected = record.get("hash2") if isinstance(record, dict) else None
+    if not isinstance(expected, bytes) or len(expected) != hashlib.sha256().digest_size:
+        raise ValueError("Invalid SHA-256 seal for " + ARTIFACT_MANIFEST)
+    return expected
+
+
+def verify_manifest_seals(archive: zipfile.ZipFile) -> None:
+    """Check the bytes going to publication, including already prepared ZIPs."""
+    for member in archive.infolist():
+        path = PurePosixPath(member.filename)
+        if path.parts[-2:] != ("_CodeSignature", "CodeResources") or member.is_dir():
+            continue
+        if stat.S_ISLNK(member.external_attr >> 16):
+            raise ValueError("Unexpected symlink for CodeResources")
+        expected = sealed_manifest_hash(archive.read(member))
+        if expected is None:
+            continue
+        name = str(path.parent.parent / ARTIFACT_MANIFEST)
+        try:
+            manifest = archive.getinfo(name)
+        except KeyError as error:
+            raise ValueError(f"Missing sealed resource: {name}") from error
+        if (manifest.is_dir() or stat.S_ISLNK(manifest.external_attr >> 16)
+                or hashlib.sha256(archive.read(manifest)).digest() != expected):
+            raise ValueError(f"Changed sealed resource: {name}")
+
+
 def ignored(path: Path) -> bool:
-    return path.name in (".DS_Store", ".artifact-manifest.json", "__MACOSX") or path.name.startswith("._")
+    if path.name == ARTIFACT_MANIFEST:
+        seal = path.parent / "_CodeSignature" / "CodeResources"
+        if seal.parent.is_symlink() or seal.is_symlink():
+            raise ValueError("Ambiguous artifact signature location")
+        return not seal.is_file() or sealed_manifest_hash(seal.read_bytes()) is None
+    return path.name in (".DS_Store", "__MACOSX") or path.name.startswith("._")
 
 
 def entries(source: Path):
@@ -430,7 +471,7 @@ def entries(source: Path):
 
 
 def archive_paths(output: Path, roots: list[tuple[Path, PurePosixPath]]) -> None:
-    """Stable ZIP layout, file permissions and internal symlinks; no timestamp receipts."""
+    """Stable ZIP layout, preserving sealed bytes, permissions and internal symlinks."""
     temp = output.with_suffix(".zip.partial")
     try:
         with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -463,6 +504,8 @@ def archive_paths(output: Path, roots: list[tuple[Path, PurePosixPath]]) -> None
                     else:
                         with item.open("rb") as source_stream, archive.open(info, "w", force_zip64=True) as target:
                             shutil.copyfileobj(source_stream, target, length=1024 * 1024)
+        with zipfile.ZipFile(temp) as candidate:
+            verify_manifest_seals(candidate)
         temp.replace(output)
     finally:
         temp.unlink(missing_ok=True)
@@ -640,6 +683,7 @@ def verify(catalog: dict, assets: Path) -> None:
             raise ValueError(f"Artifact checksum or size mismatch: {path}")
         with zipfile.ZipFile(path) as archive:
             archive_members(archive, item["root"])
+            verify_manifest_seals(archive)
             if item["kind"] == "xcframework":
                 plistlib.loads(archive.read(f"{item['root']}/Info.plist"))
                 for library in item["libraries"]:
@@ -686,6 +730,62 @@ def selected_records(catalog: dict, targets: list[str] | None, support: bool) ->
     return records
 
 
+def check_cached_libffi(root: Path, revision: str, item: dict, *, repair_cache: Path | None = None) -> None:
+    """Sparse checkout can remove tracked metadata while leaving both ignored archives.
+
+    A directory receipt does not prove the files survived. Restore only absent
+    Git-tracked members, after matching both Git and the exact published ZIP.
+    Never replace a binary, a modified file or a symlink.
+    """
+    name = TARGETS["Libffi"]
+    destination = root / name
+    _, originals = pinned_files(root, (name,), revision)
+    if not originals or name + "/Info.plist" not in originals:
+        raise ValueError("Missing pinned Libffi metadata")
+    expected = {destination / str(relative(row["binary"])): row["binarySHA256"]
+                for row in item["libraries"]}
+    if not expected:
+        raise ValueError("Missing published Libffi slices")
+    for path in [*expected, *(root / key for key in originals)]:
+        for current in (path, *path.parents):
+            if current == root:
+                break
+            if current.is_symlink():
+                raise ValueError(f"Unexpected Libffi symlink: {current}")
+        if path in expected and (not path.is_file() or digest(path) != expected[path]):
+            raise ValueError(f"Missing or modified installed Libffi slice: {path}")
+    missing = []
+    for key, content in originals.items():
+        path = root / key
+        if not path.exists():
+            missing.append(key)
+        elif not path.is_file() or path.read_bytes() != content:
+            raise ValueError(f"Modified installed Libffi metadata: {key}")
+    if not missing:
+        return
+    if repair_cache is None:
+        raise ValueError("Incomplete cached Libffi metadata; run the installer again")
+    archive_path = download(item, repair_cache)
+    if digest(archive_path) != item["checksum"] or archive_path.stat().st_size != item["bytes"]:
+        raise ValueError("Libffi archive identity changed")
+    with zipfile.ZipFile(archive_path) as archive:
+        archive_members(archive, item["root"])
+        for key, content in originals.items():
+            member = archive.getinfo(item["root"] + "/" + PurePosixPath(key).relative_to(name).as_posix())
+            if (member.is_dir() or stat.S_ISLNK(member.external_attr >> 16)
+                    or archive.read(member) != content):
+                raise ValueError(f"Published Libffi metadata differs from pinned source: {key}")
+    if source_commit(root) != revision:
+        raise ValueError("Libffi source revision changed")
+    for key in missing:
+        path = root / key
+        inside(root, path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as output:
+            output.write(originals[key])
+    check_cached_libffi(root, revision, item)
+
+
 def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None, support: bool) -> dict:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be checked")
@@ -694,6 +794,9 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
     node = any(item["target"] == "HanlinNodeHostSupport" for item in records)
     if node:
         validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
+    for item in records:
+        if item["target"] == "Libffi":
+            check_cached_libffi(root, revision, item)
     return {"sourceCommit": revision, "declaredPreparationInputs": len(INPUTS),
             "nodeHostSourceValidated": node, "selectedRecords": [item["target"] for item in records]}
 
@@ -718,6 +821,8 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             # archive before recording it, rather than blessing arbitrary bytes.
             cached = bool(owned)
         if cached:
+            if item["target"] == "Libffi":
+                check_cached_libffi(root, revision, item, repair_cache=cache)
             if item["target"] == "HanlinNodeHostSupport":
                 validate_node_support(root, root / "AI_HLY/RuntimeHostResources.zip", revision)
             continue
