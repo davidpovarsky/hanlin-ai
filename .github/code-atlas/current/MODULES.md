@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/chatgpt-wave15-native-recovery-hanlin-20261216)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-native-recovery-hanlin-20261216` · גרסה `183775d7b2` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-native-recovery-hanlin-20261216` · גרסה `0026c4ed13` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
