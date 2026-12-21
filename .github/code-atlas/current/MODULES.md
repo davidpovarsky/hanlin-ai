@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/native-ui-contracts-v4-20261214-cbd5a77e)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/native-ui-contracts-v4-20261214-cbd5a77e` · גרסה `0f50469b16` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/native-ui-contracts-v4-20261214-cbd5a77e` · גרסה `34a92bf90b` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
