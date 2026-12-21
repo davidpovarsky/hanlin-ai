@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `it01/iphone-compact-fastpath-20261217` |
+| Parent commit before offload | `bbd38da2a4c96468d9981efdba8b4e9d65ab1dc6` |
+| Files offloaded | 9 (58,564 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__iphone-compact-fastpath-20261217/deduplicated-in-repo-blob-index-and-git-parent` |
+| Archive SHA256 | `deduplicated-in-repo-blob-index` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__iphone-compact-fastpath-20261217/MANIFEST.tsv` |
+
+Restore: `git checkout bbd38da2a4c96468d9981efdba8b4e9d65ab1dc6 -- <path>` or extract the archive above.
