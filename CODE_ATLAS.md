@@ -1,5 +1,85 @@
 # Hanlin · שיחות וסוכנים
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`it01/translation-verification-1215`)
+
+- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `it01/translation-verification-1215` · **בסיס מסונכרן:** `83ee5c6215d5` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `8,119` · **תיקיות קוד:** `948`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (it01/translation-verification-1215)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .gitattributes
+  .github/  (30)
+  .gitignore
+  .renovaterc.json
+  AGENTS.md
+  AI-HLY-Info.plist
+  AI_HLY/  (992)
+  AI_HLY.xcodeproj/  (7)
+  AI_HLYTests/  (408)
+  AI_HLYUITests/  (63)
+  CLAUDE.md
+  CODE_ATLAS.md
+  ChavrusaChatNotificationService/  (3)
+  ChavrusaChatShare/  (3)
+  ChavrusaChatTranslationProvider/  (10)
+  Config.xcconfig.template
+  DemoMiniApps/  (7)
+  EVIDENCE_ARCHIVE.md
+  Examples/  (57)
+  Fixtures/  (114)
+  GEMINI.md
+  Generated/  (8)
+  HanlinMiniAppsApp/  (22)
+  HanlinMiniAppsExtensions/  (21)
+  HanlinMiniAppsTests/  (16)
+  HanlinMiniAppsUITests/  (5)
+  HanlinScriptingWidgets/  (4)
+  LICENSE
+  PROJECT_AGENT_GUIDANCE.md
+  PROJECT_BOARD.md
+  Package.swift
+  Packages/  (3419)
+  README.md
+  README_CN.md
+  Reference/  (1043)
+  RuntimeDependencies.lock.json
+  Scripts/  (1331)
+  Services/  (24)
+  Skills/  (10)
+  Tests/  (13)
+  Tools/  (5)
+  Vendor/  (4)
+  capability-invariants.json
+  capability-invariants.md
+  cherry_icon.png
+  docs/  (452)
+  logo_3_0.png
+  package-lock.json
+  provider-conformance-summary.json
+  recovery-state-before.txt
+  test-results.jsonl
+```
+
+### התפלגות נתיבים (it01/translation-verification-1215)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| שירותים וליבה | 1715 | `AI_HLY/Downstream/AgentActivity/ProviderCapabilities.swift` · `AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift` |
+| בדיקות | 1560 | `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json` · `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs` |
+| מסכים וממשק | 1285 | `AI_HLY/Base.lproj/Launch Screen.storyboard` · `AI_HLY/ChatView.swift` |
+| מימוש | 1167 | `AI_HLY/AI_HLY.swift` · `AI_HLY/Downstream/AgentActivity/AgentActivityPersistence.swift` |
+| תיעוד | 1072 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| משאבים ונכסים | 750 | `.gitattributes` · `.gitignore` |
+| מודלים וחוזים | 344 | `AI_HLY/Downstream/AgentActivity/AgentActivityModels.swift` · `AI_HLY/Downstream/AgentActivity/ToolSchemaDecorator.swift` |
+| בנייה וכלים | 226 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
