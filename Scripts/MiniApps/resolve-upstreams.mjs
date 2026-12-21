@@ -297,7 +297,8 @@ export async function resolveUpstreams({root=path.resolve(here,'../..'),cache=pa
     for(const pin of resolved.pins??[])if(pin.identity==='ios-spm')pin.state={revision:nsSPMRevision,version:nsIOS};
     files.set(resolvedPath,pretty(resolved));
   }
-  const sourceUpdate=await refreshOriginalSources({root,cache,publications,archives});
+  // Keep rejected merge inputs beside the report retained by the existing CI artifact.
+  const sourceUpdate=await refreshOriginalSources({root,cache,publications,archives,mergeCache:path.join(path.dirname(report),'merge-conflicts')});
   for(const [name,bytes] of sourceUpdate.files)files.set(name,bytes);
   versions.scriptwidget={revision:sourceUpdate.receipt.scriptWidgetCommit};
   files.set('Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift',generatedHostVersions(versions));

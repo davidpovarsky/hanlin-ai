@@ -22,7 +22,7 @@ async function source(url,cache) {
 const raw=(repository,commit,file)=>`https://raw.githubusercontent.com/${repository}/${commit}/${file}`;
 function tarMember(archive,relative) {return execFileSync('tar',['-xOf',archive,'package/'+relative],{maxBuffer:16*1024*1024});}
 
-export async function mergeOriginal({local,previous,next,cache,label,target}) {
+export async function mergeOriginal({local,previous,next,cache,label,target,sourceIdentity=null}) {
   // Project every side before equality shortcuts too: a newly required host
   // adaptation must repair an existing copy even when upstream is unchanged.
   if(target) {
@@ -37,7 +37,10 @@ export async function mergeOriginal({local,previous,next,cache,label,target}) {
   await Promise.all(paths.map((file,index)=>writeFile(file,[local,previous,next][index])));
   const result=spawnSync('git',['merge-file','--diff3','-p',...paths],{maxBuffer:16*1024*1024});
   if(result.status!==0) {
-    const conflict=path.join(directory,'conflict.diff');await writeFile(conflict,result.stdout??Buffer.alloc(0));
+    const conflict=path.join(directory,'conflict.diff'),conflictBytes=result.stdout??Buffer.alloc(0);await writeFile(conflict,conflictBytes);
+    const inputs=[['local',local],['previous',previous],['upstream',next],['conflict.diff',conflictBytes]]
+      .map(([file,bytes])=>({file,bytes:bytes.length,sha256:sha(bytes),gitBlob:blob(bytes)}));
+    await writeFile(path.join(directory,'inputs.json'),pretty({schemaVersion:1,label,target:target??null,sourceIdentity,inputs,mergeExitCode:result.status,signal:result.signal??null,error:result.error?String(result.error):null}));
     throw new Error(`Original source merge needs repair: ${label}; three-way conflict: ${conflict}. Current host inputs were not changed.`);
   }
   await rm(directory,{recursive:true,force:true});return result.stdout;
@@ -213,7 +216,7 @@ async function closeOriginalWidgetTypes({root,cache,files,manifest,changes,publi
   }
 }
 
-export async function refreshOriginalSources({root,cache,publications,archives}) {
+export async function refreshOriginalSources({root,cache,publications,archives,mergeCache=cache}) {
   const manifestPath='docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json';
   const manifest=await json(path.join(root,manifestPath));
   const rows=execFileSync('git',['ls-remote','https://github.com/everettjf/scriptwidget.git','HEAD'],{encoding:'utf8'}).trim().split('\n');
@@ -230,6 +233,7 @@ export async function refreshOriginalSources({root,cache,publications,archives})
     'Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift',
   ]);
   for(const entry of manifest.files) {
+    const previousIdentity=entry.upstreamPublication?{...entry.upstreamPublication}:{repository:entry.repository,commit:entry.commit,path:entry.upstream};
     const full=path.join(root,entry.local);
     const local=files.get(entry.local)??await readFile(full);
     const previous=await previousOriginal(entry,cache);
@@ -274,7 +278,12 @@ export async function refreshOriginalSources({root,cache,publications,archives})
       // and include every newly introduced upstream registration and its source.
       mergeLocal=local;mergePrevious=originalWidgetRegistry(mergePrevious,removedKeys);mergeNext=originalWidgetRegistry(mergeNext,removedKeys);
     }
-    const merged=await mergeOriginal({local:mergeLocal,previous:mergePrevious,next:mergeNext,cache,label:entry.local+' <- '+entry.upstream,target:entry.local});
+    const sourceIdentity={
+      local:{path:entry.local,bytes:local.length,sha256:sha(local),gitBlob:blob(local)},
+      previous:{identity:previousIdentity,bytes:previous.length,sha256:sha(previous),gitBlob:blob(previous)},
+      upstream:{identity,bytes:next.length,sha256:sha(next),gitBlob:blob(next)}
+    };
+    const merged=await mergeOriginal({local:mergeLocal,previous:mergePrevious,next:mergeNext,cache:mergeCache,label:entry.local+' <- '+entry.upstream,target:entry.local,sourceIdentity});
     files.set(entry.local,merged);
     const changed=sha(previous)!==sha(next);
     if(changed)changes.push({path:entry.local,originalBeforeSHA256:sha(previous),originalAfterSHA256:sha(next),adapted:Buffer.compare(merged,next)!==0});

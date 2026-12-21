@@ -47,6 +47,29 @@ struct HanlinOriginalScriptWidgetRenderingTests {
         try save(second, name: "gauge-original-valid-b.png")
     }
 
+    @Test func systemGaugePreservesNumericAndStringValues() throws {
+        let context = try context()
+        var numericRasters: [Data] = []
+        for value in [0.2, 0.8] {
+            let numeric = ScriptWidgetRuntimeElement(tagString: "gauge", props: [
+                "type": "system", "style": "circular", "current": "75", "value": value
+            ], children: [])
+            let string = ScriptWidgetRuntimeElement(tagString: "gauge", props: [
+                "type": "system", "style": "circular", "current": "75", "value": String(value)
+            ], children: [])
+            let actual = try raster(element: frozenElement(numeric).nativeElement(), context: context)
+            let expected = try raster(element: frozenElement(string).nativeElement(), context: context)
+            #expect(actual == expected, "Numeric system Gauge input must match its original string value: \(value)")
+            numericRasters.append(actual)
+        }
+        #expect(numericRasters[0] != numericRasters[1], "Distinct numeric values must move the system Gauge marker")
+
+        let negative = ScriptWidgetRuntimeElement(tagString: "gauge", props: ["type": "system", "value": -0.2], children: [])
+        let actual = try raster(element: frozenElement(negative).nativeElement(), context: context)
+        let expected = try raster(element: .init(tagString: "text", props: nil, children: ["Invalid gauge value"]), context: context)
+        #expect(actual == expected, "Numeric system Gauge input must retain the native invalid-value diagnostic")
+    }
+
     @Test(arguments: ["hstack", "vstack", "zstack", "hgrid", "vgrid", "text", "date", "image", "gif", "spacer", "rect", "capsule", "ellipse", "circle", "gauge", "chart", "link", "divider", "line", "roundedrect", "icon", "label", "progress", "ring", "badge", "chip", "stat", "button", "toggle"])
     func originalTagProducesDistinctNativeRaster(tag: String) throws {
         let root = FileManager.default.temporaryDirectory.appending(path: "hanlin-original-raster-\(UUID().uuidString)")

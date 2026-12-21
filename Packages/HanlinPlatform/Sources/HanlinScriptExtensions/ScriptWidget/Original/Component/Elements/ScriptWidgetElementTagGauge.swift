@@ -39,7 +39,7 @@ class ScriptWidgetElementTagGauge {
         return Self.buildSystem(element, context)
     }
     static func buildSystem(_ element: ScriptWidgetRuntimeElement, _ context: ScriptWidgetElementContext) -> AnyView {
-        let value = Double(element.getPropString("value") ?? "0.6") ?? 0.6
+        let value = element.getPropDouble("value") ?? 0.6
         guard value.isFinite, value >= 0 else { return AnyView(Text("Invalid gauge value")) }
         let gaugeStyle = element.getPropString("style") ?? "circular"
 
