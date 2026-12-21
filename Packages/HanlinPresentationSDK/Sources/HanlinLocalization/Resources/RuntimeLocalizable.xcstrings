@@ -1,6 +1,18 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Shell": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Shell"}}, "he": {"stringUnit": {"state": "translated", "value": "Shell"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "Shell"}}}},
+    "Run JavaScript & TypeScript scripts on this device": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Run JavaScript & TypeScript scripts on this device"}}, "he": {"stringUnit": {"state": "translated", "value": "הרצת סקריפטים וקוד JavaScript ו-TypeScript במכשיר"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "在设备上运行 JavaScript 与 TypeScript 脚本"}}}},
+    "Run code, calculations and data analysis offline": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Run code, calculations and data analysis offline"}}, "he": {"stringUnit": {"state": "translated", "value": "הרצת קוד, חישובים וניתוח נתונים במכשיר — גם ללא רשת"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "离线运行代码、计算和数据分析"}}}},
+    "Run advanced system commands on this device": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Run advanced system commands on this device"}}, "he": {"stringUnit": {"state": "translated", "value": "הרצת פקודות מערכת מתקדמות במכשיר"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "在设备上运行高级系统命令"}}}},
+    "Code and shell tools request your confirmation before running sensitive commands.": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Code and shell tools request your confirmation before running sensitive commands."}}, "he": {"stringUnit": {"state": "translated", "value": "כלי הרצת קוד ופקודות מבקשים אישור לפני ביצוע פעולות רגישות."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "代码和 Shell 工具在执行敏感命令前会请求您的确认。"}}}},
+    "No environment variables": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "No environment variables"}}, "he": {"stringUnit": {"state": "translated", "value": "אין משתני סביבה"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "暂无环境变量"}}}},
+    "Add API keys or shared variables for your on-device tools. All values are stored securely in Keychain.": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Add API keys or shared variables for your on-device tools. All values are stored securely in Keychain."}}, "he": {"stringUnit": {"state": "translated", "value": "הוסף מפתחות API או משתנים משותפים לכלי המכשיר. כל הערכים נשמרים בצורה מוצפנת ב-Keychain."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "为本地工具添加 API 密钥或共享变量。所有值都会安全存储在钥匙串中。"}}}},
+    "Secured in Keychain": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Secured in Keychain"}}, "he": {"stringUnit": {"state": "translated", "value": "מאובטח ב-Keychain"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "已安全存储在钥匙串中"}}}},
+    "All environment values are encrypted automatically in your device Keychain.": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "All environment values are encrypted automatically in your device Keychain."}}, "he": {"stringUnit": {"state": "translated", "value": "כל ערכי הסביבה מוצפנים ונשמרים אוטומטית ב-Keychain של המכשיר."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "所有环境变量值都会自动加密存储在设备的钥匙串中。"}}}},
+    "Saved automatically in your device Keychain.": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Saved automatically in your device Keychain."}}, "he": {"stringUnit": {"state": "translated", "value": "נשמר אוטומטית בצורה מאובטחת ב-Keychain של המכשיר."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "自动安全保存到设备钥匙串中。"}}}},
+    "Show value": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Show value"}}, "he": {"stringUnit": {"state": "translated", "value": "הצג ערך"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示值"}}}},
+    "Hide value": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Hide value"}}, "he": {"stringUnit": {"state": "translated", "value": "הסתר ערך"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "隐藏值"}}}},
 "Quick Calculator": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Quick Calculator"}}, "he": {"stringUnit": {"state": "translated", "value": "מחשבון מהיר"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "快速计算器"}}}},
 "Calculation": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Calculation"}}, "he": {"stringUnit": {"state": "translated", "value": "חישוב"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "计算"}}}},
 "Copy result": {"extractionState": "manual", "localizations": {"en": {"stringUnit": {"state": "translated", "value": "Copy result"}}, "he": {"stringUnit": {"state": "translated", "value": "העתקת התוצאה"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "复制结果"}}}},
@@ -1939,7 +1951,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Python מקומי"
+            "value": "‏Python (מקומי)"
           }
         },
         "zh-Hans": {

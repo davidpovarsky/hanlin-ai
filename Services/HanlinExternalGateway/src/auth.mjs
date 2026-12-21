@@ -79,9 +79,9 @@ export function sameAccount(a, b) {
   return a.tenantID === b.tenantID && a.subject === b.subject && a.accountID === b.accountID;
 }
 
-export function authResponse(error, resourceMetadataURL) {
+export function authResponse(error, resourceMetadataURL, initialScope) {
   const status = error instanceof GatewayError ? error.status : 503;
   const code = error instanceof GatewayError ? error.code : 'authorization_unavailable';
-  const scope = error.details?.requiredScope;
+  const scope = error.details?.requiredScope ?? (status === 401 ? initialScope : undefined);
   return { status, body: { error: code }, headers: status === 401 || status === 403 ? { 'WWW-Authenticate': `Bearer resource_metadata="${resourceMetadataURL}", error="${status === 403 ? 'insufficient_scope' : 'invalid_token'}"${scope ? `, scope="${scope}"` : ''}` } : {} };
 }

@@ -1,6 +1,8 @@
+import HanlinPresentationKit
 import SwiftUI
 
 struct MCPDiagnosticsView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var provider = MCPRuntimeProvider.shared
 
     var body: some View {
@@ -36,20 +38,39 @@ struct MCPDiagnosticsView: View {
                 }
             }
         }
+        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
         .navigationTitle(MCPL10n.string("Advanced & Diagnostics"))
         .task { await provider.loadIfNeeded(startHost: false) }
     }
 }
 
 struct MCPServerDiagnosticsView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var provider = MCPRuntimeProvider.shared
     @State private var isSavingPreload = false
     @State private var preloadFailure: (serverID: UUID, message: String)?
+    @State private var selectedEntryPoint: String
+    @State private var relativeEntryPointText: String
+    @State private var argumentsText: String
+    @State private var isSavingConfiguration = false
+    @State private var configurationError: String?
+    @State private var configurationSaved = false
 
     let server: MCPServerDescriptor
 
     init(server: MCPServerDescriptor) {
         self.server = server
+        _selectedEntryPoint = State(initialValue: server.entryPoint)
+        _relativeEntryPointText = State(
+            initialValue: server.entryPointRelativePath
+                ?? Self.deriveRelativeEntryPoint(server.entryPoint, packageRoot: server.packageRoot)
+                ?? ""
+        )
+        _argumentsText = State(initialValue: server.arguments.joined(separator: " "))
+    }
+
+    private var activeServer: MCPServerDescriptor {
+        provider.servers.first(where: { $0.id == server.id }) ?? server
     }
 
     var body: some View {
@@ -67,24 +88,102 @@ struct MCPServerDiagnosticsView: View {
                     )
                 }
                 HStack {
-                    Button(MCPL10n.string("Start")) { Task { await provider.start(server) } }
+                    Button(MCPL10n.string("Start")) { Task { await provider.start(activeServer) } }
                         .disabled(!canStart)
-                    Button(MCPL10n.string("Stop")) { Task { await provider.stop(server) } }
+                    Button(MCPL10n.string("Stop")) { Task { await provider.stop(activeServer) } }
                         .disabled(!canStop)
-                    Button(MCPL10n.string("Restart")) { Task { await provider.restart(server) } }
+                    Button(MCPL10n.string("Restart")) { Task { await provider.restart(activeServer) } }
                         .disabled(!canRestart)
                 }
                 Button(MCPL10n.string("Refresh tools")) {
-                    Task { await provider.refreshTools(server) }
+                    Task { await provider.refreshTools(activeServer) }
                 }
                 .disabled(status.state != .running)
                 NavigationLink(MCPL10n.string("View tools")) {
-                    MCPServerToolsView(server: server)
+                    MCPServerToolsView(server: activeServer)
                 }
                 NavigationLink(MCPL10n.string("View logs")) {
-                    MCPServerLogsView(server: server)
+                    MCPServerLogsView(server: activeServer)
                 }
             }
+
+            if activeServer.remoteConfiguration == nil {
+                Section(MCPL10n.string("Launch configuration")) {
+                    LabeledContent(MCPL10n.string("Package"), value: activeServer.packageName)
+                    LabeledContent(MCPL10n.string("Version"), value: activeServer.resolvedVersion)
+
+                    if let options = activeServer.entryPointOptions, options.count > 1 {
+                        Picker(MCPL10n.string("Bin"), selection: $selectedEntryPoint) {
+                            ForEach(options) { option in
+                                Text(option.binName ?? option.entryPoint).tag(option.entryPoint)
+                            }
+                        }
+                        .onChange(of: selectedEntryPoint) { _, entryPoint in
+                            relativeEntryPointText = Self.deriveRelativeEntryPoint(
+                                entryPoint,
+                                packageRoot: activeServer.packageRoot
+                            ) ?? relativeEntryPointText
+                        }
+                    }
+
+                    LabeledContent(MCPL10n.string("Relative entry point")) {
+                        TextField("dist/index.js", text: $relativeEntryPointText)
+                            .font(HanlinTypography.caption.monospaced())
+                            .multilineTextAlignment(.trailing)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                    }
+
+                    LabeledContent(MCPL10n.string("Arguments")) {
+                        TextField(MCPL10n.string("Arguments"), text: $argumentsText)
+                            .font(HanlinTypography.caption.monospaced())
+                            .multilineTextAlignment(.trailing)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                    }
+
+                    Button {
+                        saveLaunchConfiguration()
+                    } label: {
+                        HStack {
+                            Text(MCPL10n.string("Save"))
+                            Spacer()
+                            if isSavingConfiguration {
+                                ProgressView().controlSize(.small)
+                            } else if configurationSaved {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                    }
+                    .disabled(isSavingConfiguration || provider.isPerformingAdministration)
+
+                    if let configurationError {
+                        Text(configurationError)
+                            .font(HanlinTypography.caption)
+                            .foregroundStyle(.red)
+                    }
+                }
+
+                Section(MCPL10n.string("Compatibility")) {
+                    ForEach(activeServer.compatibility.findings) { finding in
+                        Label {
+                            Text(finding.localizedMessage)
+                                .font(HanlinTypography.footnote)
+                        } icon: {
+                            Image(systemName: compatibilityIcon(for: finding))
+                                .foregroundStyle(compatibilityTint(for: finding))
+                        }
+                    }
+                    LabeledContent(
+                        MCPL10n.string("Runtime probe"),
+                        value: activeServer.compatibility.runtimeProbePassed
+                            ? MCPL10n.string("Passed")
+                            : MCPL10n.string("Pending")
+                    )
+                }
+            }
+
             Section(MCPL10n.string("Package path diagnostics")) {
                 LabeledContent(
                     MCPL10n.string("Server ID"),
@@ -123,6 +222,7 @@ struct MCPServerDiagnosticsView: View {
                     value: yesNo(pathDiagnostics.canonicalEntryPointIsInsideRoot)
                 )
             }
+
             Section {
                 if let current = provider.servers.first(where: { $0.id == server.id }),
                    current.remoteConfiguration == nil {
@@ -141,7 +241,37 @@ struct MCPServerDiagnosticsView: View {
                 }
             }
         }
-        .navigationTitle(server.displayName)
+        .formStyle(.grouped)
+        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .navigationTitle(MCPL10n.string("Advanced & Diagnostics"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func saveLaunchConfiguration() {
+        guard !isSavingConfiguration, !provider.isPerformingAdministration else { return }
+        let selectedServerID = server.id
+        isSavingConfiguration = true
+        configurationError = nil
+        configurationSaved = false
+        Task { @MainActor in
+            defer { isSavingConfiguration = false }
+            do {
+                guard var current = provider.servers.first(where: { $0.id == selectedServerID }) else {
+                    throw MCPError.serverNotFound
+                }
+                current.entryPoint = selectedEntryPoint
+                if let options = current.entryPointOptions {
+                    current.binName = options.first(where: { $0.entryPoint == selectedEntryPoint })?.binName
+                }
+                let trimmedRelative = relativeEntryPointText.trimmingCharacters(in: .whitespacesAndNewlines)
+                current.entryPointRelativePath = trimmedRelative.isEmpty ? nil : trimmedRelative
+                current.arguments = argumentsText.split { $0.isWhitespace }.map(String.init)
+                _ = try await provider.updateSettingsReporting(.init(server: current), for: selectedServerID)
+                configurationSaved = true
+            } catch {
+                configurationError = error.localizedDescription
+            }
+        }
     }
 
     private func savePreload(_ value: Bool) {
@@ -153,7 +283,6 @@ struct MCPServerDiagnosticsView: View {
         Task { @MainActor in
             defer { isSavingPreload = false }
             do {
-                // Resolve the current row; the navigation descriptor may be stale.
                 guard var current = provider.servers.first(where: { $0.id == selectedServerID }) else {
                     throw MCPError.serverNotFound
                 }
@@ -168,6 +297,30 @@ struct MCPServerDiagnosticsView: View {
         }
     }
 
+    private func compatibilityIcon(for finding: MCPCompatibilityFinding) -> String {
+        switch finding.severity {
+        case .info: "checkmark.circle.fill"
+        case .warning: "exclamationmark.triangle.fill"
+        case .unsupported: "xmark.octagon.fill"
+        }
+    }
+
+    private func compatibilityTint(for finding: MCPCompatibilityFinding) -> Color {
+        switch finding.severity {
+        case .info: .green
+        case .warning: .orange
+        case .unsupported: .red
+        }
+    }
+
+    private static func deriveRelativeEntryPoint(_ entryPoint: String, packageRoot: String) -> String? {
+        let root = URL(fileURLWithPath: packageRoot, isDirectory: true).standardizedFileURL.path
+        let entry = URL(fileURLWithPath: entryPoint).standardizedFileURL.path
+        let prefix = root.hasSuffix("/") ? root : root + "/"
+        guard entry.hasPrefix(prefix) else { return nil }
+        return String(entry.dropFirst(prefix.count))
+    }
+
     private var status: MCPServerStatus {
         provider.statuses[server.id] ?? MCPServerStatus(
             id: server.id,
@@ -177,7 +330,7 @@ struct MCPServerDiagnosticsView: View {
     }
 
     private var pathDiagnostics: MCPServerPathDiagnostics {
-        MCPServerPathResolver().diagnostics(for: server)
+        MCPServerPathResolver().diagnostics(for: activeServer)
     }
 
     @ViewBuilder

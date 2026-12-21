@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPresentationKit
 import SwiftData
 import SwiftUI
 import UIKit
@@ -123,62 +124,113 @@ struct HanlinPersonalLibraryView: View {
     let onOpenVision: () -> Void
     let onOpenConversation: (HanlinConversationSelection) -> Void
     var onDone: (@MainActor @Sendable () -> Void)? = nil
-    @State private var sheet: LibrarySheet?
 
-    private enum LibrarySheet: String, Identifiable {
-        case knowledge, saved
-        var id: String { rawValue }
+    @Query private var knowledgeRecords: [KnowledgeRecords]
+    @Query private var memories: [MemoryArchive]
+    @Query private var prompts: [PromptRepo]
+    @Query private var conversations: [ChatRecords]
+    @Query private var savedExcerpts: [ChatSavedExcerpt]
+
+    private var canvasCount: Int {
+        conversations.filter { $0.id != nil && !($0.canvas?.content.isEmpty ?? true) }.count
     }
 
     var body: some View {
         NavigationStack {
             List {
                 Section(hanlin: "Personal library") {
-                    Button { sheet = .knowledge } label: {
-                        Label(hanlin: "Knowledge", systemImage: "books.vertical")
+                    NavigationLink {
+                        KnowledgeListView(isPresentedInSheet: false)
+                    } label: {
+                        libraryRow(
+                            title: String(localized: "Knowledge", bundle: HanlinLocalization.bundle),
+                            symbol: "books.vertical.fill",
+                            palette: .oceanBlue,
+                            count: knowledgeRecords.count
+                        )
                     }
                     .accessibilityIdentifier("hanlin-library-knowledge")
-                    NavigationLink { MemoryArchiveView() } label: {
-                        Label(hanlin: "Memory", systemImage: "archivebox")
+
+                    NavigationLink {
+                        MemoryArchiveView()
+                    } label: {
+                        libraryRow(
+                            title: String(localized: "Memory", bundle: HanlinLocalization.bundle),
+                            symbol: "brain.head.profile.fill",
+                            palette: .royalPurple,
+                            count: memories.count
+                        )
                     }
                     .accessibilityIdentifier("hanlin-library-memory")
-                    NavigationLink { PromptRepoView() } label: {
-                        Label(hanlin: "Prompts", systemImage: "text.bubble")
+
+                    NavigationLink {
+                        PromptRepoView()
+                    } label: {
+                        libraryRow(
+                            title: String(localized: "Prompts", bundle: HanlinLocalization.bundle),
+                            symbol: "text.bubble.fill",
+                            palette: .azureSky,
+                            count: prompts.count
+                        )
                     }
                     .accessibilityIdentifier("hanlin-library-prompts")
+
                     NavigationLink {
                         HanlinCanvasLibraryView(onOpenConversation: onOpenConversation)
                     } label: {
-                        Label(hanlin: "Canvas", systemImage: "doc.richtext")
+                        libraryRow(
+                            title: String(localized: "Canvas", bundle: HanlinLocalization.bundle),
+                            symbol: "doc.richtext.fill",
+                            palette: .cobalt,
+                            count: canvasCount
+                        )
                     }
                     .accessibilityIdentifier("hanlin-library-canvas")
-                    Button { sheet = .saved } label: {
-                        Label(hanlin: "Saved messages", systemImage: "bookmark")
+
+                    NavigationLink {
+                        ChatSavedExcerptsView(isPresentedInSheet: false)
+                            .environment(\.chatOpenSavedSource, { record, source in
+                                guard let id = record.id else { return }
+                                onOpenConversation(.init(conversationID: id, source: source, messageID: source.messageID))
+                            })
+                    } label: {
+                        libraryRow(
+                            title: String(localized: "Saved messages", bundle: HanlinLocalization.bundle),
+                            symbol: "bookmark.fill",
+                            palette: .amber,
+                            count: savedExcerpts.count
+                        )
                     }
                     .accessibilityIdentifier("hanlin-library-saved")
                 }
             }
+            .listStyle(.insetGrouped)
+            .hanlinReadableSettingsLayout()
             .navigationTitle(Text("Library", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-personal-library")
             .toolbar {
                 if let onDone {
-                    ToolbarItem(placement: .cancellationAction) {
+                    ToolbarItem(placement: .confirmationAction) {
                         Button(hanlin: "Done", action: onDone)
                             .accessibilityIdentifier("hanlin-library-done")
                     }
                 }
             }
         }
-        .sheet(item: $sheet) { destination in
-            switch destination {
-            case .knowledge:
-                KnowledgeListView(isPresentedInSheet: true)
-            case .saved:
-                ChatSavedExcerptsView()
-                    .environment(\.chatOpenSavedSource, { record, source in
-                        guard let id = record.id else { return }
-                        onOpenConversation(.init(conversationID: id, source: source, messageID: source.messageID))
-                    })
+    }
+
+    private func libraryRow(title: String, symbol: String, palette: HanlinBadgePalette, count: Int) -> some View {
+        LabeledContent {
+            if count > 0 {
+                Text("\(count)")
+                    .foregroundStyle(.secondary)
+            }
+        } label: {
+            Label {
+                Text(title)
+                    .foregroundStyle(.primary)
+            } icon: {
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 32)
             }
         }
     }
@@ -206,21 +258,40 @@ private struct HanlinCanvasLibraryView: View {
                     .max(by: { $0.timestamp < $1.timestamp })
                 onOpenConversation(.init(conversationID: id, messageID: message?.id))
             } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text((record.canvas?.title.isEmpty == false ? record.canvas?.title : nil) ?? String(localized: "Canvas", bundle: HanlinLocalization.bundle))
-                    Text(record.name ?? String(localized: "Chat", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    HanlinLivelyIconBadge(symbol: "doc.richtext.fill", palette: .cobalt, size: 34)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text((record.canvas?.title.isEmpty == false ? record.canvas?.title : nil) ?? String(localized: "Canvas", bundle: HanlinLocalization.bundle))
+                            .font(HanlinTypography.body.weight(.medium))
+                            .foregroundStyle(.primary)
+                        Text(record.name ?? String(localized: "Chat", bundle: HanlinLocalization.bundle))
+                            .font(HanlinTypography.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
                 }
+                .padding(.vertical, 2)
             }
+            .buttonStyle(.plain)
             .accessibilityHint(Text("Open in conversation", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-library-canvas-\(record.id?.uuidString ?? "unavailable")")
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(Text("Canvas", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-canvas-library")
         .searchable(text: $query)
         .overlay {
             if records.isEmpty {
-                ContentUnavailableView(hanlin: "No canvases", systemImage: "doc.richtext")
+                ContentUnavailableView {
+                    VStack(spacing: 12) {
+                        HanlinLivelyIconBadge(symbol: "doc.richtext.fill", palette: .cobalt, size: 52)
+                        Text("No canvases", bundle: HanlinLocalization.bundle)
+                    }
+                }
             }
         }
     }

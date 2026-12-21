@@ -18,6 +18,24 @@ import HanlinPlatformContracts
         #expect(await f.host.lastGrantCount == 0)
     }
 
+    @Test func largeCatalogIncludesAllGrantedAliasesAndFiltersWrites() async throws {
+        let context = try BridgeFixture.context()
+        let aliases = (0..<160).map { "bridge_read_\($0)" }
+        let host = BridgeTestHost(context: context, extraReadAliases: aliases)
+        let bridge = HanlinExternalHostBridge(host: host, dispatcher: .init(host: host))
+        let session = HanlinHostSession(conversationID: UUID(), context: context)
+        let access = HanlinExternalAccess(session: session, allowedAliases: Set(aliases + ["bridge_edit"]),
+                                          expiresAt: .now.addingTimeInterval(60))
+        let (wire, summaries, _) = try await bridge.prepare(.init(session: session, access: access),
+                                                            device: BridgeFixture.device())
+        guard case .object(let registration) = wire, case .array(let tools)? = registration["tools"] else {
+            Issue.record("Expected registered tools")
+            return
+        }
+        #expect(tools.count == aliases.count)
+        #expect(Set(summaries.map(\.id)) == Set(aliases))
+    }
+
     @Test func catalogIsPlainSchemaAndFiltersWrites() async throws {
         let c = try BridgeFixture.context()
         let host = BridgeTestHost(context: c)
@@ -92,6 +110,41 @@ import HanlinPlatformContracts
         #expect(first == repeated)
         #expect(BridgeFixture.effect(first) == "confirmedCommitted")
         #expect(await f.host.writeCount == 1)
+    }
+
+    @Test func longActivationKeepsExecutingWithoutReplayingRetiredWrites() async throws {
+        let f = try await BridgeFixture.make(writes: true)
+        let committed = f.request(alias: "bridge_edit", revision: "r1")
+        let uncertain = f.request(alias: "bridge_edit", revision: "r1")
+        let first = try await f.bridge.execute(committed)
+        #expect(BridgeFixture.effect(first) == "confirmedCommitted")
+        await f.host.setMode(.throwAfterWrite)
+        let interrupted = try await f.bridge.execute(uncertain)
+        #expect(BridgeFixture.effect(interrupted) == "uncertain")
+        await f.host.setMode(.normal)
+        for _ in 0..<80 {
+            let read = try await f.bridge.execute(f.request())
+            #expect(BridgeFixture.effect(read) == "confirmedNoEffect")
+            let write = f.request(alias: "bridge_edit", revision: "r1")
+            let receipt = try await f.bridge.execute(write)
+            #expect(BridgeFixture.effect(receipt) == "confirmedCommitted")
+            let replay = try await f.bridge.execute(write)
+            #expect(receipt == replay)
+        }
+        for retired in [committed, uncertain, f.request(id: committed.requestID, runID: UUID())] {
+            await #expect(throws: HanlinExternalBridgeError.unresolvedWrite) {
+                _ = try await f.bridge.execute(retired)
+            }
+        }
+        #expect(await f.host.executionCount == 162)
+        #expect(await f.host.writeCount == 82)
+        await f.bridge.suspend()
+        let successor = try await f.freshSession()
+        await #expect(throws: HanlinExternalBridgeError.staleRoute) {
+            _ = try await successor.bridge.execute(uncertain)
+        }
+        _ = try await successor.bridge.execute(successor.request())
+        #expect(await f.host.writeCount == 82)
     }
 
     @Test func sameKeyChangedArgumentsConflicts() async throws {

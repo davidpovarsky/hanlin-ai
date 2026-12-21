@@ -118,6 +118,13 @@ test('OAuth resource metadata and missing auth challenge expose no native conten
   const denied = await f.rpc('tools/list', {}, { token: null });
   assert.equal(denied.status, 401); assert.match(denied.headers['www-authenticate'], /resource_metadata=/u);
   assert.equal(denied.headers['cache-control'], 'no-store');
+  assert.deepEqual(metadata.value.scopes_supported, [SCOPES.read, SCOPES.write]);
+  const connectorScope = denied.headers['www-authenticate'].match(/scope="([^"]+)"/u)?.[1];
+  assert.equal(connectorScope, metadata.value.scopes_supported.join(' '));
+
+  const deviceDenied = await f.req('/v1/devices/register', { token: null });
+  assert.equal(deviceDenied.status, 401);
+  assert.doesNotMatch(deviceDenied.headers['www-authenticate'], /scope="hanlin.tools/u);
 });
 
 test('trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims', async t => {
@@ -613,4 +620,126 @@ test('route revocation during final device authorization suppresses prepared com
   assert.equal(response.value.error, 'device_offline');
   const result = await call.pending;
   assert.equal(result.value.result.structuredContent.effectState, 'notDispatched');
+});
+
+test('large authorized catalogs paginate across wire versions and reject stale or foreign cursors', async t => {
+  const f = await fixture(t);
+  const template = registration().tools[0];
+  const tools = Array.from({ length: 160 }, (_, i) => ({
+    ...template, alias: 'document.read' + i, logicalToolID: 'documents:read' + i,
+    description: 'x'.repeat(2500), readOnly: i !== 159
+  }));
+  const route = await f.register(registration({ tools }));
+  const first = (await f.rpc('tools/list')).value.result;
+  assert.ok(first.nextCursor);
+  const second = (await f.modern('tools/list', { cursor: first.nextCursor })).value.result;
+  assert.equal(second.nextCursor, undefined);
+  const listed = [...first.tools, ...second.tools];
+  assert.equal(listed.length, tools.length + 2);
+  assert.equal(new Set(listed.map(tool => tool.name)).size, listed.length);
+  assert.equal(listed.at(-1)._meta['com.hanlin/logicalToolID'], 'documents:read159');
+  const requestID = randomUUID();
+  const pending = f.rpc('tools/call', { name: listed.at(-1).name, arguments: {
+    routeID: route.routeID, requestID, arguments: {}, expectedRevision: 'revision-1'
+  } });
+  const poll = await f.req('/v1/devices/poll', { token: 'device', body: {
+    routeID: route.routeID, sessionID: route.payload.session.id
+  } });
+  assert.equal(poll.value.commands.length, 1);
+  const [command] = poll.value.commands;
+  assert.equal(command.requestID, requestID);
+  await f.req('/v1/devices/result', { token: 'device', body: nativeResult(route, command, 'confirmedCommitted') });
+  assert.equal((await pending).value.result.isError, false);
+  for (const token of ['read', 'other']) {
+    const denied = await f.rpc('tools/list', { cursor: first.nextCursor }, { token });
+    assert.equal(denied.value.error.code, -32602);
+  }
+  await f.register(registration());
+  const changed = await f.rpc('tools/list', { cursor: first.nextCursor });
+  assert.equal(changed.value.error.code, -32602);
+});
+
+test('registration over 512 KiB is atomic and bound to the original device and ordered offset', async t => {
+  const f = await fixture(t);
+  const tools = Array.from({ length: 240 }, (_, i) => ({
+    ...registration().tools[0], alias: 'book.' + i, logicalToolID: 'reader:' + i, description: 'x'.repeat(3000)
+  }));
+  assert.ok(Buffer.byteLength(JSON.stringify(tools)) > 524288);
+  const route = await f.register(registration({ catalogSize: tools.length, tools: [] }));
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  const post = (offset, page, token = 'device') =>
+    f.req('/v1/devices/catalog', { token, body: { ...body, offset, tools: page } });
+  assert.equal((await post(0, tools.slice(0, 120), 'wrong-device')).status, 404);
+  const device = f.tokens.get('device');
+  for (const changed of [{ client_id: 'replacement' }, { account_id: 'replacement' }, { tenant_id: 'replacement' }]) {
+    f.tokens.set('device', { ...device, ...changed });
+    assert.equal((await post(0, [tools[0]])).status, 404);
+  }
+  f.tokens.set('device', { ...device, active: false });
+  assert.equal((await post(0, [tools[0]])).status, 401);
+  f.tokens.set('device', device);
+  assert.deepEqual((await post(0, tools.slice(0, 120))).value, { accepted: true, offset: 120, complete: false });
+  assert.equal((await names(f)).length, 2);
+  assert.equal((await post(0, [tools[0]])).status, 409);
+  assert.equal((await post(120, [tools[120], tools[0]])).status, 400);
+  assert.deepEqual((await post(120, tools.slice(120))).value, { accepted: true, offset: 240, complete: true });
+  assert.equal((await post(240, [tools[0]])).status, 409);
+  assert.ok((await names(f)).length > 2);
+  const partial = await f.register(registration({ catalogSize: 2, tools: [] }));
+  const abandoned = { routeID: partial.routeID, sessionID: partial.payload.session.id };
+  assert.equal((await f.req('/v1/devices/revoke', { token: 'device', body: abandoned })).status, 200);
+  assert.equal((await f.req('/v1/devices/catalog', { token: 'device',
+    body: { ...abandoned, offset: 0, tools: tools.slice(0, 2) } })).status, 409);
+});
+
+test('route discovery pages a single large scene and multiple apps across heartbeats', async t => {
+  const f = await fixture(t);
+  const tools = Array.from({ length: 660 }, (_, i) => ({
+    ...registration().tools[0], alias: 'read.' + i, logicalToolID: 'מסמך'.repeat(55) + i
+  }));
+  const route = await f.register(registration({ tools }));
+  const other = registration({ appName: 'Pinkha', tools: [] });
+  other.session.context.namespace.app = 'pinkha';
+  f.tokens.set('pinkha', claims({ client_id: 'native-pinkha', scope: SCOPES.device, device_id: 'ipad-a', app_id: 'pinkha' }));
+  const second = await f.req('/v1/devices/register', { token: 'pinkha', body: other });
+  assert.equal(second.status, 200);
+  const list = (cursor, token = 'client') =>
+    f.modern('tools/call', { name: 'hanlin_list_routes', arguments: { cursor } }, { token });
+  let page = await list();
+  assert.ok(Buffer.byteLength(page.text) < 524288);
+  const first = page.value.result.structuredContent;
+  assert.ok(first.nextCursor);
+  const received = [...first.routes];
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  const heartbeat = await f.req('/v1/devices/heartbeat', { token: 'device', body: {
+    ...body, capabilityRevision: route.payload.capabilityRevision
+  } });
+  assert.equal(heartbeat.status, 200);
+  let cursor = first.nextCursor;
+  while (cursor) {
+    page = await list(cursor);
+    assert.ok(Buffer.byteLength(page.text) < 524288);
+    const result = page.value.result.structuredContent;
+    received.push(...result.routes);
+    cursor = result.nextCursor;
+  }
+  assert.equal(received.at(-1).routeID, second.value.routeID);
+  assert.deepEqual(received.at(-1).tools, []);
+  assert.deepEqual(received.filter(r => r.routeID === route.routeID).flatMap(r => r.tools.map(x => x.alias)),
+    tools.map(x => x.alias));
+  for (const token of ['read', 'other']) {
+    assert.equal((await list(first.nextCursor, token)).value.result.structuredContent.error, 'invalid_route_cursor');
+  }
+  await f.req('/v1/devices/revoke', { token: 'device', body });
+  assert.equal((await list(first.nextCursor)).value.result.structuredContent.error, 'invalid_route_cursor');
+});
+
+test('one account can use available scenes beyond eight while respecting shared capacity', async t => {
+  const f = await fixture(t, { broker: { maxRoutes: 9 } });
+  for (let i = 0; i < 9; i++) await f.register();
+  const result = await f.rpc('tools/call', { name: 'hanlin_list_routes', arguments: {} });
+  assert.equal(result.value.result.structuredContent.routes.length, 9);
+  const overflow = await f.req('/v1/devices/register', { token: 'device', body: registration() });
+  assert.equal(overflow.status, 429);
+  assert.equal(overflow.value.error, 'route_capacity');
 });

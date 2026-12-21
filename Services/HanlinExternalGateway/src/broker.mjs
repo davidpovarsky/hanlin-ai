@@ -30,6 +30,20 @@ function validateSchema(value, depth = 0) {
   }
 }
 
+function validateTools(tools, previous) {
+  if (!Array.isArray(tools)) fail('invalid_catalog', 400);
+  const aliases = new Set(), identities = new Set();
+  for (const tool of tools) {
+    strictKeys(tool, ['alias', 'logicalToolID', 'title', 'description', 'inputSchema', 'readOnly', 'requiresSelection'], ['alias', 'logicalToolID', 'description', 'inputSchema', 'readOnly']);
+    boundedString(tool.alias); boundedString(tool.logicalToolID, 512); boundedString(tool.description, 4096);
+    if (tool.title != null) boundedString(tool.title, 256);
+    if (typeof tool.readOnly !== 'boolean' || (tool.requiresSelection != null && typeof tool.requiresSelection !== 'boolean') || !isObject(tool.inputSchema) || tool.inputSchema.type !== 'object' || Buffer.byteLength(JSON.stringify(tool.inputSchema)) > 32768) fail('invalid_catalog', 400);
+    if (aliases.has(tool.alias) || identities.has(tool.logicalToolID) || previous?.aliases.has(tool.alias) || previous?.identities.has(tool.logicalToolID)) fail('duplicate_catalog_tool', 400);
+    aliases.add(tool.alias); identities.add(tool.logicalToolID); validateSchema(tool.inputSchema);
+  }
+  return { aliases, identities };
+}
+
 export class DeviceBroker {
   constructor({ ledger, clock = Date.now, leaseMs = 30000, heartbeatSeconds = 10, pollMs = 20000, callMs = 30000, maxRoutes = 100, maxRequests = 1000, audit = () => {} }) {
     this.ledger = ledger; this.clock = clock; this.leaseMs = leaseMs; this.heartbeatSeconds = heartbeatSeconds;
@@ -39,7 +53,7 @@ export class DeviceBroker {
 
   register(principal, body) {
     requireScope(principal, SCOPES.device, this.clock);
-    strictKeys(body, ['wireVersion', 'deviceID', 'deviceName', 'appName', 'session', 'capabilityRevision', 'tools', 'allowsSelection', 'allowsWrites'], ['wireVersion', 'deviceID', 'deviceName', 'appName', 'session', 'capabilityRevision', 'tools']);
+    strictKeys(body, ['wireVersion', 'deviceID', 'deviceName', 'appName', 'session', 'capabilityRevision', 'tools', 'allowsSelection', 'allowsWrites', 'catalogSize'], ['wireVersion', 'deviceID', 'deviceName', 'appName', 'session', 'capabilityRevision', 'tools']);
     if (body.wireVersion !== 1) fail('unsupported_wire_version', 400);
     boundedString(body.deviceID); boundedString(body.deviceName); boundedString(body.appName);
     strictKeys(body.session, ['id', 'conversationID', 'context'], ['id', 'conversationID', 'context']);
@@ -47,34 +61,59 @@ export class DeviceBroker {
     if (body.deviceID !== principal.deviceID || body.session.context.namespace.app !== principal.appID || body.session.context.namespace.account !== principal.accountID) fail('device_scope_mismatch', 403);
     if ((body.allowsSelection !== undefined && typeof body.allowsSelection !== 'boolean') || (body.allowsWrites !== undefined && typeof body.allowsWrites !== 'boolean')) fail('invalid_opt_in', 400);
     if (body.session.context.selectionReferences.length && body.allowsSelection !== true) fail('selection_not_authorized', 403);
-    if (!Array.isArray(body.tools) || body.tools.length > 64) fail('invalid_catalog', 400);
-    const aliases = new Set(), identities = new Set();
-    for (const tool of body.tools) {
-      strictKeys(tool, ['alias', 'logicalToolID', 'title', 'description', 'inputSchema', 'readOnly', 'requiresSelection'], ['alias', 'logicalToolID', 'description', 'inputSchema', 'readOnly']);
-      boundedString(tool.alias); boundedString(tool.logicalToolID, 512); boundedString(tool.description, 4096);
-      if (tool.title != null) boundedString(tool.title, 256);
-      if (typeof tool.readOnly !== 'boolean' || (tool.requiresSelection != null && typeof tool.requiresSelection !== 'boolean') || !isObject(tool.inputSchema) || tool.inputSchema.type !== 'object' || Buffer.byteLength(JSON.stringify(tool.inputSchema)) > 32768) fail('invalid_catalog', 400);
-      if (aliases.has(tool.alias) || identities.has(tool.logicalToolID)) fail('duplicate_catalog_tool', 400);
-      aliases.add(tool.alias); identities.add(tool.logicalToolID); validateSchema(tool.inputSchema);
-    }
+    if (body.catalogSize !== undefined && (!Number.isSafeInteger(body.catalogSize) || body.catalogSize <= 0 ||
+        !Array.isArray(body.tools) || body.tools.length !== 0)) fail('invalid_catalog', 400);
+    const index = validateTools(body.tools);
     this.sweep();
     if (this.closed) fail('gateway_stopping', 503);
-    if (this.routes.size >= this.maxRoutes || [...this.routes.values()].filter(route => sameAccount(principal, route.principal)).length >= 8) fail('route_capacity', 429);
+    if (this.routes.size >= this.maxRoutes) fail('route_capacity', 429);
     // Register is not an implicit context replacement. The prior scene must first
     // be explicitly revoked or expire; a retry cannot hijack a live scene.
     if ([...this.routes.values()].some(route => sameAccount(principal, route.principal) && route.deviceID === body.deviceID && uuid(route.session.context.sceneID) === uuid(body.session.context.sceneID))) fail('scene_already_registered', 409);
     const routeID = randomUUID();
     const route = { ...structuredClone(body), allowsSelection: body.allowsSelection === true, allowsWrites: body.allowsWrites === true, routeID, principal, leaseExpiresAt: Math.min(this.clock() + this.leaseMs, principal.expiresAt), queue: [], poll: undefined, clients: new Map() };
+    route.catalogBytes = Buffer.byteLength(JSON.stringify(body.tools));
+    this.checkCatalogCapacity(route.catalogBytes);
+    if (body.catalogSize !== undefined) route.pendingCatalog = index;
     this.routes.set(routeID, route);
-    this.auditEvent('route_registered', route);
+    this.auditEvent(route.pendingCatalog ? 'catalog_started' : 'route_registered', route);
     return { wireVersion: 1, routeID, leaseExpiresAt: iso(route.leaseExpiresAt), heartbeatIntervalSeconds: this.heartbeatSeconds, clientNames: [] };
   }
 
-  deviceRoute(principal, body) {
+  // Share the previous worst-case registration memory budget across routes.
+  // Large catalogs can use idle capacity without raising the HTTP body limit.
+  checkCatalogCapacity(bytes) {
+    for (const route of this.routes.values()) bytes += route.catalogBytes;
+    if (bytes > this.maxRoutes * 524288) fail('catalog_capacity', 503);
+  }
+
+  appendCatalog(principal, body) {
+    const fields = ['routeID', 'sessionID', 'offset', 'tools'];
+    strictKeys(body, fields, fields);
+    const route = this.deviceRoute(principal, body, true);
+    if (route.principal.clientID !== principal.clientID) fail('route_not_found', 404);
+    if (!route.pendingCatalog || body.offset !== route.tools.length) fail('stale_catalog_page', 409);
+    if (!Array.isArray(body.tools) || !body.tools.length ||
+        body.tools.length > route.catalogSize - body.offset) fail('invalid_catalog', 400);
+    const page = validateTools(body.tools, route.pendingCatalog);
+    const bytes = Buffer.byteLength(JSON.stringify(body.tools));
+    this.checkCatalogCapacity(bytes);
+    route.tools.push(...structuredClone(body.tools));
+    route.catalogBytes += bytes;
+    for (const alias of page.aliases) route.pendingCatalog.aliases.add(alias);
+    for (const id of page.identities) route.pendingCatalog.identities.add(id);
+    if (route.tools.length === route.catalogSize) {
+      delete route.pendingCatalog;
+      this.auditEvent('route_registered', route);
+    }
+    return { accepted: true, offset: route.tools.length, complete: !route.pendingCatalog };
+  }
+
+  deviceRoute(principal, body, allowPending = false) {
     requireScope(principal, SCOPES.device, this.clock); const routeID = uuid(body.routeID); uuid(body.sessionID);
     this.sweep();
     const route = this.routes.get(routeID);
-    if (!route) fail('device_offline', 409);
+    if (!route || (route.pendingCatalog && !allowPending)) fail('device_offline', 409);
     if (!sameAccount(principal, route.principal) || principal.deviceID !== route.deviceID || principal.appID !== route.session.context.namespace.app || uuid(body.sessionID) !== uuid(route.session.id)) fail('route_not_found', 404);
     return route;
   }
@@ -145,14 +184,14 @@ export class DeviceBroker {
 
   revoke(principal, body) {
     strictKeys(body, ['routeID', 'sessionID'], ['routeID', 'sessionID']);
-    const route = this.deviceRoute(principal, body);
+    const route = this.deviceRoute(principal, body, true);
     this.closeRoute(route, 'device_disconnected');
     return { revoked: true };
   }
 
   visibleRoutes(principal) {
     requireScope(principal, SCOPES.read, this.clock); this.sweep();
-    return [...this.routes.values()].filter(route => sameAccount(principal, route.principal));
+    return [...this.routes.values()].filter(route => !route.pendingCatalog && sameAccount(principal, route.principal));
   }
 
   listRoutes(principal) {
@@ -175,9 +214,7 @@ export class DeviceBroker {
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: tool.readOnly ? [SCOPES.read] : [SCOPES.read, SCOPES.write] }], 'com.hanlin/logicalToolID': tool.logicalToolID }
       });
     }
-    const catalog = [...result.values()];
-    if (Buffer.byteLength(JSON.stringify(catalog)) > 524288) fail('catalog_output_limit', 413);
-    return catalog;
+    return [...result.values()];
   }
 
   async invoke(principal, name, envelope, argumentsJSON, signal, authorize) {

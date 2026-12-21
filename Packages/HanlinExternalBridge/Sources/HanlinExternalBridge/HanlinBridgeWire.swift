@@ -114,7 +114,6 @@ enum HanlinBridgeWire {
     static let maximumBytes = 524_288
     static let maximumArgumentsBytes = 131_072
     static let maximumResultBytes = 196_608
-    static let maximumTools = 64
 
     static func encoder() -> JSONEncoder {
         let encoder = JSONEncoder()

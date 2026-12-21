@@ -8,6 +8,7 @@ import HanlinLocalization
 
 import SwiftUI
 import HanlinChatUI
+import HanlinPresentationKit
 import SwiftData
 import MarkdownUI
 import Foundation
@@ -15,85 +16,68 @@ import Foundation
 // MARK: 用户信息界面
 struct UserInfoView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var users: [UserInfo] // 从数据库获取用户信息
+    @Query private var users: [UserInfo]
 
     @State private var name: String = ""
     @State private var userInfo: String = ""
     @State private var userRequirements: String = ""
-
-    @State private var showToast = false
-    @State private var showToastError = false
+    @State private var hasLoaded = false
+    @State private var showSaveError = false
+    @State private var saveErrorMessage = ""
 
     var body: some View {
         Form {
-            // MARK: 信息提示区
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "person")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "设定个性化内容，使得模型在对话时了解你的需求与偏好，更好的进行回复。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
+                HStack(spacing: 12) {
+                    HanlinLivelyIconBadge(symbol: "person.fill", palette: .cobalt, size: 36)
+                    TextField(String(localized: "请输入你的昵称", bundle: HanlinLocalization.bundle), text: $name)
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
-            }
-            
-            Section(header: Text(String(localized: "模型应该怎么称呼你？", bundle: HanlinLocalization.bundle))) {
-                TextField(String(localized: "请输入你的昵称", bundle: HanlinLocalization.bundle), text: $name)
+            } header: {
+                Text(String(localized: "模型应该怎么称呼你？", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "设定个性化内容，使得模型在对话时了解你的需求与偏好，更好的进行回复。", bundle: HanlinLocalization.bundle))
             }
 
             Section(header: Text(String(localized: "做一段自我介绍吧！", bundle: HanlinLocalization.bundle))) {
                 TextEditor(text: $userInfo)
-                    .frame(height: 100)
+                    .frame(minHeight: 110)
             }
 
-            Section(header: Text(String(localized: "模型需要注意什么？", bundle: HanlinLocalization.bundle))) {
+            Section {
                 TextEditor(text: $userRequirements)
-                    .frame(height: 160)
-            }
-
-            Section(header: Text(String(localized: "注意：用户信息的设置会让模型的回复更符合你的习惯，但是会消耗更多的tokens。", bundle: HanlinLocalization.bundle))) {
-                Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                    saveUserInfo()
-                }
+                    .frame(minHeight: 140)
+            } header: {
+                Text(String(localized: "模型需要注意什么？", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "注意：用户信息的设置会让模型的回复更符合你的习惯，但是会消耗更多的tokens。", bundle: HanlinLocalization.bundle))
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "用户信息", bundle: HanlinLocalization.bundle))
-        .onAppear {
-            loadUserInfo()
-        }
-        // 弹窗反馈
-        .alert(String(localized: "保存成功", bundle: HanlinLocalization.bundle), isPresented: $showToast) {
-            Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
+        .onAppear { loadUserInfo() }
+        .onChange(of: name) { _, _ in if hasLoaded { persistUserInfo() } }
+        .onChange(of: userInfo) { _, _ in if hasLoaded { persistUserInfo() } }
+        .onChange(of: userRequirements) { _, _ in if hasLoaded { persistUserInfo() } }
+        .onDisappear { if hasLoaded { persistUserInfo() } }
+        .alert(String(localized: "保存失败", bundle: HanlinLocalization.bundle), isPresented: $showSaveError) {
+            Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: {
-            Text(String(localized: "您的用户信息已成功更新。", bundle: HanlinLocalization.bundle))
-        }
-        // 弹窗反馈
-        .alert(String(localized: "保存失败", bundle: HanlinLocalization.bundle), isPresented: $showToast) {
-            Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
-        } message: {
-            Text(String(localized: "您的用户信息更新失败！", bundle: HanlinLocalization.bundle))
+            Text(saveErrorMessage.isEmpty ? String(localized: "您的用户信息更新失败！", bundle: HanlinLocalization.bundle) : saveErrorMessage)
         }
     }
 
-    /// **加载数据库中的用户信息**
     private func loadUserInfo() {
+        guard !hasLoaded else { return }
         if let existingUser = users.first {
-            DispatchQueue.main.async {
-                self.name = existingUser.name ?? ""
-                self.userInfo = existingUser.userInfo ?? ""
-                self.userRequirements = existingUser.userRequirements ?? ""
-            }
+            name = existingUser.name ?? ""
+            userInfo = existingUser.userInfo ?? ""
+            userRequirements = existingUser.userRequirements ?? ""
         }
+        hasLoaded = true
     }
 
-    /// **保存用户信息**
-    private func saveUserInfo() {
+    private func persistUserInfo() {
         if let existingUser = users.first {
             existingUser.name = name
             existingUser.userInfo = userInfo
@@ -103,12 +87,11 @@ struct UserInfoView: View {
             let newUser = UserInfo(name: name, userInfo: userInfo, userRequirements: userRequirements, timestamp: Date())
             modelContext.insert(newUser)
         }
-
         do {
             try modelContext.save()
-            showToast = true
         } catch {
-            showToastError = true
+            saveErrorMessage = error.localizedDescription
+            showSaveError = true
         }
     }
 }
@@ -261,68 +244,58 @@ struct SelectEmbeddingModelView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "compass.drawing")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "向量模型将被用于知识背包文档索引的构建与知识背包查找功能，优秀的向量模型能带来精确、全面的查找效果，提高信息的召回率。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-            }
-            Section(header: Text(String(localized: "选择向量模型（仅启用一个）", bundle: HanlinLocalization.bundle))) {
                 ForEach(models, id: \.name) { model in
-                    HStack {
-                        
-                        Image(hanlinAsset: getCompanyIcon(for: model.company))
-                            .resizable()
-                            .frame(width: 24, height: 24)
-                        
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            Text(model.displayName)
-                                .font(HanlinTypography.body)
-                        }
-                        
-                        Spacer()
-                        
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            if model.price > 0 {
-                                Text("¥\(String(format: "%.4f", model.price))/Ktokens", bundle: HanlinLocalization.bundle)
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.orange)
-                            } else {
-                                Text(String(localized: "免费", bundle: HanlinLocalization.bundle))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.green)
+                    let isSelected = userInfos.first?.chooseEmbeddingModel == model.name
+                    Button {
+                        toggleModel(model: model, newValue: !isSelected)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(hanlinAsset: getCompanyIcon(for: model.company))
+                                .renderingMode(.original)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 28, height: 28)
+                                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(HanlinModelNameFormatter.cleanedDisplayName(model.displayName))
+                                    .font(HanlinTypography.body.weight(.medium))
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                if model.price > 0 {
+                                    Text("¥\(String(format: "%.4f", model.price))/Ktokens", bundle: HanlinLocalization.bundle)
+                                        .font(HanlinTypography.caption)
+                                        .foregroundStyle(.orange)
+                                } else {
+                                    Text(String(localized: "免费", bundle: HanlinLocalization.bundle))
+                                        .font(HanlinTypography.caption)
+                                        .foregroundStyle(.green)
+                                }
+                            }
+
+                            Spacer(minLength: 8)
+
+                            if loadingModel == model.name {
+                                ProgressView().controlSize(.small)
+                            } else if isSelected {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(Color.hanlinHLBlue)
                             }
                         }
-                        .frame(width: 50)
-                        
-                        if loadingModel == model.name {
-                            ProgressView()
-                        } else {
-                            Toggle(hanlin: "", isOn: Binding(
-                                get: {
-                                    // 如果用户信息中的 chooseEmbeddingModel 等于当前模型名称，则为启用状态
-                                    userInfos.first?.chooseEmbeddingModel == model.name
-                                },
-                                set: { newValue in
-                                    toggleModel(model: model, newValue: newValue)
-                                }
-                            ))
-                            .labelsHidden()
-                            .tint(.hanlinHLBlue)
-                        }
+                        .padding(.vertical, 2)
+                        .contentShape(Rectangle())
                     }
-                    .padding(.vertical, 2)
+                    .buttonStyle(.plain)
                 }
+            } header: {
+                Text(String(localized: "选择向量模型（仅启用一个）", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "向量模型将被用于知识背包文档索引的构建与知识背包查找功能，优秀的向量模型能带来精确、全面的查找效果，提高信息的召回率。", bundle: HanlinLocalization.bundle))
             }
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "向量模型", bundle: HanlinLocalization.bundle))
         .alert(errorMessage, isPresented: $showError) {
             Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
@@ -394,72 +367,59 @@ struct SelectTTSModelView: View {
     
     var body: some View {
         List {
-            // 顶部说明区域
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "waveform")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "语音模型将用于合成语音。选择 Siri 模型可使用本地合成，而选择大模型合成将通过 API 请求生成语音，后者需要配置有效的 API Key。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-            }
-            
-            // 列表选择区域
-            Section(header: Text(String(localized: "选择语音模型（仅启用一个）", bundle: HanlinLocalization.bundle))) {
                 ForEach(models, id: \.name) { model in
-                    HStack {
-                        
-                        Image(hanlinAsset: getCompanyIcon(for: model.company))
-                            .resizable()
-                            .frame(width: 24, height: 24)
-                        
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            Text(model.displayName)
-                                .font(HanlinTypography.body)
-                        }
-                        
-                        Spacer()
-                        
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            if model.price > 0 {
-                                Text(String(format: String(localized: "¥%.4f/分钟", bundle: HanlinLocalization.bundle), model.price))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.orange)
-                            } else {
-                                Text(String(localized: "免费", bundle: HanlinLocalization.bundle))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.green)
+                    let isSelected = userInfos.first?.textToSpeechModel == model.name
+                    Button {
+                        toggleModel(model: model, newValue: !isSelected)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(hanlinAsset: getCompanyIcon(for: model.company))
+                                .renderingMode(.original)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 28, height: 28)
+                                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(HanlinModelNameFormatter.cleanedDisplayName(model.displayName))
+                                    .font(HanlinTypography.body.weight(.medium))
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                if model.price > 0 {
+                                    Text(String(format: String(localized: "¥%.4f/分钟", bundle: HanlinLocalization.bundle), model.price))
+                                        .font(HanlinTypography.caption)
+                                        .foregroundStyle(.orange)
+                                } else {
+                                    Text(String(localized: "免费", bundle: HanlinLocalization.bundle))
+                                        .font(HanlinTypography.caption)
+                                        .foregroundStyle(.green)
+                                }
+                            }
+
+                            Spacer(minLength: 8)
+
+                            if loadingModel == model.name {
+                                ProgressView().controlSize(.small)
+                            } else if isSelected {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(Color.hanlinHLBlue)
                             }
                         }
-                        .frame(width: 50)
-                        
-                        if loadingModel == model.name {
-                            ProgressView()
-                        } else {
-                            Toggle(hanlin: "", isOn: Binding(
-                                get: {
-                                    // 如果用户信息中的 textToSpeechModel 与当前模型名称匹配则视为启用状态
-                                    userInfos.first?.textToSpeechModel == model.name
-                                },
-                                set: { newValue in
-                                    toggleModel(model: model, newValue: newValue)
-                                }
-                            ))
-                            .labelsHidden()
-                            .tint(.hanlinHLBlue)
-                        }
+                        .padding(.vertical, 2)
+                        .contentShape(Rectangle())
                     }
-                    .padding(.vertical, 2)
+                    .buttonStyle(.plain)
                 }
+            } header: {
+                Text(String(localized: "选择语音模型（仅启用一个）", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "语音模型将用于合成语音。选择 Siri 模型可使用本地合成，而选择大模型合成将通过 API 请求生成语音，后者需要配置有效的 API Key。", bundle: HanlinLocalization.bundle))
             }
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "语音模型", bundle: HanlinLocalization.bundle))
         .alert(errorMessage, isPresented: $showError) {
             Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
@@ -719,109 +679,94 @@ struct SelectOptimizationModelView: View {
     
     var body: some View {
         Form {
-            Section(header: Text(String(localized: "文本优化模型", bundle: HanlinLocalization.bundle))) {
-                
-                VStack(alignment: .center) {
-                    Image(systemName: "paintbrush.pointed")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "文本优化模型将被广泛用于软件的提示词优化、文章内容优化、联网搜索提问优化、知识背包检索优化、图片生成提示词优化、自动生成群聊标题、自动生成智能体设定、翻译文本等功能上，优秀的文本优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-                
-                Picker(String(localized: "选择文本优化模型", bundle: HanlinLocalization.bundle), selection: $selectedTextModel) {
+            Section {
+                Picker(selection: $selectedTextModel) {
                     ForEach(textOptimizationModels, id: \.id) { model in
-                        Text(model.displayName ?? "Unknown")
+                        Text(HanlinModelNameFormatter.cleanedDisplayName(model.displayName))
                             .tag(model as AllModels?)
                     }
-                }
-                
-                if let model = selectedTextModel {
-                    HStack {
-                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
-                            .resizable()
-                            .frame(width: 30, height: 30)
-                        VStack(alignment: .leading) {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                Text(model.displayName ?? "Unknown")
-                            }
-                            HStack {
-                                if model.supportsMultimodal {
-                                    Text(String(localized: "视觉", bundle: HanlinLocalization.bundle))
-                                        .font(HanlinTypography.caption)
-                                        .foregroundColor(.teal)
-                                } else {
-                                    Text(String(localized: "文本", bundle: HanlinLocalization.bundle))
-                                        .font(HanlinTypography.caption)
-                                        .foregroundColor(.gray)
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(String(localized: "选择文本优化模型", bundle: HanlinLocalization.bundle))
+                            if let model = selectedTextModel {
+                                HStack(spacing: 6) {
+                                    Text(model.supportsMultimodal
+                                         ? String(localized: "视觉", bundle: HanlinLocalization.bundle)
+                                         : String(localized: "文本", bundle: HanlinLocalization.bundle))
+                                        .foregroundStyle(model.supportsMultimodal ? .teal : .secondary)
+                                    Text("·").foregroundStyle(.tertiary)
+                                    Text(priceText(for: model.price))
+                                        .foregroundStyle(priceColor(for: model.price))
                                 }
-                                
-                                Text(priceText(for: model.price))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(priceColor(for: model.price))
+                                .font(HanlinTypography.caption)
                             }
                         }
-                        Spacer()
+                    } icon: {
+                        if let model = selectedTextModel {
+                            Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
+                                .renderingMode(.original)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 30, height: 30)
+                                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        } else {
+                            HanlinLivelyIconBadge(symbol: "wand.and.stars", palette: .oceanBlue, size: 30)
+                        }
                     }
-                    .padding(6)
                 }
+                .pickerStyle(.menu)
+            } header: {
+                Text(String(localized: "文本优化模型", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "文本优化模型将被广泛用于软件的提示词优化、文章内容优化、联网搜索提问优化、知识背包检索优化、图片生成提示词优化、自动生成群聊标题、自动生成智能体设定、翻译文本等功能上，优秀的文本优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))
             }
-            
-            Section(header: Text(String(localized: "视觉优化模型", bundle: HanlinLocalization.bundle))) {
-                VStack(alignment: .center) {
-                    Image(systemName: "paintbrush")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "视觉优化模型将被广泛用于软件的联网搜索提问优化、知识背包检索优化、图片生成提示词优化、OCR扫描文本、文本及推理模型分析图片等功能上，优秀的视觉优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-                
-                Picker(String(localized: "选择视觉优化模型", bundle: HanlinLocalization.bundle), selection: $selectedVisualModel) {
+
+            Section {
+                Picker(selection: $selectedVisualModel) {
                     ForEach(visualOptimizationModels, id: \.id) { model in
-                        Text(model.displayName ?? "Unknown")
+                        Text(HanlinModelNameFormatter.cleanedDisplayName(model.displayName))
                             .tag(model as AllModels?)
                     }
-                }
-                if let model = selectedVisualModel {
-                    HStack {
-                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
-                            .resizable()
-                            .frame(width: 30, height: 30)
-                        VStack(alignment: .leading) {
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                Text(model.displayName ?? "Unknown")
-                            }
-                            HStack {
-                                Text(String(localized: "视觉", bundle: HanlinLocalization.bundle))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.teal)
-                                
-                                Text(priceText(for: model.price))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(priceColor(for: model.price))
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(String(localized: "选择视觉优化模型", bundle: HanlinLocalization.bundle))
+                            if let model = selectedVisualModel {
+                                HStack(spacing: 6) {
+                                    Text(String(localized: "视觉", bundle: HanlinLocalization.bundle))
+                                        .foregroundStyle(.teal)
+                                    Text("·").foregroundStyle(.tertiary)
+                                    Text(priceText(for: model.price))
+                                        .foregroundStyle(priceColor(for: model.price))
+                                }
+                                .font(HanlinTypography.caption)
                             }
                         }
-                        Spacer()
+                    } icon: {
+                        if let model = selectedVisualModel {
+                            Image(hanlinAsset: getCompanyIcon(for: model.company ?? "UNKNOWN"))
+                                .renderingMode(.original)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 30, height: 30)
+                                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        } else {
+                            HanlinLivelyIconBadge(symbol: "eye.fill", palette: .sapphire, size: 30)
+                        }
                     }
-                    .padding(6)
                 }
+                .pickerStyle(.menu)
+            } header: {
+                Text(String(localized: "视觉优化模型", bundle: HanlinLocalization.bundle))
+            } footer: {
+                Text(String(localized: "视觉优化模型将被广泛用于软件的联网搜索提问优化、知识背包检索优化、图片生成提示词优化、OCR扫描文本、文本及推理模型分析图片等功能上，优秀的视觉优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "优化模型", bundle: HanlinLocalization.bundle))
         .onAppear {
-            // 从 UserInfo 中加载已保存的模型名称，并在当前模型列表中查找对应模型
             if let user = try? modelContext.fetch(FetchDescriptor<UserInfo>()).first {
                 if let textModel = textOptimizationModels.first(where: { $0.name == user.optimizationTextModel }) {
                     selectedTextModel = textModel
@@ -831,28 +776,20 @@ struct SelectOptimizationModelView: View {
                 }
             }
         }
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                    // 保存选择到 UserInfo 中
-                    if let user = try? modelContext.fetch(FetchDescriptor<UserInfo>()).first {
-                        user.optimizationTextModel = selectedTextModel?.name ?? user.optimizationTextModel
-                        user.optimizationVisualModel = selectedVisualModel?.name ?? user.optimizationVisualModel
-                        try? modelContext.save()
-                        showSaveSuccessAlert = true
-                    } else {
-                        showSaveErrorAlert = true
-                    }
-                }
+        .onChange(of: selectedTextModel) { _, newValue in
+            guard let newValue, let user = try? modelContext.fetch(FetchDescriptor<UserInfo>()).first else { return }
+            if user.optimizationTextModel != newValue.name {
+                user.optimizationTextModel = newValue.name ?? user.optimizationTextModel
+                do { try modelContext.save() } catch { showSaveErrorAlert = true }
             }
         }
-        // 弹窗反馈
-        .alert(String(localized: "保存成功", bundle: HanlinLocalization.bundle), isPresented: $showSaveSuccessAlert) {
-            Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
-        } message: {
-            Text(String(localized: "您的优化模型已成功更新。", bundle: HanlinLocalization.bundle))
+        .onChange(of: selectedVisualModel) { _, newValue in
+            guard let newValue, let user = try? modelContext.fetch(FetchDescriptor<UserInfo>()).first else { return }
+            if user.optimizationVisualModel != newValue.name {
+                user.optimizationVisualModel = newValue.name ?? user.optimizationVisualModel
+                do { try modelContext.save() } catch { showSaveErrorAlert = true }
+            }
         }
-        // 弹窗反馈
         .alert(String(localized: "保存失败", bundle: HanlinLocalization.bundle), isPresented: $showSaveErrorAlert) {
             Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: {

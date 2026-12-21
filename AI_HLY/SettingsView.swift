@@ -2,13 +2,6 @@ import HanlinPlatformContracts
 import HanlinChatUI
 import HanlinPresentationKit
 import HanlinLocalization
-//
-//  SettingsView.swift
-//  AI_HLY
-//
-//  Created by 哆啦好多梦 on 10/2/25.
-//
-
 import SwiftUI
 
 @MainActor
@@ -18,218 +11,312 @@ struct SettingsView: View {
     var onOpenMiniApps: (() -> Void)? = nil
     @State private var showsModels = false
     
-    @State private var isPushed: Bool = false  // 监听是否进入子页面
+    @State private var isPushed: Bool = false
     @State private var showSafariGuide: Bool = false
     @State private var showSafariCost: Bool = false
     @State private var nativeAssistantToolGroups: [NativeAssistantToolGroup] = []
-
     var body: some View {
         NavigationStack {
             List {
                 Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
                     if let onOpenLibrary {
                         Button(action: onOpenLibrary) {
-                            Label(hanlin: "Library", systemImage: "books.vertical")
+                            settingsActionRow(
+                                title: String(localized: "Library", bundle: HanlinLocalization.bundle),
+                                symbol: "books.vertical.fill",
+                                palette: .oceanBlue
+                            )
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("hanlin-settings-library")
                     }
-                    NavigationLink(destination: UserInfoView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "用户信息", bundle: HanlinLocalization.bundle), systemImage: "person")
+                    NavigationLink(destination: pushed(UserInfoView())) {
+                        settingsRowLabel(
+                            title: String(localized: "用户信息", bundle: HanlinLocalization.bundle),
+                            symbol: "person.fill",
+                            palette: .cobalt
+                        )
                     }
-                    NavigationLink(destination: PromptRepoView().onAppear { isPushed = true }.onDisappear { isPushed = false}.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "提示词库", bundle: HanlinLocalization.bundle), systemImage: "tray.full")
-                    }
-                    NavigationLink(destination: MemoryArchiveView().onAppear { isPushed = true }.onDisappear { isPushed = false}.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "记忆档案", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("retrieve_memory"), symbol: "brain.head.profile")
-                        }
-                    }
-                    NavigationLink(destination: TranslationDicView().onAppear { isPushed = true }.onDisappear { isPushed = false}.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "翻译词典", bundle: HanlinLocalization.bundle), systemImage: "character.book.closed")
+                    NavigationLink(destination: pushed(TranslationDicView())) {
+                        settingsRowLabel(
+                            title: String(localized: "翻译词典", bundle: HanlinLocalization.bundle),
+                            symbol: "character.book.closed.fill",
+                            palette: .teal
+                        )
                     }
                 }
+
                 Section(header: Text(String(localized: "模型", bundle: HanlinLocalization.bundle))) {
                     Button { showsModels = true } label: {
-                        Label(hanlin: "Models", systemImage: "square.stack.3d.up")
+                        settingsActionRow(
+                            title: String(localized: "Models", bundle: HanlinLocalization.bundle),
+                            symbol: "square.stack.3d.up.fill",
+                            palette: .oceanBlue
+                        )
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-models-tab")
-                    NavigationLink(destination: APIKeysView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "模型厂商", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
+
+                    NavigationLink(destination: pushed(APIKeysView())) {
+                        settingsRowLabel(
+                            title: String(localized: "模型厂商", bundle: HanlinLocalization.bundle),
+                            symbol: "key.fill",
+                            palette: .amber
+                        )
                     }
-                    NavigationLink(destination: SelectEmbeddingModelView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "向量模型", bundle: HanlinLocalization.bundle), systemImage: "compass.drawing")
+                    NavigationLink(destination: pushed(SelectEmbeddingModelView())) {
+                        settingsRowLabel(
+                            title: String(localized: "向量模型", bundle: HanlinLocalization.bundle),
+                            symbol: "compass.drawing",
+                            palette: .azureSky
+                        )
                     }
-                    NavigationLink(destination: SelectOptimizationModelView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "优化模型", bundle: HanlinLocalization.bundle), systemImage: "hammer")
+                    NavigationLink(destination: pushed(SelectOptimizationModelView())) {
+                        settingsRowLabel(
+                            title: String(localized: "优化模型", bundle: HanlinLocalization.bundle),
+                            symbol: "wand.and.stars",
+                            palette: .sapphire
+                        )
                     }
-                    NavigationLink(destination: SelectTTSModelView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "语音模型", bundle: HanlinLocalization.bundle), systemImage: "waveform")
+                    NavigationLink(destination: pushed(SelectTTSModelView())) {
+                        settingsRowLabel(
+                            title: String(localized: "语音模型", bundle: HanlinLocalization.bundle),
+                            symbol: "waveform",
+                            palette: .royalPurple
+                        )
                     }
                 }
+
                 Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
                     if let onOpenMiniApps {
                         Button(action: onOpenMiniApps) {
-                            Label(hanlin: "Open MiniApps", systemImage: "square.grid.2x2")
+                            settingsActionRow(
+                                title: String(localized: "Open MiniApps", bundle: HanlinLocalization.bundle),
+                                symbol: "square.grid.2x2.fill",
+                                palette: .azureSky
+                            )
                         }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("hanlin-settings-miniapps")
                     }
-                    NavigationLink(destination: MCPServersSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(MCPL10n.string("MCP Servers"), systemImage: "server.rack")
+                    NavigationLink(destination: pushed(MCPServersSettingsView())) {
+                        settingsRowLabel(
+                            title: MCPL10n.string("MCP Servers"),
+                            symbol: "puzzlepiece.extension.fill",
+                            palette: .teal
+                        )
                     }
                     .accessibilityIdentifier("hanlin-mcp-servers-link")
-                    NavigationLink(destination: RuntimePackagesView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(RuntimeL10n.string("Packages & Tools"), systemImage: "shippingbox.and.arrow.backward")
+
+                    NavigationLink(destination: pushed(RuntimePackagesView())) {
+                        settingsRowLabel(
+                            title: RuntimeL10n.string("Packages & Tools"),
+                            symbol: "shippingbox.fill",
+                            palette: .emerald
+                        )
                     }
                     .accessibilityIdentifier("hanlin-runtimes-packages-link")
-                    NavigationLink(destination: SkillCenterView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(SkillL10n.string("Skill Center"), systemImage: "sparkles.rectangle.stack")
+
+                    NavigationLink(destination: pushed(SkillCenterView())) {
+                        settingsRowLabel(
+                            title: SkillL10n.string("Skill Center"),
+                            symbol: "sparkles",
+                            palette: .royalPurple
+                        )
                     }
                     .accessibilityIdentifier("hanlin-skill-center-link")
-                    NavigationLink {
-                        HanlinToolPermissionsView()
-                            .onAppear { isPushed = true }.onDisappear { isPushed = false }
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        Label(String(localized: "Tool permissions", bundle: HanlinLocalization.bundle), systemImage: "hand.raised")
+
+                    NavigationLink(destination: pushed(HanlinToolPermissionsView())) {
+                        settingsRowLabel(
+                            title: String(localized: "Tool permissions", bundle: HanlinLocalization.bundle),
+                            symbol: "hand.raised.fill",
+                            palette: .cobalt
+                        )
                     }
                     .accessibilityIdentifier("hanlin-tool-permissions-link")
-                    NavigationLink {
-                        HanlinMiniAppTransferView(mode: .send)
-                            .onAppear { isPushed = true }.onDisappear { isPushed = false }
-                    } label: {
-                        Label(hanlin: "Transfer mini apps", systemImage: "arrow.right.doc.on.clipboard")
+
+                    NavigationLink(destination: pushed(HanlinMiniAppTransferView(mode: .send))) {
+                        settingsRowLabel(
+                            title: String(localized: "Transfer mini apps", bundle: HanlinLocalization.bundle),
+                            symbol: "arrow.left.arrow.right",
+                            palette: .oceanBlue
+                        )
                     }
                     .accessibilityIdentifier("hanlin-transfer-link")
-                    NavigationLink(destination: SearchSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "联网搜索", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_online"), symbol: "magnifyingglass")
-                        }
+
+                    NavigationLink(destination: pushed(SearchSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "联网搜索", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("search_online"),
+                            symbol: "magnifyingglass",
+                            palette: .azureSky
+                        )
                     }
-                    NavigationLink(destination: KnowledgeSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "知识背包", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_knowledge_bag"), symbol: "backpack")
-                        }
+                    NavigationLink(destination: pushed(KnowledgeSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "知识背包", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("search_knowledge_bag"),
+                            symbol: "books.vertical.fill",
+                            palette: .oceanBlue
+                        )
                     }
-                    NavigationLink(destination: CanvasSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "信息画布", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("create_canvas"), symbol: "pencil.and.outline")
-                        }
+                    NavigationLink(destination: pushed(CanvasSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "信息画布", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("create_canvas"),
+                            symbol: "pencil.and.outline",
+                            palette: .cobalt
+                        )
                     }
-                    NavigationLink(destination: MapSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "地图规划", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("query_location"), symbol: "map")
-                        }
+                    NavigationLink(destination: pushed(MapSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "地图规划", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("query_location"),
+                            symbol: "map.fill",
+                            palette: .emerald
+                        )
                     }
-                    NavigationLink(destination: WeatherSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "天气查询", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("query_weather"), symbol: "cloud.sun")
-                        }
+                    NavigationLink(destination: pushed(WeatherSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "天气查询", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("query_weather"),
+                            symbol: "cloud.sun.fill",
+                            palette: .amber
+                        )
                     }
                     .accessibilityIdentifier("hanlin-weather-settings")
-                    NavigationLink(destination: CalendarSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "日历提醒", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("search_calendar_and_reminders"), symbol: "calendar")
-                        }
+
+                    NavigationLink(destination: pushed(CalendarSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "日历提醒", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("search_calendar_and_reminders"),
+                            symbol: "calendar",
+                            palette: .coral
+                        )
                     }
-                    NavigationLink(destination: HealthSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "健康生活", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("fetch_step_details"), symbol: "heart")
-                        }
+                    NavigationLink(destination: pushed(HealthSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "健康生活", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("fetch_step_details"),
+                            symbol: "heart.fill",
+                            palette: .rose
+                        )
                     }
-                    NavigationLink(destination: CodeSettingView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label { Text(String(localized: "代码执行", bundle: HanlinLocalization.bundle)) } icon: {
-                            HanlinToolIdentityIcon(key: HanlinToolIdentityKey.tool("execute_python_code"), symbol: "terminal")
-                        }
+                    NavigationLink(destination: pushed(CodeSettingView())) {
+                        settingsToolRow(
+                            title: String(localized: "代码执行", bundle: HanlinLocalization.bundle),
+                            toolKey: HanlinToolIdentityKey.tool("execute_python_code"),
+                            symbol: "terminal.fill",
+                            palette: .midnight
+                        )
                     }
                     ForEach(nativeAssistantToolGroups) { group in
-                        NavigationLink {
-                            NativeAssistantToolGroupSettingsView(groupID: group.id)
-                                .onAppear { isPushed = true }
-                                .onDisappear { isPushed = false }
-                                .toolbar(.hidden, for: .tabBar)
-                        } label: {
-                            Label {
-                                Text(group.title)
-                            } icon: {
-                                HanlinToolIdentityIcon(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage)
-                            }
+                        NavigationLink(destination: pushed(NativeAssistantToolGroupSettingsView(groupID: group.id))) {
+                            settingsToolRow(
+                                title: group.title,
+                                toolKey: HanlinToolIdentityKey.miniApp(group.id),
+                                symbol: group.systemImage,
+                                palette: .sapphire
+                            )
                         }
                     }
                 }
+
                 Section(header: Text(String(localized: "通用", bundle: HanlinLocalization.bundle))) {
-                    NavigationLink(destination: GeneralSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "通用", bundle: HanlinLocalization.bundle), systemImage: "gearshape")
+                    NavigationLink(destination: pushed(GeneralSettingsView())) {
+                        settingsRowLabel(
+                            title: String(localized: "通用", bundle: HanlinLocalization.bundle),
+                            symbol: "gearshape.fill",
+                            palette: .slate
+                        )
                     }
                 }
+
                 Section(header: Text(String(localized: "Developer / Diagnostics", bundle: HanlinLocalization.bundle))) {
-                    NavigationLink {
-                        HanlinComponentCatalogView()
-                            .onAppear { isPushed = true }
-                            .onDisappear { isPushed = false }
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        Label(String(localized: "Interface catalogue", bundle: HanlinLocalization.bundle), systemImage: "square.grid.2x2")
+                    NavigationLink(destination: pushed(HanlinComponentCatalogView())) {
+                        settingsRowLabel(
+                            title: String(localized: "Interface catalogue", bundle: HanlinLocalization.bundle),
+                            symbol: "square.grid.2x2.fill",
+                            palette: .slate
+                        )
                     }
                     .accessibilityIdentifier("hanlin-interface-catalogue-link")
-                    NavigationLink {
-                        RuntimeCenterView()
-                            .onAppear { isPushed = true }
-                            .onDisappear { isPushed = false }
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        Label(RuntimeL10n.string("Runtime diagnostics"), systemImage: "waveform.path.ecg")
+
+                    NavigationLink(destination: pushed(RuntimeCenterView())) {
+                        settingsRowLabel(
+                            title: RuntimeL10n.string("Runtime diagnostics"),
+                            symbol: "waveform.path.ecg",
+                            palette: .slate
+                        )
                     }
                     .accessibilityIdentifier("hanlin-runtime-diagnostics-link")
-                    NavigationLink {
-                        AgentDiagnosticsView()
-                            .onAppear { isPushed = true }
-                            .onDisappear { isPushed = false }
-                            .toolbar(.hidden, for: .tabBar)
-                    } label: {
-                        Label(String(localized: "Agent Diagnostics", bundle: HanlinLocalization.bundle), systemImage: "stethoscope")
+
+                    NavigationLink(destination: pushed(AgentDiagnosticsView())) {
+                        settingsRowLabel(
+                            title: String(localized: "Agent Diagnostics", bundle: HanlinLocalization.bundle),
+                            symbol: "stethoscope",
+                            palette: .slate
+                        )
                     }
                     .accessibilityIdentifier("hanlin-agent-diagnostics-link")
                 }
+
                 Section(header: Text(String(localized: "帮助", bundle: HanlinLocalization.bundle))) {
-                    Button(action: {
-                        showSafariGuide = true
-                    }) {
-                        Label {
-                            Text(String(localized: "软件指南", bundle: HanlinLocalization.bundle))
-                                .foregroundColor(.primary)
-                        } icon: {
-                            Image(systemName: "text.rectangle.page")
-                        }
+                    Button { showSafariGuide = true } label: {
+                        settingsActionRow(
+                            title: String(localized: "软件指南", bundle: HanlinLocalization.bundle),
+                            symbol: "book.pages.fill",
+                            palette: .oceanBlue
+                        )
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-help-guide-link")
-                    Button(action: {
-                        showSafariCost = true
-                    }) {
-                        Label {
-                            Text(String(localized: "成本参考", bundle: HanlinLocalization.bundle))
-                                .foregroundColor(.primary)
-                        } icon: {
-                            Image(systemName: "creditcard")
-                        }
+
+                    Button { showSafariCost = true } label: {
+                        settingsActionRow(
+                            title: String(localized: "成本参考", bundle: HanlinLocalization.bundle),
+                            symbol: "creditcard.fill",
+                            palette: .teal
+                        )
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-help-costs-link")
                 }
+
                 Section(header: Text(String(localized: "软件", bundle: HanlinLocalization.bundle))) {
-                    NavigationLink(destination: SoftwareIntroView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "软件介绍", bundle: HanlinLocalization.bundle), systemImage: "text.book.closed")
+                    NavigationLink(destination: pushed(SoftwareIntroView())) {
+                        settingsRowLabel(
+                            title: String(localized: "软件介绍", bundle: HanlinLocalization.bundle),
+                            symbol: "text.book.closed.fill",
+                            palette: .cobalt
+                        )
                     }
-                    NavigationLink(destination: UpdateNotesView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "更新说明", bundle: HanlinLocalization.bundle), systemImage: "newspaper")
+                    NavigationLink(destination: pushed(UpdateNotesView())) {
+                        settingsRowLabel(
+                            title: String(localized: "更新说明", bundle: HanlinLocalization.bundle),
+                            symbol: "sparkles.rectangle.stack.fill",
+                            palette: .azureSky
+                        )
                     }
-                    NavigationLink(destination: VersionInfoView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "软件信息", bundle: HanlinLocalization.bundle), systemImage: "info.circle")
+                    NavigationLink(destination: pushed(VersionInfoView())) {
+                        settingsRowLabel(
+                            title: String(localized: "软件信息", bundle: HanlinLocalization.bundle),
+                            symbol: "info.circle.fill",
+                            palette: .slate
+                        )
                     }
-                    NavigationLink(destination: ContactUsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
-                        Label(String(localized: "Support information", bundle: HanlinLocalization.bundle), systemImage: "questionmark.circle")
+                    NavigationLink(destination: pushed(ContactUsView())) {
+                        settingsRowLabel(
+                            title: String(localized: "Support information", bundle: HanlinLocalization.bundle),
+                            symbol: "questionmark.circle.fill",
+                            palette: .oceanBlue
+                        )
                     }
                     .accessibilityIdentifier("hanlin-support-link")
                 }
             }
+            .listStyle(.insetGrouped)
+            .hanlinReadableSettingsLayout()
             .accessibilityIdentifier("hanlin-settings-list")
             .navigationTitle(String(localized: "设置", bundle: HanlinLocalization.bundle))
             .toolbar {
@@ -257,11 +344,10 @@ struct SettingsView: View {
                 )
             }
             .onChange(of: isPushed) {
-                NotificationCenter.default.post(name: .hideTabBar, object: isPushed)  // 发送通知，控制TabBar显示/隐藏
+                NotificationCenter.default.post(name: .hideTabBar, object: isPushed)
             }
-            .safeAreaInset(edge: .bottom) { // 额外填充底部一个灰色区域
-                Color(.clear)
-                    .frame(height: 70)
+            .safeAreaInset(edge: .bottom) {
+                Color.clear.frame(height: 24)
             }
         }
         .sheet(isPresented: $showSafariGuide) {
@@ -270,5 +356,43 @@ struct SettingsView: View {
         .sheet(isPresented: $showSafariCost) {
             NavigationStack { HanlinHelpView(topic: .costs) }
         }
+    }
+
+    private func pushed<Destination: View>(_ destination: Destination) -> some View {
+        destination
+            .onAppear { isPushed = true }
+            .onDisappear { isPushed = false }
+            .toolbar(.hidden, for: .tabBar)
+    }
+
+    private func settingsRowLabel(title: String, symbol: String, palette: HanlinBadgePalette) -> some View {
+        Label {
+            Text(title)
+                .foregroundStyle(.primary)
+        } icon: {
+            HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30)
+        }
+    }
+
+    private func settingsToolRow(title: String, toolKey: String, symbol: String, palette: HanlinBadgePalette) -> some View {
+        Label {
+            Text(title)
+                .foregroundStyle(.primary)
+        } icon: {
+            HanlinToolIdentityOverride(key: toolKey, size: 30) {
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30)
+            }
+        }
+    }
+
+    private func settingsActionRow(title: String, symbol: String, palette: HanlinBadgePalette) -> some View {
+        HStack {
+            settingsRowLabel(title: title, symbol: symbol, palette: palette)
+            Spacer()
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .contentShape(Rectangle())
     }
 }
