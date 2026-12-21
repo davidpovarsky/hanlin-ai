@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (sqc/public-markdown-20261213-4af3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `sqc/public-markdown-20261213-4af3` · גרסה `367c298e60` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `sqc/public-markdown-20261213-4af3` · גרסה `1497a063c1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
