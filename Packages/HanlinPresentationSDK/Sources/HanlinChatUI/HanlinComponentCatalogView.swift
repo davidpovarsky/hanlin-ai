@@ -13,6 +13,11 @@ public struct HanlinComponentCatalogView: View {
     @State private var actionCount = 0
     @State private var previewPreset = ChatMotionPreset.relaxed
     @State private var previewExpanded = true
+    @State private var sampleIconSymbol = "sparkles"
+    @State private var sampleIconColor = HanlinBadgePalette.oceanBlue.swatchColor
+    @State private var sampleIconTitle = "Hanlin Design System"
+    @State private var showsSampleIconPicker = false
+    @State private var selectedSampleTag = "API"
     #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
     @State private var catalogs: [ComponentCatalogDescriptor] = []
     @State private var catalogLoadError: String?
@@ -40,6 +45,87 @@ public struct HanlinComponentCatalogView: View {
                 #else
                 TextField(hanlin: "Search", text: $query)
                 #endif
+            }
+            if matches(["Hanlin Ocean Blue", "Design System", "Palettes", "Lively Icon Badges", "Hero Header", "Icon Picker", "Tag Chips", "Empty State", "Environment"]) {
+                Section(header: Text("Hanlin Ocean Blue · Design System")) {
+                    HanlinSettingsHeroHeader(
+                        title: "Hanlin Ocean Blue",
+                        subtitle: "Unified squircle badges, hero headers, icon picker, tag chips, and iPad-readable inset grouped forms.",
+                        symbol: sampleIconSymbol,
+                        palette: .oceanBlue,
+                        badgeSize: 52
+                    )
+
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 12) {
+                        ForEach(HanlinBadgePalette.allCases) { palette in
+                            VStack(spacing: 4) {
+                                HanlinLivelyIconBadge(symbol: "sparkles", palette: palette, size: 36)
+                                Text(palette.rawValue)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
+                            }
+                        }
+                    }
+                    .padding(.vertical, 6)
+
+                    Button {
+                        showsSampleIconPicker = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            HanlinLivelyIconBadge(symbol: sampleIconSymbol, tintColor: sampleIconColor, size: 34)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Unified Icon & Color Picker")
+                                    .foregroundStyle(.primary)
+                                Text(sampleIconSymbol)
+                                    .font(HanlinTypography.caption.monospaced())
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.forward")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    HanlinSettingsRowLabel(
+                        title: "Unified Settings Row",
+                        subtitle: "30pt lively badge with primary and secondary copy",
+                        symbol: "slider.horizontal.3",
+                        palette: .cobalt
+                    )
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(["API", "MCP", "Python", "Keychain", "Ocean Blue"], id: \.self) { tag in
+                                Button {
+                                    selectedSampleTag = tag
+                                } label: {
+                                    HanlinTagChip(
+                                        tag,
+                                        symbol: tag == "Keychain" ? "lock.fill" : "tag.fill",
+                                        tint: tag == "Keychain" ? HanlinBadgePalette.amber.accentColor : HanlinBadgePalette.oceanBlue.accentColor,
+                                        isSelected: selectedSampleTag == tag
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+
+                    HanlinEmptyStateView(
+                        title: "Lively Empty State",
+                        description: "Consistent ContentUnavailableView powered by HanlinLivelyIconBadge.",
+                        symbol: "shippingbox.fill",
+                        palette: .teal
+                    )
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                }
             }
             if matches(["Typography", "Large title", "Title", "Section heading", "Subsection heading", "Headline", "Body · עברית · English · 中文", "Secondary text", "Callout", "Supporting text", "Caption", "Metadata"]) {
                 Section(hanlin: "Typography") {
@@ -112,8 +198,19 @@ public struct HanlinComponentCatalogView: View {
             #endif
         }
         .font(HanlinTypography.body)
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(Text("Interface catalogue", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-component-catalogue")
+        .sheet(isPresented: $showsSampleIconPicker) {
+            HanlinUnifiedIconPickerSheet(
+                title: "Unified Icon Picker",
+                selectedSymbol: $sampleIconSymbol,
+                selectedColor: $sampleIconColor,
+                showsColorPicker: true,
+                editableTitle: $sampleIconTitle
+            )
+        }
         #if canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
         .task {
             // The List is mounted even before its lazy preview section has rows.

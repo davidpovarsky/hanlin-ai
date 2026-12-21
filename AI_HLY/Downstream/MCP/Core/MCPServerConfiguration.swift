@@ -18,7 +18,7 @@ struct MCPServerConfiguration: Codable, Hashable, Sendable {
         }
         var serverEnvironment: [String: String] = [:]
         var names = Set<String>()
-        for variable in descriptor.environment {
+        for variable in descriptor.environment where variable.isEnabled {
             guard names.insert(variable.name).inserted else {
                 throw MCPError.duplicateEnvironmentName(variable.name)
             }

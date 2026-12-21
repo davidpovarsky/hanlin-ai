@@ -30,16 +30,45 @@ struct RuntimeEnvironmentItem: Identifiable, Codable, Hashable, Sendable {
     var scope: RuntimeEnvironmentScope
     var value: String?
     var secretReference: String?
+    var note: String?
+    var tags: [String]
 
     var isSecret: Bool { secretReference != nil }
 
-    init(id: UUID = UUID(), name: String, isEnabled: Bool = true, scope: RuntimeEnvironmentScope, value: String? = nil, secretReference: String? = nil) {
+    init(
+        id: UUID = UUID(),
+        name: String,
+        isEnabled: Bool = true,
+        scope: RuntimeEnvironmentScope,
+        value: String? = nil,
+        secretReference: String? = nil,
+        note: String? = nil,
+        tags: [String] = []
+    ) {
         self.id = id
         self.name = name
         self.isEnabled = isEnabled
         self.scope = scope
         self.value = value
         self.secretReference = secretReference
+        self.note = note
+        self.tags = tags
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, isEnabled, scope, value, secretReference, note, tags
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
+        scope = try container.decode(RuntimeEnvironmentScope.self, forKey: .scope)
+        value = try container.decodeIfPresent(String.self, forKey: .value)
+        secretReference = try container.decodeIfPresent(String.self, forKey: .secretReference)
+        note = try container.decodeIfPresent(String.self, forKey: .note)
+        tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
     }
 }
 
@@ -125,31 +154,48 @@ actor RuntimeEnvironmentStore {
     }
 
     @discardableResult
-    func save(name: String, value: String, scope: RuntimeEnvironmentScope, isEnabled: Bool, isSecret: Bool, replacing id: UUID? = nil) async throws -> RuntimeEnvironmentItem {
+    func save(
+        name: String,
+        value: String,
+        scope: RuntimeEnvironmentScope,
+        isEnabled: Bool,
+        isSecret: Bool,
+        note: String? = nil,
+        tags: [String] = [],
+        replacing id: UUID? = nil
+    ) async throws -> RuntimeEnvironmentItem {
         let validName = try RuntimePolicy.validateEnvironmentName(name.trimmingCharacters(in: .whitespacesAndNewlines))
-        _ = try RuntimePolicy.validatedEnvironment([validName: value])
         let itemID = id ?? UUID()
         let original = try items().first { $0.id == itemID }
+        var effectiveValue = value
+        if !isSecret, value.isEmpty, let existingSecretRef = original?.secretReference {
+            effectiveValue = (try? await secrets.value(reference: existingSecretRef)) ?? ""
+        }
+        _ = try RuntimePolicy.validatedEnvironment([validName: effectiveValue])
         var stagedReference: String?
         let reference: String?
         if isSecret {
-            if value.isEmpty, let saved = original?.secretReference {
+            if effectiveValue.isEmpty, let saved = original?.secretReference {
                 reference = saved
             } else {
-                let staged = try await secrets.set(value)
+                let staged = try await secrets.set(effectiveValue)
                 stagedReference = staged
                 reference = staged
             }
         } else {
             reference = nil
         }
+        let cleanedNote = note?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanedTags = Array(NSOrderedSet(array: tags.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })) as? [String] ?? []
         let item = RuntimeEnvironmentItem(
             id: itemID,
             name: validName,
             isEnabled: isEnabled,
             scope: scope,
-            value: isSecret ? nil : value,
-            secretReference: reference
+            value: isSecret ? nil : effectiveValue,
+            secretReference: reference,
+            note: cleanedNote?.isEmpty == true ? nil : cleanedNote,
+            tags: cleanedTags
         )
         do {
             // Secret staging suspends this actor. Merge into the latest collection,

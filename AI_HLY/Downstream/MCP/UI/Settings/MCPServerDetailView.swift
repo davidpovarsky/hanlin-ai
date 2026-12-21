@@ -236,7 +236,14 @@ struct MCPServerDetailView: View {
     init(server: MCPServerDescriptor) {
         _draft = State(initialValue: server)
         _environment = State(initialValue: server.environment.map {
-            MCPEnvironmentDraft(name: $0.name, value: $0.value ?? "", isSecret: $0.isSecret)
+            MCPEnvironmentDraft(
+                name: $0.name,
+                value: $0.value ?? "",
+                isSecret: $0.isSecret,
+                isEnabled: $0.isEnabled,
+                note: $0.note ?? "",
+                tags: $0.tags
+            )
         })
     }
 
@@ -445,22 +452,34 @@ struct MCPServerDetailView: View {
         }
         .sheet(isPresented: $isEditingIcon) {
             NavigationStack {
-                Form {
+                ScrollView {
                     HanlinToolIdentityEditor(
                         key: HanlinToolIdentityKey.mcp(draft.id.uuidString.lowercased()),
                         symbol: "puzzlepiece.extension.fill",
-                        icons: provider.presentationIcons(for: draft.id)
+                        icons: provider.presentationIcons(for: draft.id),
+                        inlineMode: true
                     )
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
                 }
+                .background(Color(.systemGroupedBackground))
                 .navigationTitle(MCPL10n.string("Change icon"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(MCPL10n.string("Done")) { isEditingIcon = false }
+                        Button {
+                            isEditingIcon = false
+                        } label: {
+                            Image(systemName: "checkmark")
+                                .fontWeight(.semibold)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                        .accessibilityLabel(MCPL10n.string("Done"))
                     }
                 }
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.large])
         }
         .alert(MCPL10n.string("Rename"), isPresented: $isRenaming) {
             TextField(MCPL10n.string("Display name"), text: $renameDraft)
@@ -598,7 +617,14 @@ struct MCPServerDetailView: View {
             let committed = try await provider.updateEnvironmentReporting(updated, for: latest)
             draft = committed
             environment = committed.environment.map {
-                MCPEnvironmentDraft(name: $0.name, value: $0.value ?? "", isSecret: $0.isSecret)
+                MCPEnvironmentDraft(
+                    name: $0.name,
+                    value: $0.value ?? "",
+                    isSecret: $0.isSecret,
+                    isEnabled: $0.isEnabled,
+                    note: $0.note ?? "",
+                    tags: $0.tags
+                )
             }
         } catch {
             actionError = error.localizedDescription

@@ -897,7 +897,7 @@ actor MCPRuntimeController {
                 activeServer = prepared.descriptor
                 let connection = try await runtime.ensureRunning()
                 var secretValues: [String: String] = [:]
-                for variable in activeServer.environment {
+                for variable in activeServer.environment where variable.isEnabled {
                     if let reference = variable.secretReference {
                         let secret = try await secrets.value(reference: reference)
                         secretValues[reference] = secret

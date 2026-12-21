@@ -1,3 +1,4 @@
+import HanlinChatUI
 import HanlinPresentationKit
 import Observation
 import SwiftUI
@@ -13,15 +14,18 @@ private final class RuntimeEnvironmentModel {
         catch { message = error.localizedDescription }
     }
 
-    func save(_ draft: RuntimeEnvironmentDraft) async -> Bool {
+    func save(_ draft: HanlinEnvironmentEditorDraft) async -> Bool {
+        let scope = RuntimeEditableScope.from(id: draft.scopeID)?.value ?? .shared
         do {
             _ = try await AppRuntimeCore.shared.environment.save(
                 name: draft.name,
                 value: draft.value,
-                scope: draft.scope,
+                scope: scope,
                 isEnabled: draft.isEnabled,
-                isSecret: true,
-                replacing: draft.id
+                isSecret: draft.isSecret,
+                note: draft.note,
+                tags: draft.tags,
+                replacing: draft.existingID
             )
             message = nil
             await load()
@@ -33,9 +37,18 @@ private final class RuntimeEnvironmentModel {
     }
 
     func setEnabled(_ enabled: Bool, item: RuntimeEnvironmentItem) {
-        Task {
-            _ = await save(RuntimeEnvironmentDraft(item: item, isEnabled: enabled))
-        }
+        let draft = HanlinEnvironmentEditorDraft(
+            existingID: item.id,
+            name: item.name,
+            value: item.isSecret ? "" : (item.value ?? ""),
+            isEnabled: enabled,
+            isSecret: item.isSecret,
+            note: item.note ?? "",
+            tags: item.tags,
+            isEditingExistingSecret: item.isSecret,
+            scopeID: item.scope.id
+        )
+        Task { _ = await save(draft) }
     }
 
     func delete(_ item: RuntimeEnvironmentItem) {
@@ -51,53 +64,48 @@ private final class RuntimeEnvironmentModel {
     }
 }
 
-private struct RuntimeEnvironmentDraft: Identifiable {
-    var id: UUID?
-    var name = ""
-    var value = ""
-    var scope: RuntimeEnvironmentScope = .shared
-    var isEnabled = true
-    var isEditingExistingSecret = false
-
-    init() {}
-    init(item: RuntimeEnvironmentItem, isEnabled: Bool? = nil) {
-        id = item.id
-        name = item.name
-        value = item.isSecret ? "" : (item.value ?? "")
-        scope = item.scope
-        self.isEnabled = isEnabled ?? item.isEnabled
-        isEditingExistingSecret = item.isSecret
-    }
-}
-
 struct RuntimeEnvironmentView: View {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var model = RuntimeEnvironmentModel()
-    @State private var draft: RuntimeEnvironmentDraft?
+    @State private var editingDraft: HanlinEnvironmentEditorDraft?
+    @State private var selectedTag: String?
+
+    private var allTags: [String] {
+        Array(Set(model.items.flatMap(\.tags))).sorted()
+    }
+
+    private var filteredItems: [RuntimeEnvironmentItem] {
+        guard let selectedTag else { return model.items }
+        return model.items.filter { $0.tags.contains(selectedTag) }
+    }
 
     private var populatedScopes: [RuntimeEditableScope] {
         RuntimeEditableScope.allCases.filter { scope in
-            model.items.contains { $0.scope == scope.value }
+            filteredItems.contains { $0.scope == scope.value }
+        }
+    }
+
+    private var scopeOptions: [HanlinEnvironmentScopeOption] {
+        RuntimeEditableScope.allCases.map {
+            HanlinEnvironmentScopeOption(id: $0.value.id, title: RuntimeL10n.string($0.title))
         }
     }
 
     var body: some View {
         Group {
             if model.items.isEmpty, model.message == nil {
-                ContentUnavailableView {
-                    VStack(spacing: 14) {
-                        RuntimeBrandIconBadge(kind: .environment, size: 54)
-                        Text(RuntimeL10n.string("No environment variables"))
-                    }
-                } description: {
-                    Text(RuntimeL10n.string("Add API keys or shared variables for your on-device tools. All values are stored securely in Keychain."))
-                } actions: {
+                HanlinEmptyStateView(
+                    title: RuntimeL10n.string("No environment variables"),
+                    description: RuntimeL10n.string("Add API keys or shared variables for your on-device tools. Secret values are stored securely in Keychain."),
+                    symbol: "key.fill",
+                    palette: .amber
+                ) {
                     Button {
-                        draft = RuntimeEnvironmentDraft()
+                        editingDraft = HanlinEnvironmentEditorDraft(scopeID: RuntimeEnvironmentScope.shared.id)
                     } label: {
                         Label(RuntimeL10n.string("Add Variable"), systemImage: "plus")
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
                 }
             } else {
                 List {
@@ -109,25 +117,38 @@ struct RuntimeEnvironmentView: View {
                         }
                     }
 
+                    if !allTags.isEmpty {
+                        Section {
+                            HanlinEnvironmentTagFilterBar(tags: allTags, selectedTag: $selectedTag)
+                        }
+                    }
+
                     ForEach(populatedScopes) { scope in
-                        let entries = model.items.filter { $0.scope == scope.value }
+                        let entries = filteredItems.filter { $0.scope == scope.value }
                         Section(RuntimeL10n.string(scope.title)) {
                             ForEach(entries) { item in
-                                Toggle(isOn: Binding(get: { item.isEnabled }, set: { model.setEnabled($0, item: item) })) {
-                                    HStack(spacing: 12) {
-                                        RuntimeBrandIconBadge(kind: scope.iconKind, size: 30)
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(item.name)
-                                                .font(HanlinTypography.body.monospaced().weight(.medium))
-                                            Text(item.isSecret ? RuntimeL10n.string("Secured in Keychain") : (item.value ?? ""))
-                                                .font(HanlinTypography.caption)
-                                                .foregroundStyle(.secondary)
-                                                .lineLimit(1)
-                                        }
+                                HanlinEnvironmentVariableRow(
+                                    name: item.name,
+                                    valuePreview: item.value ?? "",
+                                    isSecret: item.isSecret,
+                                    isEnabled: item.isEnabled,
+                                    note: item.note,
+                                    tags: item.tags,
+                                    onToggleEnabled: { model.setEnabled($0, item: item) },
+                                    onEdit: {
+                                        editingDraft = HanlinEnvironmentEditorDraft(
+                                            existingID: item.id,
+                                            name: item.name,
+                                            value: item.isSecret ? "" : (item.value ?? ""),
+                                            isEnabled: item.isEnabled,
+                                            isSecret: item.isSecret,
+                                            note: item.note ?? "",
+                                            tags: item.tags,
+                                            isEditingExistingSecret: item.isSecret,
+                                            scopeID: item.scope.id
+                                        )
                                     }
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { draft = RuntimeEnvironmentDraft(item: item) }
-                                }
+                                )
                                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                     Button(role: .destructive) {
                                         model.delete(item)
@@ -143,116 +164,45 @@ struct RuntimeEnvironmentView: View {
                         EmptyView()
                     } footer: {
                         Label(
-                            RuntimeL10n.string("All environment values are encrypted automatically in your device Keychain."),
+                            RuntimeL10n.string("Secret values are encrypted automatically in your device Keychain."),
                             systemImage: "lock.shield.fill"
                         )
                         .font(HanlinTypography.caption)
                     }
                 }
                 .listStyle(.insetGrouped)
-                .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+                .hanlinReadableSettingsLayout()
             }
         }
         .navigationTitle(RuntimeL10n.string("Environment"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    draft = RuntimeEnvironmentDraft()
+                    editingDraft = HanlinEnvironmentEditorDraft(scopeID: RuntimeEnvironmentScope.shared.id)
                 } label: {
                     Image(systemName: "plus")
                         .accessibilityLabel(RuntimeL10n.string("Add"))
                 }
             }
         }
-        .sheet(item: $draft) { value in
-            RuntimeEnvironmentEditor(draft: value) { await model.save($0) }
-                .presentationDetents([.medium])
+        .sheet(item: $editingDraft) { value in
+            HanlinEnvironmentVariableEditorSheet(
+                draft: value,
+                scopeOptions: scopeOptions
+            ) { updated in
+                await model.save(updated)
+            }
+            .presentationDetents([.large])
         }
         .task { await model.load() }
     }
 }
 
-private struct RuntimeEnvironmentEditor: View {
-    @Environment(\.dismiss) private var dismiss
-    @State var draft: RuntimeEnvironmentDraft
-    @State private var revealValue = false
-    let save: (RuntimeEnvironmentDraft) async -> Bool
-
-    private var canSave: Bool {
-        let trimmed = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return false }
-        if draft.isEditingExistingSecret { return true }
-        return !draft.value.isEmpty
-    }
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField(RuntimeL10n.string("Name"), text: $draft.name)
-                        .font(.body.monospaced())
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-
-                    HStack(spacing: 8) {
-                        Group {
-                            if revealValue {
-                                TextField(valuePlaceholder, text: $draft.value)
-                            } else {
-                                SecureField(valuePlaceholder, text: $draft.value)
-                            }
-                        }
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-
-                        Button {
-                            revealValue.toggle()
-                        } label: {
-                            Image(systemName: revealValue ? "eye.slash" : "eye")
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(RuntimeL10n.string(revealValue ? "Hide value" : "Show value"))
-                    }
-
-                    Picker(RuntimeL10n.string("Scope"), selection: $draft.scope) {
-                        ForEach(RuntimeEditableScope.allCases) { scope in
-                            Text(RuntimeL10n.string(scope.title)).tag(scope.value)
-                        }
-                    }
-                } footer: {
-                    Label(
-                        RuntimeL10n.string("Saved automatically in your device Keychain."),
-                        systemImage: "lock.shield.fill"
-                    )
-                }
-            }
-            .navigationTitle(draft.id == nil ? RuntimeL10n.string("Add Variable") : RuntimeL10n.string("Edit Variable"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(RuntimeL10n.string("Cancel")) { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(RuntimeL10n.string("Save")) {
-                        Task { if await save(draft) { dismiss() } }
-                    }
-                    .disabled(!canSave)
-                }
-            }
-        }
-    }
-
-    private var valuePlaceholder: String {
-        draft.isEditingExistingSecret
-            ? RuntimeL10n.string("New value (leave blank to keep saved secret)")
-            : RuntimeL10n.string("Secret value")
-    }
-}
-
-private enum RuntimeEditableScope: String, CaseIterable, Identifiable {
+private enum RuntimeEditableScope: CaseIterable, Identifiable {
     case shared, node, python, javaScriptCore, shell
-    var id: String { rawValue }
+
+    var id: RuntimeEnvironmentScope { value }
+
     var value: RuntimeEnvironmentScope {
         switch self {
         case .shared: .shared
@@ -262,22 +212,18 @@ private enum RuntimeEditableScope: String, CaseIterable, Identifiable {
         case .shell: .shell
         }
     }
+
     var title: String {
         switch self {
         case .shared: "Shared"
-        case .node: "Node.js"
-        case .python: "Local Python"
+        case .node: "Node"
+        case .python: "Python"
         case .javaScriptCore: "JavaScript"
         case .shell: "Shell"
         }
     }
-    var iconKind: RuntimeBrandIconKind {
-        switch self {
-        case .shared: .sharedScope
-        case .node: .nodePackages
-        case .python: .python
-        case .javaScriptCore: .javaScript
-        case .shell: .shell
-        }
+
+    static func from(id: String?) -> RuntimeEditableScope? {
+        allCases.first { $0.value.id == id }
     }
 }

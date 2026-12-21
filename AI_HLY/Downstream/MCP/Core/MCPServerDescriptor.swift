@@ -5,8 +5,41 @@ public struct MCPEnvironmentVariable: Codable, Hashable, Sendable, Identifiable 
     public internal(set) var name: String
     public internal(set) var value: String?
     public internal(set) var secretReference: String?
+    public internal(set) var isEnabled: Bool
+    public internal(set) var note: String?
+    public internal(set) var tags: [String]
 
     public var isSecret: Bool { secretReference != nil }
+
+    public init(
+        name: String,
+        value: String? = nil,
+        secretReference: String? = nil,
+        isEnabled: Bool = true,
+        note: String? = nil,
+        tags: [String] = []
+    ) {
+        self.name = name
+        self.value = value
+        self.secretReference = secretReference
+        self.isEnabled = isEnabled
+        self.note = note
+        self.tags = tags
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case name, value, secretReference, isEnabled, note, tags
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        value = try container.decodeIfPresent(String.self, forKey: .value)
+        secretReference = try container.decodeIfPresent(String.self, forKey: .secretReference)
+        isEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
+        note = try container.decodeIfPresent(String.self, forKey: .note)
+        tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+    }
 }
 
 public struct MCPEntryPointOption: Codable, Hashable, Sendable, Identifiable {

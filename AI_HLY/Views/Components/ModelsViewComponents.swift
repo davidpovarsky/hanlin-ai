@@ -1188,61 +1188,19 @@ struct AddAgentView: View {
     }
 }
 
-// MARK: - 图标选择 Sheet 视图
+// MARK: - 图标选择 Sheet 视图 (Unified Hanlin Design System Icon Picker)
 struct IconSelectionView: View {
     let icons: [String]
     @Binding var selectedIcon: String
-    @Environment(\.dismiss) var dismiss
-    
-    // 使用自适应网格展示图标
-    let columns = [
-        GridItem(.adaptive(minimum: 70))
-    ]
-    
+    @State private var accentColor: Color = HanlinBadgePalette.sapphire.swatchColor
+
     var body: some View {
-        NavigationView {
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(icons, id: \.self) { icon in
-                        Button(action: {
-                            selectedIcon = icon
-                            dismiss()
-                        }) {
-                            Image(systemName: icon)
-                                .resizable()
-                                .scaledToFit()
-                                .foregroundColor(.gray)
-                                .frame(width: 50, height: 50)
-                                .padding()
-                                .cornerRadius(10)
-                                .overlay(
-                                    Group {
-                                        if selectedIcon == icon {
-                                            gradient(for: 0)
-                                            .mask(
-                                                Image(systemName: icon)
-                                                    .resizable()
-                                                    .scaledToFit()
-                                                    .frame(width: 50, height: 50)
-                                            )
-                                        }
-                                    }
-                                )
-                        }
-                    }
-                }
-                .padding()
-            }
-            .navigationTitle(String(localized: "选择图标", bundle: HanlinLocalization.bundle))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) {
-                        dismiss()
-                    }
-                }
-            }
-        }
+        HanlinUnifiedIconPickerSheet(
+            title: String(localized: "选择图标", bundle: HanlinLocalization.bundle),
+            selectedSymbol: $selectedIcon,
+            selectedColor: $accentColor,
+            showsColorPicker: false
+        )
     }
 }
 

@@ -360,116 +360,16 @@ struct IconAndColorPicker: View {
     @Binding var selectedIcon: String
     @Binding var selectedColor: Color
     @Binding var title: String
-    
-    let availableIcons = getIconList()
-    let availableColors = getColorList()
-    
-    let iconColumns = [GridItem(.adaptive(minimum: 60), spacing: 12)]  // 图标：每行自适应
-    let colorColumns = [GridItem(.adaptive(minimum: 40), spacing: 12)] // 颜色：每行自适应，最小宽度更小
-    
+
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                // 预览消息栏
-                HStack(spacing: 12) {
-                    Image(systemName: selectedIcon)
-                        .resizable()
-                        .frame(width: 40, height: 40)
-                        .foregroundColor(selectedColor)
-                        .background(Circle().fill(Color(.clear)))
-                        .clipShape(Circle())
-                    
-                    VStack(alignment: .leading) {
-                        TextField(String(localized: "请输入标题", bundle: HanlinLocalization.bundle), text: $title)
-                            .font(HanlinTypography.headline)
-                            .foregroundColor(.primary)
-                            .textFieldStyle(PlainTextFieldStyle())
-                        
-                        Text(String(localized: "这是一段示例消息内容...", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
-                            .lineLimit(1)
-                    }
-                    
-                    Spacer()
-                }
-                .padding()
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
-                )
-                .padding(.horizontal)
-                
-                // 图标选择
-                VStack(alignment: .leading) {
-                    ScrollView {
-                        LazyVGrid(columns: iconColumns, spacing: 20) {
-                            ForEach(availableIcons, id: \.self) { icon in
-                                ZStack {
-                                    Image(systemName: icon)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: 40, height: 40)
-                                        .foregroundColor(selectedIcon == icon ? selectedColor : .gray)
-                                        .background(Circle().fill(Color(.clear)))
-                                        .clipShape(Circle())
-                                }
-                                .onTapGesture {
-                                    selectedIcon = icon
-                                }
-                            }
-                        }
-                    }
-                    .padding()
-                    .cornerRadius(20)
-                }
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
-                )
-                .padding(.horizontal)
-                
-                // 颜色选择
-                VStack(alignment: .leading) {
-                    ScrollView {
-                        LazyVGrid(columns: colorColumns, spacing: 20) {
-                            ForEach(availableColors, id: \.self) { color in
-                                Circle()
-                                    .fill(color)
-                                    .frame(width: 40, height: 40)
-                                    .overlay(
-                                        Circle()
-                                            .stroke(Color.white, lineWidth: selectedColor == color ? 3 : 0)
-                                    )
-                                    .onTapGesture {
-                                        selectedColor = color
-                                    }
-                            }
-                        }
-                        .padding()
-                    }
-                    .padding()
-                    .cornerRadius(20)
-                }
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
-                )
-                .padding(.horizontal)
-                .padding(.bottom)
-            }
-            .background(.background)
-            .navigationTitle(String(localized: "自定义", bundle: HanlinLocalization.bundle))
-            .navigationBarItems(trailing: Button(String(localized: "完成", bundle: HanlinLocalization.bundle)) {
-                if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                   let window = scene.windows.first {
-                    window.rootViewController?.dismiss(animated: true)
-                }
-            })
-        }
+        HanlinUnifiedIconPickerSheet(
+            title: String(localized: "自定义", bundle: HanlinLocalization.bundle),
+            selectedSymbol: $selectedIcon,
+            selectedColor: $selectedColor,
+            showsColorPicker: true,
+            editableTitle: $title,
+            titlePlaceholder: String(localized: "请输入标题", bundle: HanlinLocalization.bundle)
+        )
     }
 }
 

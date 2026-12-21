@@ -881,6 +881,8 @@ final class MCPRuntimeProvider {
                 let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard name.range(of: "^[A-Za-z_][A-Za-z0-9_]*$", options: .regularExpression) != nil else { continue }
                 let existing = server.environment.first { $0.name == name }
+                let cleanedNote = draft.note.trimmingCharacters(in: .whitespacesAndNewlines)
+                let cleanedTags = Array(NSOrderedSet(array: draft.tags.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })) as? [String] ?? []
                 if draft.isSecret {
                     let reference: String
                     if draft.value.isEmpty, let saved = existing?.secretReference {
@@ -889,9 +891,27 @@ final class MCPRuntimeProvider {
                         reference = try await secretStore.set(draft.value)
                         stagedReferences.insert(reference)
                     }
-                    values.append(.init(name: name, value: nil, secretReference: reference))
+                    values.append(.init(
+                        name: name,
+                        value: nil,
+                        secretReference: reference,
+                        isEnabled: draft.isEnabled,
+                        note: cleanedNote.isEmpty ? nil : cleanedNote,
+                        tags: cleanedTags
+                    ))
                 } else {
-                    values.append(.init(name: name, value: draft.value, secretReference: nil))
+                    var plainValue = draft.value
+                    if plainValue.isEmpty, let savedRef = existing?.secretReference {
+                        plainValue = (try? await secretStore.value(reference: savedRef)) ?? ""
+                    }
+                    values.append(.init(
+                        name: name,
+                        value: plainValue,
+                        secretReference: nil,
+                        isEnabled: draft.isEnabled,
+                        note: cleanedNote.isEmpty ? nil : cleanedNote,
+                        tags: cleanedTags
+                    ))
                 }
             }
             let committed = try await registryStore.replaceEnvironment(

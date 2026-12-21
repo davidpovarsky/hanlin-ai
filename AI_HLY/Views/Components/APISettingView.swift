@@ -64,21 +64,15 @@ struct APIKeysView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "key.2.on.ring")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "点击名称或钥匙设置厂商密钥，并打开厂商开关以使用该厂商的模型", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "模型厂商", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "点击名称或钥匙设置厂商密钥，并打开厂商开关以使用该厂商的模型", bundle: HanlinLocalization.bundle),
+                    symbol: "key.fill",
+                    palette: .amber
+                )
             }
-            ForEach(sortedCompanies, id: \.company) { company, key in
+            Section {
+                ForEach(sortedCompanies, id: \.company) { company, key in
                 HStack {
                     // 按钮部分：只有允许配置 API 的才可点击进入编辑界面
                     Button {
@@ -133,7 +127,10 @@ struct APIKeysView: View {
                     }
                 }
             }
+            }
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "模型厂商", bundle: HanlinLocalization.bundle))
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -161,7 +158,7 @@ struct APIKeysView: View {
     // MARK: API Key 编辑界面
     @ViewBuilder
     private func editKeyView(for key: APIKeys) -> some View {
-        NavigationView {
+        NavigationStack {
             EditKeyContent(
                 key: key,
                 modelContext: modelContext,
@@ -596,7 +593,7 @@ extension APIKeysView {
     // MARK: 新增自定义供应商界面
     @ViewBuilder
     private func addCustomProviderView() -> some View {
-        NavigationView {
+        NavigationStack {
             AddCustomProviderForm(modelContext: modelContext, isPresented: $showAddCustomProvider)
         }
     }
@@ -806,15 +803,12 @@ struct SearchSettingView: View {
         Form {
             // 顶部说明区域：统一介绍搜索配置的意义
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("search_online"), symbol: "magnifyingglass")
-                    
-                    Text(String(localized: "设置搜索功能，以便在聊天对话时获取互联网内容，提升回答效果。个性化的设置能最大程度的平衡你的需求与检索带来的成本消耗", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "联网搜索", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置搜索功能，以便在聊天对话时获取互联网内容，提升回答效果。个性化的设置能最大程度的平衡你的需求与检索带来的成本消耗", bundle: HanlinLocalization.bundle),
+                    symbol: "magnifyingglass",
+                    palette: .azureSky
+                )
             }
             
             // 检索设置部分
@@ -907,12 +901,14 @@ struct SearchSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "联网信息检索", bundle: HanlinLocalization.bundle), systemImage: "network")
-                Label(String(localized: "学术论文检索", bundle: HanlinLocalization.bundle), systemImage: "graduationcap")
-                Label(String(localized: "网页信息阅读", bundle: HanlinLocalization.bundle), systemImage: "text.and.command.macwindow")
-                Label(String(localized: "网络文件阅读", bundle: HanlinLocalization.bundle), systemImage: "text.document")
+                HanlinSettingsRowLabel(title: String(localized: "联网信息检索", bundle: HanlinLocalization.bundle), symbol: "globe", palette: .azureSky)
+                HanlinSettingsRowLabel(title: String(localized: "学术论文检索", bundle: HanlinLocalization.bundle), symbol: "graduationcap.fill", palette: .cobalt)
+                HanlinSettingsRowLabel(title: String(localized: "网页信息阅读", bundle: HanlinLocalization.bundle), symbol: "safari.fill", palette: .oceanBlue)
+                HanlinSettingsRowLabel(title: String(localized: "网络文件阅读", bundle: HanlinLocalization.bundle), symbol: "doc.text.fill", palette: .teal)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "联网搜索", bundle: HanlinLocalization.bundle))
         // 编辑 API 配置界面（SearchKeysView 部分）的弹出 sheet
         .sheet(item: $selectedKey, onDismiss: {
@@ -970,7 +966,7 @@ struct SearchSettingView: View {
     // 编辑搜索 API 密钥界面（SearchKeysView 部分）
     @ViewBuilder
     private func editKeyView(for key: SearchKeys) -> some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section {
                     VStack(alignment: .center) {
@@ -1228,15 +1224,12 @@ struct KnowledgeSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("search_knowledge_bag"), symbol: "backpack")
-                    
-                    Text(String(localized: "设置知识功能，以便在聊天对话时翻找知识背包，获取私有知识库内容，提升回答效果。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "知识背包", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置知识功能，以便在聊天对话时翻找知识背包，获取私有知识库内容，提升回答效果。", bundle: HanlinLocalization.bundle),
+                    symbol: "books.vertical.fill",
+                    palette: .oceanBlue
+                )
             }
             
             Section(header: Text(String(localized: "模型在需要时主动翻找知识背包", bundle: HanlinLocalization.bundle))) {
@@ -1259,10 +1252,12 @@ struct KnowledgeSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "知识背包翻找", bundle: HanlinLocalization.bundle), systemImage: "backpack")
-                Label(String(localized: "知识文档撰写", bundle: HanlinLocalization.bundle), systemImage: "text.document")
+                HanlinSettingsRowLabel(title: String(localized: "知识背包翻找", bundle: HanlinLocalization.bundle), symbol: "books.vertical.fill", palette: .oceanBlue)
+                HanlinSettingsRowLabel(title: String(localized: "知识文档撰写", bundle: HanlinLocalization.bundle), symbol: "doc.text.fill", palette: .cobalt)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "知识背包", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1335,16 +1330,12 @@ struct MapSettingView: View {
         
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("query_location"), symbol: "map")
-                    
-                    Text(String(localized: "设置地图功能，以便在与支持工具的模型对话时，更好的获取位置相关的信息并让模型向你展示地图", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding()
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "地图规划", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置地图功能，以便在与支持工具的模型对话时，更好的获取位置相关的信息并让模型向你展示地图", bundle: HanlinLocalization.bundle),
+                    symbol: "map.fill",
+                    palette: .emerald
+                )
             }
             
             Section {
@@ -1402,12 +1393,14 @@ struct MapSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "用户定位查询", bundle: HanlinLocalization.bundle), systemImage: "location")
-                Label(String(localized: "特定位置搜索", bundle: HanlinLocalization.bundle), systemImage: "mappin.and.ellipse")
-                Label(String(localized: "附近兴趣搜索", bundle: HanlinLocalization.bundle), systemImage: "mecca")
-                Label(String(localized: "自动路线规划", bundle: HanlinLocalization.bundle), systemImage: "point.bottomleft.forward.to.point.topright.filled.scurvepath")
+                HanlinSettingsRowLabel(title: String(localized: "用户定位查询", bundle: HanlinLocalization.bundle), symbol: "location.fill", palette: .azureSky)
+                HanlinSettingsRowLabel(title: String(localized: "特定位置搜索", bundle: HanlinLocalization.bundle), symbol: "mappin.and.ellipse", palette: .coral)
+                HanlinSettingsRowLabel(title: String(localized: "附近兴趣搜索", bundle: HanlinLocalization.bundle), symbol: "binoculars.fill", palette: .emerald)
+                HanlinSettingsRowLabel(title: String(localized: "自动路线规划", bundle: HanlinLocalization.bundle), symbol: "arrow.triangle.turn.up.right.diamond.fill", palette: .oceanBlue)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "地图规划", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1506,7 +1499,7 @@ struct MapSettingView: View {
     // MARK: 编辑 API 配置视图
     @ViewBuilder
     private func editMapKeyView(for key: ToolKeys) -> some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 // APPLEMAP 无需配置 API
                 if key.company.uppercased() == "APPLEMAP" {
@@ -1600,15 +1593,12 @@ struct CalendarSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("search_calendar_and_reminders"), symbol: "calendar")
-                    
-                    Text(String(localized: "设置日历功能，以便在与支持工具的模型对话时，获取日历日程、提醒事项信息或者让模型写入日历日程、提醒事项", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "日历提醒", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置日历功能，以便在与支持工具的模型对话时，获取日历日程、提醒事项信息或者让模型写入日历日程、提醒事项", bundle: HanlinLocalization.bundle),
+                    symbol: "calendar",
+                    palette: .coral
+                )
             }
             
             Section {
@@ -1619,12 +1609,14 @@ struct CalendarSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "查找日历事件", bundle: HanlinLocalization.bundle), systemImage: "calendar.badge.checkmark")
-                Label(String(localized: "查找提醒事项", bundle: HanlinLocalization.bundle), systemImage: "checklist")
-                Label(String(localized: "新增日历事件", bundle: HanlinLocalization.bundle), systemImage: "calendar.badge.plus")
-                Label(String(localized: "新增提醒事项", bundle: HanlinLocalization.bundle), systemImage: "text.badge.plus")
+                HanlinSettingsRowLabel(title: String(localized: "查找日历事件", bundle: HanlinLocalization.bundle), symbol: "calendar.badge.checkmark", palette: .coral)
+                HanlinSettingsRowLabel(title: String(localized: "查找提醒事项", bundle: HanlinLocalization.bundle), symbol: "checklist", palette: .oceanBlue)
+                HanlinSettingsRowLabel(title: String(localized: "新增日历事件", bundle: HanlinLocalization.bundle), symbol: "calendar.badge.plus", palette: .amber)
+                HanlinSettingsRowLabel(title: String(localized: "新增提醒事项", bundle: HanlinLocalization.bundle), symbol: "text.badge.plus", palette: .teal)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "日历提醒", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1672,15 +1664,12 @@ struct CodeSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("execute_python_code"), symbol: "terminal")
-                    
-                    Text(String(localized: "设置代码功能，以便在与支持工具的模型对话时，模型为你运行Python代码，或查看模型为你制作网页内容，并与其交互。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "代码执行", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置代码功能，以便在与支持工具的模型对话时，模型为你运行Python代码，或查看模型为你制作网页内容，并与其交互。", bundle: HanlinLocalization.bundle),
+                    symbol: "terminal.fill",
+                    palette: .midnight
+                )
             }
             
             Section {
@@ -1691,10 +1680,12 @@ struct CodeSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "渲染网页内容", bundle: HanlinLocalization.bundle), systemImage: "macwindow.badge.plus")
-                Label(String(localized: "运行程序代码", bundle: HanlinLocalization.bundle), systemImage: "apple.terminal")
+                HanlinSettingsRowLabel(title: String(localized: "渲染网页内容", bundle: HanlinLocalization.bundle), symbol: "macwindow.badge.plus", palette: .oceanBlue)
+                HanlinSettingsRowLabel(title: String(localized: "运行程序代码", bundle: HanlinLocalization.bundle), symbol: "terminal.fill", palette: .midnight)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "代码执行", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1742,15 +1733,12 @@ struct HealthSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("fetch_step_details"), symbol: "heart")
-                    
-                    Text(String(localized: "设置健康功能，以便在与支持工具的模型对话时，模型能够获取你的健康信息或帮你记录健康、饮食等信息。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "健康生活", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置健康功能，以便在与支持工具的模型对话时，模型能够获取你的健康信息或帮你记录健康、饮食等信息。", bundle: HanlinLocalization.bundle),
+                    symbol: "heart.fill",
+                    palette: .rose
+                )
             }
             
             Section {
@@ -1761,12 +1749,14 @@ struct HealthSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "查询步数距离", bundle: HanlinLocalization.bundle), systemImage: "figure.walk")
-                Label(String(localized: "查询能量消耗", bundle: HanlinLocalization.bundle), systemImage: "flame")
-                Label(String(localized: "查询营养摄入", bundle: HanlinLocalization.bundle), systemImage: "bubbles.and.sparkles")
-                Label(String(localized: "写入营养摄入", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.list.clipboard")
+                HanlinSettingsRowLabel(title: String(localized: "查询步数距离", bundle: HanlinLocalization.bundle), symbol: "figure.walk", palette: .emerald)
+                HanlinSettingsRowLabel(title: String(localized: "查询能量消耗", bundle: HanlinLocalization.bundle), symbol: "flame.fill", palette: .coral)
+                HanlinSettingsRowLabel(title: String(localized: "查询营养摄入", bundle: HanlinLocalization.bundle), symbol: "leaf.fill", palette: .teal)
+                HanlinSettingsRowLabel(title: String(localized: "写入营养摄入", bundle: HanlinLocalization.bundle), symbol: "square.and.pencil", palette: .rose)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "健康生活", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1814,15 +1804,12 @@ struct CanvasSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("create_canvas"), symbol: "pencil.and.outline")
-                    
-                    Text(String(localized: "设置画布功能，以便在与支持工具的模型对话时，模型能够使用画布工具，带来更好的长文本、大段落或结构化内容的输出编辑体验。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "信息画布", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置画布功能，以便在与支持工具的模型对话时，模型能够使用画布工具，带来更好的长文本、大段落或结构化内容的输出编辑体验。", bundle: HanlinLocalization.bundle),
+                    symbol: "pencil.and.outline",
+                    palette: .cobalt
+                )
             }
             
             Section {
@@ -1833,12 +1820,14 @@ struct CanvasSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "创建信息画布", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.outline")
-                Label(String(localized: "编辑画布内容", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.scribble")
-                Label(String(localized: "运行画布代码", bundle: HanlinLocalization.bundle), systemImage: "play.circle")
-                Label(String(localized: "渲染画布网页", bundle: HanlinLocalization.bundle), systemImage: "macwindow")
+                HanlinSettingsRowLabel(title: String(localized: "创建信息画布", bundle: HanlinLocalization.bundle), symbol: "doc.richtext.fill", palette: .cobalt)
+                HanlinSettingsRowLabel(title: String(localized: "编辑画布内容", bundle: HanlinLocalization.bundle), symbol: "pencil.and.outline", palette: .oceanBlue)
+                HanlinSettingsRowLabel(title: String(localized: "运行画布代码", bundle: HanlinLocalization.bundle), symbol: "play.fill", palette: .emerald)
+                HanlinSettingsRowLabel(title: String(localized: "渲染画布网页", bundle: HanlinLocalization.bundle), symbol: "macwindow", palette: .azureSky)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "信息画布", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -1904,15 +1893,12 @@ struct WeatherSettingView: View {
     var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool("query_weather"), symbol: "cloud.sun")
-                    
-                    Text(String(localized: "设置天气功能，以便在与支持工具的模型对话时，获取实时天气信息和未来天气预报", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "天气查询", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "设置天气功能，以便在与支持工具的模型对话时，获取实时天气信息和未来天气预报", bundle: HanlinLocalization.bundle),
+                    symbol: "cloud.sun.fill",
+                    palette: .amber
+                )
             }
             
             Section {
@@ -1962,10 +1948,12 @@ struct WeatherSettingView: View {
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
-                Label(String(localized: "查询实时天气", bundle: HanlinLocalization.bundle), systemImage: "cloud.sun")
-                Label(String(localized: "未来天气预报", bundle: HanlinLocalization.bundle), systemImage: "calendar")
+                HanlinSettingsRowLabel(title: String(localized: "查询实时天气", bundle: HanlinLocalization.bundle), symbol: "cloud.sun.fill", palette: .amber)
+                HanlinSettingsRowLabel(title: String(localized: "未来天气预报", bundle: HanlinLocalization.bundle), symbol: "calendar", palette: .oceanBlue)
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "天气查询", bundle: HanlinLocalization.bundle))
         .onAppear {
             loadUserInfo()
@@ -2045,7 +2033,7 @@ struct WeatherSettingView: View {
     // MARK: 编辑 API 配置视图
     @ViewBuilder
     private func editWeatherKeyView(for key: ToolKeys) -> some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section {
                     VStack(alignment: .center) {

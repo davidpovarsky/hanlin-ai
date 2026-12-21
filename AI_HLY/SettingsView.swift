@@ -9,8 +9,9 @@ struct SettingsView: View {
     var onDone: (() -> Void)? = nil
     var onOpenLibrary: (() -> Void)? = nil
     var onOpenMiniApps: (() -> Void)? = nil
-    @State private var showsModels = false
-    
+    var onOpenVision: (() -> Void)? = nil
+    var onOpenConversation: ((HanlinConversationSelection) -> Void)? = nil
+
     @State private var isPushed: Bool = false
     @State private var showSafariGuide: Bool = false
     @State private var showSafariCost: Bool = false
@@ -19,7 +20,26 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
-                    if let onOpenLibrary {
+                    if let onOpenConversation {
+                        NavigationLink(
+                            destination: pushed(
+                                HanlinPersonalLibraryView(
+                                    onOpenProfile: {},
+                                    onOpenMiniApps: onOpenMiniApps ?? {},
+                                    onOpenVision: onOpenVision ?? {},
+                                    onOpenConversation: onOpenConversation,
+                                    isEmbeddedInNavigationStack: true
+                                )
+                            )
+                        ) {
+                            settingsRowLabel(
+                                title: String(localized: "Library", bundle: HanlinLocalization.bundle),
+                                symbol: "books.vertical.fill",
+                                palette: .oceanBlue
+                            )
+                        }
+                        .accessibilityIdentifier("hanlin-settings-library")
+                    } else if let onOpenLibrary {
                         Button(action: onOpenLibrary) {
                             settingsActionRow(
                                 title: String(localized: "Library", bundle: HanlinLocalization.bundle),
@@ -47,14 +67,13 @@ struct SettingsView: View {
                 }
 
                 Section(header: Text(String(localized: "模型", bundle: HanlinLocalization.bundle))) {
-                    Button { showsModels = true } label: {
-                        settingsActionRow(
+                    NavigationLink(destination: pushed(ModelsView(isPresentedInSheet: false, isEmbeddedInNavigationStack: true))) {
+                        settingsRowLabel(
                             title: String(localized: "Models", bundle: HanlinLocalization.bundle),
                             symbol: "square.stack.3d.up.fill",
                             palette: .oceanBlue
                         )
                     }
-                    .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-models-tab")
 
                     NavigationLink(destination: pushed(APIKeysView())) {
@@ -145,41 +164,36 @@ struct SettingsView: View {
                     .accessibilityIdentifier("hanlin-transfer-link")
 
                     NavigationLink(destination: pushed(SearchSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "联网搜索", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("search_online"),
                             symbol: "magnifyingglass",
                             palette: .azureSky
                         )
                     }
                     NavigationLink(destination: pushed(KnowledgeSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "知识背包", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("search_knowledge_bag"),
                             symbol: "books.vertical.fill",
                             palette: .oceanBlue
                         )
                     }
                     NavigationLink(destination: pushed(CanvasSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "信息画布", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("create_canvas"),
                             symbol: "pencil.and.outline",
                             palette: .cobalt
                         )
                     }
                     NavigationLink(destination: pushed(MapSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "地图规划", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("query_location"),
                             symbol: "map.fill",
                             palette: .emerald
                         )
                     }
                     NavigationLink(destination: pushed(WeatherSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "天气查询", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("query_weather"),
                             symbol: "cloud.sun.fill",
                             palette: .amber
                         )
@@ -187,25 +201,22 @@ struct SettingsView: View {
                     .accessibilityIdentifier("hanlin-weather-settings")
 
                     NavigationLink(destination: pushed(CalendarSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "日历提醒", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("search_calendar_and_reminders"),
                             symbol: "calendar",
                             palette: .coral
                         )
                     }
                     NavigationLink(destination: pushed(HealthSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "健康生活", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("fetch_step_details"),
                             symbol: "heart.fill",
                             palette: .rose
                         )
                     }
                     NavigationLink(destination: pushed(CodeSettingView())) {
-                        settingsToolRow(
+                        settingsRowLabel(
                             title: String(localized: "代码执行", bundle: HanlinLocalization.bundle),
-                            toolKey: HanlinToolIdentityKey.tool("execute_python_code"),
                             symbol: "terminal.fill",
                             palette: .midnight
                         )
@@ -326,7 +337,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showsModels) { ModelsView(isPresentedInSheet: true) }
             .onAppear {
                 nativeAssistantToolGroups = NativeToolCatalog.shared.settingsGroups()
                 NativeToolTraceLogger.shared.log(

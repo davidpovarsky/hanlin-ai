@@ -1,7 +1,7 @@
-import HanlinPlatformContracts
 import HanlinChatUI
-import HanlinPresentationKit
 import HanlinLocalization
+import HanlinPlatformContracts
+import HanlinPresentationKit
 import SwiftUI
 
 @MainActor
@@ -20,8 +20,14 @@ struct NativeAssistantToolGroupSettingsView: View {
             if let group {
                 Form {
                     Section {
-                        HanlinToolIdentityEditor(key: HanlinToolIdentityKey.miniApp(group.id),
-                                                 symbol: group.systemImage)
+                        HanlinSettingsHeroHeader(
+                            title: group.title,
+                            subtitle: isGroupEnabled
+                                ? String(localized: "This app's enabled functions are available to the model", bundle: HanlinLocalization.bundle)
+                                : String(localized: "This app is disabled; function preferences are preserved", bundle: HanlinLocalization.bundle),
+                            symbol: group.systemImage,
+                            palette: HanlinBadgePalette.semantic(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage)
+                        )
                     }
 
                     Section {
@@ -29,34 +35,39 @@ struct NativeAssistantToolGroupSettingsView: View {
                             String(format: String(localized: "Enable %@", bundle: HanlinLocalization.bundle), group.title),
                             isOn: groupEnabledBinding(for: group)
                         )
-                    } footer: {
-                        Text(
-                            isGroupEnabled
-                                ? String(localized: "This app's enabled functions are available to the model", bundle: HanlinLocalization.bundle)
-                                : String(localized: "This app is disabled; function preferences are preserved", bundle: HanlinLocalization.bundle)
-                        )
+                        .tint(HanlinBadgePalette.oceanBlue.accentColor)
                     }
 
                     Section(String(localized: "Functions", bundle: HanlinLocalization.bundle)) {
                         ForEach(group.toolEntries) { entry in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Toggle(isOn: toolEnabledBinding(for: entry)) {
-                                    VStack(alignment: .leading, spacing: 4) {
+                            Toggle(isOn: toolEnabledBinding(for: entry)) {
+                                HStack(spacing: 12) {
+                                    HanlinLivelyIconBadge(
+                                        symbol: entry.systemImage,
+                                        palette: HanlinBadgePalette.semantic(key: HanlinToolIdentityKey.tool(entry.name), symbol: entry.systemImage),
+                                        size: 30,
+                                        isDimmed: !isGroupEnabled
+                                    )
+                                    VStack(alignment: .leading, spacing: 3) {
                                         Text(entry.title)
+                                            .foregroundStyle(isGroupEnabled ? .primary : .secondary)
                                         if entry.isSensitive {
-                                            Label(String(localized: "Sensitive", bundle: HanlinLocalization.bundle), systemImage: "hand.raised.fill")
-                                                .font(HanlinTypography.caption2)
-                                                .foregroundStyle(.orange)
+                                            HanlinTagChip(
+                                                String(localized: "Sensitive", bundle: HanlinLocalization.bundle),
+                                                symbol: "hand.raised.fill",
+                                                tint: HanlinBadgePalette.amber.accentColor
+                                            )
                                         }
                                     }
                                 }
-                                .disabled(!isGroupEnabled)
-                                HanlinToolIdentityEditor(key: HanlinToolIdentityKey.tool(entry.name),
-                                                         symbol: entry.systemImage)
                             }
+                            .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                            .disabled(!isGroupEnabled)
                         }
                     }
                 }
+                .formStyle(.grouped)
+                .hanlinReadableSettingsLayout()
                 .navigationTitle(group.title)
                 .onAppear {
                     loadState(for: group)
@@ -76,10 +87,11 @@ struct NativeAssistantToolGroupSettingsView: View {
                     )
                 }
             } else {
-                ContentUnavailableView(
-                    String(localized: "Assistant Tool Unavailable", bundle: HanlinLocalization.bundle),
-                    systemImage: "wrench.and.screwdriver",
-                    description: Text(String(localized: "The requested assistant tool could not be found.", bundle: HanlinLocalization.bundle))
+                HanlinEmptyStateView(
+                    title: String(localized: "Assistant Tool Unavailable", bundle: HanlinLocalization.bundle),
+                    description: String(localized: "The requested assistant tool could not be found.", bundle: HanlinLocalization.bundle),
+                    symbol: "wrench.and.screwdriver.fill",
+                    palette: .slate
                 )
                 .navigationTitle(String(localized: "Assistant Tool", bundle: HanlinLocalization.bundle))
                 .onAppear {

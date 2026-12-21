@@ -187,10 +187,13 @@ struct SkillCenterView: View {
 
             if filteredCustomSkills.isEmpty && filteredSystemSkills.isEmpty {
                 Section {
-                    Text(SkillL10n.string("No skills found"))
-                        .foregroundColor(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.vertical, 20)
+                    HanlinEmptyStateView(
+                        title: SkillL10n.string("No skills found"),
+                        symbol: "sparkles",
+                        palette: .royalPurple
+                    )
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
                 }
             } else {
                 if !filteredCustomSkills.isEmpty && (filterSegment == .all || filterSegment == .custom) {
@@ -210,6 +213,8 @@ struct SkillCenterView: View {
                 }
             }
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .accessibilityIdentifier("hanlin-skill-center-list")
         .navigationTitle(SkillL10n.string("Skill Center"))
         .searchable(text: $searchQuery, prompt: SkillL10n.string("Search skills..."))

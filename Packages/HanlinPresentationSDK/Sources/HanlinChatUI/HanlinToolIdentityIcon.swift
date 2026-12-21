@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import HanlinPlatformContracts
+import HanlinPresentationKit
 import HanlinLocalization
 import SwiftUI
 #if canImport(UIKit)
@@ -148,21 +149,25 @@ public struct HanlinToolIdentityIcon: View {
         let style = current.style
         let custom = Self.symbol(style)
         let declared = HanlinToolIdentityKey.displaySymbol(for: key, declared: symbol)
-        let glyph = custom ?? (HanlinIconStyle.validSymbol(declared) ? declared : "wrench.and.screwdriver")
-        let background = style?.background.map(Color.init(iconRGB:))
+        let glyph = custom ?? (HanlinIconStyle.validSymbol(declared) ? declared : "wrench.and.screwdriver.fill")
+        let customTint = style?.background.map(Color.init(iconRGB:)) ?? style?.foreground.map(Color.init(iconRGB:))
         Group {
             if loaded?.request == current, let image = loaded?.image {
                 image.renderingMode(.original).resizable().scaledToFit()
-            } else if custom == nil, let fallback {
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
+            } else if custom == nil, customTint == nil, let fallback {
                 fallback
+            } else if let customTint {
+                HanlinLivelyIconBadge(symbol: glyph, tintColor: customTint, size: size)
             } else {
-                HanlinIdentitySymbol(key: key, glyph: glyph, style: style, scheme: scheme)
-                    .font(.system(size: size * 0.78, weight: .medium))
+                HanlinLivelyIconBadge(
+                    symbol: glyph,
+                    palette: HanlinBadgePalette.semantic(key: key, symbol: glyph),
+                    size: size
+                )
             }
         }
-        .padding(background == nil ? 0 : size * 0.1)
-        .frame(width: size, height: size)
-        .background(background ?? .clear, in: RoundedRectangle(cornerRadius: size * 0.24))
         .accessibilityHidden(true)
         .task(id: current) {
             let image = await resolve(current)

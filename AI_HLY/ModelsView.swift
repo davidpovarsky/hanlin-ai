@@ -14,6 +14,7 @@ import SwiftData
 
 struct ModelsView: View {
     var isPresentedInSheet: Bool = false
+    var isEmbeddedInNavigationStack: Bool = false
     @Environment(\.dismiss) private var dismiss
     // MARK: - 数据源与状态变量
     @Query var models: [AllModels] // 从数据库获取所有模型数据
@@ -87,110 +88,117 @@ struct ModelsView: View {
     
     // MARK: - View Body
     var body: some View {
-        NavigationStack {
-            VStack {
-                List {
-                    modelsListSection
+        if isEmbeddedInNavigationStack {
+            modelsBody
+        } else {
+            NavigationStack {
+                modelsBody
+            }
+        }
+    }
+
+    private var modelsBody: some View {
+        List {
+            modelsListSection
+        }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
+        .navigationTitle(selectedIdentity.lowercased() == "agent" ? String(localized: "智能体", bundle: HanlinLocalization.bundle) : String(localized: "模型", bundle: HanlinLocalization.bundle))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-models-list")
+        .safeAreaInset(edge: .bottom) {
+            Color.clear.frame(height: 24)
+        }
+        .searchable(text: $searchText, prompt: selectedIdentity.lowercased() == "agent" ? String(localized: "搜索智能体", bundle: HanlinLocalization.bundle) : String(localized: "搜索模型", bundle: HanlinLocalization.bundle))
+        .toolbar {
+            if isPresentedInSheet && !isEmbeddedInNavigationStack {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "完成", bundle: HanlinLocalization.bundle)) {
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("hanlin-models-done")
                 }
             }
-            .navigationTitle(selectedIdentity.lowercased() == "agent" ? String(localized: "智能体", bundle: HanlinLocalization.bundle) : String(localized: "模型", bundle: HanlinLocalization.bundle))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("hanlin-models-list")
-            .safeAreaInset(edge: .bottom) {
-                // 底部额外留白区域
-                Color.clear.frame(height: 75)
+            // 中间 Picker 选择身份
+            ToolbarItem(placement: .principal) {
+                Picker(String(localized: "身份选择", bundle: HanlinLocalization.bundle), selection: $selectedIdentity) {
+                    Text(String(localized: "模型", bundle: HanlinLocalization.bundle)).tag("model")
+                    Text(String(localized: "智能体", bundle: HanlinLocalization.bundle)).tag("agent")
+                        .accessibilityIdentifier("hanlin-models-identity-agent")
+                }
+                .pickerStyle(SegmentedPickerStyle())
+                .frame(width: 200)
+                .accessibilityIdentifier("hanlin-models-identity-picker")
             }
-            .searchable(text: $searchText, prompt: selectedIdentity.lowercased() == "agent" ? String(localized: "搜索智能体", bundle: HanlinLocalization.bundle) : String(localized: "搜索模型", bundle: HanlinLocalization.bundle))
-            .toolbar {
-                if isPresentedInSheet {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "完成", bundle: HanlinLocalization.bundle)) {
-                            dismiss()
-                        }
-                        .accessibilityIdentifier("hanlin-models-done")
-                    }
+            // 右侧编辑按钮
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: { isEditing.toggle() }) {
+                    Image(systemName: isEditing ? "checkmark.circle.fill" : "arrow.up.arrow.down")
                 }
-                // 中间 Picker 选择身份
-                ToolbarItem(placement: .principal) {
-                    Picker(String(localized: "身份选择", bundle: HanlinLocalization.bundle), selection: $selectedIdentity) {
-                        Text(String(localized: "模型", bundle: HanlinLocalization.bundle)).tag("model")
-                        Text(String(localized: "智能体", bundle: HanlinLocalization.bundle)).tag("agent")
-                            .accessibilityIdentifier("hanlin-models-identity-agent")
+            }
+            // 左侧新增按钮
+            ToolbarItem(placement: .topBarTrailing) {
+                if isEditing {
+                    Button {
+                        resetModelPositionToDefault(context: context)
+                    } label: {
+                        Label(String(localized: "恢复默认排序", bundle: HanlinLocalization.bundle), systemImage: "arrow.counterclockwise")
                     }
-                    .pickerStyle(SegmentedPickerStyle())
-                    .frame(width: 200)
-                    .accessibilityIdentifier("hanlin-models-identity-picker")
-                }
-                // 右侧编辑按钮
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: { isEditing.toggle() }) {
-                        Image(systemName: isEditing ? "checkmark.circle" : "line.3.horizontal")
-                    }
-                }
-                // 左侧新增按钮
-                ToolbarItem(placement: .navigationBarLeading) {
-                    if isEditing {
+                } else {
+                    Menu {
                         Button {
-                            resetModelPositionToDefault(context: context)
+                            showOnlineModelView = true
                         } label: {
-                            Label(String(localized: "恢复默认排序", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.arrow.down")
+                            Label(String(localized: "添加在线模型", bundle: HanlinLocalization.bundle), systemImage: "link.badge.plus")
                         }
-                    } else {
-                        Menu {
-                            Button {
-                                showOnlineModelView = true
-                            } label: {
-                                Label(String(localized: "添加在线模型", bundle: HanlinLocalization.bundle), systemImage: "link.badge.plus")
-                            }
-                            Button {
-                                showLocalModelDownloadView = true
-                            } label: {
-                                Label(String(localized: "添加本地模型", bundle: HanlinLocalization.bundle), systemImage: "externaldrive.badge.plus")
-                            }
-                            .accessibilityIdentifier("hanlin-models-add-local-model")
-                            Button {
-                                showCoreAIModelImportView = true
-                            } label: {
-                                Label(HanlinCoreAIModelImportText.string("Import Core AI model"), systemImage: "cpu")
-                            }
-                            .accessibilityIdentifier("hanlin-models-import-coreai")
-                            Button {
-                                showAddAgentView = true
-                            } label: {
-                                Label(String(localized: "添加新智能体", bundle: HanlinLocalization.bundle), systemImage: "person.badge.plus")
-                            }
-                            .accessibilityIdentifier("hanlin-models-add-agent")
-                            NavigationLink(destination: APIKeysView()) {
-                                Label(String(localized: "模型厂商设置", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
-                            }
+                        Button {
+                            showLocalModelDownloadView = true
                         } label: {
-                            Image(systemName: "plus")
+                            Label(String(localized: "添加本地模型", bundle: HanlinLocalization.bundle), systemImage: "externaldrive.badge.plus")
                         }
-                        .accessibilityIdentifier("hanlin-models-add-menu")
+                        .accessibilityIdentifier("hanlin-models-add-local-model")
+                        Button {
+                            showCoreAIModelImportView = true
+                        } label: {
+                            Label(HanlinCoreAIModelImportText.string("Import Core AI model"), systemImage: "cpu")
+                        }
+                        .accessibilityIdentifier("hanlin-models-import-coreai")
+                        Button {
+                            showAddAgentView = true
+                        } label: {
+                            Label(String(localized: "添加新智能体", bundle: HanlinLocalization.bundle), systemImage: "person.badge.plus")
+                        }
+                        .accessibilityIdentifier("hanlin-models-add-agent")
+                        NavigationLink(destination: APIKeysView()) {
+                            Label(String(localized: "模型厂商设置", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
+                        }
+                    } label: {
+                        Image(systemName: "plus")
                     }
+                    .accessibilityIdentifier("hanlin-models-add-menu")
                 }
             }
-            .environment(\.editMode, .constant(isEditing ? .active : .inactive))
-            // 删除确认弹窗
-            .alert(String(localized: "确定要删除此模型吗？", bundle: HanlinLocalization.bundle), isPresented: $showDeleteAlert, presenting: modelToDelete) { model in
-                Button(String(localized: "取消", bundle: HanlinLocalization.bundle), role: .cancel) {}
-                Button(String(localized: "删除", bundle: HanlinLocalization.bundle), role: .destructive) {
-                    deleteModel(model)
-                }
+        }
+        .environment(\.editMode, .constant(isEditing ? .active : .inactive))
+        // 删除确认弹窗
+        .alert(String(localized: "确定要删除此模型吗？", bundle: HanlinLocalization.bundle), isPresented: $showDeleteAlert, presenting: modelToDelete) { model in
+            Button(String(localized: "取消", bundle: HanlinLocalization.bundle), role: .cancel) {}
+            Button(String(localized: "删除", bundle: HanlinLocalization.bundle), role: .destructive) {
+                deleteModel(model)
             }
-            // Sheet 弹窗
-            .sheet(isPresented: $showOnlineModelView) {
-                AddOnlineModelView(isPresented: $showOnlineModelView)
-            }
-            .sheet(isPresented: $showLocalModelDownloadView) {
-                LocalModelDownloadView()
-            }
-            .sheet(isPresented: $showCoreAIModelImportView) {
-                HanlinCoreAIModelImportView()
-            }
-            .sheet(isPresented: $showAddAgentView) {
-                AddAgentView(isPresented: $showAddAgentView)
-            }
+        }
+        // Sheet 弹窗
+        .sheet(isPresented: $showOnlineModelView) {
+            AddOnlineModelView(isPresented: $showOnlineModelView)
+        }
+        .sheet(isPresented: $showLocalModelDownloadView) {
+            LocalModelDownloadView()
+        }
+        .sheet(isPresented: $showCoreAIModelImportView) {
+            HanlinCoreAIModelImportView()
+        }
+        .sheet(isPresented: $showAddAgentView) {
+            AddAgentView(isPresented: $showAddAgentView)
         }
     }
     
@@ -401,22 +409,21 @@ struct ModelRowView: View {
     private var isCoreAI: Bool { HanlinCoreAIModelCatalogAdapter.isNative(model) }
 
     var body: some View {
-        HStack {
+        HStack(spacing: 12) {
             if model.identity == "model" {
                 if isCoreAI {
-                    Image(systemName: "cpu")
+                    HanlinLivelyIconBadge(symbol: "cpu.fill", palette: .oceanBlue, size: size_30)
+                } else {
+                    Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
+                        .renderingMode(.original)
                         .resizable()
                         .scaledToFit()
                         .frame(width: size_30, height: size_30)
-                        .accessibilityHidden(true)
-                } else {
-                    Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                        .resizable()
-                        .frame(width: size_30, height: size_30)
+                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 }
             } else {
                 HanlinToolIdentityIcon(key: HanlinToolIdentityKey.agent(model.id.uuidString.lowercased()),
-                                       symbol: model.icon ?? "circle.dotted.circle", size: size_30)
+                                       symbol: model.icon ?? "sparkles", size: size_30)
             }
 
             VStack(alignment: .leading) {

@@ -1,3 +1,4 @@
+import HanlinPresentationKit
 import SwiftUI
 
 struct MCPServerInstallView: View {
@@ -10,28 +11,48 @@ struct MCPServerInstallView: View {
     @State private var importing = false
     @State private var working = false
 
+    private var hasInput: Bool {
+        !packageInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     var body: some View {
         Form {
-            Section(MCPL10n.string("Package source")) {
+            Section {
                 TextField(MCPL10n.string("Package name or .tgz URL"), text: $packageInput)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-mcp-package-input")
-                HStack {
-                    Button(MCPL10n.string("Preview")) { Task { await loadPreview() } }
-                        .disabled(packageInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || working)
-                        .accessibilityIdentifier("hanlin-mcp-preview-button")
-                    Button(MCPL10n.string("Import .tgz file")) { importing = true }
-                        .disabled(working)
-                }
-            }
 
-            Section {
+                HStack(spacing: 10) {
+                    Button {
+                        Task { await loadPreview() }
+                    } label: {
+                        Label(MCPL10n.string("Preview"), systemImage: "doc.text.magnifyingglass")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(!hasInput || working)
+                    .accessibilityIdentifier("hanlin-mcp-preview-button")
+
+                    Button {
+                        importing = true
+                    } label: {
+                        Label(MCPL10n.string("Import .tgz file"), systemImage: "doc.zipper")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(working)
+                }
+                .padding(.vertical, 4)
+            } header: {
+                Text(MCPL10n.string("Package source"))
+            } footer: {
                 Label(
                     MCPL10n.string("This package contains executable JavaScript and will run inside Hanlin's application sandbox. Install only packages you trust."),
-                    systemImage: "exclamationmark.shield"
+                    systemImage: "lock.shield.fill"
                 )
-                .font(HanlinTypography.callout)
             }
 
             if let preview {
@@ -54,29 +75,40 @@ struct MCPServerInstallView: View {
                         Label(finding.localizedMessage, systemImage: findingIcon(finding.severity))
                             .foregroundStyle(findingColor(finding.severity))
                     }
-                    Button(MCPL10n.string("Install")) { Task { await install() } }
-                        .buttonStyle(.borderedProminent)
-                        .disabled(preview.compatibility.verdict == .unsupported || working || spec == nil)
-                        .accessibilityIdentifier("hanlin-mcp-install-button")
+                    Button {
+                        Task { await install() }
+                    } label: {
+                        Label(MCPL10n.string("Install"), systemImage: "arrow.down.circle.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(preview.compatibility.verdict == .unsupported || working || spec == nil)
+                    .accessibilityIdentifier("hanlin-mcp-install-button")
                 }
             }
 
-            Section {
-                MCPInstallProgressView(state: provider.installState)
-                if case .installing = provider.installState {
-                    Button(MCPL10n.string("Cancel"), role: .cancel) {
-                        Task { await provider.cancelInstall() }
+            if provider.installState != .idle {
+                Section {
+                    MCPInstallProgressView(state: provider.installState)
+                    if case .installing = provider.installState {
+                        Button(MCPL10n.string("Cancel"), role: .cancel) {
+                            Task { await provider.cancelInstall() }
+                        }
                     }
                 }
             }
+
             if let errorMessage {
                 Section {
-                    Text(errorMessage)
+                    Label(errorMessage, systemImage: "exclamationmark.circle.fill")
                         .foregroundStyle(.red)
                         .accessibilityIdentifier("hanlin-mcp-error-message")
                 }
             }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(MCPL10n.string("Add MCP Server"))
         .fileImporter(isPresented: $importing, allowedContentTypes: [.mcpTGZ, .gzip]) { result in
             switch result {
@@ -119,7 +151,6 @@ struct MCPServerInstallView: View {
             entryPointOverride: preview?.entryPoints.count == 1 ? nil : selectedEntryPoint
         )
         if case .failed = provider.installState {
-            // The operation-scoped progress card owns terminal install failures.
             errorMessage = nil
         } else {
             errorMessage = provider.lastError
@@ -129,9 +160,9 @@ struct MCPServerInstallView: View {
 
     private func findingIcon(_ severity: MCPCompatibilityFinding.Severity) -> String {
         switch severity {
-        case .info: "checkmark.shield"
-        case .warning: "exclamationmark.triangle"
-        case .unsupported: "xmark.octagon"
+        case .info: "checkmark.shield.fill"
+        case .warning: "exclamationmark.triangle.fill"
+        case .unsupported: "xmark.octagon.fill"
         }
     }
 

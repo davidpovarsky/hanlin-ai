@@ -9,14 +9,26 @@ struct MCPDiagnosticsView: View {
         List {
             Section(MCPL10n.string("Node host status")) {
                 MCPRuntimeStatusView(snapshot: provider.runtimeSnapshot)
-                NavigationLink(MCPL10n.string("View runtime logs")) {
+                NavigationLink {
                     MCPServerLogsView(server: nil)
+                } label: {
+                    HanlinSettingsRowLabel(
+                        title: MCPL10n.string("View runtime logs"),
+                        symbol: "doc.text.magnifyingglass",
+                        palette: .slate
+                    )
                 }
             }
             Section(MCPL10n.string("Servers")) {
                 ForEach(provider.servers) { server in
-                    NavigationLink(server.displayName) {
+                    NavigationLink {
                         MCPServerDiagnosticsView(server: server)
+                    } label: {
+                        HanlinSettingsRowLabel(
+                            title: server.displayName,
+                            symbol: server.remoteConfiguration == nil ? "puzzlepiece.extension.fill" : "network",
+                            palette: .teal
+                        )
                     }
                 }
             }
@@ -87,23 +99,70 @@ struct MCPServerDiagnosticsView: View {
                         value: failure.kind.rawValue
                     )
                 }
-                HStack {
-                    Button(MCPL10n.string("Start")) { Task { await provider.start(activeServer) } }
-                        .disabled(!canStart)
-                    Button(MCPL10n.string("Stop")) { Task { await provider.stop(activeServer) } }
-                        .disabled(!canStop)
-                    Button(MCPL10n.string("Restart")) { Task { await provider.restart(activeServer) } }
-                        .disabled(!canRestart)
+                HStack(spacing: 10) {
+                    Button {
+                        Task { await provider.start(activeServer) }
+                    } label: {
+                        Label(MCPL10n.string("Start"), systemImage: "play.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(!canStart)
+
+                    Button {
+                        Task { await provider.stop(activeServer) }
+                    } label: {
+                        Label(MCPL10n.string("Stop"), systemImage: "stop.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(HanlinBadgePalette.coral.accentColor)
+                    .disabled(!canStop)
+
+                    Button {
+                        Task { await provider.restart(activeServer) }
+                    } label: {
+                        Label(MCPL10n.string("Restart"), systemImage: "arrow.clockwise")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(!canRestart)
                 }
-                Button(MCPL10n.string("Refresh tools")) {
+                .controlSize(.small)
+                .padding(.vertical, 4)
+
+                Button {
                     Task { await provider.refreshTools(activeServer) }
+                } label: {
+                    HanlinSettingsRowLabel(
+                        title: MCPL10n.string("Refresh tools"),
+                        symbol: "arrow.triangle.2.circlepath",
+                        palette: .azureSky,
+                        isDimmed: status.state != .running
+                    )
                 }
+                .buttonStyle(.plain)
                 .disabled(status.state != .running)
-                NavigationLink(MCPL10n.string("View tools")) {
+
+                NavigationLink {
                     MCPServerToolsView(server: activeServer)
+                } label: {
+                    HanlinSettingsRowLabel(
+                        title: MCPL10n.string("View tools"),
+                        symbol: "wrench.and.screwdriver.fill",
+                        palette: .teal
+                    )
                 }
-                NavigationLink(MCPL10n.string("View logs")) {
+                NavigationLink {
                     MCPServerLogsView(server: activeServer)
+                } label: {
+                    HanlinSettingsRowLabel(
+                        title: MCPL10n.string("View logs"),
+                        symbol: "doc.text.magnifyingglass",
+                        palette: .slate
+                    )
                 }
             }
 

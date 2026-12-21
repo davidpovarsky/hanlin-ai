@@ -1,13 +1,29 @@
-import HanlinPlatformContracts
-import HanlinChatUI
-import HanlinPresentationKit
 import AuthenticationServices
+import HanlinChatUI
 import HanlinLocalization
+import HanlinPlatformContracts
+import HanlinPresentationKit
 import SwiftUI
 
 /// Uses the original provider and registry. Registering a URL supplies no account
 /// authority; explicit linking remains unavailable without a trusted host resolver.
 struct MCPRemoteServerSettingsView: View {
+    private enum AvailabilityMode: String, CaseIterable, Identifiable {
+        case off
+        case onDemand
+        case alwaysOn
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .off: MCPL10n.string("Off")
+            case .onDemand: MCPL10n.string("On Demand")
+            case .alwaysOn: MCPL10n.string("Always On")
+            }
+        }
+    }
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.webAuthenticationSession) private var browser
@@ -20,6 +36,7 @@ struct MCPRemoteServerSettingsView: View {
     @State private var autoStart: Bool
     @State private var operation: Task<Void, Never>?
     @State private var errorMessage: String?
+    @State private var isEditingIcon = false
 
     init(server: MCPServerDescriptor? = nil) {
         _savedServer = State(initialValue: server)
@@ -30,85 +47,230 @@ struct MCPRemoteServerSettingsView: View {
         _autoStart = State(initialValue: server?.autoStart ?? false)
     }
 
+    private var availabilityBinding: Binding<AvailabilityMode> {
+        Binding(
+            get: {
+                if !globallyEnabled { return .off }
+                return enabledForNewChats ? .alwaysOn : .onDemand
+            },
+            set: { mode in
+                switch mode {
+                case .off:
+                    globallyEnabled = false
+                    enabledForNewChats = false
+                case .onDemand:
+                    globallyEnabled = true
+                    enabledForNewChats = false
+                case .alwaysOn:
+                    globallyEnabled = true
+                    enabledForNewChats = true
+                }
+            }
+        )
+    }
+
     var body: some View {
         Form {
-            Section(MCPL10n.string("Remote HTTPS MCP server")) {
-                if let server = savedServer {
-                    HanlinToolIdentityEditor(key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
-                                             symbol: "network", icons: provider.presentationIcons(for: server.id))
+            Section {
+                HanlinSettingsHeroHeader(
+                    title: displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? MCPL10n.string("Remote MCP Server")
+                        : displayName,
+                    subtitle: savedServer.map { statusText(for: $0) }
+                        ?? MCPL10n.string("Remote HTTPS MCP server")
+                ) {
+                    if let server = savedServer {
+                        Button { isEditingIcon = true } label: {
+                            ZStack(alignment: .bottomTrailing) {
+                                HanlinToolIdentityIcon(
+                                    key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                                    symbol: "network",
+                                    icons: provider.presentationIcons(for: server.id),
+                                    size: 52
+                                )
+                                Image(systemName: "pencil.circle.fill")
+                                    .font(.system(size: 18))
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, HanlinBadgePalette.oceanBlue.accentColor)
+                                    .offset(x: 4, y: 4)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        HanlinLivelyIconBadge(symbol: "network", palette: .teal, size: 52)
+                    }
                 }
+            }
+
+            Section {
                 TextField(MCPL10n.string("Display name"), text: $displayName)
                     .accessibilityIdentifier("hanlin-mcp-remote-name")
+
                 TextField(MCPL10n.string("Server address"), text: $endpointText)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-mcp-remote-endpoint")
-                Toggle(MCPL10n.string("Enabled globally"), isOn: $globallyEnabled)
-                Toggle(MCPL10n.string("Enabled for new chats"), isOn: $enabledForNewChats)
+
+                Picker(MCPL10n.string("Availability"), selection: availabilityBinding) {
+                    ForEach(AvailabilityMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+
                 Toggle(MCPL10n.string("Reconnect when the app becomes active"), isOn: $autoStart)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+            } header: {
+                Text(MCPL10n.string("Remote HTTPS MCP server"))
+            } footer: {
                 Text(MCPL10n.string("Enter the complete HTTPS MCP resource address supplied by your service."))
-                    .font(.footnote).foregroundStyle(.secondary)
             }
             .disabled(isBusy)
 
             if let server = savedServer {
-                Section(MCPL10n.string("Connection")) {
-                    LabeledContent(MCPL10n.string("Status"), value: statusText(for: server))
+                Section {
                     if !provider.isRemoteAccountLinkingAvailable {
-                        Text(MCPL10n.string("Account linking is unavailable until the host configures a trusted identity provider."))
-                            .accessibilityIdentifier("hanlin-mcp-remote-linking-unavailable")
+                        Label(
+                            MCPL10n.string("Account linking is unavailable until the host configures a trusted identity provider."),
+                            systemImage: "info.circle.fill"
+                        )
+                        .font(HanlinTypography.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hanlin-mcp-remote-linking-unavailable")
                     }
                     if hasUnsavedChanges {
                         Text(MCPL10n.string("Save your changes before connecting."))
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(HanlinTypography.footnote)
+                            .foregroundStyle(.secondary)
                     }
-                    Button(MCPL10n.string("Sign in and connect")) {
+
+                    Button {
                         perform {
                             try await provider.authorizeRemoteServerReporting(
                                 server.id,
                                 using: HanlinMCPWebAuthentication.authorizationSession(using: browser)
                             )
                         }
+                    } label: {
+                        HanlinSettingsRowLabel(
+                            title: MCPL10n.string("Sign in and connect"),
+                            symbol: "person.badge.key.fill",
+                            palette: .oceanBlue
+                        )
                     }
+                    .buttonStyle(.plain)
                     .disabled(!canConnect || !provider.isRemoteAccountLinkingAvailable)
                     .accessibilityIdentifier("hanlin-mcp-remote-authorize")
-                    Button(MCPL10n.string("Reconnect")) {
+
+                    Button {
                         perform { try await provider.startReporting(server) }
+                    } label: {
+                        HanlinSettingsRowLabel(
+                            title: MCPL10n.string("Reconnect"),
+                            symbol: "arrow.clockwise",
+                            palette: .teal
+                        )
                     }
+                    .buttonStyle(.plain)
                     .disabled(!canConnect)
-                    Button(MCPL10n.string("Disconnect")) {
+
+                    Button {
                         perform { try await provider.stopReporting(server) }
+                    } label: {
+                        HanlinSettingsRowLabel(
+                            title: MCPL10n.string("Disconnect"),
+                            symbol: "bolt.slash.fill",
+                            palette: .slate
+                        )
                     }
+                    .buttonStyle(.plain)
                     .disabled(isBusy)
-                    Button(MCPL10n.string("Sign out of this server"), role: .destructive) {
+
+                    Button(role: .destructive) {
                         perform { try await provider.revokeRemoteServerReporting(server.id) }
+                    } label: {
+                        Label(MCPL10n.string("Sign out of this server"), systemImage: "rectangle.portrait.and.arrow.right")
                     }
                     .disabled(isBusy || !provider.isRemoteAccountLinkingAvailable)
-                }
-                Section {
+                } header: {
+                    Text(MCPL10n.string("Connection"))
+                } footer: {
                     Text(MCPL10n.string("Connections may stop when iPadOS suspends the app. Reconnect when the app is active."))
-                        .font(.footnote).foregroundStyle(.secondary)
-                    Button(MCPL10n.string("Remove server"), role: .destructive) {
+                }
+
+                Section {
+                    Button(role: .destructive) {
                         perform {
                             try await provider.uninstallReporting(server)
                             dismiss()
                         }
+                    } label: {
+                        Label(MCPL10n.string("Remove server"), systemImage: "trash")
                     }
                     .disabled(isBusy)
                 }
             }
 
             if let errorMessage {
-                Section { Text(errorMessage).foregroundStyle(.red) }
+                Section {
+                    Label(errorMessage, systemImage: "exclamationmark.circle.fill")
+                        .foregroundStyle(.red)
+                }
             }
-            if operation != nil { ProgressView() }
+            if operation != nil {
+                Section {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                        Spacer()
+                    }
+                }
+            }
         }
+        .formStyle(.grouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(MCPL10n.string("Remote MCP Server"))
         .toolbar {
-            Button(MCPL10n.string("Save")) { perform { try await save() } }
-                .disabled(isBusy || !hasUnsavedChanges || displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("hanlin-mcp-remote-save")
+            ToolbarItem(placement: .confirmationAction) {
+                Button(MCPL10n.string("Save")) { perform { try await save() } }
+                    .buttonStyle(.borderedProminent)
+                    .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                    .disabled(isBusy || !hasUnsavedChanges || displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityIdentifier("hanlin-mcp-remote-save")
+            }
+        }
+        .sheet(isPresented: $isEditingIcon) {
+            if let server = savedServer {
+                NavigationStack {
+                    ScrollView {
+                        HanlinToolIdentityEditor(
+                            key: HanlinToolIdentityKey.mcp(server.id.uuidString.lowercased()),
+                            symbol: "network",
+                            icons: provider.presentationIcons(for: server.id),
+                            inlineMode: true
+                        )
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 14)
+                    }
+                    .background(Color(.systemGroupedBackground))
+                    .navigationTitle(MCPL10n.string("Change icon"))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button {
+                                isEditingIcon = false
+                            } label: {
+                                Image(systemName: "checkmark")
+                                    .fontWeight(.semibold)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                        }
+                    }
+                }
+                .presentationDetents([.large])
+            }
         }
         .task { await provider.loadIfNeeded(startHost: false) }
         .onDisappear { operation?.cancel() }
@@ -137,8 +299,6 @@ struct MCPRemoteServerSettingsView: View {
               var origin = URLComponents(url: resource, resolvingAgainstBaseURL: false) else {
             throw MCPRemoteServerError.invalidEndpoint
         }
-        // Only derive routing origin; no identity-provider URL or account is
-        // inferred from this untrusted user-entered address.
         origin.path = ""
         origin.query = nil
         origin.fragment = nil

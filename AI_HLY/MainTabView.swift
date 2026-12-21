@@ -84,9 +84,19 @@ struct MainTabView: View {
         }) { destination in
             switch destination {
             case .profile:
-                SettingsView(onDone: { modal = nil },
+                SettingsView(
+                    onDone: { modal = nil },
                     onOpenLibrary: { modal = .library },
-                    onOpenMiniApps: openCompanion)
+                    onOpenMiniApps: openCompanion,
+                    onOpenVision: {
+                        modal = nil
+                        showsVision = true
+                    },
+                    onOpenConversation: { request in
+                        requestedConversation = request
+                        modal = nil
+                    }
+                )
             case .library:
                 HanlinPersonalLibraryView(onOpenProfile: { modal = .profile },
                     onOpenMiniApps: openCompanion, onOpenVision: { showsVision = true },

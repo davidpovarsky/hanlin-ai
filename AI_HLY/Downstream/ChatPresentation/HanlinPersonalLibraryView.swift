@@ -124,6 +124,7 @@ struct HanlinPersonalLibraryView: View {
     let onOpenVision: () -> Void
     let onOpenConversation: (HanlinConversationSelection) -> Void
     var onDone: (@MainActor @Sendable () -> Void)? = nil
+    var isEmbeddedInNavigationStack: Bool = false
 
     @Query private var knowledgeRecords: [KnowledgeRecords]
     @Query private var memories: [MemoryArchive]
@@ -136,8 +137,17 @@ struct HanlinPersonalLibraryView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
+        if isEmbeddedInNavigationStack {
+            libraryContent
+        } else {
+            NavigationStack {
+                libraryContent
+            }
+        }
+    }
+
+    private var libraryContent: some View {
+        List {
                 Section(hanlin: "Personal library") {
                     NavigationLink {
                         KnowledgeListView(isPresentedInSheet: false)
@@ -209,14 +219,13 @@ struct HanlinPersonalLibraryView: View {
             .navigationTitle(Text("Library", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-personal-library")
             .toolbar {
-                if let onDone {
+                if !isEmbeddedInNavigationStack, let onDone {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(hanlin: "Done", action: onDone)
                             .accessibilityIdentifier("hanlin-library-done")
                     }
                 }
             }
-        }
     }
 
     private func libraryRow(title: String, symbol: String, palette: HanlinBadgePalette, count: Int) -> some View {

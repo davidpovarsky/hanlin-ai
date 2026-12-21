@@ -583,43 +583,47 @@ struct ContactUsView: View {
 struct GeneralSettingsView: View {
     @State private var isPushed: Bool = false
 
-
     var body: some View {
         List {
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "gearshape")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-
-                    Text(String(localized: "通用设置包含语言和触感反馈等基础配置项。", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                HanlinSettingsHeroHeader(
+                    title: String(localized: "通用", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "通用设置包含语言和触感反馈等基础配置项。", bundle: HanlinLocalization.bundle),
+                    symbol: "gearshape.fill",
+                    palette: .slate
+                )
             }
 
             Section {
                 Button(action: openLanguageSettings) {
-                    Label {
-                        Text(String(localized: "语言设置", bundle: HanlinLocalization.bundle))
-                            .foregroundColor(.primary)
-                    } icon: {
-                        Image(systemName: "globe")
+                    HStack {
+                        HanlinSettingsRowLabel(
+                            title: String(localized: "语言设置", bundle: HanlinLocalization.bundle),
+                            symbol: "globe",
+                            palette: .oceanBlue
+                        )
+                        Spacer()
+                        Image(systemName: "arrow.up.forward")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
                     }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
 
                 NavigationLink(destination: FeedBackView().onAppear { isPushed = true }.onDisappear { isPushed = false }) {
-                    Label(String(localized: "触感反馈", bundle: HanlinLocalization.bundle), systemImage: "iphone.gen3.radiowaves.left.and.right")
+                    HanlinSettingsRowLabel(
+                        title: String(localized: "触感反馈", bundle: HanlinLocalization.bundle),
+                        symbol: "iphone.gen3.radiowaves.left.and.right",
+                        palette: .cobalt
+                    )
                 }
 
                 ChatMotionPresetPicker()
             }
-
         }
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(String(localized: "通用", bundle: HanlinLocalization.bundle))
     }
 

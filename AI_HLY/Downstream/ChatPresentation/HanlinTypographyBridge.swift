@@ -1,8 +1,16 @@
+import HanlinChatUI
 import HanlinPresentationKit
 
-// One original typography, control-metric, and chrome owner for both application profiles.
+// One original typography, control-metric, and Hanlin Ocean Blue design system owner.
 typealias HanlinTypography = HanlinPresentationKit.HanlinTypography
 typealias HanlinControlMetrics = HanlinPresentationKit.HanlinControlMetrics
 typealias HanlinLivelyIconBadge = HanlinPresentationKit.HanlinLivelyIconBadge
 typealias HanlinBadgePalette = HanlinPresentationKit.HanlinBadgePalette
+typealias HanlinSettingsHeroHeader = HanlinPresentationKit.HanlinSettingsHeroHeader
+typealias HanlinSettingsRowLabel = HanlinPresentationKit.HanlinSettingsRowLabel
+typealias HanlinTagChip = HanlinPresentationKit.HanlinTagChip
+typealias HanlinEmptyStateView = HanlinPresentationKit.HanlinEmptyStateView
+typealias HanlinIconCatalog = HanlinPresentationKit.HanlinIconCatalog
+typealias HanlinIconCategory = HanlinPresentationKit.HanlinIconCategory
 typealias HanlinModelNameFormatter = HanlinPresentationKit.HanlinModelNameFormatter
+typealias HanlinUnifiedIconPickerSheet = HanlinChatUI.HanlinUnifiedIconPickerSheet
