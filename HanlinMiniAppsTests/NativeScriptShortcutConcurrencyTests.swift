@@ -647,3 +647,90 @@ final class NativeScriptShortcutConcurrencyTests: XCTestCase {
         """#
     }
 }
+
+extension NativeScriptShortcutConcurrencyTests {
+    func testPreCancelledDirectShortcutDoesNotQueueAndCanRetry() async throws {
+        XCTAssertNil(HanlinNativeScriptSession.activeSessionIdentifier)
+        HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
+        let fixture = try await Fixture()
+        defer { fixture.remove() }
+        let observations = Observations()
+        let platform = fixture.platform(observations: observations)
+        defer { platform.dismissActiveApplication() }
+        let nonce = "pre-cancel-\(UUID().uuidString)"
+        let prepared = try fixture.command(fixture.first, nonce: nonce)
+        let command = HanlinScriptResumeCommand(id: prepared.id, createdAt: prepared.createdAt,
+            invocation: .init(identity: prepared.invocation.identity, entityID: prepared.invocation.entityID,
+                parameters: .object(["nonce": .string(nonce), "mode": .string("immediate")]),
+                continueInForeground: prepared.invocation.continueInForeground,
+                delivery: prepared.invocation.delivery))
+        let invalid = try fixture.command(fixture.first, nonce: "invalid-envelope", foreground: true)
+        let other = try fixture.command(fixture.second, nonce: "unrelated-\(UUID().uuidString)")
+        try fixture.extensions.enqueue(other)
+        let queue = fixture.root.appending(path: "Extensions/ResumeQueue", directoryHint: .isDirectory)
+        let selectedFile = queue.appending(path: "\(command.id.uuidString.lowercased()).json")
+        let terminalFile = queue.appending(path: "Receipts/\(command.id.uuidString.lowercased()).json")
+        let otherFile = queue.appending(path: "\(other.id.uuidString.lowercased()).json")
+        let otherBytes = try Data(contentsOf: otherFile)
+        let otherReceipt = try XCTUnwrap(fixture.extensions.receipt(for: other.id))
+        XCTAssertNil(try fixture.extensions.command(for: command.id))
+        XCTAssertNil(try fixture.extensions.receipt(for: command.id))
+
+        let request = Task<Void, Error> { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            XCTAssertTrue(Task.isCancelled)
+            // The existing background-envelope validation still wins first.
+            do {
+                _ = try await platform.executeShortcutCommand(invalid)
+                XCTFail("The direct background adapter accepted a foreground envelope.")
+            } catch let error as HanlinInvocationDispatchError {
+                XCTAssertEqual(error.status, .failed)
+                XCTAssertEqual(error.failure, .invalidEnvelope)
+            } catch {
+                XCTFail("The original envelope rejection changed: \(error)")
+                throw error
+            }
+            _ = try await platform.executeShortcutCommand(command)
+        }
+        do {
+            try await request.value
+            XCTFail("An already-cancelled direct caller was admitted.")
+        } catch is CancellationError {}
+        XCTAssertFalse(Task.isCancelled)
+        XCTAssertNil(try fixture.extensions.command(for: command.id))
+        XCTAssertNil(try fixture.extensions.receipt(for: command.id))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: selectedFile.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: terminalFile.path))
+        XCTAssertNil(try fixture.extensions.command(for: invalid.id))
+        XCTAssertTrue(observations.started.isEmpty)
+        XCTAssertNil(HanlinNativeScriptSession.activeSessionIdentifier)
+        XCTAssertEqual(HanlinNativeScriptWindowFactoryRegistry.openWindowCount(), 0)
+        XCTAssertEqual(try Data(contentsOf: otherFile), otherBytes)
+        XCTAssertEqual(try fixture.extensions.receipt(for: other.id), otherReceipt)
+
+        // The same envelope remains available for one legitimate invocation.
+        let value = try await platform.executeShortcutCommand(command)
+        let probe = try decode(value)
+        XCTAssertEqual(probe.nonce, nonce)
+        XCTAssertEqual(probe.stored, nonce)
+        XCTAssertEqual(probe.moduleCalls, 1)
+        XCTAssertEqual(probe.executionMode, "headless-action")
+        XCTAssertFalse(probe.attached)
+        let completed = try XCTUnwrap(fixture.extensions.receipt(for: command.id))
+        XCTAssertEqual(completed.invocationID, command.id)
+        XCTAssertEqual(completed.status, .succeeded)
+        XCTAssertEqual(completed.attempt, 1)
+        XCTAssertEqual(completed.value, value)
+        let terminalBytes = try Data(contentsOf: terminalFile)
+
+        let repeated = try await platform.executeShortcutCommand(command)
+        XCTAssertEqual(repeated, value)
+        XCTAssertEqual(try fixture.extensions.receipt(for: command.id), completed)
+        XCTAssertEqual(try Data(contentsOf: terminalFile), terminalBytes)
+        XCTAssertEqual(observations.started.count, 1)
+        XCTAssertNil(HanlinNativeScriptSession.activeSessionIdentifier)
+        XCTAssertEqual(HanlinNativeScriptWindowFactoryRegistry.openWindowCount(), 0)
+        XCTAssertEqual(try Data(contentsOf: otherFile), otherBytes)
+        XCTAssertEqual(try fixture.extensions.receipt(for: other.id), otherReceipt)
+    }
+}
