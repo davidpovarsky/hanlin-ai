@@ -19,6 +19,7 @@ struct ChavrusaShareInboxView: View {
     @State private var ownedPackageImport: HanlinOwnedPackageImport?
     @State private var packageIngress = HanlinPackageIngressCoordinator.shared
     @State private var preparingPackage = false
+    @State private var packagePreparationTask: Task<Void, Never>?
     @State private var receipts: [UUID: HanlinInvocationReceipt] = [:]
     @State private var commands: [UUID: HanlinScriptResumeCommand] = [:]
     @State private var submitting: Set<UUID> = []
@@ -144,7 +145,10 @@ struct ChavrusaShareInboxView: View {
 #endif
             await reload()
         }
-        .onDisappear { draftTask?.cancel() }
+        .onDisappear {
+            draftTask?.cancel()
+            packagePreparationTask?.cancel()
+        }
         .confirmationDialog(Text("Shared Items removal confirmation", bundle: HanlinLocalization.bundle),
                             isPresented: $showsRemovalConfirmation, titleVisibility: .visible) {
             Button(hanlin: "Remove", role: .destructive) {
@@ -218,23 +222,38 @@ struct ChavrusaShareInboxView: View {
             }
         case .file:
             Button {
-                Task {
+                let isPackage = HanlinSharedPackageAdmission.isCandidate(item)
+                if isPackage {
+                    guard !preparingPackage else { return }
+                    preparingPackage = true
+                }
+                let task = Task { @MainActor in
+                    defer {
+                        if isPackage {
+                            preparingPackage = false
+                            packagePreparationTask = nil
+                        }
+                    }
                     do {
-                        if HanlinSharedPackageAdmission.isCandidate(item) {
-                            guard !preparingPackage else { return }
-                            preparingPackage = true
-                            defer { preparingPackage = false }
+                        if isPackage {
+                            try Task.checkCancellation()
                             if let selection = try await packageIngress.claim(batchID: batch.id, itemID: item.id, platform: platform) {
                                 ownedPackageImport = selection
                                 packageImport = selection
                                 unavailableFiles.remove(item.id)
                                 return
                             }
+                            try Task.checkCancellation()
                         }
-                        previewFile = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id)
+                        let file = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id)
+                        if isPackage { try Task.checkCancellation() }
+                        previewFile = file
                         unavailableFiles.remove(item.id)
-                    } catch { unavailableFiles.insert(item.id) }
+                    } catch {
+                        if !isPackage || !Task.isCancelled { unavailableFiles.insert(item.id) }
+                    }
                 }
+                if isPackage { packagePreparationTask = task }
             } label: {
                 Label {
                     VStack(alignment: .leading, spacing: 4) {
