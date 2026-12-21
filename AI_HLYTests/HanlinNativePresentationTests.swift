@@ -202,6 +202,114 @@ final class HanlinNativePresentationTests: XCTestCase {
         }
     }
 
+    func testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence() throws {
+        try withStore { store in
+            let identity = try makeIdentity()
+            let declaration = HanlinNativePresentationMetadata(engine: .expo,
+                sourcePath: "native/reload.json", sourceFormat: "expo-layout",
+                actions: [.init(id: "refresh", kind: .reload), .init(id: "choose", kind: .expoCallback)])
+            let source = """
+                (props, environment) => React.createElement(VStack, {},
+                  React.createElement(Button, {
+                    target: "refresh",
+                    onPress: () => { throw new Error("Reload must not call onPress"); }
+                  }, React.createElement(Text, {}, "Refresh")),
+                  React.createElement(Button, {
+                    target: "choose",
+                    onPress: () => {
+                      const count = (props.count || 0) + 1;
+                      return { ...props, count, __hanlinPresentationEffect: { output: { count } } };
+                    }
+                  }, React.createElement(Text, {}, "Choose")),
+                  React.createElement(Toggle, {
+                    target: "refresh", isOn: false,
+                    onIsOnChange: () => { throw new Error("Reload is not a Boolean action"); }
+                  }, React.createElement(Text, {}, "Unsupported reload toggle")),
+                  React.createElement(Button, { target: "undeclared" },
+                    React.createElement(Text, {}, "Undeclared"))
+                )
+                """
+            let program = try HanlinWidgetCompiler.preparePresentation(declaration,
+                files: ["native/reload.json": Data(source.utf8)])
+            XCTAssertEqual(program.actions, declaration.actions)
+            _ = try publish(program, identity: identity, store: store)
+            let request = HanlinNativePresentationRequest(identity: identity, kind: .snippet,
+                actionName: "search", requiresConfirmation: true)
+
+            func commands(_ execution: HanlinNativePresentationExecution) -> [HanlinWidgetActionCommand] {
+                var captured: [HanlinWidgetActionCommand] = []
+                let view = HanlinNativePresentationView(prepared: execution.prepared) { command, role, label in
+                    XCTAssertNil(role)
+                    captured.append(command)
+                    return label
+                }
+                // The original Expo renderer calls its builders while preparing
+                // the tree. This exercises the presentation adapter, not a system tap.
+                _ = view.body
+                XCTAssertEqual(captured.map(\.actionID), ["refresh", "choose"])
+                return captured
+            }
+
+            let initial = try HanlinNativePresentationExecutor.prepare(request, store: store)
+            guard case let .expo(_, context) = initial.prepared else {
+                return XCTFail("Expected the original Expo native presentation")
+            }
+            let initialCommands = commands(initial)
+            let reload = try XCTUnwrap(initialCommands.first { $0.actionID == "refresh" })
+            XCTAssertEqual(reload.context, context)
+            XCTAssertEqual(reload.target, "refresh")
+            XCTAssertFalse(reload.nonce.isEmpty)
+            XCTAssertNil(reload.desiredValue)
+            XCTAssertNil(reload.parameters)
+            let intent = try HanlinNativePresentationActionIntent(command: reload)
+            let transported = try JSONDecoder().decode(HanlinWidgetActionCommand.self,
+                from: Data(intent.commandJSON.utf8))
+            XCTAssertEqual(transported, reload)
+
+            let refreshed = try HanlinNativePresentationExecutor.prepare(request, store: store, action: transported)
+            XCTAssertEqual(refreshed.revision, initial.revision + 1)
+            XCTAssertFalse(refreshed.hasOutput)
+            XCTAssertEqual(try HanlinNativePresentationExecutor.prepare(request, store: store,
+                action: transported).revision, refreshed.revision)
+            let staleChoice = try XCTUnwrap(initialCommands.first { $0.actionID == "choose" })
+            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(request, store: store,
+                action: staleChoice)) { error in
+                guard case HanlinNativePresentationError.staleAction = error else {
+                    return XCTFail("Expected the original stale-revision fence, got \(error)")
+                }
+            }
+
+            let choice = try XCTUnwrap(commands(refreshed).first { $0.actionID == "choose" })
+            let chosen = try HanlinNativePresentationExecutor.prepare(request, store: store, action: choice)
+            XCTAssertEqual(chosen.revision, refreshed.revision + 1)
+            XCTAssertTrue(chosen.hasOutput)
+            let currentReload = try XCTUnwrap(commands(chosen).first { $0.actionID == "refresh" })
+            let current = try HanlinNativePresentationExecutor.prepare(request, store: store, action: currentReload)
+            XCTAssertEqual(current.revision, chosen.revision + 1)
+            XCTAssertTrue(current.hasOutput)
+            XCTAssertEqual(try HanlinNativePresentationExecutor.confirm(request, revision: current.revision,
+                store: store), .object(["count": .integer(1)]))
+            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(request, store: store,
+                action: currentReload)) { error in
+                guard case HanlinNativePresentationError.sessionEnded = error else {
+                    return XCTFail("Expected the original completed-session fence, got \(error)")
+                }
+            }
+
+            let cancelled = HanlinNativePresentationRequest(identity: identity, kind: .snippet,
+                actionName: "search", requiresConfirmation: true)
+            let cancellable = try HanlinNativePresentationExecutor.prepare(cancelled, store: store)
+            let cancelledReload = try XCTUnwrap(commands(cancellable).first { $0.actionID == "refresh" })
+            try HanlinNativePresentationExecutor.cancel(cancelled, store: store)
+            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(cancelled, store: store,
+                action: cancelledReload)) { error in
+                guard case HanlinNativePresentationError.sessionEnded = error else {
+                    return XCTFail("Expected the original cancellation fence, got \(error)")
+                }
+            }
+        }
+    }
+
     private func publish(_ program: HanlinWidgetProgram, identity: HanlinScriptExtensionIdentity,
                          store: HanlinScriptExtensionStore) throws -> HanlinNativePresentationDescriptor {
         let artifact = try store.storeArtifact(data: JSONEncoder().encode(program),
