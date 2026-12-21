@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (proposal/original-miniapp-audit-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/original-miniapp-audit-20261213-3be487f3` · גרסה `b4a8a2490f` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/original-miniapp-audit-20261213-3be487f3` · גרסה `71020d2c4f` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
