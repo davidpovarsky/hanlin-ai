@@ -502,7 +502,8 @@ struct HanlinComposerGeneralActionsView: View {
         }
         .task {
             await mcpProvider.loadIfNeeded(startHost: false)
-            if let selection = try? await mcpProvider.readSelection(chatID: chatID, temporary: temporaryRecord) {
+            if let currentChatID = chatID,
+               let selection = try? await mcpProvider.readSelection(chatID: currentChatID, temporary: temporaryRecord) {
                 selectedMCPServerIDs = selection
             }
         }
@@ -734,12 +735,11 @@ struct HanlinComposerGeneralActionsView: View {
                     isOn: Binding(
                         get: { isSelected },
                         set: { enabled in
-                            let currentChatID = chatID
+                            guard let currentChatID = chatID else { return }
                             let currentTemp = temporaryRecord
                             Task {
-                                _ = try? await mcpProvider.setSelectedForChat(
-                                    serverID: server.id,
-                                    isSelected: enabled,
+                                _ = try? await mcpProvider.applySelectionIntent(
+                                    .init(serverID: server.id, isSelected: enabled),
                                     chatID: currentChatID,
                                     temporary: currentTemp
                                 )

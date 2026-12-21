@@ -4,6 +4,22 @@ import HanlinPlatformContracts
 import HanlinPresentationKit
 import SwiftUI
 
+enum MCPServerDisplayName {
+    static func friendlyName(for server: MCPServerDescriptor) -> String {
+        let raw = server.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard raw.hasPrefix("@") || raw.contains("/") else { return raw }
+        let last = raw.split(separator: "/").last.map(String.init) ?? raw
+        let cleaned = last
+            .replacingOccurrences(of: "server-", with: "")
+            .replacingOccurrences(of: "mcp-server-", with: "")
+            .replacingOccurrences(of: "mcp-", with: "")
+            .replacingOccurrences(of: "-", with: " ")
+            .replacingOccurrences(of: "_", with: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? raw : cleaned.localizedCapitalized
+    }
+}
+
 enum MCPServerActivationMode: String, CaseIterable, Identifiable {
     case off
     case manual
