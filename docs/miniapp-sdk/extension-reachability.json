@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "be0944851401f384e55a40c723e222f8d82dd298",
+  "sourceCommit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
@@ -1051,7 +1051,7 @@
       "file": "Scripts/Audit/audit_miniapp_reachability.py",
       "line": 2,
       "anchor": "Curated source-backed extension matrix",
-      "sha256": "a44c48e7cb560640596c75d7e6bafd52ba86591846f3c446ab47836647eb459c"
+      "sha256": "aba81151c2d7f5e0d31a7f28b7e6f577a4111a61dcfa37e74c1103229f0537fb"
     },
     "miniAppsBootstrap": {
       "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
@@ -1099,13 +1099,25 @@
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 53,
       "anchor": "public struct HanlinNativePresentationContentView",
-      "sha256": "6fbc8ed2ea5374efbaf4d79d3665ee9dba6fe6052dee70072f78a339d5fd8925"
+      "sha256": "cf61c40cfc3b663472c8c6254d0f0871bf12301c029a6a0f9b1106b2095a5046"
     },
     "nativeSnippet": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
       "line": 253,
       "anchor": "public struct HanlinShowMiniAppSnippetIntent",
-      "sha256": "6fbc8ed2ea5374efbaf4d79d3665ee9dba6fe6052dee70072f78a339d5fd8925"
+      "sha256": "cf61c40cfc3b663472c8c6254d0f0871bf12301c029a6a0f9b1106b2095a5046"
+    },
+    "nativeConfirmedSnippet": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "line": 278,
+      "anchor": "public struct HanlinRunMiniAppSnippetIntent",
+      "sha256": "cf61c40cfc3b663472c8c6254d0f0871bf12301c029a6a0f9b1106b2095a5046"
+    },
+    "nativeSnippetConfirmation": {
+      "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "line": 307,
+      "anchor": "return try await requestConfirmation(",
+      "sha256": "cf61c40cfc3b663472c8c6254d0f0871bf12301c029a6a0f9b1106b2095a5046"
     },
     "nativeResultConfirm": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
@@ -5427,6 +5439,8 @@
         "nativePresentationExecutor",
         "nativePresentationView",
         "nativeSnippet",
+        "nativeConfirmedSnippet",
+        "nativeSnippetConfirmation",
         "nativeResultConfirm",
         "nativeResultCancel",
         "nativeSharePrepare",
@@ -5458,6 +5472,23 @@
           ],
           "resultBoundary": "Returns the original session UUID immediately. It is neither a completed result nor a Share invocation receipt.",
           "foregroundPolicy": "Existing background native Snippet declaration; actual OS delivery is a separate gate.",
+          "status": "source-wired",
+          "canonicalHostRuntimePassthroughEstablished": false,
+          "realSurfaceE2E": false,
+          "onDeviceProof": null
+        },
+        "confirmedSnippet": {
+          "action": "Run MiniApp Snippet",
+          "intentRef": "nativeConfirmedSnippet",
+          "refs": [
+            "nativeConfirmedSnippet",
+            "nativeSnippetConfirmation",
+            "nativeResultConfirm",
+            "nativeResultCancel",
+            "nativeResultFile"
+          ],
+          "resultBoundary": "The system confirmation returns the displayed revision; the original executor seals that exact session and returns its explicit output as IntentFile. String output is UTF-8 text; other supported JSON values use the original codec. No queue receipt is fabricated from a Snippet session UUID.",
+          "foregroundPolicy": "Declared background App Intent with a native Snippet. Unsupported full-app work requires an explicit foreground action.",
           "status": "source-wired",
           "canonicalHostRuntimePassthroughEstablished": false,
           "realSurfaceE2E": false,
