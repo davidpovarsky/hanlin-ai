@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/consent-once-only-v4-20261214-cbd5a77e)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/consent-once-only-v4-20261214-cbd5a77e` · גרסה `7783b01aa3` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/consent-once-only-v4-20261214-cbd5a77e` · גרסה `27a8cab6ae` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
