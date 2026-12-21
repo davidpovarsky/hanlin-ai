@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/hanlin-main-sdk-inventory-20261212-f0c3921f)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/hanlin-main-sdk-inventory-20261212-f0c3921f` · גרסה `59f9871035` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/hanlin-main-sdk-inventory-20261212-f0c3921f` · גרסה `04b69c031e` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
