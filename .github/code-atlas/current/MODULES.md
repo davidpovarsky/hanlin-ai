@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (feat/hanlin-main-share-presentation-f0c3921f)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feat/hanlin-main-share-presentation-f0c3921f` · גרסה `78bdfc0b7c` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feat/hanlin-main-share-presentation-f0c3921f` · גרסה `db111080d1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
