@@ -10,6 +10,9 @@ struct HanlinScriptingWidgetBundle: WidgetBundle {
     var body: some Widget {
         HanlinScriptingWidget(kind: HanlinExtensionHostConfiguration.hanlinWidgetKind)
         HanlinScriptingLiveActivityWidget()
+        #if os(iOS) && canImport(ActivityKit)
+        HanlinAgentLiveActivityWidget()
+        #endif
         HanlinOriginalScriptWidgetLiveActivityWidget()
         #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
         HanlinAppleAlarmLiveActivityWidget()
