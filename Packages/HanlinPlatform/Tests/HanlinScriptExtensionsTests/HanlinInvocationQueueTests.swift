@@ -496,3 +496,64 @@ private actor InvocationStartSignal {
         await withCheckedContinuation { continuation = $0 }
     }
 }
+
+extension HanlinInvocationQueueTests {
+    @Test(arguments: [false, true])
+    func preCancelledExecutorAdmissionDoesNotMutateAndCanRetry(queued: Bool) async throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), executor = HanlinInvocationExecutor(store: store)
+        let selected = try command(), other = try command(app: "demo.two")
+        try store.enqueue(other)
+        if queued { try store.enqueue(selected) }
+        let selectedFile = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let terminalFile = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let otherBytes = try Data(contentsOf: otherFile)
+        let originalCommand = try store.command(for: selected.id)
+        let originalReceipt = try store.receipt(for: selected.id)
+        let selectedBytes: Data?
+        if queued { selectedBytes = try Data(contentsOf: selectedFile) } else { selectedBytes = nil }
+        let request = Task<Void, Error> {
+            withUnsafeCurrentTask { $0?.cancel() }
+            #expect(Task.isCancelled)
+            let handler: HanlinInvocationExecutor.Handler = { _ in
+                Issue.record("A pre-cancelled caller started an invocation handler.")
+                return .null
+            }
+            if queued {
+                _ = try await executor.execute(selected.id, handler: handler)
+            } else {
+                _ = try await executor.execute(selected, handler: handler)
+            }
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled caller was admitted by the executor.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+        #expect(try store.command(for: selected.id) == originalCommand)
+        #expect(try store.receipt(for: selected.id) == originalReceipt)
+        #expect(!FileManager.default.fileExists(atPath: terminalFile.path))
+        if let selectedBytes {
+            #expect(try Data(contentsOf: selectedFile) == selectedBytes)
+        } else {
+            #expect(!FileManager.default.fileExists(atPath: selectedFile.path))
+        }
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+
+        let completed = try await executor.execute(selected) { command in
+            #expect(command.id == selected.id && command.invocation.parameters == selected.invocation.parameters)
+            return .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER")
+        }
+        #expect(completed?.invocationID == selected.id && completed?.status == .succeeded && completed?.attempt == 1)
+        #expect(completed?.value == .string("EXECUTED_AFTER_PRE_CANCELLED_CALLER"))
+        let terminalBytes = try Data(contentsOf: terminalFile)
+        let repeated = try await executor.execute(selected.id) { _ in
+            Issue.record("The completed invocation executed again after its valid retry.")
+            return .null
+        }
+        #expect(repeated == completed)
+        #expect(try Data(contentsOf: terminalFile) == terminalBytes)
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+    }
+}

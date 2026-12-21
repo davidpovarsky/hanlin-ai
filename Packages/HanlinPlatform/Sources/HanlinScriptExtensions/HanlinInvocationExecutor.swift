@@ -25,6 +25,7 @@ public actor HanlinInvocationExecutor {
     public init(store: HanlinScriptExtensionStore) { self.store = store }
 
     public func execute(_ invocationID: UUID, handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
+        try Task.checkCancellation()
         if let task = active[invocationID] { return try await task.value }
         // No automatic replay is enabled here. A future registered action may
         // opt in only after its installed idempotency declaration is verified.
@@ -36,6 +37,7 @@ public actor HanlinInvocationExecutor {
     /// fenced lease. Exact retries retain their original command and receipt.
     public func execute(_ command: HanlinScriptResumeCommand,
                         handler: @escaping Handler) async throws -> HanlinInvocationReceipt? {
+        try Task.checkCancellation()
         guard let claim = try store.enqueueAndClaim(command) else {
             if let task = active[command.id] { return try await task.value }
             return try store.receipt(for: command.id)

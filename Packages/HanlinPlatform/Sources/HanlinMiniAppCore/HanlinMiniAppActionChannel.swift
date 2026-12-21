@@ -14,7 +14,7 @@ public actor HanlinMiniAppActionChannel {
         public let parameters: HanlinValue
 
         public func jsonData() throws -> Data {
-            var object: [String: HanlinJSONValue] = [
+            var object: HanlinObject<HanlinJSONValue> = [
                 "id": .string(id.uuidString),
                 "action": .string(action),
                 "caller": .string(caller),
