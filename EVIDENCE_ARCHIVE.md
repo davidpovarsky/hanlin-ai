@@ -1,0 +1,26 @@
+# Evidence archive
+
+This repository holds product code, tests and real documentation only.
+Agent evidence, validation captures, QA run outputs and logs are stored outside the code repository.
+
+| | |
+|---|---|
+| Enforcement date | 2026-12-21 |
+| Branch | `integration/hanlin-product-accessibility-f0c3921f` |
+| Parent commit | `29b3b7432d973898a860566bf67327848bc763b5` |
+| Files offloaded | 14824 (504,272,195 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/integration__hanlin-product-accessibility-f0c3921f/evidence.tar.zst` |
+| Archive SHA256 | `854e81c9c8e893e5957878c4fa4f8ec0ad9da3c129dd3c0849ee2ffc2bc95a8a` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/integration__hanlin-product-accessibility-f0c3921f/MANIFEST.tsv` |
+
+Restore any offloaded file: `git checkout 29b3b7432d973898a860566bf67327848bc763b5 -- <path>` (history is unchanged), or extract the archive.
+
+Files referenced by code, scripts, CI workflows, Xcode/SPM/build manifests or agent instructions,
+team docs (`ai-team`), license/provenance files, top-level guides and every path that exists in the
+upstream project are kept in place.
+
+New evidence and logs: write them to `/mnt/development/projects/agent-evidence/hanlin-ai/<task>/` or to the
+untracked `.reports/` folder of your worktree, and reference them from Asana by path and SHA256.
+`.gitignore` and `.github/workflows/evidence-hygiene-guard.yml` (on both `pull_request` and `push`) enforce this.
+
+See [`CODE_ATLAS.md`](CODE_ATLAS.md) and `.github/code-atlas/current/` for the live repository catalog.
