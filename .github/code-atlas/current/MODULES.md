@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/hanlin-catalog-card-title-1217)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/hanlin-catalog-card-title-1217` · גרסה `f05648fa8d` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/hanlin-catalog-card-title-1217` · גרסה `9d4ab0b5e1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
