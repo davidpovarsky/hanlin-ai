@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (test/restore-share-system-fixtures-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/restore-share-system-fixtures-20261213-3be487f3` · גרסה `f87cc63cf3` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/restore-share-system-fixtures-20261213-3be487f3` · גרסה `1672eb325f` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
