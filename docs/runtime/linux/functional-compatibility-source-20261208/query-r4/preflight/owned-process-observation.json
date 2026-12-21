@@ -1,9 +1,0 @@
-{
-  "command": [
-    "/bin/ps",
-    "-axo",
-    "pid=,ppid=,pgid=,rss=,pcpu=,command="
-  ],
-  "rows": [],
-  "scope": "Only this owned compatibility runtime/launcher paths retained; unrelated process arguments not retained"
-}
