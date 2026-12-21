@@ -8,6 +8,7 @@ import HanlinWidgetUI
 import SwiftUI
 import HanlinProductSplit
 import HanlinMiniAppsBridge
+import HanlinLocalization
 
 /// Independent composition of the existing Host in this process. No AI data
 /// model or assistant credential adapter is configured in the MiniApps target.
@@ -43,6 +44,7 @@ private enum HanlinMiniAppsRootScene: Codable, Hashable {
 
 struct HanlinMiniAppsWindow: View {
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var ingressScenePhase
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
@@ -69,6 +71,9 @@ struct HanlinMiniAppsWindow: View {
     private var incomingURL: URL? { incomingURLs.first }
     @State private var showsImport = false
     @State private var importAttemptID: UUID?
+    @State private var packageIngress = HanlinPackageIngressCoordinator.shared
+    @State private var ownedPackageImport: HanlinOwnedPackageImport?
+    @State private var packageIngressError: String?
     @State private var bootstrap = HanlinMiniAppsBootstrap(preparation: Self.prepareStorage)
 
     private func openReturnURL(_ url: URL) async -> Bool {
@@ -116,6 +121,16 @@ struct HanlinMiniAppsWindow: View {
         HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
     }
 
+    private var packageIngressTrigger: Int? {
+        guard bootstrap.phase == .ready, ingressScenePhase == .active,
+              externalRequestID == nil, !showsImport, foreground.presentation == nil,
+              !HanlinScriptingPlatform.shared.hasImportPresentation,
+              !HanlinScriptingPlatform.shared.isTransferringProductData,
+              HanlinScriptingPlatform.shared.activity != .installing,
+              HanlinScriptingPlatform.shared.activity != .importing else { return nil }
+        return packageIngress.revision
+    }
+
     var body: some View {
         Group {
             Group {
@@ -149,7 +164,29 @@ struct HanlinMiniAppsWindow: View {
             }
             .handlesExternalEvents(preferring: preferredExternalEvents, allowing: ["*"])
             .onOpenURL { url in
-                if !incomingURLs.contains(url) { incomingURLs.append(url) }
+                if url.isFileURL {
+                    // Claim the security-scoped provider URL now, before a
+                    // cold start or an existing import can delay consumption.
+                    packageIngress.stage(url, configuration: .miniapps) { error in
+                        if let error { packageIngressError = error.localizedDescription }
+                    }
+                } else if !incomingURLs.contains(url) {
+                    incomingURLs.append(url)
+                }
+            }
+            .task(id: packageIngressTrigger) {
+                guard packageIngressTrigger != nil else { return }
+                do {
+                    if let selection = try await packageIngress.claimNext(platform: .shared) {
+                        ownedPackageImport = selection
+                        importAttemptID = nil
+                        showsImport = true
+                    }
+                    if !showsImport, packageIngress.failedItemCount > 0 {
+                        packageIngressError = String(localized: "Some shared packages could not be read. Their files were kept in Shared Items for retry.", bundle: HanlinLocalization.bundle)
+                    }
+                } catch is CancellationError { }
+                catch { packageIngressError = error.localizedDescription }
             }
             .task(id: bootstrap.phase == .ready ? incomingURL : nil) {
                 guard bootstrap.phase == .ready, let url = incomingURL else { return }
@@ -192,21 +229,34 @@ struct HanlinMiniAppsWindow: View {
                         foreground.error = error.localizedDescription
                     }
                 } else if SplitCompanionCatalogRoute.matches(url) {
-                    // The existing root is already the catalog. Never execute an
-                    // action or discard an in-flight operation on a catalog wake.
-                } else if url.isFileURL {
-                    importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: url)
-                    showsImport = importAttemptID != nil
+                    // A catalog wake is also a signal to recheck durable imports.
+                    packageIngress.signal()
                 } else {
                     await foreground.open(url)
                 }
                 if incomingURLs.first == url { incomingURLs.removeFirst() }
             }
-            .sheet(isPresented: $showsImport) {
+            .sheet(isPresented: $showsImport, onDismiss: {
+                if let selection = ownedPackageImport {
+                    ownedPackageImport = nil
+                    packageIngress.finish(selection)
+                }
+            }) {
                 NavigationStack {
-                    ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)
+                    ScriptingPackageImportView(platform: .shared,
+                        initialImportURL: ownedPackageImport?.archive,
+                        existingImportAttemptID: importAttemptID,
+                        onInstalled: {
+                            if ownedPackageImport != nil { showsImport = false }
+                        })
                 }
             }
+            .alert(Text("Package import unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
+                get: { packageIngressError != nil },
+                set: { if !$0 { packageIngressError = nil } }
+            )) {
+                Button(hanlin: "OK") { packageIngressError = nil }
+            } message: { Text(packageIngressError ?? "") }
             .fullScreenCover(item: $foreground.presentation) { destination in
                 NavigationStack {
                     destination.view.toolbar {
