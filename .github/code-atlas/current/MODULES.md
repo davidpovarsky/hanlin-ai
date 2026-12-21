@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (proposal/share-package-ingress-reuse-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/share-package-ingress-reuse-20261213-3be487f3` · גרסה `e46f792c95` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/share-package-ingress-reuse-20261213-3be487f3` · גרסה `3bf53667ff` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
