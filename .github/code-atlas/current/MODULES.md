@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (proposal/miniapp-action-cancellation-reuse-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/miniapp-action-cancellation-reuse-20261213-3be487f3` · גרסה `ff7095258d` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/miniapp-action-cancellation-reuse-20261213-3be487f3` · גרסה `3c3262327e` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
