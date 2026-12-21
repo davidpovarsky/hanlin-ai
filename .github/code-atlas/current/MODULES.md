@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (codex/torah-inspector-pin-20261221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/torah-inspector-pin-20261221` · גרסה `284b54803a` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/torah-inspector-pin-20261221` · גרסה `6988bc6d50` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
@@ -169,7 +169,6 @@
 | `Scripts/NativeScript/Fixtures/HostServices` | 7 | שירותים וליבה | `Scripts/NativeScript/Fixtures/HostServices/assistant.ts` |
 | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/ai` | 7 | מודלים וחוזים · מימוש · שירותים וליבה | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/ai/apiService.ts` |
 | `Scripts/Widgets` | 7 | מימוש | `Scripts/Widgets/audit-changed-paths.mjs` |
-| `docs/two-wave-integration/widget-components-query-c6d3d3ab-r1/diagnosis-r1/source-excerpts` | 7 | מסכים וממשק | `docs/two-wave-integration/widget-components-query-c6d3d3ab-r1/diagnosis-r1/source-excerpts/captureWidgetComponents.swift` |
 | `AI_HLY/Downstream/MCP/Persistence` | 6 | מימוש · שירותים וליבה | `AI_HLY/Downstream/MCP/Persistence/MCPChatSelectionStore.swift` |
 | `AI_HLY/Downstream/ProductSplitIntegration` | 6 | מימוש · מסכים וממשק · שירותים וליבה | `AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift` |
 | `AI_HLY/Downstream/RuntimeCore/Node` | 6 | בנייה וכלים · מודלים וחוזים · שירותים וליבה | `AI_HLY/Downstream/RuntimeCore/Node/NodePackageManager.swift` |
@@ -247,7 +246,6 @@
 | `Scripts/NativeScript/Tests` | 6 | בדיקות | `Scripts/NativeScript/Tests/app-binary-preflight.test.mjs` |
 | `Scripts/Skills/OpenClaw/generated` | 6 | מודלים וחוזים · מימוש | `Scripts/Skills/OpenClaw/generated/native-contract.mjs` |
 | `Services/HanlinExternalGateway/src` | 6 | שירותים וליבה | `Services/HanlinExternalGateway/src/auth.mjs` |
-| `docs/skills/ast` | 6 | מודלים וחוזים · מימוש | `docs/skills/ast/prepare_bash_proof.py` |
 | `AI_HLY/Downstream/AgentActivity/ToolPresentation` | 5 | מימוש | `AI_HLY/Downstream/AgentActivity/ToolPresentation/LegacyToolPresentationAdapter.swift` |
 | `AI_HLY/Downstream/AgentActivity/Transcript` | 5 | מימוש · מסכים וממשק | `AI_HLY/Downstream/AgentActivity/Transcript/AgentTranscriptAccumulator.swift` |
 | `AI_HLY/Downstream/CanonicalAdapters` | 5 | מימוש · שירותים וליבה | `AI_HLY/Downstream/CanonicalAdapters/HanlinFoundationJSONShadowAdapter.swift` |
@@ -347,9 +345,6 @@
 | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/health` | 4 | מודלים וחוזים · מימוש · שירותים וליבה | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/health/healthContext.ts` |
 | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/screens/settings` | 4 | מסכים וממשק | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/screens/settings/AIInstructionsEditor.tsx` |
 | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/widgetsize` | 4 | מימוש | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/widgetsize/LargeWidget.tsx` |
-| `docs/two-wave-integration/20261127/native79-and-ci-recovery/original-native-866-controller-review/candidate` | 4 | מסכים וממשק | `docs/two-wave-integration/20261127/native79-and-ci-recovery/original-native-866-controller-review/candidate/build-platform-native-866d2d3c-r1.py` |
-| `docs/two-wave-integration/20261127/native79-and-ci-recovery/original-native-866-controller-review/original` | 4 | מסכים וממשק | `docs/two-wave-integration/20261127/native79-and-ci-recovery/original-native-866-controller-review/original/build-platform-native-16b4af44-r2.py` |
-| `docs/two-wave-integration/widget-components-query-c6d3d3ab-r1/candidate-r1` | 4 | מסכים וממשק | `docs/two-wave-integration/widget-components-query-c6d3d3ab-r1/candidate-r1/before.swift` |
 | `AI_HLY/Downstream/Compatibility` | 3 | מודלים וחוזים · מימוש | `AI_HLY/Downstream/Compatibility/AppleFoundationModelsProvider.swift` |
 | `AI_HLY/Downstream/HostServices/Runtime` | 3 | שירותים וליבה | `AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift` |
 | `AI_HLY/Downstream/HostServices/System` | 3 | שירותים וליבה | `AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift` |
@@ -404,5 +399,10 @@
 | `Scripts/NativeScript/Fixtures/package-window-alpha-source/nativescript/app` | 3 | מימוש | `Scripts/NativeScript/Fixtures/package-window-alpha-source/nativescript/app/bundle.mjs` |
 | `Scripts/NativeScript/Fixtures/package-window-beta-source/nativescript/app` | 3 | מימוש | `Scripts/NativeScript/Fixtures/package-window-beta-source/nativescript/app/bundle.mjs` |
 | `Scripts/NativeScript/Prepared/fixture-a/nativescript/app` | 3 | מימוש · שירותים וליבה | `Scripts/NativeScript/Prepared/fixture-a/nativescript/app/bundle.mjs` |
+| `Scripts/NativeScript/Prepared/fixture-b/nativescript/app` | 3 | מימוש · שירותים וליבה | `Scripts/NativeScript/Prepared/fixture-b/nativescript/app/bundle.mjs` |
+| `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7` | 3 | מימוש | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/app_intents.tsx` |
+| `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/ai/components` | 3 | מסכים וממשק | `Scripts/ScriptingCompiler/Fixtures/RealWorldPackages/SmartEatingUpdated7/ai/components/AIChatScreen.tsx` |
+| `Scripts/ScriptingReference/Tests` | 3 | בדיקות | `Scripts/ScriptingReference/Tests/application-runtime-foundation.test.mjs` |
+| `Scripts/Widgets/Tests` | 3 | בדיקות | `Scripts/Widgets/Tests/compiler-and-actions.test.mjs` |
 
-_ועוד 549 תיקיות קוד נוספות (ראו `paths.tsv`)._
+_ועוד 509 תיקיות קוד נוספות (ראו `paths.tsv`)._

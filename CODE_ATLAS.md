@@ -3,8 +3,8 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`codex/torah-inspector-pin-20261221`)
 
-- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `codex/torah-inspector-pin-20261221` · **בסיס מסונכרן:** `284b54803ab9` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `10,379` · **תיקיות קוד:** `949`
+- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `codex/torah-inspector-pin-20261221` · **בסיס מסונכרן:** `6988bc6d50bb` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `7,090` · **תיקיות קוד:** `909`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
@@ -24,12 +24,13 @@
   AI_HLYTests/  (274)
   AI_HLYUITests/  (58)
   CLAUDE.md
+  CODE_ATLAS.md
   ChavrusaChatNotificationService/  (3)
   ChavrusaChatShare/  (3)
   ChavrusaChatTranslationProvider/  (10)
   Config.xcconfig.template
   DemoMiniApps/  (7)
-  Docs/  (82)
+  Docs/  (3)
   EVIDENCE_ARCHIVE.md
   Examples/  (3)
   Fixtures/  (114)
@@ -58,7 +59,7 @@
   capability-invariants.json
   capability-invariants.md
   cherry_icon.png
-  docs/  (3638)
+  docs/  (427)
   logo_3_0.png
   package-lock.json
   provider-conformance-summary.json
@@ -72,14 +73,14 @@
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| משאבים ונכסים | 2658 | `.gitattributes` · `.gitignore` |
-| תיעוד | 1600 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
-| שירותים וליבה | 1598 | `AI_HLY/Downstream/AgentActivity/ProviderCapabilities.swift` · `AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift` |
-| מסכים וממשק | 1540 | `AI_HLY/Base.lproj/Launch Screen.storyboard` · `AI_HLY/ChatView.swift` |
-| בדיקות | 1216 | `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json` · `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs` |
-| מימוש | 1086 | `AI_HLY/AI_HLY.swift` · `AI_HLY/Downstream/AgentActivity/AgentActivityPersistence.swift` |
-| מודלים וחוזים | 458 | `AI_HLY/Downstream/AgentActivity/AgentActivityModels.swift` · `AI_HLY/Downstream/AgentActivity/ToolSchemaDecorator.swift` |
-| בנייה וכלים | 223 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+| שירותים וליבה | 1468 | `AI_HLY/Downstream/AgentActivity/ProviderCapabilities.swift` · `AI_HLY/Downstream/AgentActivity/ProviderEventAdapter.swift` |
+| בדיקות | 1189 | `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json` · `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs` |
+| מסכים וממשק | 1146 | `AI_HLY/Base.lproj/Launch Screen.storyboard` · `AI_HLY/ChatView.swift` |
+| מימוש | 1053 | `AI_HLY/AI_HLY.swift` · `AI_HLY/Downstream/AgentActivity/AgentActivityPersistence.swift` |
+| תיעוד | 1045 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| משאבים ונכסים | 671 | `.gitattributes` · `.gitignore` |
+| מודלים וחוזים | 301 | `AI_HLY/Downstream/AgentActivity/AgentActivityModels.swift` · `AI_HLY/Downstream/AgentActivity/ToolSchemaDecorator.swift` |
+| בנייה וכלים | 217 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
 <!-- /code-atlas-live-sync-20261221 -->
 
 ## לפני כתיבה ובדיקות

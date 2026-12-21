@@ -24,3 +24,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 `.gitignore` and `.github/workflows/evidence-hygiene-guard.yml` (on both `pull_request` and `push`) enforce this.
 
 See [`CODE_ATLAS.md`](CODE_ATLAS.md) and `.github/code-atlas/current/` for the live repository catalog.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `codex/torah-inspector-pin-20261221` |
+| Parent commit before offload | `6988bc6d50bb9120ef489f18fc1db2a1334b56ca` |
+| Files offloaded | 3290 (150,190,846 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/codex__torah-inspector-pin-20261221/evidence-delta.tar.zst` |
+| Archive SHA256 | `1ed4fbbb9afcb7f05c196ea44fff0375953b9c219945d72b822416341b7828be` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/codex__torah-inspector-pin-20261221/MANIFEST.tsv` |
+
+Restore: `git checkout 6988bc6d50bb9120ef489f18fc1db2a1334b56ca -- <path>` or extract the archive above.
