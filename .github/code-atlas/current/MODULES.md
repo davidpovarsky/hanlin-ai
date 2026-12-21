@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/sdk-consumer-index-flags-20261214-cbd5a77e)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/sdk-consumer-index-flags-20261214-cbd5a77e` · גרסה `d33229113f` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/sdk-consumer-index-flags-20261214-cbd5a77e` · גרסה `9023187e80` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
