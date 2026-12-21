@@ -1427,7 +1427,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if toolUseEnabled && modelInfo.agentCapabilities.supportsReportProgressTool {
             stableSections.append("For multi-step tasks, you may use report_progress to provide a brief user-facing update between tool calls. Keep it to one short sentence. Describe only what has been found or what action will happen next. Never reveal private chain-of-thought or hidden reasoning.")
         }
-        return HanlinSystemPromptSections(
+        return HanlinSystemPromptSections.conversation(
             stableSections: stableSections,
             contextSections: [timeSection, memorySection]
         )
@@ -1573,7 +1573,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if toolUseEnabled && modelInfo.agentCapabilities.supportsReportProgressTool {
             stableSections.append("For multi-step tasks, you may use report_progress to provide a brief user-facing update between tool calls. Keep it to one short sentence. Describe only what has been found or what action will happen next. Never reveal private chain-of-thought or hidden reasoning.")
         }
-        return HanlinSystemPromptSections(
+        return HanlinSystemPromptSections.conversation(
             stableSections: stableSections,
             contextSections: [memorySection]
         )

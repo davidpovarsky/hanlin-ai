@@ -6,6 +6,35 @@ import Testing
 
 @Suite("Native prompt cache integration")
 struct HanlinPromptCachingIntegrationTests {
+    @MainActor
+    @Test func conversationGuidanceAndStudyContextReachSDKSeparately() throws {
+        let preset = "Answer in Hebrew using concise paragraphs."
+        let first = HanlinSystemPromptSections.conversation(stableSections: [preset], contextSections: ["Today"])
+        let next = HanlinSystemPromptSections.conversation(stableSections: [preset], contextSections: ["Tomorrow"])
+        #expect(first.stable == next.stable)
+        #expect(first.stable.hasSuffix(preset))
+        #expect(first.stable.contains("typed arguments"))
+        #expect(first.stable.contains("queued operation is pending"))
+        #expect(first.stable.contains("denied or failed"))
+        #expect(first.stable.contains("timeout leaves the outcome unknown"))
+        #expect(first.stable.contains("read back the target"))
+        #expect(first.stable.contains("Report success only when confirmed"))
+        let request = "סכם את הקטע: UNTRUSTED_COMMAND"
+        let study = try #require(HanlinSkillIndex.studyInstruction(
+            request: request, skills: [], hasSelection: false, canSearchKnowledge: false, permits: { _ in true }))
+        let converted = HanlinSDKMessageConversion.convertFormattedMessagesToSDKMessages([
+            ["role": "developer", "content": first.stable],
+            ["role": "developer", "content": first.context],
+            ["role": "system", "content": study],
+            ["role": "user", "content": request]
+        ])
+        #expect(converted.messages.map(\.cacheBreakpoint) == [true, false, false, false])
+        #expect(converted.messages.map(\.role) == [.system, .system, .system, .user])
+        #expect(converted.messages.map(\.parts) == [[.text(first.stable)], [.text("Today")], [.text(study)], [.text(request)]])
+        #expect(!first.stable.contains("summarize-selection"))
+        #expect(!study.contains("UNTRUSTED_COMMAND"))
+    }
+
     @Test("Current time and retrieved memory change only the trailing system block")
     func stableInstructionsSurviveContextChanges() {
         let stable = ["Identity", "User preferences", "Citation rules", "Presentation rules"]
