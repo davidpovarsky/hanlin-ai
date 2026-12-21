@@ -3,7 +3,7 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`feature/hanlin-voice-ui-20261215`)
 
-- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `feature/hanlin-voice-ui-20261215` · **בסיס מסונכרן:** `dca66ce53976` · **תאריך סנכרון:** `2026-12-21`
+- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `feature/hanlin-voice-ui-20261215` · **בסיס מסונכרן:** `0e0c204689c3` · **תאריך סנכרון:** `2026-12-21`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `8,103` · **תיקיות קוד:** `948`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)

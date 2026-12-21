@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (feature/hanlin-voice-ui-20261215)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feature/hanlin-voice-ui-20261215` · גרסה `dca66ce539` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `feature/hanlin-voice-ui-20261215` · גרסה `0e0c204689` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
