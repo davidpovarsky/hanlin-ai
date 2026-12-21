@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (proposal/rich-share-original-source-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/rich-share-original-source-20261213-3be487f3` · גרסה `9308600a2b` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/rich-share-original-source-20261213-3be487f3` · גרסה `783fa702ad` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
