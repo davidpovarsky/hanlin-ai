@@ -3,8 +3,8 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`fix/original-gauge-merge-20261211-3be487f3`)
 
-- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `fix/original-gauge-merge-20261211-3be487f3` · **בסיס מסונכרן:** `c929e4343c2a` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `8,008` · **תיקיות קוד:** `1,016`
+- **מאגר:** `davidpovarsky/hanlin-ai` · **ענף:** `fix/original-gauge-merge-20261211-3be487f3` · **בסיס מסונכרן:** `c734f13376e5` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `8,009` · **תיקיות קוד:** `1,016`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
@@ -24,6 +24,7 @@
   AI_HLYTests/  (372)
   AI_HLYUITests/  (62)
   CLAUDE.md
+  CODE_ATLAS.md
   ChavrusaChatNotificationService/  (3)
   ChavrusaChatShare/  (3)
   ChavrusaChatTranslationProvider/  (10)
@@ -77,7 +78,7 @@
 | בדיקות | 1454 | `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json` · `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs` |
 | מסכים וממשק | 1196 | `AI_HLY/Base.lproj/Launch Screen.storyboard` · `AI_HLY/ChatView.swift` |
 | מימוש | 1157 | `AI_HLY/AI_HLY.swift` · `AI_HLY/Downstream/AgentActivity/AgentActivityPersistence.swift` |
-| תיעוד | 1063 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| תיעוד | 1064 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
 | משאבים ונכסים | 753 | `.gitattributes` · `.gitignore` |
 | מודלים וחוזים | 342 | `AI_HLY/Downstream/AgentActivity/AgentActivityModels.swift` · `AI_HLY/Downstream/AgentActivity/ToolSchemaDecorator.swift` |
 | בנייה וכלים | 273 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
