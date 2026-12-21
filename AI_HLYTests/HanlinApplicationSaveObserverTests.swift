@@ -1,0 +1,37 @@
+import Combine
+import Foundation
+import SwiftData
+import Testing
+@testable import AI_Hanlin
+
+/// A host that saves SwiftData from a background actor posts `ModelContext.didSave`
+/// off the main thread. The application save observer must deliver it on the main
+/// actor instead of trapping on an isolation check.
+@MainActor
+@Suite("Application save observer")
+struct HanlinApplicationSaveObserverTests {
+    @MainActor private final class Count {
+        var value = 0
+        var onMain = true
+    }
+
+    @Test func aSavePostedOffTheMainThreadRunsOnTheMainActor() async throws {
+        let count = Count()
+        let observer = HanlinApplicationLifecycleState.observeModelSaves {
+            count.value += 1
+            count.onMain = count.onMain && Thread.isMainThread
+        }
+        let postedOffMain = await Task.detached { () -> Bool in
+            let offMain = !Thread.isMainThread
+            NotificationCenter.default.post(name: ModelContext.didSave, object: nil)
+            return offMain
+        }.value
+        #expect(postedOffMain)
+        for _ in 0..<200 where count.value == 0 {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(count.value == 1)
+        #expect(count.onMain)
+        observer.cancel()
+    }
+}

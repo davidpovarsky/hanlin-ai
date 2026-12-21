@@ -14,6 +14,19 @@ final class HanlinApplicationLifecycleState {
     var lastAgentScenePhase: ScenePhase?
 }
 
+extension HanlinApplicationLifecycleState {
+    /// SwiftData posts `ModelContext.didSave` on the saving context's own thread, and hosts
+    /// save from background actors. Hop to the main queue before running main-actor work;
+    /// a closure formed inside a main-actor task would otherwise trap on its isolation check.
+    nonisolated static func observeModelSaves(
+        _ onSave: @escaping @MainActor @Sendable () -> Void
+    ) -> AnyCancellable {
+        NotificationCenter.default.publisher(for: ModelContext.didSave)
+            .receive(on: DispatchQueue.main)
+            .sink { _ in MainActor.assumeIsolated { onSave() } }
+    }
+}
+
 extension HanlinApplicationContext {
     /// Starts the existing runtimes once and prepares this context's original stores.
     /// Both an embedded view and the full Scene use this same bootstrap.
@@ -41,14 +54,13 @@ extension HanlinApplicationContext {
             await RuntimeLifecycleBridge.prepareApplication()
             do { try agentTriggers.prepare() }
             catch { print("Agent trigger recovery unavailable: " + AgentDiagnosticsRedactor.sanitize(error.localizedDescription)) }
-            applicationLifecycle.saveObserver = NotificationCenter.default.publisher(for: ModelContext.didSave)
-                .sink { [weak self] _ in
-                    Task { @MainActor [weak self] in
-                        guard let self else { return }
-                        self.agentTriggers.savedOriginalData()
-                        await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
-                    }
+            applicationLifecycle.saveObserver = HanlinApplicationLifecycleState.observeModelSaves { [weak self] in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    self.agentTriggers.savedOriginalData()
+                    await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
                 }
+            }
         }
         applicationLifecycle.preparationTask = task
         await task.value
