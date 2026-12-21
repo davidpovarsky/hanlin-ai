@@ -18,6 +18,10 @@ REPOSITORY_URL = "https://github.com/davidpovarsky/hanlin-ai.git"
 GENERATED = ("Package.swift", "docs/agent-sdk/unified-package-manifest.json")
 RECEIPT = ".hanlin-sdk/installation.json"
 APP_INTENTS_HOST_RESOURCES = "Packages/HanlinWidgetSDK/HostResources"
+APP_INTENTS_PROJECTION_INPUTS = (
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+    "AI_HLY/AI_HLY.swift",
+)
 # Read canonical manifests and graph metadata before materializing product sources.
 # Non-cone patterns deliberately exclude unrelated app resources and native blobs.
 BOOTSTRAP_PATTERNS = (
@@ -330,6 +334,7 @@ def selected_package_graph(root: Path, description: dict) -> dict:
     if "HanlinScriptingWidgets" in owners:
         # AppIntents indexes this canonical table in the host main bundle.
         paths.add(APP_INTENTS_HOST_RESOURCES)
+        paths.update(APP_INTENTS_PROJECTION_INPUTS)
     records = [{**item, "products": sorted(item["products"]), "targets": sorted(item["targets"])}
                for _, item in sorted(packages.items())]
     return {"sourcePaths": sorted(paths), "filesystemPackages": records,
@@ -358,7 +363,7 @@ def source_patterns(paths: list[str]) -> list[str]:
     patterns = list(BOOTSTRAP_PATTERNS)
     for path in paths:
         escaped = "".join(chr(92) + character if character in "\\*?[]" else character for character in path)
-        patterns.append("/" + escaped + ("" if path.endswith((".py", "/Package.swift")) else "/"))
+        patterns.append("/" + escaped + ("" if path in APP_INTENTS_PROJECTION_INPUTS or path.endswith((".py", "/Package.swift")) else "/"))
     return list(dict.fromkeys(patterns))
 
 

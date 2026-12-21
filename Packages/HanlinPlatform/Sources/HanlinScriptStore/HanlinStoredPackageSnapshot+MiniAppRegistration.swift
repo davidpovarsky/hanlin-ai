@@ -274,17 +274,21 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
                     }()
                     let titleVal = (try? LocalizedValue(["en": titleStr]))
                         ?? (try! LocalizedValue(["en": actionIDStr]))
-                    if let schema = try? HanlinJSONSchemaDocument(dialect: .draft2020_12, root: .object([:])) {
-                        packageActions.append(HanlinActionDescriptor(
-                            id: actionID,
-                            title: titleVal,
-                            inputSchema: schema,
-                            outputSchema: nil,
-                            capabilities: [capID],
-                            handler: handler,
-                            risk: .read
-                        ))
-                    }
+                    // Preserve declared action contracts through the original canonical
+                    // codec. Missing schemas retain the legacy defaults; malformed
+                    // declared schemas must not silently become permissive contracts.
+                    let inputSchema = try Self.actionSchema(actionObj["inputSchema"])
+                        ?? HanlinJSONSchemaDocument(dialect: .draft2020_12, root: .object([:]))
+                    let outputSchema = try Self.actionSchema(actionObj["outputSchema"])
+                    packageActions.append(HanlinActionDescriptor(
+                        id: actionID,
+                        title: titleVal,
+                        inputSchema: inputSchema,
+                        outputSchema: outputSchema,
+                        capabilities: [capID],
+                        handler: handler,
+                        risk: .read
+                    ))
                 }
             }
         }
@@ -391,5 +395,11 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
         )
         try descriptor.validate()
         return descriptor
+    }
+
+    private static func actionSchema(_ value: HanlinJSONValue?) throws -> HanlinJSONSchemaDocument? {
+        guard let value else { return nil }
+        return try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            value.canonicalJSONData(), defaultDialect: .draft2020_12)
     }
 }

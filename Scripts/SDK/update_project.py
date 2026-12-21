@@ -15,6 +15,7 @@ PRODUCTS={"HanlinApplication":"AC1900000000000000000002","HanlinA2UI":"AC1900000
           "HanlinAgentActivityCore":"AC1900000000000000000005",
           "HanlinExtensionContracts":"AC1900000000000000000040",
           "HanlinShareExtensionUI":"AC1900000000000000000041",
+          "HanlinMiniAppShareUI":"AC1FFA1F42462B3BE19E1A6A",
           "HanlinNotificationExtension":"AC1900000000000000000042",
           "HanlinTranslationUI":"AC1900000000000000000043",
           "HanlinWidgetUI":"AC1900000000000000000044",

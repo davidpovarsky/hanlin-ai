@@ -1,0 +1,159 @@
+{
+  "schema": "hanlin.audit.actual-evidence.anchor-provenance.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "be0944851401f384e55a40c723e222f8d82dd298",
+  "sourceTree": "8a053bd9007e3c18772fcf39a42633f0e0d8b1e1",
+  "evidencePrefix": "Evidence/OriginalMiniAppAuditRun-20261213",
+  "roles": {
+    "integrationAndExecutionOwner": "Root",
+    "thisLane": "Read-only tree/path/body joins and computed-only intake; author of bounded Audit/postflight controls disclosed.",
+    "soleControlAndActualReviewer": "/root/shortcuts_source",
+    "publicationAuthority": "Root only; this packet creates no tree, commit or ref."
+  },
+  "alreadyAnchoredOriginalSourceProof": [
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/AUTHOR.json",
+      "mode": "100644",
+      "git": "4665791041d2ddb5f027a68578025f4c8f2bb992",
+      "bytes": 5209,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/AUTHOR.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/COMPLETE-INVERSE.json",
+      "mode": "100644",
+      "git": "55772baadba4bbc3fb6908ba4838af87e5fa4816",
+      "bytes": 35205,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/COMPLETE-INVERSE.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/RECEIVING-605-JOIN.json",
+      "mode": "100644",
+      "git": "09fdb969c5158ed8a5088e62e2de4a9b981e5265",
+      "bytes": 85304,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/RECEIVING-605-JOIN.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/REGENERATION-PLAN.json",
+      "mode": "100644",
+      "git": "16f61a978aeaf6d4ddcb51c3159bc7d3969ac957",
+      "bytes": 59662,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/REGENERATION-PLAN.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/ROOT-REPLAY.json",
+      "mode": "100644",
+      "git": "d36d82ee5519bd31412cb52e028b8cd75795a47e",
+      "bytes": 2050,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/ROOT-REPLAY.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-COHORT.json",
+      "mode": "100644",
+      "git": "3e3f2b8ee83bb066a41c3e7da799bf02985c8dbc",
+      "bytes": 722776,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-COHORT.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-PEER.json",
+      "mode": "100644",
+      "git": "d689f57099c3cb852e5f2fdf89f80be0be6790d4",
+      "bytes": 71394,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-PEER.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-README.md",
+      "mode": "100644",
+      "git": "322f2606bc04d0e5656545182cd7b4ee98d8d1be",
+      "bytes": 8386,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-README.md"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-TREE-JOIN.json",
+      "mode": "100644",
+      "git": "9a3f99882d519951e2dc4d3e74ac1f9562f7d2a8",
+      "bytes": 605144,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE-TREE-JOIN.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE.json",
+      "mode": "100644",
+      "git": "2c39369e93a8e106cd49ad550cebc81ac0c02d59",
+      "bytes": 82705,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE.json"
+    },
+    {
+      "path": "Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE.patch",
+      "mode": "100644",
+      "git": "a50cbc6cff981fdbb27d1b2edf6eefc331c6da8d",
+      "bytes": 34780,
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/be0944851401f384e55a40c723e222f8d82dd298/Evidence/OriginalValidatorAndMiniAppAudit-20261213/Audit/SOURCE.patch"
+    }
+  ],
+  "executedControlHistory": [
+    {
+      "role": "original acquisition",
+      "source": "397472d543015ef790a397087e8533b47c6c6d7d",
+      "actual": "7bd9ab86ca03cba5388217a1c50807240c6be925",
+      "status": "FAILED; all17 commands returned0, final log physical-identity guard failed. No retrospective materialization PASS."
+    },
+    {
+      "role": "first independent observer",
+      "source": "6077b823cd98ee301f45a7eb7350d48625f7986b",
+      "actual": "b198841a7a97836167bd258d1395e9c1d3683dea",
+      "status": "FAILED at Git metadata full-tuple equality; no independent receipt or qualification from this attempt."
+    },
+    {
+      "role": "complete read-only diagnosis",
+      "actual": "ac08b46be5872d094e108e9959564104ee1e8853",
+      "status": "All3146 rows read; exactly three allocatedBytes increases of4096. Stable identity/content fields equal. No cause beyond those observations asserted."
+    },
+    {
+      "role": "separate independent qualification",
+      "source": "32d828b564c177323231fbd480a58e4741b4c2f0",
+      "actual": "130da12d02f96705207a490b13caf001994bca59",
+      "provider": "b1832f1699472a4096bb0a30645a941f29ad10e7",
+      "return": "61ac9db05c6a8631700707a5b4769004396622b4",
+      "peer": "0b558125df00be6d1ff957c3bbb1f27b8d4f93ed",
+      "status": "Qualified current complete custody/index/streams/owned return while preserving both earlier failures."
+    },
+    {
+      "role": "original six producer/fixture commands",
+      "source": "7287087a2e2af30e4fee78cf109f3468ab646b58",
+      "actual": "73c615e65ab77dae17224a5df69cd2dca31a5673",
+      "provider": "fb050dd72c4cbb9ee2125f8ecdeeed15148f3d7c",
+      "requestAttribution": "a0c98812974c2a3564e98caee3c9503e183e2050",
+      "sourcePeer": "51a10d30c9530c80b51232462afe0456ebece6ad",
+      "status": "All six original commands returned0; original raw retains LOG_REVIEW_PENDING. Later independent observation is a separate record."
+    },
+    {
+      "role": "actual Audit independent postflight",
+      "source": "e6c907ddaf4b640daef265f2f2c5016702c33800",
+      "actual": "a02ea5ceff3b02a1f192fd3888f24904daecdf90",
+      "provider": "2b2855190069fb2b113891eacc56dc9b329c0a25",
+      "return": "92b44ae64d15f8b0a2b3cfe5d7a101cda354b458",
+      "sourcePeer": "d1423a421a05815ca0a3c3190d62b0e8a71f1de5",
+      "status": "Actual record qualifies source/output/control/streams, original31-birth return and original17+3 logs; later Root record separately closes observer and transport."
+    }
+  ],
+  "authoritativeRawEncoding": "All original raw JSON/provider/log blobs are referenced byte-for-byte. No JSON parsing/reserialization is used to generate their anchored bodies; integer nanosecond lexemes remain exact.",
+  "archiveAndRetention": "This proposal anchors text evidence and generated docs only. It performs no archive, removal, cleanup or source-root mutation and makes no freed-byte claim.",
+  "logScope": {
+    "sixOriginalCommands": 6,
+    "anchoredStreams": 12,
+    "distinctActualCommandStreamBlobs": 7,
+    "allAuditCommandsRecordedInRaw": 18,
+    "all36PhaseStreamsPhysicallyReviewedByPostflight": true,
+    "otherReadOnlyCommandBodies": "Their complete identities/read results are in raw/postflight and files remain retained on the owned host; this proposal does not claim their raw text is separately embedded."
+  },
+  "existingSourceTestProofDuplication": false,
+  "gitObjectDeduplication": "Identical empty or generic command logs may share a preexisting Git blob. Their new paths identify this actual run; no historical test credit is borrowed.",
+  "notAContinuousMonitor": true,
+  "unsafeClaimsExcluded": [
+    "whole-host idleness",
+    "global process ownership",
+    "kernel-attested ephemeral executing-script hash",
+    "source or runtime success for failed acquisition phases",
+    "native/Main/SQC adoption",
+    "future source-cut acceptance"
+  ]
+}

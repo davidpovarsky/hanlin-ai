@@ -143,6 +143,45 @@ KEYS += ('Tool Mode', 'Off', 'App Defaults', 'Selected Only')
 # Temporary Ask storage uses the original canonical host-localized table.
 KEYS += ('Conversation Storage', 'Saved Conversation', 'Temporary Conversation', 'Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.')
 
+# Original MiniApp result, Share and native-presentation strings.
+KEYS += (
+    "Get MiniApp Result",
+    "Gets the recorded text, JSON or file result for an exact MiniApp invocation without opening the app or running the action again.",
+    "Enter the invocation identifier returned by the MiniApp action.",
+    "This MiniApp action has not finished yet. Get its result after it finishes.",
+    "Request MiniApp Cancellation",
+    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
+    "Run MiniApp Snippet",
+    "Runs an interactive MiniApp snippet and returns its result after you confirm.",
+    "The MiniApp changed after this control was displayed. Try the current control again.",
+    "This MiniApp has not supplied a result to confirm.",
+    "This MiniApp presentation has already ended.",
+    "Prepare MiniApp Share",
+    "Prepares an installed MiniApp request for the Share action. Share the file with MiniApps, then use its command.id with Get MiniApp Result.",
+    "This MiniApp's result requirements could not be checked.",
+    "Some values do not meet this MiniApp's requirements. Update them and try again.",
+    "Show MiniApp Snippet",
+    "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.",
+    "MiniApp snippet",
+    "MiniApp Native Result",
+    "Update MiniApp Snippet",
+    "Set MiniApp Snippet Value",
+    "Native presentation",
+    "Native action",
+    "The native presentation returned an invalid view.",
+    "This presentation requires an active native renderer.",
+    "Parameters JSON",
+    "MiniApp",
+    "The native presentation input could not be read.",
+    "This native presentation is unavailable in the current installed package.",
+    "The native presentation does not declare this action.",
+    "The native presentation changed. Open it again to use the current version.",
+    "The native presentation returned invalid state.",
+    "Try again",
+    "Value",
+    "Widget parameter",
+)
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}

@@ -123,3 +123,148 @@ func shortcutNativeEmptyListsRemainArrays() throws {
         #expect(String(decoding: try HanlinShortcutValueCodec.encodeJSON(value), as: UTF8.self) == "[]")
     }
 }
+
+@Test
+func shortcutBoundedJSONPreservesCanonicalNativeTypesAndExactUTF8Keys() throws {
+    let input = #"{"nothing":null,"enabled":true,"min":-9223372036854775808,"max":9223372036854775807,"fraction":1.5,"negativeZero":-0.0,"list":[false,1,"שלום"],"é":1,"e\u0301":2}"#
+    let value = try HanlinShortcutValueCodec.decode(input, as: .json, limits: .canonical)
+    #expect(try value == HanlinShortcutValueCodec.decode(input, as: .dictionaryOrList))
+    guard case .object(let object) = value else { Issue.record("Expected a dictionary"); return }
+    #expect(object["nothing"] == .null)
+    #expect(object["enabled"] == .bool(true))
+    #expect(object["min"] == .integer(.min) && object["max"] == .integer(.max))
+    #expect(object["fraction"] == .number(1.5))
+    #expect(object["list"] == .array([.bool(false), .integer(1), .string("שלום")]))
+    #expect(object["é"] == .integer(1) && object["e\u{301}"] == .integer(2))
+    guard case .number(let negativeZero)? = object["negativeZero"] else {
+        Issue.record("Expected a native number"); return
+    }
+    #expect(negativeZero.bitPattern == (-0.0).bitPattern)
+    #expect(try HanlinShortcutValueCodec.decode("null", as: .json, limits: .canonical) == .null)
+}
+
+@Test(arguments: [HanlinShortcutValueCodec.Input.json, .dictionaryOrList])
+func shortcutBoundedJSONRejectsOversizedMultibytePayload(_ format: HanlinShortcutValueCodec.Input) {
+    let maximum = HanlinValueLimits.canonical.maximumPayloadBytes
+    let input = #"{"text":""# + String(repeating: "🙂", count: maximum / 4) + #""}"#
+    #expect(input.count < maximum)
+    #expect(input.utf8.count > maximum)
+    #expect(throws: HanlinContractError.sizeLimitExceeded(
+        kind: "JSON payload bytes", measured: input.utf8.count, maximum: maximum, path: "")) {
+        try HanlinShortcutValueCodec.decode(input, as: format, limits: .canonical)
+    }
+}
+
+@Test
+func shortcutBoundedJSONChecksBytesBeforeInspectingMalformedContent() {
+    let input = String(repeating: "é", count: 32)
+    #expect(throws: HanlinContractError.sizeLimitExceeded(
+        kind: "JSON payload bytes", measured: 64, maximum: 63, path: "")) {
+        try HanlinShortcutValueCodec.decode(input, as: .json,
+            limits: HanlinValueLimits(maximumPayloadBytes: 63))
+    }
+}
+
+@Test
+func shortcutBoundedJSONAcceptsTheExactUTF8PayloadBoundary() throws {
+    let input = #"["שלום"]"#
+    let bytes = input.utf8.count
+    #expect(try HanlinShortcutValueCodec.decode(input, as: .dictionaryOrList,
+        limits: HanlinValueLimits(maximumPayloadBytes: bytes)) == .array([.string("שלום")]))
+    #expect(throws: HanlinContractError.sizeLimitExceeded(
+        kind: "JSON payload bytes", measured: bytes, maximum: bytes - 1, path: "")) {
+        try HanlinShortcutValueCodec.decode(input, as: .json,
+            limits: HanlinValueLimits(maximumPayloadBytes: bytes - 1))
+    }
+}
+
+@Test
+func shortcutBoundedJSONAcceptsTheCanonicalDepthBoundary() throws {
+    let depth = HanlinValueLimits.canonical.maximumDepth
+    let input = String(repeating: "[", count: depth) + "null" + String(repeating: "]", count: depth)
+    var expected = HanlinValue.null
+    for _ in 0..<depth { expected = .array([expected]) }
+    #expect(try HanlinShortcutValueCodec.decode(input, as: .json, limits: .canonical) == expected)
+}
+
+@Test(arguments: [65, 4_096])
+func shortcutBoundedJSONRejectsDeepInputDuringOriginalParsing(_ depth: Int) {
+    let input = String(repeating: "[", count: depth) + "null" + String(repeating: "]", count: depth)
+    let maximum = HanlinValueLimits.canonical.maximumDepth
+    #expect(throws: HanlinContractError.depthLimitExceeded(
+        maximum: maximum, path: String(repeating: "/0", count: maximum + 1))) {
+        try HanlinShortcutValueCodec.decode(input, as: .json, limits: .canonical)
+    }
+}
+
+@Test
+func shortcutBoundedJSONUsesTheOriginalStructureAndStringLimits() throws {
+    let cases: [(String, HanlinValueLimits, HanlinContractError)] = [
+        ("[0,1]", HanlinValueLimits(maximumArrayItems: 1),
+         .sizeLimitExceeded(kind: "array items", measured: 2, maximum: 1, path: "")),
+        (#"{"a":0,"b":1}"#, HanlinValueLimits(maximumObjectMembers: 1),
+         .sizeLimitExceeded(kind: "object members", measured: 2, maximum: 1, path: "")),
+        (#"{"a":[null]}"#, HanlinValueLimits(maximumNodes: 2),
+         .sizeLimitExceeded(kind: "JSON value nodes", measured: 3, maximum: 2, path: "/a/0")),
+        (#""éé""#, HanlinValueLimits(maximumStringBytes: 3),
+         .sizeLimitExceeded(kind: "string UTF-8 bytes", measured: 4, maximum: 3, path: "")),
+        (#"{"éé":null}"#, HanlinValueLimits(maximumKeyBytes: 3),
+         .sizeLimitExceeded(kind: "string UTF-8 bytes", measured: 4, maximum: 3, path: "")),
+        (#"{"a":[null]}"#, HanlinValueLimits(maximumDepth: 1),
+         .depthLimitExceeded(maximum: 1, path: "/a/0")),
+        ("null", HanlinValueLimits(maximumNodes: 0),
+         .sizeLimitExceeded(kind: "JSON value nodes", measured: 1, maximum: 0, path: "")),
+    ]
+    for (input, limits, expected) in cases {
+        #expect(throws: expected) {
+            try HanlinShortcutValueCodec.decode(input, as: .json, limits: limits)
+        }
+    }
+
+    let boundary = #"{"é":[null,"שלום"]}"#
+    let limits = HanlinValueLimits(maximumDepth: 2, maximumObjectMembers: 1,
+        maximumArrayItems: 2, maximumStringBytes: 8, maximumKeyBytes: 2,
+        maximumPayloadBytes: boundary.utf8.count, maximumNodes: 4)
+    #expect(try HanlinShortcutValueCodec.decode(boundary, as: .dictionaryOrList, limits: limits)
+        == .object(["é": .array([.null, .string("שלום")])]))
+}
+
+@Test
+func shortcutBoundedJSONRetainsStrictParserAndContainerErrors() {
+    #expect(throws: HanlinContractError.duplicateObjectKey(key: "a", path: "")) {
+        try HanlinShortcutValueCodec.decode(#"{"a":1,"a":2}"#, as: .json, limits: .canonical)
+    }
+    #expect(throws: HanlinShortcutValueCodec.InputError.dictionaryOrListRequired) {
+        try HanlinShortcutValueCodec.decode("null", as: .dictionaryOrList, limits: .canonical)
+    }
+    for input in ["", "[", "9223372036854775808", "NaN"] {
+        #expect(throws: HanlinContractError.self) {
+            try HanlinShortcutValueCodec.decode(input, as: .json, limits: .canonical)
+        }
+    }
+}
+
+@Test
+func shortcutLegacyJSONKeepsItsOriginalUnboundedPolicy() throws {
+    let depth = HanlinValueLimits.canonical.maximumDepth + 1
+    let nested = String(repeating: "[", count: depth) + "null" + String(repeating: "]", count: depth)
+    #expect(try HanlinShortcutValueCodec.decode(nested, as: .json)
+        == HanlinShortcutValueCodec.decode(nested, as: .json, limits: .unbounded))
+
+    let text = String(repeating: "é", count: HanlinValueLimits.canonical.maximumPayloadBytes / 2)
+    let json = "\"" + text + "\""
+    #expect(try HanlinShortcutValueCodec.decode(json, as: .json) == .string(text))
+    #expect(throws: HanlinContractError.sizeLimitExceeded(
+        kind: "JSON payload bytes", measured: json.utf8.count,
+        maximum: HanlinValueLimits.canonical.maximumPayloadBytes, path: "")) {
+        try HanlinShortcutValueCodec.decode(json, as: .json, limits: .canonical)
+    }
+}
+
+@Test
+func shortcutExplicitJSONLimitsDoNotReinterpretLiteralText() throws {
+    let input = "not JSON: { שלום"
+    let limits = HanlinValueLimits(maximumStringBytes: 0, maximumPayloadBytes: 0, maximumNodes: 0)
+    #expect(try HanlinShortcutValueCodec.decode(input, as: .text, limits: limits) == .string(input))
+    #expect(try HanlinShortcutValueCodec.decode(input, as: .text) == .string(input))
+}

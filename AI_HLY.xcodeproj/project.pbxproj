@@ -722,7 +722,7 @@
 		};
 		AC1A2FD9C72C61B8DF6EAB53 = {
 			"isa" = "PBXBuildFile";
-			"productRef" = "AC1900000000000000000041";
+			"productRef" = "AC1FFA1F42462B3BE19E1A6A";
 		};
 		AC1A2EDEB75BFF977C66EBE8 = {
 			"isa" = "PBXBuildFile";
@@ -2509,6 +2509,7 @@
 				"Downstream/SDK/HanlinAssistantServices.swift" ,
 				"Downstream/SDK/HanlinConversationComposerView.swift" ,
 				"Downstream/SDK/HanlinConversationController.swift" ,
+				"Downstream/SDK/HanlinConversationLifetime.swift" ,
 				"Downstream/SDK/HanlinConversationMessageSnapshot.swift" ,
 				"Downstream/SDK/HanlinConversationView.swift" ,
 				"Downstream/SDK/HanlinMountedComposerContent.swift" ,
@@ -2540,9 +2541,9 @@
 				"Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingApplicationRuntimeBridge.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingAssistantProviderAdapter.swift" ,
-				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+PackageBundles.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatform+SystemOperations.swift" ,
+				"Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift" ,
 				"Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift" ,
 				"Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift" ,
@@ -3645,7 +3646,7 @@
 			"name" = "HanlinMiniAppsShare";
 			"packageProductDependencies" = (
 				"C10000000000000000000019",
-				"AC1900000000000000000041",
+				"AC1FFA1F42462B3BE19E1A6A",
 				"AC1900000000000000000040",
 			);
 			"productName" = "HanlinMiniAppsShare";
@@ -6166,6 +6167,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC1900000000000000000001;
 			productName = HanlinExpoWidgetsExtension;
+		};
+		AC1FFA1F42462B3BE19E1A6A = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1900000000000000000001;
+			productName = HanlinMiniAppShareUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 

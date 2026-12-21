@@ -45,9 +45,16 @@ def wire_miniapps_extensions(text, edit_object, replace_list, insert_object, *, 
         original = targets[spec.template_target][1]
         new_surface = spec.ai_target is None
         products = list(original.get("packageProductDependencies", []))
+        replacements = {}
+        if spec.mini_product != spec.sdk_product:
+            old = sdk_products[spec.sdk_product]
+            new = sdk_products[spec.mini_product]
+            assert old in products, "Missing original SDK product for MiniApps adapter"
+            replacements[old] = new
+            products = [replacements.get(key, key) for key in products]
         additions = []
         if new_surface:
-            required = [spec.sdk_product] + ([] if spec.key == "camera-capture"
+            required = [spec.mini_product] + ([] if spec.key == "camera-capture"
                                             else ["HanlinExtensionContracts"])
             products = [sdk_products[product] for product in required]
             additions = products
@@ -78,7 +85,10 @@ def wire_miniapps_extensions(text, edit_object, replace_list, insert_object, *, 
             if not new_surface:
                 for source_file_id in original_phase["files"]:
                     file_id = extension_id(name + ":build:" + source_file_id)
-                    upsert(file_id, copy.deepcopy(objects[source_file_id]))
+                    build = copy.deepcopy(objects[source_file_id])
+                    if "productRef" in build:
+                        build["productRef"] = replacements.get(build["productRef"], build["productRef"])
+                    upsert(file_id, build)
                     phase["files"].append(file_id)
             if original_phase["isa"] == "PBXFrameworksBuildPhase":
                 for product_ref in additions:

@@ -36,10 +36,12 @@ export const argumentTypes = {
   '$element.createElement': ['string | ((props: Record<string, unknown>) => JSX.Element)', 'Record<string, unknown> | null', 'JSX.Child[] | null'],
 };
 export const resultTypes = {
+  '$bluetooth.devices': 'ScriptWidgetBluetoothDevices',
+  '$system.audioOutput': 'ScriptWidgetAudioOutput | null',
   '$weather.forecast': 'ScriptWidgetWeatherForecast',
   '$http.get': 'string', '$http.post': 'string', '$http.put': 'string',
   '$http.patch': 'string', '$http.delete': 'string', '$http.getResponse': 'ScriptWidgetHTTPResponse',
-  '$storage.getJSON': 'ScriptWidgetJSONObject', '$file.readJSON': 'ScriptWidgetJSONObject',
+  '$storage.getJSON': 'ScriptWidgetJSONObject', '$file.readJSON': 'ScriptWidgetJSONObject | undefined',
   '$notifications.pending': '{key: string; title: string; body: string; repeats: boolean; date: string | null}[]',
   '$alarms.pending': '{key: string; state: string}[]',
   '$calendar.events': 'ScriptWidgetNativeList<ScriptWidgetCalendarEvent> & {truncated: boolean}',

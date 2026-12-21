@@ -148,3 +148,38 @@ test('all current manifest fields have source authorities and future reader/sche
       'new installed-dependency field rejected', 'original schema/Codable mismatch rejected',
       'new canonical schema property automatically reaches checked outputs']}));
 });
+
+test('declared action schemas remain mapped to the original canonical reader and fail on field drift', async () => {
+  const original = await actualSources();
+  const coverage = await auditManifestContracts({source: reader(original)});
+  const script = coverage.families.find(item => item.family === 'script.json');
+  for (const name of ['inputSchema', 'outputSchema']) {
+    const item = script.fields.find(item => item.field === 'actions[].' + name);
+    assert(item, 'The actual action schema consumer must be mapped');
+    assert.equal(item.required, false);
+    assert.equal(item.type, 'JSON Schema object | boolean');
+    assert.equal(item.status, 'supported');
+    assert.equal(item.sources.length, 1);
+    assert.equal(item.sources[0].path, manifestSources.registration);
+    assert.equal(item.sources[0].sha256, sha(original.get(manifestSources.registration)));
+    assert(Number.isInteger(item.sources[0].line));
+    const source = original.get(manifestSources.registration);
+    const anchor = 'actionObj["' + name + '"]';
+    assert(source.includes('try Self.actionSchema(' + anchor + ')'));
+    const changed = source.replaceAll(anchor, 'actionObj["future' + name + '"]');
+    assert.notEqual(changed, source);
+    await assert.rejects(auditManifestContracts({source: reader(original,
+      new Map([[manifestSources.registration, changed]]))}),
+      /Unmapped manifest field drift: .*:actions\[\]\./);
+  }
+  assert.match(script.fields.find(item => item.field === 'actions[].inputSchema').semantics,
+    /omitted input uses the legacy empty object schema/);
+  assert.match(script.fields.find(item => item.field === 'actions[].outputSchema').semantics,
+    /omitted output preserves the legacy absent contract/);
+  assert(original.get(manifestSources.registration).includes('HanlinJSONSchemaDocument.decodeCanonicalJSON('));
+  assert.equal(script.fields.find(item => item.field === 'nativePresentations').type,
+    'record<string, HanlinNativePresentationDeclaration>');
+  assert(original.get(manifestSources.analyzer).includes('HanlinNativePresentationDeclaration.declarations('));
+  assert.match(script.fields.find(item => item.field === 'nativePresentations').semantics, /widget subtype/);
+  assert.equal(coverage.nativeAcceptance, 'NOT_INFERRED');
+});

@@ -201,12 +201,13 @@ public struct HanlinScriptAnalyzer: Sendable {
         }
 
         do {
-            for (entrypointID, declaration) in try HanlinNativePresentationMetadata.declarations(in: package.manifest) {
-                guard entrypoints.contains(where: {
-                    $0.id == entrypointID && [.appIntent, .translationUI, .keyboard, .notificationUI].contains($0.kind)
-                }) else { throw HanlinWidgetProgramError.invalidProgram }
+            for (entrypointID, declaration) in try HanlinNativePresentationDeclaration.declarations(in: package.manifest) {
+                guard let entrypoint = entrypoints.first(where: { $0.id == entrypointID }) else {
+                    throw HanlinWidgetProgramError.invalidProgram
+                }
                 do {
-                    _ = try HanlinWidgetCompiler.preparePresentation(declaration, files: files)
+                    _ = try HanlinWidgetPackagePreparation.prepareNativePresentation(
+                        declaration, entrypoint: entrypoint, files: files)
                 } catch {
                     findings.append(.init(state: .unsupported, severity: .error,
                         sourcePath: declaration.sourcePath, message: "Native presentation preparation failed: \(error)",
@@ -219,7 +220,7 @@ public struct HanlinScriptAnalyzer: Sendable {
                 code: "MINIAPP_NATIVE_PRESENTATION_INVALID"))
         }
 
-        let presentations = try? HanlinNativePresentationMetadata.declarations(in: package.manifest)
+        let presentations = try? HanlinNativePresentationDeclaration.declarations(in: package.manifest)
         for entrypoint in entrypoints where [.keyboard, .notificationUI].contains(entrypoint.kind) {
             guard presentations?[entrypoint.id] != nil else {
                 findings.append(.init(state: .unsupported, severity: .error, sourcePath: "script.json",
