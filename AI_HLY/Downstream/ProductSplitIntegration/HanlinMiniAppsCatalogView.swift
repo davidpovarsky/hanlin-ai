@@ -8,16 +8,18 @@ import SwiftUI
 public struct HanlinMiniAppsCatalogView: View {
     @State private var provider: HanlinMiniAppsProvider
     private let onOpenDeveloperStudio: (() -> Void)?
+    private let onDismiss: (@MainActor () -> Void)?
 
     /// Use after preparing the original application runtime for this host.
     public init(onOpenDeveloperStudio: (() -> Void)? = nil) {
-        _provider = State(initialValue: HanlinMiniAppsProvider())
-        self.onOpenDeveloperStudio = onOpenDeveloperStudio
+        self.init(provider: HanlinMiniAppsProvider(), onOpenDeveloperStudio: onOpenDeveloperStudio)
     }
 
-    init(provider: HanlinMiniAppsProvider, onOpenDeveloperStudio: (() -> Void)? = nil) {
+    init(provider: HanlinMiniAppsProvider, onOpenDeveloperStudio: (() -> Void)? = nil,
+         onDismiss: (@MainActor () -> Void)? = nil) {
         _provider = State(initialValue: provider)
         self.onOpenDeveloperStudio = onOpenDeveloperStudio
+        self.onDismiss = onDismiss
     }
     @State private var presentation: PresentedApp?
     @State private var isLaunching = false
@@ -36,20 +38,42 @@ public struct HanlinMiniAppsCatalogView: View {
         Group {
             if catalogReady {
                 catalog
-            } else if let catalogError {
-                ContentUnavailableView {
-                    Label(hanlin: "MiniApps unavailable", systemImage: "exclamationmark.triangle")
-                } description: {
-                    Text(catalogError)
-                } actions: {
-                    Button(hanlin: "Retry") { Task { await refreshCatalog() } }
+            } else if onDismiss != nil {
+                NavigationStack {
+                    catalogPreparation
+                        .toolbar { embeddedDismissToolbar }
                 }
             } else {
-                ProgressView(hanlin: "Loading apps…")
+                catalogPreparation
             }
         }
         .task {
             if !catalogReady { await refreshCatalog() }
+        }
+    }
+
+    @ViewBuilder
+    private var catalogPreparation: some View {
+        if let catalogError {
+            ContentUnavailableView {
+                Label(hanlin: "MiniApps unavailable", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(catalogError)
+            } actions: {
+                Button(hanlin: "Retry") { Task { await refreshCatalog() } }
+            }
+        } else {
+            ProgressView(hanlin: "Loading apps…")
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var embeddedDismissToolbar: some ToolbarContent {
+        if let onDismiss {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(hanlin: "Done", action: onDismiss)
+                    .accessibilityIdentifier("hanlin-miniapps-catalog-done")
+            }
         }
     }
 
@@ -79,6 +103,7 @@ public struct HanlinMiniAppsCatalogView: View {
                 Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
                     .accessibilityIdentifier("hanlin-miniapps-transfer")
             }
+            embeddedDismissToolbar
         }
         .refreshable { await refreshCatalog() }
         .sheet(isPresented: Binding(get: { preferencesStore != nil },
