@@ -1,0 +1,23 @@
+{
+  "startedUTC": "2026-12-14T00:42:59.650399+00:00",
+  "sourceBase": "339255088b3fba4ba05eccd8e2f1d23f8e368027",
+  "inputs": {
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostNativeUIMountObserver.swift": "2a29471042f538d10054e8be2e7c65d2fb10b440fb4ea52e5409b1e683aa8e02",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostNativeUIMountObserverTests.swift": "897e59cc73680ad09619561694ad40bf6b40d004e7e8e97697958f4d14b2f29e"
+  },
+  "manifestSHA256": "470118d372bda6d45ba62cfe3ea2b1f388fc40a5b0086a1192bf0523392403e4",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/matan-native-ui-cbd5a77e-v1",
+    "--jobs",
+    "1",
+    "--filter",
+    "HanlinHostNativeUIMountObserverTests"
+  ],
+  "scope": "7 focused AppKit mount observer tests; unchanged original contracts reused from v1; full HanlinChatUI module and app/device tests not run",
+  "exitCode": 1,
+  "finishedUTC": "2026-12-14T00:43:11.996076+00:00"
+}
