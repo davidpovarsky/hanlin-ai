@@ -50,7 +50,7 @@ struct MCPDiagnosticsView: View {
                 }
             }
         }
-        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(MCPL10n.string("Advanced & Diagnostics"))
         .task { await provider.loadIfNeeded(startHost: false) }
     }
@@ -301,7 +301,7 @@ struct MCPServerDiagnosticsView: View {
             }
         }
         .formStyle(.grouped)
-        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(MCPL10n.string("Advanced & Diagnostics"))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -106,23 +106,21 @@ struct SettingsView: View {
                     }
                 }
 
-                Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
-                    if let onOpenMiniApps {
-                        Button(action: onOpenMiniApps) {
-                            settingsActionRow(
-                                title: String(localized: "Open MiniApps", bundle: HanlinLocalization.bundle),
-                                symbol: "square.grid.2x2.fill",
-                                palette: .azureSky
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("hanlin-settings-miniapps")
+                Section(header: Text(String(localized: "Extensions & Runtime", bundle: HanlinLocalization.bundle))) {
+                    NavigationLink(destination: pushed(HanlinPluginsHubView(onOpenMiniApps: onOpenMiniApps))) {
+                        settingsRowLabel(
+                            title: String(localized: "Plugins & Tools", bundle: HanlinLocalization.bundle),
+                            symbol: "puzzlepiece.extension.fill",
+                            palette: .oceanBlue
+                        )
                     }
+                    .accessibilityIdentifier("hanlin-plugins-hub-link")
+
                     NavigationLink(destination: pushed(MCPServersSettingsView())) {
                         settingsRowLabel(
                             title: MCPL10n.string("MCP Servers"),
-                            symbol: "puzzlepiece.extension.fill",
-                            palette: .teal
+                            symbol: "server.rack",
+                            palette: .oceanBlue
                         )
                     }
                     .accessibilityIdentifier("hanlin-mcp-servers-link")
@@ -145,6 +143,29 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("hanlin-skill-center-link")
 
+                    if let onOpenMiniApps {
+                        Button(action: onOpenMiniApps) {
+                            settingsActionRow(
+                                title: String(localized: "Open MiniApps", bundle: HanlinLocalization.bundle),
+                                symbol: "square.grid.2x2.fill",
+                                palette: .azureSky
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("hanlin-settings-miniapps")
+                    }
+
+                    NavigationLink(destination: pushed(HanlinMiniAppTransferView(mode: .send))) {
+                        settingsRowLabel(
+                            title: String(localized: "Transfer mini apps", bundle: HanlinLocalization.bundle),
+                            symbol: "arrow.left.arrow.right",
+                            palette: .teal
+                        )
+                    }
+                    .accessibilityIdentifier("hanlin-transfer-link")
+                }
+
+                Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
                     NavigationLink(destination: pushed(HanlinToolPermissionsView())) {
                         settingsRowLabel(
                             title: String(localized: "Tool permissions", bundle: HanlinLocalization.bundle),
@@ -153,15 +174,6 @@ struct SettingsView: View {
                         )
                     }
                     .accessibilityIdentifier("hanlin-tool-permissions-link")
-
-                    NavigationLink(destination: pushed(HanlinMiniAppTransferView(mode: .send))) {
-                        settingsRowLabel(
-                            title: String(localized: "Transfer mini apps", bundle: HanlinLocalization.bundle),
-                            symbol: "arrow.left.arrow.right",
-                            palette: .oceanBlue
-                        )
-                    }
-                    .accessibilityIdentifier("hanlin-transfer-link")
 
                     NavigationLink(destination: pushed(SearchSettingView())) {
                         settingsRowLabel(
@@ -380,7 +392,7 @@ struct SettingsView: View {
             Text(title)
                 .foregroundStyle(.primary)
         } icon: {
-            HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30)
+            HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 28)
         }
     }
 
@@ -389,8 +401,8 @@ struct SettingsView: View {
             Text(title)
                 .foregroundStyle(.primary)
         } icon: {
-            HanlinToolIdentityOverride(key: toolKey, size: 30) {
-                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30)
+            HanlinToolIdentityOverride(key: toolKey, size: 28) {
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 28)
             }
         }
     }
@@ -400,9 +412,453 @@ struct SettingsView: View {
             settingsRowLabel(title: title, symbol: symbol, palette: palette)
             Spacer()
             Image(systemName: "chevron.forward")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color(.tertiaryLabel))
         }
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - ChatGPT-Style Organized Plugins & Tools Hub (Settings)
+
+@MainActor
+struct HanlinPluginsHubView: View {
+    var onOpenMiniApps: (() -> Void)? = nil
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var mcpProvider = MCPRuntimeProvider.shared
+    @State private var searchText = ""
+    @State private var skills: [HanlinSkillDescriptor] = []
+    @State private var toolGroups: [NativeAssistantToolGroup] = []
+
+    private var gridColumns: [GridItem] {
+        if horizontalSizeClass == .regular {
+            return [GridItem(.flexible(), spacing: 18), GridItem(.flexible(), spacing: 18)]
+        }
+        return [GridItem(.flexible())]
+    }
+
+    private var query: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func matches(_ texts: String...) -> Bool {
+        guard !query.isEmpty else { return true }
+        return texts.contains { $0.localizedCaseInsensitiveContains(query) }
+    }
+
+    private var filteredMCPServers: [MCPServerDescriptor] {
+        mcpProvider.servers.filter {
+            matches(MCPServerDisplayName.friendlyName(for: $0), $0.packageName, $0.displayName)
+        }
+    }
+
+    private var filteredSkills: [HanlinSkillDescriptor] {
+        skills.filter {
+            matches($0.composerDisplayTitle, $0.id.rawValue, $0.summary.preferredValue())
+        }
+    }
+
+    private var filteredToolGroups: [NativeAssistantToolGroup] {
+        toolGroups.filter { matches($0.title, $0.id) }
+    }
+
+    private struct SystemToolEntry: Identifiable {
+        let id: String
+        let title: String
+        let subtitle: String
+        let symbol: String
+        let palette: HanlinBadgePalette
+        let destination: AnyView
+    }
+
+    private var systemTools: [SystemToolEntry] {
+        [
+            SystemToolEntry(
+                id: "search",
+                title: String(localized: "联网搜索", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Online Search", bundle: HanlinLocalization.bundle),
+                symbol: "magnifyingglass",
+                palette: .azureSky,
+                destination: AnyView(SearchSettingView())
+            ),
+            SystemToolEntry(
+                id: "knowledge",
+                title: String(localized: "知识背包", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Knowledge Bag", bundle: HanlinLocalization.bundle),
+                symbol: "books.vertical.fill",
+                palette: .oceanBlue,
+                destination: AnyView(KnowledgeSettingView())
+            ),
+            SystemToolEntry(
+                id: "calendar",
+                title: String(localized: "日历提醒", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Calendar & Reminders", bundle: HanlinLocalization.bundle),
+                symbol: "calendar",
+                palette: .coral,
+                destination: AnyView(CalendarSettingView())
+            ),
+            SystemToolEntry(
+                id: "maps",
+                title: String(localized: "地图规划", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Maps & Location", bundle: HanlinLocalization.bundle),
+                symbol: "map.fill",
+                palette: .emerald,
+                destination: AnyView(MapSettingView())
+            ),
+            SystemToolEntry(
+                id: "weather",
+                title: String(localized: "天气查询", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Weather Forecast", bundle: HanlinLocalization.bundle),
+                symbol: "cloud.sun.fill",
+                palette: .amber,
+                destination: AnyView(WeatherSettingView())
+            ),
+            SystemToolEntry(
+                id: "canvas",
+                title: String(localized: "信息画布", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Canvas", bundle: HanlinLocalization.bundle),
+                symbol: "pencil.and.outline",
+                palette: .cobalt,
+                destination: AnyView(CanvasSettingView())
+            ),
+            SystemToolEntry(
+                id: "code",
+                title: String(localized: "代码执行", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Code Execution", bundle: HanlinLocalization.bundle),
+                symbol: "terminal.fill",
+                palette: .midnight,
+                destination: AnyView(CodeSettingView())
+            ),
+            SystemToolEntry(
+                id: "health",
+                title: String(localized: "健康生活", bundle: HanlinLocalization.bundle),
+                subtitle: String(localized: "Health", bundle: HanlinLocalization.bundle),
+                symbol: "heart.fill",
+                palette: .rose,
+                destination: AnyView(HealthSettingView())
+            )
+        ].filter { matches($0.title, $0.subtitle) }
+    }
+
+    private var totalInstalledCount: Int {
+        mcpProvider.servers.count + systemTools.count + skills.count + toolGroups.count
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 26) {
+                if query.isEmpty {
+                    installedRibbonSection
+                }
+
+                // 1. MCP Servers
+                VStack(alignment: .leading, spacing: 12) {
+                    sectionHeader(title: MCPL10n.string("MCP Servers")) {
+                        MCPServersSettingsView()
+                    }
+                    LazyVGrid(columns: gridColumns, spacing: 14) {
+                        ForEach(filteredMCPServers) { server in
+                            NavigationLink {
+                                if server.remoteConfiguration != nil {
+                                    MCPRemoteServerSettingsView(server: server)
+                                } else {
+                                    MCPServerDetailView(server: server)
+                                }
+                            } label: {
+                                pluginItemRow(
+                                    title: MCPServerDisplayName.friendlyName(for: server),
+                                    subtitle: server.remoteConfiguration?.endpoint.host ?? server.packageName,
+                                    isInstalled: true
+                                ) {
+                                    MCPServerAppIcon(
+                                        server: server,
+                                        presentationIcons: mcpProvider.presentationIcons(for: server.id),
+                                        size: 40
+                                    )
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+
+                        NavigationLink {
+                            MCPServerInstallView()
+                        } label: {
+                            pluginItemRow(
+                                title: MCPL10n.string("Add MCP Server"),
+                                subtitle: MCPL10n.string("Package name or .tgz URL"),
+                                isInstalled: false
+                            ) {
+                                HanlinLivelyIconBadge(symbol: "plus", palette: .oceanBlue, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink {
+                            MCPRemoteServerSettingsView()
+                        } label: {
+                            pluginItemRow(
+                                title: MCPL10n.string("Remote MCP Server"),
+                                subtitle: MCPL10n.string("Remote HTTPS MCP server"),
+                                isInstalled: false
+                            ) {
+                                HanlinLivelyIconBadge(symbol: "network", palette: .teal, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                // 2. Built-in System Tools
+                if !systemTools.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        sectionHeader(title: String(localized: "工具", bundle: HanlinLocalization.bundle)) {
+                            HanlinToolPermissionsView()
+                        }
+                        LazyVGrid(columns: gridColumns, spacing: 14) {
+                            ForEach(systemTools) { tool in
+                                NavigationLink {
+                                    tool.destination
+                                } label: {
+                                    pluginItemRow(
+                                        title: tool.title,
+                                        subtitle: tool.subtitle,
+                                        isInstalled: true
+                                    ) {
+                                        HanlinLivelyIconBadge(symbol: tool.symbol, palette: tool.palette, size: 40)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+
+                // 3. Skills
+                if !filteredSkills.isEmpty || query.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        sectionHeader(title: SkillL10n.string("Skill Center")) {
+                            SkillCenterView()
+                        }
+                        LazyVGrid(columns: gridColumns, spacing: 14) {
+                            ForEach(filteredSkills.prefix(8)) { skill in
+                                NavigationLink {
+                                    SkillCenterView()
+                                } label: {
+                                    pluginItemRow(
+                                        title: skill.composerDisplayTitle,
+                                        subtitle: skill.summary.preferredValue(),
+                                        isInstalled: SkillStore.shared.isSkillEnabled(id: skill.id)
+                                    ) {
+                                        HanlinToolIdentityIcon(
+                                            key: HanlinToolIdentityKey.skill(skill.id.rawValue),
+                                            symbol: HanlinComposerCapabilities.skillSymbol(skill.id.rawValue),
+                                            size: 40
+                                        )
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+
+                // 4. Packages & Runtimes
+                VStack(alignment: .leading, spacing: 12) {
+                    sectionHeader(title: RuntimeL10n.string("Packages & Tools")) {
+                        RuntimePackagesView()
+                    }
+                    LazyVGrid(columns: gridColumns, spacing: 14) {
+                        NavigationLink { PythonPackagesView() } label: {
+                            pluginItemRow(
+                                title: RuntimeL10n.string("Python Packages"),
+                                subtitle: RuntimeL10n.string("Python package or source"),
+                                isInstalled: true
+                            ) {
+                                RuntimeBrandIconBadge(kind: .pythonPackages, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink { NodePackagesView() } label: {
+                            pluginItemRow(
+                                title: RuntimeL10n.string("Node Packages"),
+                                subtitle: RuntimeL10n.string("npm package"),
+                                isInstalled: true
+                            ) {
+                                RuntimeBrandIconBadge(kind: .nodePackages, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink { RuntimeEnvironmentView() } label: {
+                            pluginItemRow(
+                                title: RuntimeL10n.string("Environment"),
+                                subtitle: RuntimeL10n.string("API keys & variables"),
+                                isInstalled: true
+                            ) {
+                                RuntimeBrandIconBadge(kind: .environment, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink { RuntimeToolsSettingsView() } label: {
+                            pluginItemRow(
+                                title: RuntimeL10n.string("Code & Shell Tools"),
+                                subtitle: RuntimeL10n.string("JavaScript, Python & Shell"),
+                                isInstalled: true
+                            ) {
+                                RuntimeBrandIconBadge(kind: .shell, size: 40)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                // 5. MiniApps & Native App Groups
+                if !filteredToolGroups.isEmpty || onOpenMiniApps != nil {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 4) {
+                            Text("MiniApps")
+                                .font(HanlinTypography.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                        }
+                        LazyVGrid(columns: gridColumns, spacing: 14) {
+                            ForEach(filteredToolGroups) { group in
+                                NavigationLink {
+                                    NativeAssistantToolGroupSettingsView(groupID: group.id)
+                                } label: {
+                                    pluginItemRow(
+                                        title: group.title,
+                                        subtitle: String(format: String(localized: "%lld capabilities", bundle: HanlinLocalization.bundle), group.toolEntries.count),
+                                        isInstalled: NativeToolCatalog.shared.isGroupEnabled(group)
+                                    ) {
+                                        HanlinLivelyIconBadge(
+                                            symbol: group.systemImage,
+                                            palette: HanlinBadgePalette.semantic(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage),
+                                            size: 40
+                                        )
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            if let onOpenMiniApps {
+                                Button(action: onOpenMiniApps) {
+                                    pluginItemRow(
+                                        title: String(localized: "Open MiniApps", bundle: HanlinLocalization.bundle),
+                                        subtitle: String(localized: "Interfaces in chat", bundle: HanlinLocalization.bundle),
+                                        isInstalled: false
+                                    ) {
+                                        HanlinLivelyIconBadge(symbol: "square.grid.2x2.fill", palette: .azureSky, size: 40)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle(String(localized: "Plugins & Tools", bundle: HanlinLocalization.bundle))
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $searchText, prompt: String(localized: "Search plugins & tools", bundle: HanlinLocalization.bundle))
+        .task {
+            await mcpProvider.loadIfNeeded(startHost: false)
+            skills = HanlinSkillCatalog.shared.allInstalledSkills()
+            toolGroups = NativeToolCatalog.shared.settingsGroups()
+        }
+    }
+
+    private var installedRibbonSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionHeader(title: String(localized: "Installed", bundle: HanlinLocalization.bundle)) {
+                MCPServersSettingsView()
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(mcpProvider.servers.prefix(6)) { server in
+                        NavigationLink {
+                            if server.remoteConfiguration != nil {
+                                MCPRemoteServerSettingsView(server: server)
+                            } else {
+                                MCPServerDetailView(server: server)
+                            }
+                        } label: {
+                            MCPServerAppIcon(
+                                server: server,
+                                presentationIcons: mcpProvider.presentationIcons(for: server.id),
+                                size: 44
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    ForEach(systemTools.prefix(5)) { tool in
+                        NavigationLink { tool.destination } label: {
+                            HanlinLivelyIconBadge(symbol: tool.symbol, palette: tool.palette, size: 44)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    let shownCount = min(mcpProvider.servers.count, 6) + min(systemTools.count, 5)
+                    if totalInstalledCount > shownCount {
+                        Text("+\(totalInstalledCount - shownCount)")
+                            .font(HanlinTypography.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 44, height: 44)
+                            .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    private func sectionHeader<Destination: View>(title: String, @ViewBuilder destination: () -> Destination) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 4) {
+                Text(title)
+                    .font(HanlinTypography.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color(.tertiaryLabel))
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func pluginItemRow<Icon: View>(
+        title: String,
+        subtitle: String,
+        isInstalled: Bool,
+        @ViewBuilder icon: () -> Icon
+    ) -> some View {
+        HStack(spacing: 12) {
+            icon()
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(HanlinTypography.body.weight(.medium))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                if !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+            Spacer(minLength: 8)
+            Image(systemName: isInstalled ? "ellipsis" : "plus")
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(.secondary)
+                .frame(width: 28, height: 28)
+        }
+        .padding(.vertical, 4)
         .contentShape(Rectangle())
     }
 }

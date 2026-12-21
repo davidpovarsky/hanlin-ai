@@ -1204,6 +1204,7 @@ struct ChatViewBottom: View {
         HanlinComposerGeneralActionsView(
             coordinator: popupCoordinator,
             capability: model,
+            chatID: chatRecord.id,
             temporaryRecord: TemporaryRecord,
             isResponding: isResponding,
             canObserve: canObserveCurrentChat,

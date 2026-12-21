@@ -239,7 +239,7 @@ struct HanlinPersonalLibraryView: View {
                 Text(title)
                     .foregroundStyle(.primary)
             } icon: {
-                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 32)
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 28)
             }
         }
     }

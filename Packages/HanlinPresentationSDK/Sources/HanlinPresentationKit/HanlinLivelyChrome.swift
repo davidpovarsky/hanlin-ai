@@ -28,39 +28,24 @@ public enum HanlinBadgePalette: String, CaseIterable, Identifiable, Sendable {
 
     public var topColor: Color {
         switch self {
-        case .oceanBlue: Color(red: 0.12, green: 0.62, blue: 0.96)
-        case .cobalt: Color(red: 0.22, green: 0.49, blue: 0.96)
-        case .azureSky: Color(red: 0.16, green: 0.74, blue: 0.98)
-        case .sapphire: Color(red: 0.37, green: 0.42, blue: 0.96)
-        case .teal: Color(red: 0.11, green: 0.74, blue: 0.76)
-        case .royalPurple: Color(red: 0.64, green: 0.36, blue: 0.94)
-        case .emerald: Color(red: 0.18, green: 0.79, blue: 0.50)
-        case .amber: Color(red: 0.99, green: 0.68, blue: 0.16)
-        case .coral: Color(red: 0.98, green: 0.37, blue: 0.34)
-        case .rose: Color(red: 0.96, green: 0.32, blue: 0.56)
-        case .slate: Color(red: 0.43, green: 0.52, blue: 0.65)
-        case .midnight: Color(red: 0.21, green: 0.24, blue: 0.30)
+        case .oceanBlue: Color(.systemBlue)
+        case .cobalt: Color(red: 0.16, green: 0.44, blue: 0.92)
+        case .azureSky: Color(.systemCyan)
+        case .sapphire: Color(.systemIndigo)
+        case .teal: Color(.systemTeal)
+        case .royalPurple: Color(.systemPurple)
+        case .emerald: Color(.systemGreen)
+        case .amber: Color(.systemOrange)
+        case .coral: Color(.systemRed)
+        case .rose: Color(.systemPink)
+        case .slate: Color(.systemGray)
+        case .midnight: Color(red: 0.17, green: 0.19, blue: 0.23)
         }
     }
 
-    public var bottomColor: Color {
-        switch self {
-        case .oceanBlue: Color(red: 0.04, green: 0.38, blue: 0.78)
-        case .cobalt: Color(red: 0.11, green: 0.28, blue: 0.76)
-        case .azureSky: Color(red: 0.03, green: 0.50, blue: 0.84)
-        case .sapphire: Color(red: 0.22, green: 0.22, blue: 0.74)
-        case .teal: Color(red: 0.06, green: 0.47, blue: 0.65)
-        case .royalPurple: Color(red: 0.42, green: 0.17, blue: 0.76)
-        case .emerald: Color(red: 0.07, green: 0.56, blue: 0.34)
-        case .amber: Color(red: 0.86, green: 0.45, blue: 0.05)
-        case .coral: Color(red: 0.80, green: 0.17, blue: 0.20)
-        case .rose: Color(red: 0.76, green: 0.14, blue: 0.38)
-        case .slate: Color(red: 0.25, green: 0.33, blue: 0.45)
-        case .midnight: Color(red: 0.10, green: 0.12, blue: 0.16)
-        }
-    }
+    public var bottomColor: Color { topColor }
 
-    public var accentColor: Color { bottomColor }
+    public var accentColor: Color { topColor }
 
     /// Canonical 24-bit RGB value for swatch storage and identity styling.
     public var swatchRGB: UInt32 {
@@ -131,25 +116,23 @@ public enum HanlinBadgePalette: String, CaseIterable, Identifiable, Sendable {
 
 // MARK: - Lively Squircle Icon Badge
 
-/// Lively Apple-style squircle icon badge with dual-tone rich gradient,
-/// subtle specular highlight, hairline inner rim, and soft colored shadow.
-/// Supports either a canonical `HanlinBadgePalette` or any arbitrary tint `Color`.
+/// Clean, crisp Apple iOS Settings / Scripting-style flat squircle icon badge.
+/// Zero glossy highlights, zero drop shadows, zero borders — sharp system colors
+/// with balanced proportions (`28pt` default, `cornerRadius = size * 0.25`).
 public struct HanlinLivelyIconBadge: View {
     private let symbol: String
-    private let topColor: Color
-    private let bottomColor: Color
+    private let fillColor: Color
     private let size: CGFloat
     private let isDimmed: Bool
 
     public init(
         symbol: String,
         palette: HanlinBadgePalette = .oceanBlue,
-        size: CGFloat = 30,
+        size: CGFloat = 28,
         isDimmed: Bool = false
     ) {
         self.symbol = symbol
-        self.topColor = palette.topColor
-        self.bottomColor = palette.bottomColor
+        self.fillColor = palette.topColor
         self.size = size
         self.isDimmed = isDimmed
     }
@@ -158,12 +141,11 @@ public struct HanlinLivelyIconBadge: View {
         symbol: String,
         topColor: Color,
         bottomColor: Color,
-        size: CGFloat = 30,
+        size: CGFloat = 28,
         isDimmed: Bool = false
     ) {
         self.symbol = symbol
-        self.topColor = topColor
-        self.bottomColor = bottomColor
+        self.fillColor = topColor
         self.size = size
         self.isDimmed = isDimmed
     }
@@ -171,81 +153,29 @@ public struct HanlinLivelyIconBadge: View {
     public init(
         symbol: String,
         tintColor: Color,
-        size: CGFloat = 30,
+        size: CGFloat = 28,
         isDimmed: Bool = false
     ) {
-        let pair = Self.gradientPair(from: tintColor)
         self.symbol = symbol
-        self.topColor = pair.top
-        self.bottomColor = pair.bottom
+        self.fillColor = tintColor
         self.size = size
         self.isDimmed = isDimmed
     }
 
     public var body: some View {
-        let radius = size * 0.26
+        let radius = size * 0.25
         ZStack {
             RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: isDimmed
-                            ? [Color.gray.opacity(0.45), Color.gray.opacity(0.65)]
-                            : [topColor, bottomColor],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-
-            if !isDimmed {
-                Circle()
-                    .fill(.white.opacity(0.20))
-                    .frame(width: size * 0.85, height: size * 0.85)
-                    .offset(x: -size * 0.24, y: -size * 0.30)
-            }
+                .fill(isDimmed ? Color(.systemGray3) : fillColor)
 
             Image(systemName: symbol)
-                .font(.system(size: size * 0.48, weight: .semibold))
-                .symbolRenderingMode(.hierarchical)
+                .font(.system(size: size * 0.50, weight: .medium))
+                .symbolRenderingMode(.monochrome)
                 .foregroundStyle(.white)
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .strokeBorder(.white.opacity(isDimmed ? 0.14 : 0.30), lineWidth: 0.75)
-        )
-        .shadow(
-            color: (isDimmed ? Color.black : bottomColor).opacity(isDimmed ? 0.08 : 0.26),
-            radius: size * 0.11,
-            y: size * 0.05
-        )
         .accessibilityHidden(true)
-    }
-
-    private static func gradientPair(from color: Color) -> (top: Color, bottom: Color) {
-        #if canImport(UIKit)
-        var hue: CGFloat = 0
-        var sat: CGFloat = 0
-        var bri: CGFloat = 0
-        var alpha: CGFloat = 1
-        let uiColor = UIColor(color)
-        if uiColor.getHue(&hue, saturation: &sat, brightness: &bri, alpha: &alpha) {
-            let top = UIColor(
-                hue: hue,
-                saturation: max(0.18, sat * 0.88),
-                brightness: min(1.0, max(0.32, bri * 1.18)),
-                alpha: 1
-            )
-            let bottom = UIColor(
-                hue: hue,
-                saturation: min(1.0, sat * 1.08),
-                brightness: max(0.16, bri * 0.78),
-                alpha: 1
-            )
-            return (Color(uiColor: top), Color(uiColor: bottom))
-        }
-        #endif
-        return (color.opacity(0.88), color)
     }
 }
 
@@ -319,7 +249,7 @@ public struct HanlinSettingsRowLabel: View {
         subtitle: String? = nil,
         symbol: String,
         palette: HanlinBadgePalette = .oceanBlue,
-        badgeSize: CGFloat = 30,
+        badgeSize: CGFloat = 28,
         isDimmed: Bool = false
     ) {
         self.title = title
@@ -547,17 +477,11 @@ public enum HanlinIconCatalog {
 
 // MARK: - Readable iPad Settings Layout & Model Name Cleaner
 
-/// Readable horizontal margin on regular-width (iPad) settings/library lists so
-/// rows never stretch edge-to-edge across wide displays.
+/// Uses Apple's native insetGrouped margins on both iPhone and iPad so section
+/// cards align cleanly with navigation titles and section headers (matching native Settings / Scripting).
 private struct HanlinReadableSettingsLayoutModifier: ViewModifier {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-
     func body(content: Content) -> some View {
-        content.contentMargins(
-            .horizontal,
-            horizontalSizeClass == .regular ? 72 : 0,
-            for: .scrollContent
-        )
+        content
     }
 }
 

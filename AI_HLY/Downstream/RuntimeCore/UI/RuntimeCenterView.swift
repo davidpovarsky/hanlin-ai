@@ -237,7 +237,7 @@ struct RuntimePackagesView<ToolSettings: View>: View {
             }
         }
         .listStyle(.insetGrouped)
-        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(RuntimeL10n.string("Packages & Tools"))
         .task { await loadCounts() }
     }

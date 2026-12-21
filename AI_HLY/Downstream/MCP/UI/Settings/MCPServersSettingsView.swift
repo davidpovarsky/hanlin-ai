@@ -131,7 +131,7 @@ struct MCPServersSettingsView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(MCPL10n.string("MCP Servers"))
         .task { await provider.loadIfNeeded(startHost: false) }
     }

@@ -34,10 +34,10 @@ enum RuntimeBrandIconKind {
     }
 }
 
-/// Lively, brand-inspired Apple squircle icon badge for Runtime & Tool settings.
+/// Crisp Apple Settings / Scripting-style flat squircle icon badge for Runtime & Tool settings.
 struct RuntimeBrandIconBadge: View {
     let kind: RuntimeBrandIconKind
-    var size: CGFloat = 34
+    var size: CGFloat = 28
 
     var body: some View {
         let radius = size * 0.25
@@ -47,64 +47,24 @@ struct RuntimeBrandIconBadge: View {
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .strokeBorder(borderColor, lineWidth: 0.75)
-        )
-        .shadow(color: kind.shadowColor.opacity(0.28), radius: 3.5, y: 1.5)
         .accessibilityHidden(true)
-    }
-
-    private var borderColor: Color {
-        kind == .shell ? .white.opacity(0.18) : .white.opacity(0.32)
     }
 
     @ViewBuilder
     private func backgroundLayer(radius: CGFloat) -> some View {
         switch kind {
         case .javaScript:
-            LinearGradient(
-                colors: [Color(red: 0.99, green: 0.87, blue: 0.18), Color(red: 0.93, green: 0.68, blue: 0.05)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(.systemYellow)
         case .python, .pythonPackages:
-            ZStack {
-                LinearGradient(
-                    colors: [Color(red: 0.24, green: 0.52, blue: 0.76), Color(red: 0.14, green: 0.33, blue: 0.54)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                LinearGradient(
-                    colors: [.clear, Color(red: 1.0, green: 0.83, blue: 0.22).opacity(0.34)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            }
+            Color(.systemGreen)
         case .shell:
-            LinearGradient(
-                colors: [Color(red: 0.20, green: 0.22, blue: 0.26), Color(red: 0.09, green: 0.10, blue: 0.12)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(.systemGreen)
         case .nodePackages:
-            LinearGradient(
-                colors: [Color(red: 0.42, green: 0.72, blue: 0.32), Color(red: 0.21, green: 0.49, blue: 0.17)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(.systemRed)
         case .environment:
-            LinearGradient(
-                colors: [Color(red: 0.99, green: 0.69, blue: 0.16), Color(red: 0.86, green: 0.46, blue: 0.05)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(.systemOrange)
         case .sharedScope:
-            LinearGradient(
-                colors: [Color(red: 0.42, green: 0.44, blue: 0.96), Color(red: 0.26, green: 0.24, blue: 0.78)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            Color(.systemIndigo)
         }
     }
 

@@ -46,36 +46,15 @@ enum MCPServerActivationMode: String, CaseIterable, Identifiable {
     }
 }
 
-/// Lively Apple-style squircle icon badge for settings rows and actions.
+/// Clean Apple Settings-style squircle icon badge delegating to `HanlinLivelyIconBadge`.
 struct MCPLivelySettingsIcon: View {
     let symbol: String
     let topColor: Color
     let bottomColor: Color
-    var size: CGFloat = 30
+    var size: CGFloat = 28
 
     var body: some View {
-        let radius = size * 0.25
-        ZStack {
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [topColor, bottomColor],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-            Image(systemName: symbol)
-                .font(.system(size: size * 0.5, weight: .semibold))
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.white)
-        }
-        .frame(width: size, height: size)
-        .overlay(
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .strokeBorder(.white.opacity(0.28), lineWidth: 0.75)
-        )
-        .shadow(color: bottomColor.opacity(0.26), radius: 3, y: 1.5)
-        .accessibilityHidden(true)
+        HanlinLivelyIconBadge(symbol: symbol, topColor: topColor, bottomColor: bottomColor, size: size)
     }
 }
 
@@ -133,38 +112,15 @@ struct MCPServerAppIcon: View {
                     .padding(size * 0.16)
             }
             .frame(width: size, height: size)
-            .overlay(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.75)
-            )
-            .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
         } else {
             let style = semanticAppearance
-            ZStack {
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [style.topColor, style.bottomColor],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                Circle()
-                    .fill(.white.opacity(0.18))
-                    .frame(width: size * 0.85, height: size * 0.85)
-                    .offset(x: -size * 0.22, y: -size * 0.28)
-                Image(systemName: style.symbol)
-                    .font(.system(size: size * 0.46, weight: .semibold))
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.white)
-            }
-            .frame(width: size, height: size)
-            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(.white.opacity(0.28), lineWidth: 0.75)
+            HanlinLivelyIconBadge(
+                symbol: style.symbol,
+                topColor: style.topColor,
+                bottomColor: style.bottomColor,
+                size: size
             )
-            .shadow(color: style.bottomColor.opacity(0.32), radius: size * 0.11, y: size * 0.05)
         }
     }
 
@@ -401,7 +357,7 @@ struct MCPServerDetailView: View {
             }
         }
         .formStyle(.grouped)
-        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
+        .hanlinReadableSettingsLayout()
         .navigationTitle(displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -42,6 +42,7 @@ private struct HanlinComposerPageScroll<Content: View>: View {
 struct HanlinComposerGeneralActionsView: View {
     @Bindable var coordinator: HanlinComposerPopupCoordinator
     let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+    var chatID: UUID? = nil
     let temporaryRecord: Bool
     let isResponding: Bool
     let canObserve: Bool
@@ -95,6 +96,14 @@ struct HanlinComposerGeneralActionsView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.modelContext) private var modelContext
+    @Query private var userInfos: [UserInfo]
+    @State private var mcpProvider = MCPRuntimeProvider.shared
+    @State private var selectedMCPServerIDs: Set<UUID> = []
+    @State private var nativeToolRevision: Int = 0
+    @State private var skillRevision: UInt64 = 0
+    @State private var dragTargetItemID: String?
+    @AppStorage("hanlin.actionCenter.toolOrder.v1") private var savedToolOrderRaw: String = ""
     @Namespace private var zoomNamespace
 
     private let compactSize = CGSize(width: 318, height: 420)
@@ -211,40 +220,132 @@ struct HanlinComposerGeneralActionsView: View {
         }
     }
 
-    // MARK: - Root Page
+    // MARK: - Root Page (Direct Flat Tool List with Drag-to-Reorder)
 
-    /// The approved Morph home's hierarchy, backed by production actions.
-    /// Keeps the Morph bubble shell unchanged while presenting media attachments,
-    /// quick Parameters & Saved Prompts cards, and a clean ChatGPT-style unified
-    /// capability list with lively Hanlin Ocean Blue icons.
-    private var morphHomePage: some View {
-        VStack(alignment: .leading, spacing: 11) {
-            if capabilityDraft != nil {
-                Button {
-                    editingCapabilityID.wrappedValue = nil
-                    coordinator.pushGeneralSubroute(.capabilities, reduceMotion: reduceMotion)
-                } label: {
-                    HStack(spacing: 10) {
-                        HanlinLivelyIconBadge(symbol: "at.badge.plus", palette: .oceanBlue, size: 28)
-                        Text(String(localized: "hanlin.composer.capabilities.attach", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.subheadline.weight(.medium))
-                            .foregroundStyle(.primary)
-                            .lineLimit(1)
-                        Spacer(minLength: 4)
-                        Image(systemName: "chevron.forward")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.tertiary)
-                    }
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 8)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                .accessibilityIdentifier("hanlin-composer-open-capabilities")
+    private enum ActionCenterFlatTool: Identifiable, Hashable {
+        case onlineSearch
+        case knowledgeBag
+        case deepThinking
+        case planning
+        case voiceGeneration
+        case imageGeneration
+        case systemCalendar
+        case systemMaps
+        case systemWeather
+        case systemCanvas
+        case systemCode
+        case systemHealth
+        case nativeGroup(id: String)
+        case mcpServer(id: UUID)
+        case skill(id: String)
+        case miniApp(id: String)
+
+        var id: String {
+            switch self {
+            case .onlineSearch: "mode.search"
+            case .knowledgeBag: "mode.knowledge"
+            case .deepThinking: "mode.thinking"
+            case .planning: "mode.planning"
+            case .voiceGeneration: "mode.voice"
+            case .imageGeneration: "mode.imageGen"
+            case .systemCalendar: "system.calendar"
+            case .systemMaps: "system.maps"
+            case .systemWeather: "system.weather"
+            case .systemCanvas: "system.canvas"
+            case .systemCode: "system.code"
+            case .systemHealth: "system.health"
+            case .nativeGroup(let id): "group.\(id)"
+            case .mcpServer(let id): "mcp.\(id.uuidString.lowercased())"
+            case .skill(let id): "skill.\(id)"
+            case .miniApp(let id): "miniapp.\(id)"
             }
+        }
+    }
 
-            // 1. Top row: Camera, Photos, Files (preserved position, upgraded with lively icons)
+    private var savedToolOrder: [String] {
+        savedToolOrderRaw.split(separator: ",").map(String.init)
+    }
+
+    private func reorderFlatTool(draggedID: String, before targetID: String) {
+        guard draggedID != targetID else { return }
+        var ids = orderedFlatTools.map(\.id)
+        guard let fromIndex = ids.firstIndex(of: draggedID),
+              let toIndex = ids.firstIndex(of: targetID)
+        else { return }
+        let moved = ids.remove(at: fromIndex)
+        ids.insert(moved, at: toIndex)
+        withAnimation(.snappy(duration: 0.22)) {
+            savedToolOrderRaw = ids.joined(separator: ",")
+        }
+    }
+
+    private var orderedFlatTools: [ActionCenterFlatTool] {
+        var items: [ActionCenterFlatTool] = []
+        if capability.supportsSearch { items.append(.onlineSearch) }
+        if capability.supportsTextGen { items.append(.knowledgeBag) }
+        if capability.supportsReasoning { items.append(.deepThinking) }
+        if capability.supportsTextGen { items.append(.planning) }
+        if capability.supportsVoiceGen { items.append(.voiceGeneration) }
+        if capability.supportsImageGen { items.append(.imageGeneration) }
+
+        // Built-in system tools directly in the flat list
+        items.append(contentsOf: [
+            .systemCalendar,
+            .systemMaps,
+            .systemWeather,
+            .systemCanvas,
+            .systemCode,
+            .systemHealth
+        ])
+
+        // Native assistant tool groups (e.g., Sefaria, Wikipedia, Text Studio)
+        for group in NativeToolCatalog.shared.settingsGroups() {
+            items.append(.nativeGroup(id: group.id))
+        }
+
+        // Installed MCP servers directly by name (no MCP folder grouping!)
+        for server in mcpProvider.servers {
+            items.append(.mcpServer(id: server.id))
+        }
+
+        // Installed skills directly by name (no Skills folder grouping!)
+        for skill in HanlinSkillCatalog.shared.allInstalledSkills() {
+            items.append(.skill(id: skill.id.rawValue))
+        }
+
+        // Available MiniApps directly in the flat list
+        for cap in composerCapabilities where cap.reference.kind == .miniApp {
+            items.append(.miniApp(id: cap.id))
+        }
+
+        let order = savedToolOrder
+        guard !order.isEmpty else { return items }
+        let rank = Dictionary(uniqueKeysWithValues: order.enumerated().map { ($1, $0) })
+        return items.sorted { lhs, rhs in
+            let lRank = rank[lhs.id] ?? Int.max
+            let rRank = rank[rhs.id] ?? Int.max
+            if lRank != rRank { return lRank < rRank }
+            return false
+        }
+    }
+
+    private var formattedTemperatureSubtitle: String {
+        if temperature < 0 || temperature > 2.5 || !temperature.isFinite {
+            return String(localized: "Default", bundle: HanlinLocalization.bundle)
+        }
+        return String(format: "Temp %.1f", temperature)
+    }
+
+    /// Direct flat Action Center inside the Morph bubble:
+    /// 1) Media row (Camera / Photos / Files)
+    /// 2) Compact Parameters & Saved Prompts row
+    /// 3) Direct flat drag-reorderable list of ALL real tools (no nested box, no MCP/Skills/Tools folders).
+    private var morphHomePage: some View {
+        let _ = nativeToolRevision
+        let _ = skillRevision
+        let tools = orderedFlatTools
+        return VStack(alignment: .leading, spacing: 10) {
+            // 1. Top row: Camera, Photos, Files
             HStack(spacing: 9) {
                 if !capability.isLocal {
                     attachmentTile(
@@ -281,11 +382,11 @@ struct HanlinComposerGeneralActionsView: View {
             attachmentAcceptanceFixtures
             #endif
 
-            // 2. Quick utility duo: Model Parameters & Saved Prompts
+            // 2. Quick utility duo: Model Parameters & Saved Prompts (clean, subtle, no nested glass border)
             HStack(spacing: 9) {
                 morphQuickUtilityCard(
                     title: String(localized: "Model Parameters", bundle: HanlinLocalization.bundle),
-                    subtitle: String(format: "Temp %.1f", temperature),
+                    subtitle: formattedTemperatureSubtitle,
                     symbol: "slider.horizontal.3",
                     palette: .cobalt,
                     identifier: "tool-parameters"
@@ -304,27 +405,109 @@ struct HanlinComposerGeneralActionsView: View {
                 }
             }
 
-            // 3. Unified compact ChatGPT-style capability list
-            capabilityTiles
+            Divider()
+                .opacity(0.5)
 
-            // Shared inbox action
-            Button {
-                onOpenShareInbox()
-            } label: {
-                HStack(spacing: 8) {
-                    HanlinLivelyIconBadge(symbol: "tray.and.arrow.down.fill", palette: .slate, size: 22)
-                    Text("Shared Items", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                    Spacer(minLength: 0)
+            // 3. Flat, direct, drag-reorderable list of ALL real tools (directly inside the bubble!)
+            VStack(spacing: 0) {
+                ForEach(Array(tools.enumerated()), id: \.element.id) { index, item in
+                    VStack(spacing: 0) {
+                        if dragTargetItemID == item.id {
+                            Capsule()
+                                .fill(HanlinBadgePalette.oceanBlue.accentColor)
+                                .frame(height: 2.5)
+                                .padding(.horizontal, 8)
+                                .transition(.opacity)
+                        }
+
+                        flatToolRow(for: item)
+                            .draggable(item.id) {
+                                flatToolDragPreview(for: item)
+                            }
+                            .dropDestination(for: String.self) { droppedIDs, _ in
+                                dragTargetItemID = nil
+                                guard let draggedID = droppedIDs.first else { return false }
+                                reorderFlatTool(draggedID: draggedID, before: item.id)
+                                return true
+                            } isTargeted: { targeted in
+                                if targeted {
+                                    dragTargetItemID = item.id
+                                } else if dragTargetItemID == item.id {
+                                    dragTargetItemID = nil
+                                }
+                            }
+
+                        if index < tools.count - 1 {
+                            Divider()
+                                .padding(.leading, 44)
+                                .opacity(0.45)
+                        }
+                    }
                 }
-                .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
-                .padding(.horizontal, 4)
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .disabled(isResponding)
-            .accessibilityIdentifier("hanlin-general-share-inbox")
+
+            Divider()
+                .opacity(0.5)
+
+            // Flat utility rows at bottom (no extra box!)
+            VStack(spacing: 0) {
+                if capabilityDraft != nil {
+                    Button {
+                        editingCapabilityID.wrappedValue = nil
+                        coordinator.pushGeneralSubroute(.capabilities, reduceMotion: reduceMotion)
+                    } label: {
+                        HStack(spacing: 12) {
+                            HanlinLivelyIconBadge(symbol: "at.badge.plus", palette: .oceanBlue, size: 28)
+                            Text(String(localized: "hanlin.composer.capabilities.attach", bundle: HanlinLocalization.bundle))
+                                .font(HanlinTypography.subheadline.weight(.medium))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            Spacer(minLength: 4)
+                            Image(systemName: "chevron.forward")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Color(.tertiaryLabel))
+                        }
+                        .padding(.horizontal, 4)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("hanlin-composer-open-capabilities")
+
+                    Divider()
+                        .padding(.leading, 44)
+                        .opacity(0.45)
+                }
+
+                Button {
+                    onOpenShareInbox()
+                } label: {
+                    HStack(spacing: 12) {
+                        HanlinLivelyIconBadge(symbol: "tray.and.arrow.down.fill", palette: .slate, size: 28)
+                        Text("Shared Items", bundle: HanlinLocalization.bundle)
+                            .font(HanlinTypography.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 4)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isResponding)
+                .accessibilityIdentifier("hanlin-general-share-inbox")
+            }
+        }
+        .task {
+            await mcpProvider.loadIfNeeded(startHost: false)
+            if let selection = try? await mcpProvider.readSelection(chatID: chatID, temporary: temporaryRecord) {
+                selectedMCPServerIDs = selection
+            }
+        }
+        .onChange(of: SkillStore.shared.revision) { _, rev in
+            skillRevision = rev
         }
     }
 
@@ -338,7 +521,7 @@ struct HanlinComposerGeneralActionsView: View {
     ) -> some View {
         Button(action: action) {
             HStack(spacing: 9) {
-                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30, isDimmed: isResponding)
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 28, isDimmed: isResponding)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title)
                         .font(HanlinTypography.caption.weight(.semibold))
@@ -355,20 +538,372 @@ struct HanlinComposerGeneralActionsView: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 10)
-            .padding(.vertical, 9)
-            .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+            .background(Color(.secondarySystemFill).opacity(0.55), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.tint(HanlinMorphStyle.blue.opacity(0.10)).interactive(),
-                     in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 15, style: .continuous)
-                .strokeBorder(HanlinMorphStyle.azure.opacity(0.20), lineWidth: 0.75)
-                .allowsHitTesting(false)
-        }
         .disabled(isResponding)
         .accessibilityIdentifier(identifier)
+    }
+
+    @ViewBuilder
+    private func flatToolRow(for item: ActionCenterFlatTool) -> some View {
+        switch item {
+        case .onlineSearch:
+            flatToggleToolRow(
+                title: String(localized: "Online Search", bundle: HanlinLocalization.bundle),
+                symbol: "globe",
+                palette: .azureSky,
+                isOn: Binding(
+                    get: { ifSearch },
+                    set: { newValue in
+                        if !newValue { ifSearch = false }
+                        else if checkSearchAvailability() { ifSearch = true }
+                        else { showSearchAlert = true }
+                    }
+                ),
+                identifier: "hanlin-general-toggle-search"
+            )
+
+        case .knowledgeBag:
+            flatToggleToolRow(
+                title: String(localized: "Knowledge Bag", bundle: HanlinLocalization.bundle),
+                symbol: "books.vertical.fill",
+                palette: .oceanBlue,
+                isOn: Binding(
+                    get: { ifKnowledge },
+                    set: { newValue in
+                        if !newValue { ifKnowledge = false }
+                        else if checkEmbeddingAvailability() { ifKnowledge = true }
+                        else { showKnowledgeAlert = true }
+                    }
+                ),
+                identifier: "hanlin-general-toggle-knowledge"
+            )
+
+        case .deepThinking:
+            VStack(alignment: .leading, spacing: 6) {
+                flatToggleToolRow(
+                    title: String(localized: "Deep Thinking", bundle: HanlinLocalization.bundle),
+                    symbol: "brain.head.profile.fill",
+                    palette: .sapphire,
+                    isOn: Binding(
+                        get: { ifThink },
+                        set: { if capability.supportReasoningChange { ifThink = $0 } }
+                    ),
+                    disabled: !capability.supportReasoningChange,
+                    identifier: "hanlin-general-toggle-thinking"
+                )
+                if ifThink && capability.supportsThinkingLengthMenu {
+                    HanlinThinkingLevelPicker(selection: $thinkingLength, capability: capability)
+                        .padding(.horizontal, 4)
+                        .padding(.bottom, 6)
+                }
+            }
+
+        case .planning:
+            flatToggleToolRow(
+                title: String(localized: "Planning & Execution", bundle: HanlinLocalization.bundle),
+                symbol: "list.bullet.clipboard.fill",
+                palette: .cobalt,
+                isOn: $ifPlanning,
+                identifier: "hanlin-general-toggle-planning"
+            )
+
+        case .voiceGeneration:
+            flatToggleToolRow(
+                title: String(localized: "Voice Generation", bundle: HanlinLocalization.bundle),
+                symbol: "waveform",
+                palette: .royalPurple,
+                isOn: $ifAudio,
+                identifier: "hanlin-general-toggle-audio"
+            )
+
+        case .imageGeneration:
+            Button {
+                coordinator.pushGeneralSubroute(.imageSize, reduceMotion: reduceMotion)
+            } label: {
+                HStack(spacing: 12) {
+                    HanlinLivelyIconBadge(symbol: "paintbrush.pointed.fill", palette: .rose, size: 28, isDimmed: isResponding)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(String(localized: "Image Aspect Ratio & Negative Prompts", bundle: HanlinLocalization.bundle))
+                            .font(HanlinTypography.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text(selectedImageSize)
+                            .font(HanlinTypography.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.forward")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color(.tertiaryLabel))
+                }
+                .padding(.horizontal, 4)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isResponding)
+            .accessibilityIdentifier("hanlin-general-imagesize-button")
+
+        case .systemCalendar:
+            flatToggleToolRow(
+                title: String(localized: "日历提醒", bundle: HanlinLocalization.bundle),
+                symbol: "calendar",
+                palette: .coral,
+                isOn: userInfoToolBinding(\.useCalendar),
+                identifier: "hanlin-flat-tool-calendar"
+            )
+
+        case .systemMaps:
+            flatToggleToolRow(
+                title: String(localized: "地图规划", bundle: HanlinLocalization.bundle),
+                symbol: "map.fill",
+                palette: .emerald,
+                isOn: userInfoToolBinding(\.useMap),
+                identifier: "hanlin-flat-tool-maps"
+            )
+
+        case .systemWeather:
+            flatToggleToolRow(
+                title: String(localized: "天气查询", bundle: HanlinLocalization.bundle),
+                symbol: "cloud.sun.fill",
+                palette: .amber,
+                isOn: userInfoToolBinding(\.useWeather),
+                identifier: "hanlin-flat-tool-weather"
+            )
+
+        case .systemCanvas:
+            flatToggleToolRow(
+                title: String(localized: "信息画布", bundle: HanlinLocalization.bundle),
+                symbol: "pencil.and.outline",
+                palette: .cobalt,
+                isOn: userInfoToolBinding(\.useCanvas),
+                identifier: "hanlin-flat-tool-canvas"
+            )
+
+        case .systemCode:
+            flatToggleToolRow(
+                title: String(localized: "代码执行", bundle: HanlinLocalization.bundle),
+                symbol: "terminal.fill",
+                palette: .midnight,
+                isOn: userInfoToolBinding(\.useCode),
+                identifier: "hanlin-flat-tool-code"
+            )
+
+        case .systemHealth:
+            flatToggleToolRow(
+                title: String(localized: "健康生活", bundle: HanlinLocalization.bundle),
+                symbol: "heart.fill",
+                palette: .rose,
+                isOn: userInfoToolBinding(\.useHealth),
+                identifier: "hanlin-flat-tool-health"
+            )
+
+        case .nativeGroup(let groupID):
+            if let group = NativeToolCatalog.shared.settingsGroups().first(where: { $0.id == groupID }) {
+                flatCustomIconToggleRow(
+                    title: group.title,
+                    isOn: Binding(
+                        get: { NativeToolCatalog.shared.isGroupEnabled(group) },
+                        set: { enabled in
+                            NativeToolCatalog.shared.setGroupEnabled(enabled, for: group)
+                            nativeToolRevision += 1
+                        }
+                    ),
+                    identifier: "hanlin-flat-group-\(group.id)"
+                ) {
+                    HanlinLivelyIconBadge(
+                        symbol: group.systemImage,
+                        palette: HanlinBadgePalette.semantic(key: HanlinToolIdentityKey.miniApp(group.id), symbol: group.systemImage),
+                        size: 28,
+                        isDimmed: isResponding
+                    )
+                }
+            }
+
+        case .mcpServer(let serverID):
+            if let server = mcpProvider.servers.first(where: { $0.id == serverID }) {
+                let isSelected = selectedMCPServerIDs.contains(server.id)
+                flatCustomIconToggleRow(
+                    title: MCPServerDisplayName.friendlyName(for: server),
+                    isOn: Binding(
+                        get: { isSelected },
+                        set: { enabled in
+                            let currentChatID = chatID
+                            let currentTemp = temporaryRecord
+                            Task {
+                                _ = try? await mcpProvider.setSelectedForChat(
+                                    serverID: server.id,
+                                    isSelected: enabled,
+                                    chatID: currentChatID,
+                                    temporary: currentTemp
+                                )
+                                if let refreshed = try? await mcpProvider.readSelection(chatID: currentChatID, temporary: currentTemp) {
+                                    selectedMCPServerIDs = refreshed
+                                }
+                            }
+                        }
+                    ),
+                    identifier: "hanlin-flat-mcp-\(server.slug)"
+                ) {
+                    MCPServerAppIcon(
+                        server: server,
+                        presentationIcons: mcpProvider.presentationIcons(for: server.id),
+                        size: 28
+                    )
+                }
+            }
+
+        case .skill(let skillRawID):
+            if let skill = HanlinSkillCatalog.shared.allInstalledSkills().first(where: { $0.id.rawValue == skillRawID }) {
+                let isEnabled = SkillStore.shared.isSkillEnabled(id: skill.id)
+                flatCustomIconToggleRow(
+                    title: skill.composerDisplayTitle,
+                    isOn: Binding(
+                        get: { isEnabled },
+                        set: { enabled in
+                            try? SkillStore.shared.setSkillEnabledPersisting(id: skill.id, enabled: enabled)
+                            skillRevision = SkillStore.shared.revision
+                        }
+                    ),
+                    disabled: !SkillStore.shared.isStateAvailable,
+                    identifier: "hanlin-flat-skill-\(skill.id.rawValue)"
+                ) {
+                    HanlinToolIdentityIcon(
+                        key: HanlinToolIdentityKey.skill(skill.id.rawValue),
+                        symbol: HanlinComposerCapabilities.skillSymbol(skill.id.rawValue),
+                        size: 28
+                    )
+                }
+            }
+
+        case .miniApp(let capID):
+            if let cap = composerCapabilities.first(where: { $0.id == capID }) {
+                let isAttached = capabilityDraft?.capabilityAttachments.contains(where: { $0.capability.id == cap.id }) ?? false
+                Button {
+                    onAttachCapability?(cap, nil)
+                } label: {
+                    HStack(spacing: 12) {
+                        HanlinToolIdentityIcon(capability: cap, size: 28)
+                        Text(cap.title)
+                            .font(HanlinTypography.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Spacer()
+                        if isAttached {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.subheadline)
+                                .foregroundStyle(HanlinBadgePalette.oceanBlue.accentColor)
+                        } else {
+                            Image(systemName: "plus.circle")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.horizontal, 4)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isResponding)
+                .accessibilityIdentifier("hanlin-flat-miniapp-\(cap.id)")
+            }
+        }
+    }
+
+    private func flatToggleToolRow(
+        title: String,
+        symbol: String,
+        palette: HanlinBadgePalette,
+        isOn: Binding<Bool>,
+        disabled: Bool = false,
+        identifier: String
+    ) -> some View {
+        flatCustomIconToggleRow(title: title, isOn: isOn, disabled: disabled, identifier: identifier) {
+            HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 28, isDimmed: isResponding || disabled)
+        }
+    }
+
+    private func flatCustomIconToggleRow<Icon: View>(
+        title: String,
+        isOn: Binding<Bool>,
+        disabled: Bool = false,
+        identifier: String,
+        @ViewBuilder icon: () -> Icon
+    ) -> some View {
+        HStack(spacing: 12) {
+            icon()
+            Text(title)
+                .font(HanlinTypography.subheadline.weight(.medium))
+                .foregroundStyle(disabled ? .secondary : .primary)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            Toggle("", isOn: isOn)
+                .labelsHidden()
+                .tint(HanlinBadgePalette.oceanBlue.accentColor)
+                .disabled(isResponding || disabled)
+        }
+        .padding(.horizontal, 4)
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func flatToolDragPreview(for item: ActionCenterFlatTool) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "line.3.horizontal")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Text(flatToolTitle(for: item))
+                .font(HanlinTypography.subheadline.weight(.medium))
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func flatToolTitle(for item: ActionCenterFlatTool) -> String {
+        switch item {
+        case .onlineSearch: String(localized: "Online Search", bundle: HanlinLocalization.bundle)
+        case .knowledgeBag: String(localized: "Knowledge Bag", bundle: HanlinLocalization.bundle)
+        case .deepThinking: String(localized: "Deep Thinking", bundle: HanlinLocalization.bundle)
+        case .planning: String(localized: "Planning & Execution", bundle: HanlinLocalization.bundle)
+        case .voiceGeneration: String(localized: "Voice Generation", bundle: HanlinLocalization.bundle)
+        case .imageGeneration: String(localized: "Image Aspect Ratio & Negative Prompts", bundle: HanlinLocalization.bundle)
+        case .systemCalendar: String(localized: "日历提醒", bundle: HanlinLocalization.bundle)
+        case .systemMaps: String(localized: "地图规划", bundle: HanlinLocalization.bundle)
+        case .systemWeather: String(localized: "天气查询", bundle: HanlinLocalization.bundle)
+        case .systemCanvas: String(localized: "信息画布", bundle: HanlinLocalization.bundle)
+        case .systemCode: String(localized: "代码执行", bundle: HanlinLocalization.bundle)
+        case .systemHealth: String(localized: "健康生活", bundle: HanlinLocalization.bundle)
+        case .nativeGroup(let id): NativeToolCatalog.shared.settingsGroups().first(where: { $0.id == id })?.title ?? id
+        case .mcpServer(let id): mcpProvider.servers.first(where: { $0.id == id }).map { MCPServerDisplayName.friendlyName(for: $0) } ?? "MCP"
+        case .skill(let id): HanlinSkillCatalog.shared.allInstalledSkills().first(where: { $0.id.rawValue == id })?.composerDisplayTitle ?? id
+        case .miniApp(let id): composerCapabilities.first(where: { $0.id == id })?.title ?? id
+        }
+    }
+
+    private func userInfoToolBinding(_ keyPath: ReferenceWritableKeyPath<UserInfo, Bool>) -> Binding<Bool> {
+        Binding(
+            get: { userInfos.first?[keyPath: keyPath] ?? true },
+            set: { newValue in
+                if let existing = userInfos.first {
+                    existing[keyPath: keyPath] = newValue
+                } else {
+                    let created = UserInfo()
+                    created[keyPath: keyPath] = newValue
+                    modelContext.insert(created)
+                }
+                try? modelContext.save()
+            }
+        )
     }
 
     #if targetEnvironment(simulator)
@@ -1178,7 +1713,7 @@ struct HanlinComposerGeneralActionsView: View {
     ) -> some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                HanlinLivelyIconBadge(symbol: systemImage, palette: palette, size: 30, isDimmed: disabled)
+                HanlinLivelyIconBadge(symbol: systemImage, palette: palette, size: 28, isDimmed: disabled)
                 Text(title)
                     .font(HanlinTypography.caption.weight(.semibold))
                     .foregroundStyle(disabled ? .secondary : .primary)
@@ -1187,7 +1722,7 @@ struct HanlinComposerGeneralActionsView: View {
             .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.attachmentMinimumHeight)
             .padding(.horizontal, 4)
             .padding(.vertical, 6)
-            .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
+            .background(Color(.secondarySystemFill).opacity(0.55), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(disabled)
