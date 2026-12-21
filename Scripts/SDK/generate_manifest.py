@@ -323,8 +323,19 @@ def standalone_miniapps_package_references(objects, canonical_packages=()):
     return exclusive
 
 
-def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
+def generate(selected_products=None, *, profile=DEFAULT_PROFILE, include_test_targets=None):
     validate_profile(profile, selected_products)
+    import re
+    if include_test_targets is None:
+        include_test_targets = []
+    if not isinstance(include_test_targets, list) or not all(
+            isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name)
+            for name in include_test_targets):
+        raise ValueError("SDK test targets must be an array of exact canonical target names")
+    if len(set(include_test_targets)) != len(include_test_targets):
+        raise ValueError("SDK test target selection contains duplicate names")
+    if include_test_targets and (profile != DEFAULT_PROFILE or not selected_products):
+        raise ValueError("Explicit test targets require a default selected-product profile")
     manifests=get_manifests(profile)
     products={};local_products={};targets=[];deps={};product_targets={};target_edges={};target_remote={}
     filesystem = {}
@@ -384,10 +395,13 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
         if deps.get("coreai-models") != expected:
             raise ValueError("CoreAI application profile requires the exact official CoreAILM URL and revision")
     all_target_names=set()
+    test_target_names=set()
     for folder,manifest in manifests:
         for t in manifest["targets"]:
             if t["name"] in all_target_names: raise ValueError("Duplicate target "+t["name"])
             all_target_names.add(t["name"])
+            if t["type"] == "test":
+                test_target_names.add(t["name"])
             edges=[];remote=set()
             for item in t["dependencies"]:
                 if "product" in item:
@@ -398,6 +412,9 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
             target_edges[t["name"]]=edges
             target_remote[t["name"]]=remote
             targets.append(target(t,folder,local_products))
+    unknown_tests=set(include_test_targets)-test_target_names
+    if unknown_tests:
+        raise ValueError("Unknown or non-test canonical targets: " + ", ".join(sorted(unknown_tests)))
     app_deps=application_dependencies(local_products, deps)
     if profile == COREAI_APPLICATION_PROFILE:
         runtime = local_products.get("hanlincoreai", {}).get("HanlinCoreAI")
@@ -441,7 +458,6 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
     target_edges["HanlinPythonBridge"]=["Python"]
     target_edges["Python"]=[]
     target_edges["AI_Hanlin"]=[json.loads(x) for x in app_deps if x.startswith('"')]
-    import re
     target_remote["AI_Hanlin"]={re.search(r'package: "([^"]+)"',x)[1].lower()
                                 for x in app_deps if x.startswith(".product(")}
     chosen_targets=set(target_edges)
@@ -456,6 +472,8 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
             for child in target_edges[name]:include(child)
         for name in selected_products:
             for child in product_targets[name]:include(child)
+        for name in include_test_targets:
+            include(name)
         products={name:value for name,value in products.items() if name in selected_products}
         targets=[value for value in targets
                  if re.search(r'name: "([^"]+)"',value)[1] in chosen_targets]
@@ -493,6 +511,8 @@ def generate(selected_products=None, *, profile=DEFAULT_PROFILE):
                        APPLICATION_PRODUCTS.relative_to(ROOT).as_posix(): hashlib.sha256(APPLICATION_PRODUCTS.read_bytes()).hexdigest()}}
     if profile != DEFAULT_PROFILE:
         receipt["buildProfile"] = profile_definition(profile)
+    if include_test_targets:
+        receipt["includeTestTargets"] = list(include_test_targets)
     return text,receipt
 
 def check_generated_outputs(text, receipt, root=None):
@@ -514,11 +534,13 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--products",nargs="+",help="Install only these public product closures, retaining canonical sources")
+    parser.add_argument("--include-test-target", action="append", dest="include_test_targets",
+                        help="Include an exact canonical test target; requires default --products selection")
     parser.add_argument("--profile", choices=PROFILES, default=DEFAULT_PROFILE,
                         help="Explicit application build graph; ordinary SDK installs retain default")
     args=parser.parse_args()
     selection=list(dict.fromkeys(part for item in args.products for part in item.split(","))) if args.products else None
-    text,receipt=generate(selection, profile=args.profile)
+    text,receipt=generate(selection, profile=args.profile, include_test_targets=args.include_test_targets)
     target=ROOT/"Package.swift"
     if args.check:
         check_generated_outputs(text, receipt)

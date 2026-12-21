@@ -150,6 +150,11 @@ public struct HanlinAwaitInvocationResultIntent: AppIntent {
             throw HanlinInvocationSnippetError.invalidInvocation
         }
         let store = try HanlinScriptExtensionStore()
+        let result = try await Self.waitForResult(id, from: store)
+        return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))
+    }
+
+    static func waitForResult(_ id: UUID, from store: HanlinScriptExtensionStore) async throws -> String {
         guard let command = try store.command(for: id) else {
             throw HanlinInvocationResultError.missing
         }
@@ -169,10 +174,12 @@ public struct HanlinAwaitInvocationResultIntent: AppIntent {
                 case .data(let data): result = data.base64EncodedString()
                 default: result = String(decoding: try value.jsonValue().canonicalJSONData(), as: UTF8.self)
                 }
-                return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))
+                return result
             case .queued, .running:
                 guard expiresAt > .now else { throw HanlinInvocationResultError.finished(.expired) }
                 try await Task.sleep(for: .milliseconds(100))
+            case .cancelled:
+                throw CancellationError()
             default:
                 throw HanlinInvocationResultError.finished(receipt.status)
             }

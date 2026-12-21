@@ -1,0 +1,214 @@
+{
+  "atUTC": "2026-12-09T20:48:33.764862+00:00",
+  "scope": "INDEPENDENT_PROVENANCE_SELECTION_AND_STATIC_LOCALITY_CHECK",
+  "authorCopyMapSHA256": "945adaefaa93c3e8b0ea79cf636e96dfb2c86d7d122335ac4197208a6b4e389a",
+  "originsVerified": [
+    {
+      "destination": "readset/Git/Scripts/CI/affected-validation-map.json",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/affected-validation-map.json",
+      "originKind": "fixed-Git-blob",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "copyMode": 420,
+      "originMode": null,
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980"
+    },
+    {
+      "destination": "readset/Git/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:.github/workflows/build-ios26-unsigned-ipa.yml",
+      "originKind": "fixed-Git-blob",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "copyMode": 420,
+      "originMode": null,
+      "gitBlob": "750ece5d2c3b6a602c00120898df0b0d65e680aa"
+    },
+    {
+      "destination": "readset/Git/AGENTS.md",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:AGENTS.md",
+      "originKind": "fixed-Git-blob",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "copyMode": 420,
+      "originMode": null,
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+    },
+    {
+      "destination": "readset/Git/PROJECT_AGENT_GUIDANCE.md",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:PROJECT_AGENT_GUIDANCE.md",
+      "originKind": "fixed-Git-blob",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "copyMode": 420,
+      "originMode": null,
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+    },
+    {
+      "destination": "readset/stdlib/pathlib.py",
+      "origin": "/usr/lib/python3.12/pathlib.py",
+      "originKind": "physical-file",
+      "bytes": 51153,
+      "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/stdlib/fnmatch.py",
+      "origin": "/usr/lib/python3.12/fnmatch.py",
+      "originKind": "physical-file",
+      "bytes": 5999,
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/stdlib/functools.py",
+      "origin": "/usr/lib/python3.12/functools.py",
+      "originKind": "physical-file",
+      "bytes": 38126,
+      "sha256": "cca971c456e1bec8b751aecdf41466f34dbf72321ee0840627280ba2ccf9d033",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/actual-timeout01/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+      "originKind": "physical-file",
+      "bytes": 1611,
+      "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/actual-timeout01/POSTRUN-CUSTODY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/POSTRUN-CUSTODY.json",
+      "originKind": "physical-file",
+      "bytes": 827,
+      "sha256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/original-portable-driver/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/driver-source01/RUN.py",
+      "originKind": "physical-file",
+      "bytes": 8051,
+      "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "readset/original-portable-driver/FULL-MODULE-CLOSURE-PLAN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/FULL-MODULE-CLOSURE-PLAN.json",
+      "originKind": "physical-file",
+      "bytes": 5119,
+      "sha256": "c36f61a95310fbe1135ecc2cabb92d9a435b05616b6dfda455dcfec885973e71",
+      "copyMode": 420,
+      "originMode": 420,
+      "gitBlob": null
+    },
+    {
+      "destination": "Original/Scripts/CI/plan_affected_validation.py",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/plan_affected_validation.py",
+      "originKind": "fixed-Git-blob",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "copyMode": 436,
+      "originMode": null,
+      "gitBlob": "1ac1ab40175d8e192947c52e9d3a9929160c0e29"
+    },
+    {
+      "destination": "candidate-source01/Scripts/CI/plan_affected_validation.py",
+      "origin": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/plan_affected_validation.py",
+      "originKind": "owned-candidate",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "copyMode": 436,
+      "originMode": 436,
+      "gitBlob": null
+    },
+    {
+      "destination": "Original/Scripts/CI/Tests/test_affected_validation.py",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/Tests/test_affected_validation.py",
+      "originKind": "fixed-Git-blob",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "copyMode": 436,
+      "originMode": null,
+      "gitBlob": "0dd2967237cfb0faeeea7ad2b3e716cefc0c52a0"
+    },
+    {
+      "destination": "candidate-source01/Scripts/CI/Tests/test_affected_validation.py",
+      "origin": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/Tests/test_affected_validation.py",
+      "originKind": "owned-candidate",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "copyMode": 436,
+      "originMode": 436,
+      "gitBlob": null
+    }
+  ],
+  "originCount": 15,
+  "authorTestPlanSHA256": "4234930caaf7446a8c251e338a52fedef1e2c144dbb1b4f10ab5483004fef31e",
+  "independentSelectionSHA256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+  "allFourExactArgvArraysEqual": true,
+  "twoSequentialInvocationsOfTwoCommands": true,
+  "originalBoundsEqual": true,
+  "all130AuthorDefRangeHashesEqualIndependentOriginalRange": true,
+  "twoDecoratorRangeDifferences": [
+    {
+      "identity": "AffectedValidationPlannerTests.setUpClass",
+      "independentDecoratorInclusive": "733a7fd8e9ad60dec1f6da116c4b95549df0afeca1e9a012bf07452bb84bd69f",
+      "authorDefToEnd": "b39198ab3b425ffa3bf9b92052971cd4392a18577d42d243eebc4953d1bb39d1"
+    },
+    {
+      "identity": "ComprehensiveValidationInfrastructureTests.setUpClass",
+      "independentDecoratorInclusive": "6f16afaa7acc9170b089fe34a4dbc5fbf75633fda21e8b286d9a5e22c0c0162f",
+      "authorDefToEnd": "7cdf8cfa77aecf72b2c184779346b41e962a78949f1c0877801962855b57eb1c"
+    }
+  ],
+  "allOldCompleteBodiesAndDecoratorsEqualBetweenOriginalAndCandidate": "INDEPENDENT-SOURCE-CHECKS.json3914c9ad",
+  "staticPatternCounts": {
+    "components": 118,
+    "validationGroups": 25,
+    "componentPatternSlots": 473,
+    "noImpactPatternSlots": 1246,
+    "totalPatternSlots": 1719,
+    "uniquePatterns": 1710,
+    "plainDirectoryFastPathSlots": 144,
+    "fallbackPatternSlots": 1575,
+    "currentChangedPaths": 1507,
+    "worstCaseChecks": 2590533
+  },
+  "currentChangedPathCountReference": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-planner-binding-source01/CHANGED-PATHS.json",
+    "sha256": "95fcc0aebf58458467583d5fdca659f0b89a637ea9a2f5798902a50ee9de47ff",
+    "scope": "Previously authenticated fixedb9a/1f05 vector; no diff/planner replay here."
+  },
+  "sourceLocalityFacts": {
+    "actualPathlibMatchCallee": "_compile_pattern_lines",
+    "decorator": "functools.lru_cache()",
+    "resolvedDefaultFromCopiedFunctools": 128,
+    "distinctOtherPathlibCompilerCache": 256,
+    "fnmatchCompilerCache": 32768,
+    "performanceInferenceOnly": true
+  },
+  "authorReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-source01-readback/READBACK.json",
+    "bytes": 370,
+    "sha256": "32cedb1da15c7b85f1ff970e546d6cb0e57ccb198df19feb9edcd7895360347f"
+  },
+  "currentSourceStatus": "ALL130_NOT_RUN",
+  "noCandidateOrLibraryFunctionInvocations": true,
+  "reviewerToolDiagnostics": [
+    "REVIEWER-DIAGNOSTIC01.json retains missing rg before source read; fallback text scan used.",
+    "REVIEWER-DIAGNOSTIC02.json retains an author/peer hash-range assertion: two classmethod decorators included by peer but author range begins at def. Corrected range comparison only; complete bodies/decorators remain exact.",
+    "Large hash/selector displays were split through retained response data; independent full-byte and AST checks did not depend on truncated text."
+  ]
+}

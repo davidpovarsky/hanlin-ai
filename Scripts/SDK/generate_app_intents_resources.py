@@ -82,6 +82,12 @@ KEYS += (
     "This MiniApp action has not finished yet. Get its result after it finishes.",
 )
 
+# Exact cancellation requests use the same original host-localized table.
+KEYS += (
+    "Request MiniApp Cancellation",
+    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
+)
+
 # Confirmed native snippets reuse the same original host table.
 KEYS += (
     "Run MiniApp Snippet",
@@ -113,6 +119,36 @@ KEYS += (
     "Snooze alarm",
     "Alarm ID",
 )
+
+# Native result validation uses the original shared contract-error translations.
+KEYS += (
+    "This MiniApp's result requirements could not be checked.",
+    "Some values do not meet this MiniApp's requirements. Update them and try again.",
+)
+
+# Native Snippet metadata, controls and errors reuse the canonical host table.
+KEYS += (
+    "Show MiniApp Snippet",
+    "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.",
+    "MiniApp snippet",
+    "MiniApp Native Result",
+    "Update MiniApp Snippet",
+    "Set MiniApp Snippet Value",
+    "Native presentation",
+    "Native action",
+    "The native presentation returned an invalid view.",
+    "This presentation requires an active native renderer.",
+    "Parameters JSON",
+    "MiniApp",
+    "The native presentation input could not be read.",
+    "This native presentation is unavailable in the current installed package.",
+    "The native presentation does not declare this action.",
+    "The native presentation changed. Open it again to use the current version.",
+    "The native presentation returned invalid state.",
+    "Try again",
+    "Value",
+)
+
 
 def render():
     catalog = json.loads(SOURCE.read_text())

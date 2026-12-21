@@ -670,4 +670,64 @@ struct HanlinUnifiedHostServicesTests {
             }
         }
     }
+
+    @MainActor
+    @Test(.timeLimit(.minutes(1))) func invalidatedNativeCrossAppSessionCompletesNewRequestsOnceWithoutDispatching() async throws {
+        let appID = try HanlinAppID(validating: "native-cross-app-\(UUID().uuidString.lowercased())")
+        var retiredOperations: [String] = []
+        let retired = NativeScriptHostServicesAdapter(appID: appID, grantedCapabilities: [],
+            canPresentUI: false, externalMiniAppOperation: { operation, _ in
+                retiredOperations.append(operation)
+                return #"{"ok":true}"#
+            })
+        defer { retired.invalidateRuntimeRequests() }
+        retired.invalidateRuntimeRequests()
+
+        let operations = ["miniapps.context", "miniapps.complete", "miniapps.cancel", "miniapps.return"]
+        var retiredCompletions: [(operation: String, receipt: String?, error: String?)] = []
+        for operation in operations {
+            retired.sendRequest("hanlin.cross-app", action: operation, capability: "miniapps",
+                payloadJSON: "{}") { receipt, error in
+                retiredCompletions.append((operation, receipt, error))
+            }
+            let completions = retiredCompletions.filter { $0.operation == operation }
+            #expect(completions.count == 1)
+            #expect(completions.first?.receipt == nil)
+            #expect(completions.first?.error == "NativeScript Host Services session is no longer active.")
+        }
+        #expect(retiredOperations.isEmpty)
+
+        // A new provider for the same app still dispatches and forwards its complete receipt.
+        var activeOperations: [String] = []
+        let expectedReceipt = #"{"ok":true,"receipt":{"revision":7,"payload":null}}"#
+        let active = NativeScriptHostServicesAdapter(appID: appID, grantedCapabilities: [],
+            canPresentUI: false, externalMiniAppOperation: { operation, payload in
+                activeOperations.append(operation)
+                #expect(payload == "{}")
+                return expectedReceipt
+            })
+        defer { active.invalidateRuntimeRequests() }
+        #expect(active.sessionID != retired.sessionID)
+        var activeCompletionCount = 0
+        let activeResult: (String?, String?) = await withCheckedContinuation { continuation in
+            active.sendRequest("hanlin.cross-app", action: "miniapps.context", capability: "miniapps",
+                payloadJSON: "{}") { receipt, error in
+                activeCompletionCount += 1
+                if activeCompletionCount == 1 {
+                    continuation.resume(returning: (receipt, error))
+                }
+            }
+        }
+        #expect(activeOperations == ["miniapps.context"])
+        #expect(activeCompletionCount == 1)
+        #expect(activeResult.0 == expectedReceipt)
+        #expect(activeResult.1 == nil)
+
+        // Recheck the retired provider after the live request has completed on the actor.
+        #expect(retiredOperations.isEmpty)
+        #expect(retiredCompletions.count == operations.count)
+        for operation in operations {
+            #expect(retiredCompletions.filter { $0.operation == operation }.count == 1)
+        }
+    }
 }

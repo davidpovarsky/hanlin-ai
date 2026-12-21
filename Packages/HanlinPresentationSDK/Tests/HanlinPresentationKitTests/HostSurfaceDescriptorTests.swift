@@ -151,6 +151,60 @@ struct HostSurfaceDescriptorTests {
         #expect(HostSurfaceResolution(nextHost.surface).palette.background == light)
     }
 
+    @Test(arguments: [false, true])
+    func selectedProfileConflictsRespectContentAndExplicitPrecedence(_ reversed: Bool) throws {
+        let originalHost = host(bindings: [.init(.torah, profile: .init("torah"))])
+        let standard = try #require(originalHost.availableProfiles.first { $0.id == "standard" })
+        let torah = try #require(originalHost.availableProfiles.first { $0.id == "torah" })
+        let conflicting = PresentationProfile(id: torah.id, version: torah.version,
+            shellID: torah.shellID, catalogIDs: torah.catalogIDs, themeID: "alternate",
+            motionPresetID: torah.motionPresetID, answerMode: torah.answerMode,
+            capabilities: torah.capabilities, renderTargets: torah.renderTargets,
+            sourcePresentation: torah.sourcePresentation)
+        #expect(torah.reference == conflicting.reference && torah != conflicting)
+        let id = UUID()
+        let validHost = hostWithProfiles([standard, conflicting], replacing: originalHost)
+        #expect(try ProfileResolver.resolve(host: validHost, conversationID: id,
+            contentKind: .torah).profile == conflicting)
+        let candidate = hostWithProfiles(
+            reversed ? [conflicting, standard, torah] : [torah, standard, conflicting],
+            replacing: originalHost)
+        #expect(throws: PresentationResolutionError.duplicateRegistration(torah.reference.key)) {
+            try ProfileResolver.resolve(host: candidate, conversationID: id, contentKind: .torah)
+        }
+        #expect(throws: PresentationResolutionError.duplicateRegistration(torah.reference.key)) {
+            try ProfileResolver.resolve(host: candidate, conversationID: id,
+                assignment: .init(conversationID: id, profile: torah.reference), contentKind: .research)
+        }
+        let expected = try ProfileResolver.resolve(host: originalHost, conversationID: id,
+            assignment: .init(conversationID: id, profile: standard.reference), contentKind: .torah)
+        let explicit = try ProfileResolver.resolve(host: candidate, conversationID: id,
+            assignment: .init(conversationID: id, profile: standard.reference), contentKind: .torah)
+        #expect(explicit == expected)
+    }
+
+    @Test func identicalProfileDefinitionsPreserveContentAndExplicitSelection() throws {
+        let originalHost = host(bindings: [.init(.torah, profile: .init("torah"))])
+        let torah = try #require(originalHost.availableProfiles.first { $0.id == "torah" })
+        let candidate = hostWithProfiles(originalHost.availableProfiles + [torah], replacing: originalHost)
+        let id = UUID()
+        let expected = try ProfileResolver.resolve(host: originalHost, conversationID: id, contentKind: .torah)
+        let content = try ProfileResolver.resolve(host: candidate, conversationID: id, contentKind: .torah)
+        let explicit = try ProfileResolver.resolve(host: candidate, conversationID: id,
+            assignment: .init(conversationID: id, profile: torah.reference), contentKind: .research)
+        #expect(content == expected)
+        #expect(explicit == expected)
+    }
+
+    private func hostWithProfiles(_ profiles: [PresentationProfile],
+                                  replacing original: HostPresentationDescriptor) -> HostPresentationDescriptor {
+        .init(appID: original.appID, defaultProfile: original.defaultProfile,
+            availableProfiles: profiles, catalogProviders: original.catalogProviders,
+            shells: original.shells, hostCapabilities: original.hostCapabilities,
+            renderTargets: original.renderTargets, surface: original.surface,
+            contentProfiles: original.contentProfiles)
+    }
+
     private func host(surface: HostSurfaceDescriptor? = nil,
                       bindings: [HostContentProfileBinding]? = nil) -> HostPresentationDescriptor {
         let catalog = ComponentCatalogDescriptor(reference: .init("original"), renderTargets: [.swiftui],

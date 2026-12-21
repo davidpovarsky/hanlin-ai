@@ -97,7 +97,7 @@ declare const $element: {
 declare const $file: {
   exists(relativePath: string): boolean;
   read(relativePath: string): string;
-  readJSON(relativePath: string): ScriptWidgetJSONObject;
+  readJSON(relativePath: string): ScriptWidgetJSONObject | undefined;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift */

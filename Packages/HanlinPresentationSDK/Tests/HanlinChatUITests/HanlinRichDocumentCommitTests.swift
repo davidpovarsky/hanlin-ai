@@ -32,16 +32,79 @@ struct HanlinRichDocumentCommitTests {
         var isReadyForCommit = true
         var commitReadinessError: String?
         var receivedDeadline: ContinuousClock.Instant?
+        var validatesFormRules = false
         let operation: @MainActor () async throws -> Void
         init(_ operation: @escaping @MainActor () async throws -> Void) { self.operation = operation }
-        func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
+        func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws {
             guard isReadyForCommit else { throw OpenUICommitError.notReady }
             receivedDeadline = deadline
+            validatesFormRules = validatingFormRules
             try await operation()
             hasPendingInput = false; committed = true
         }
         func discardPendingInput() { hasPendingInput = false; commitGeneration += 1 }
     }
+
+    @Test func formValidationIsExplicitAndTheOriginalPublicCommitRemainsACKOnly() async throws {
+        let scope = OpenUICommitScope()
+        let participant = Participant {}
+        scope.attach(participant)
+        let originalCommit = scope.commitPendingChanges(for:validating:)
+        try await originalCommit([], {})
+        #expect(!participant.validatesFormRules)
+
+        let deadline = ContinuousClock.now.advanced(by: .seconds(1))
+        try await scope.commitPendingChanges(until: deadline, validatingFormRules: true)
+        #expect(participant.validatesFormRules)
+        #expect(participant.receivedDeadline == deadline)
+        #expect(!scope.isCommitting)
+    }
+
+    @Test func formRuleRejectionKeepsTheCommitRetryable() async throws {
+        let scope = OpenUICommitScope()
+        var invalid = true
+        let participant = Participant {
+            if invalid { throw OpenUICommitError.formValidationFailed }
+        }
+        // Form rules run after the input ACK, including untouched fields.
+        participant.hasPendingInput = false
+        scope.attach(participant)
+        var rejected = false
+        do { try await scope.commitPendingChanges(validatingFormRules: true) }
+        catch OpenUICommitError.formValidationFailed { rejected = true }
+        #expect(rejected)
+        #expect(!scope.isCommitting)
+        #expect(participant.commitReadinessError == nil)
+        #expect(!participant.hasPendingInput)
+        invalid = false
+        try await scope.commitPendingChanges(validatingFormRules: true)
+        #expect(participant.committed && !scope.hasPendingChanges)
+    }
+
+    @Test(arguments: [false, true])
+    func formCommitRetainsCancellationAndGenerationChecks(_ cancellation: Bool) async throws {
+        let scope = OpenUICommitScope(), gate = Gate()
+        let participant = Participant { await gate.pause() }
+        scope.attach(participant)
+        let pending = Task { @MainActor in
+            try await scope.commitPendingChanges(validatingFormRules: true)
+        }
+        await gate.entered()
+        #expect(participant.validatesFormRules)
+        if cancellation { pending.cancel() }
+        else { participant.commitGeneration += 1 }
+        gate.release()
+        do {
+            try await pending.value
+            Issue.record("A cancelled or replaced Form commit must not complete")
+        } catch is CancellationError {
+            #expect(cancellation)
+        } catch OpenUICommitError.replaced {
+            #expect(!cancellation)
+        }
+        #expect(!scope.isCommitting)
+    }
+
     private func makeSession() throws -> HanlinRichDocumentSession {
         HanlinRichDocumentSession(document: try OpenUICatalogs.richDocument(appID: "commit-proof",
             containerID: UUID(), documentID: UUID(), source: "Details", plainText: "Details"))

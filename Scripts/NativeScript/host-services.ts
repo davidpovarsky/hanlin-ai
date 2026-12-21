@@ -134,7 +134,16 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         'hanlin.cross-app', operation, 'miniapps', JSON.stringify(payload), (receipt, error) => {
           if (error !== null) { reject(new Error(error)); return; }
           if (receipt === null) { reject(new Error('MiniApps returned no receipt.')); return; }
-          try { resolve(JSON.parse(receipt) as T); } catch { reject(new Error('MiniApps returned invalid JSON.')); }
+          try {
+            const value: unknown = JSON.parse(receipt);
+            if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&
+                (value === null || typeof value !== 'object' || Array.isArray(value) ||
+                 !Object.hasOwn(value, 'ok') || (value as {ok?: unknown}).ok !== true)) {
+              reject(new Error('MiniApps operation was not acknowledged.'));
+              return;
+            }
+            resolve(value as T);
+          } catch { reject(new Error('MiniApps returned invalid JSON.')); }
         });
     });
   }
@@ -188,7 +197,12 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
   function surface<T>(operation: string, payload: unknown = {}): Promise<T> {
     return new Promise((resolve, reject) => {
       boundBridge.sendRequestActionCapabilityPayloadJSONCompletion(
-        'hanlin.host-services', operation, 'live-activity', JSON.stringify(payload), (receipt, error) => {
+        'hanlin.host-services', operation, 'live-activity', JSON.stringify(payload, (_key, value: unknown) => {
+          if (typeof value === 'number' && !Number.isFinite(value)) {
+            throw new Error('Live Activity payload contains a non-finite number.');
+          }
+          return value;
+        }), (receipt, error) => {
           if (error !== null) { reject(new Error(error)); return; }
           if (receipt === null) { reject(new Error('Live Activity operation returned no result.')); return; }
           try { resolve(JSON.parse(receipt) as T); } catch { reject(new Error('Live Activity operation returned invalid JSON.')); }
@@ -247,12 +261,24 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         void Promise.resolve().then(() => handler({
           caller, parameters: JSON.parse(payloadJSON) as RuntimeJSONValue,
         })).then(value => {
-          const encoded = JSON.stringify(value);
+          const encoded = JSON.stringify(value, (_key, item: unknown) => {
+            if (typeof item === 'number' && !Number.isFinite(item)) {
+              throw new Error('Action result contains a non-finite number.');
+            }
+            return item;
+          });
           if (typeof encoded !== 'string') throw new Error('A MiniApp action must return a JSON value.');
           return encoded;
         }).then(
           encoded => reply(encoded, null),
-          error => reply(null, error instanceof Error ? error.message : String(error)),
+          error => {
+            let message = 'Action failed.';
+            try {
+              const display = error instanceof Error ? error.message : String(error);
+              if (typeof display === 'string') message = display;
+            } catch {}
+            reply(null, message);
+          },
         );
       });
     },

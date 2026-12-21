@@ -542,6 +542,59 @@ struct HanlinMiniAppOpenUIPresentationTests {
         }
     }
 
+
+    @Test func formRulesKeepTheOriginalDraftEditableUntilValidDone() async throws {
+        let program = """
+        $result = ""
+        field = Input("shareDraft", "Share draft", "text", {required: true, minLength: 3, maxLength: 12}, $result)
+        root = Form("response", Buttons([]), [FormControl("Share draft", field)])
+        """
+        let fixture = try Fixture(source: program)
+        defer { fixture.remove() }
+        let session = HanlinMiniAppShareSession(request: fixture.request, store: fixture.store,
+            richAppID: "test.original.openui.share")
+        await session.prepareRich(generation: session.generation)
+        let owner = try #require(session.richPresentation)
+        defer { owner.retireMount() }
+        try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
+            _ = try await readyWebView(in: controller.view)
+            try await eventually { owner.canAcknowledge && findTextField(in: controller.view) != nil }
+            let field = try #require(findTextField(in: controller.view))
+            for invalid in ["", "ab", "ThirteenChars!"] {
+                #expect(field.becomeFirstResponder())
+                field.selectAll(nil)
+                if field.hasText { field.deleteBackward() }
+                if !invalid.isEmpty { field.insertText(invalid) }
+                session.confirm {
+                    field.unmarkText()
+                    controller.view.endEditing(false)
+                }
+                try await eventually { session.errorMessage != nil && !session.isConfirming }
+                #expect(!session.isClosing && session.canConfirm)
+                #expect(field.text == invalid)
+                #expect(owner.state.values["$result"] == .string(invalid))
+                let retained = try fixture.prepare()
+                #expect(retained.values["$result"] == .string(invalid))
+                #expect(retained.revision == owner.prepared.revision)
+            }
+            let corrected = "שלום valid"
+            #expect(field.becomeFirstResponder())
+            field.selectAll(nil)
+            field.insertText(corrected)
+            let output = try await session.wait {
+                session.confirm {
+                    field.unmarkText()
+                    controller.view.endEditing(false)
+                }
+            }
+            #expect(output == .string(corrected))
+            #expect(session.isClosing && !session.canConfirm)
+            let reopened = HanlinScriptExtensionStore(root: fixture.root)
+            #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: owner.prepared.revision, store: reopened) == output)
+        }
+    }
+
     @Test func missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft() async throws {
         let fixture = try Fixture(resultStateKey: "$notProduced")
         defer { fixture.remove() }
@@ -686,7 +739,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
         let request: HanlinNativePresentationRequest
         let descriptor: HanlinRichPresentationDescriptor
 
-        init(resultStateKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil) throws {
+        init(resultStateKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil, source: String? = nil) throws {
             root = FileManager.default.temporaryDirectory
                 .appending(path: "hanlin-openui-share-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
@@ -699,7 +752,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
             request = .init(identity: identity, kind: .share, actionName: "present",
                 inputText: "Original input text", parameters: .object(["privateInput": .string("Kept")]),
                 requiresConfirmation: true)
-            let source = """
+            let source = source ?? """
             $result = "Initial draft"
             root = Input("shareDraft", "Share draft", "text", null, $result)
             """

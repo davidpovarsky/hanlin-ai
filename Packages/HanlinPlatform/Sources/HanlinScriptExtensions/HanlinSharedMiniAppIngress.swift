@@ -100,7 +100,7 @@ extension HanlinSharedMiniAppRequest {
         let url = try inbox.ownedFile(batchID: batchID, itemID: item.id)
         // Recheck the bytes actually read after ownedFile verification, so a
         // replaced file cannot enter through a second unverified URL read.
-        let descriptor = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        let descriptor = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard descriptor >= 0 else { throw HanlinShareInboxError.invalidFile }
         let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
         defer { try? handle.close() }

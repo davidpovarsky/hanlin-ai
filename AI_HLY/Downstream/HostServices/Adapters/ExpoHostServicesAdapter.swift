@@ -95,7 +95,7 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
             return "{\"ok\":true}"
 
         case "actions.next":
-            let request = try await actionChannel.next()
+            let request = try await actionChannel.nextForRuntime()
             return String(decoding: try request.jsonData(), as: UTF8.self)
 
         case "actions.complete":
@@ -103,12 +103,28 @@ public final class ExpoHostServicesAdapter: NSObject, @unchecked Sendable, Hanli
                   case let .string(rawID)? = object["id"], let id = UUID(uuidString: rawID) else {
                 throw HanlinHostServiceError.invalidRequest("Action completion requires a valid invocation id")
             }
+            let result: Result<HanlinValue, HanlinMiniAppActionChannel.ChannelError>
             if case let .string(message)? = object["error"] {
-                try await actionChannel.complete(id: id, result: .failure(.executionFailed(message)))
+                result = .failure(.executionFailed(message))
             } else {
                 let value = try HanlinValue(jsonValue: object["value"] ?? .null)
-                try await actionChannel.complete(id: id, result: .success(value))
+                result = .success(value)
             }
+            if let rawDelivery = object["deliveryID"] {
+                guard case let .string(rawDeliveryID) = rawDelivery,
+                      let deliveryID = UUID(uuidString: rawDeliveryID) else {
+                    throw HanlinHostServiceError.invalidRequest("Action completion requires a valid delivery id")
+                }
+                let acknowledgement = try await actionChannel.acknowledgeCompletion(
+                    id: id, deliveryID: deliveryID, result: result)
+                return String(decoding: try HanlinJSONValue.object([
+                    "ok": .bool(true), "id": .string(id.uuidString),
+                    "deliveryID": .string(deliveryID.uuidString),
+                    "disposition": .string(acknowledgement == .cancelled ? "cancelled" : "completed")
+                ]).canonicalJSONData(limits: .unbounded), as: UTF8.self)
+            }
+            // Older JS bundles keep the original throwing completion contract.
+            try await actionChannel.complete(id: id, result: result)
             return "{\"ok\":true}"
 
         case "capabilities.has":

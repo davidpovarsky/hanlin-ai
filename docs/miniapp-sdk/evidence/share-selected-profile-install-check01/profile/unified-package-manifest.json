@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "sourceOwnership": "one original source path per target",
+  "applicationModule": null,
+  "applicationSourceCount": 0,
+  "selectedProducts": [
+    "HanlinExtensionContracts",
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptExtensions",
+    "HanlinScriptStore",
+    "HanlinTranslationUI",
+    "HanlinMiniAppShareUI"
+  ],
+  "products": [
+    "HanlinMiniAppShareUI",
+    "HanlinTranslationUI",
+    "HanlinExtensionContracts",
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptStore",
+    "HanlinScriptExtensions"
+  ],
+  "targets": 24,
+  "localPackageEdgesRemaining": 0,
+  "localPackageEdgesInClosure": 0,
+  "retainedPackages": [],
+  "inputs": {
+    "Packages/HanlinAgentSDK/Package.swift": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+    "Packages/HanlinAppExtensionsSDK/Package.swift": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+    "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+    "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+    "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+    "Packages/HanlinExternalBridge/Package.swift": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+    "Packages/HanlinMiniAppsBridge/Package.swift": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+    "Packages/HanlinNativeScriptRuntime/Package.swift": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+    "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+    "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+    "Packages/HanlinPresentationSDK/Package.swift": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+    "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+    "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+    "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+    "Packages/HanlinSkillFormat/Package.swift": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+    "Packages/HanlinTextStudioMiniApp/Package.swift": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+    "Packages/HanlinTorahTools/Package.swift": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+    "Packages/HanlinWidgetSDK/Package.swift": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+    "Packages/HanlinWikipediaMiniApp/Package.swift": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+    "Packages/IOSSystemLite/Package.swift": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+    "Packages/TorahLibraryKit/Package.swift": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+    "Scripts/SDK/application_products.json": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"
+  }
+}

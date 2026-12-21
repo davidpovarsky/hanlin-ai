@@ -215,6 +215,13 @@ class LockedNativeWorkflowTests(unittest.TestCase):
         self.assertNotIn("sdk_native_locked_inputs", updater.get("if", ""))
         self.assertEqual(default["run"], updater["run"])
 
+    def test_device_job_preserves_the_original_two_hour_export_budget(self):
+        # e09babf7 raised only this outer job budget after the complete producer
+        # exhausted one hour; the export and validation guards stay independent.
+        device = self.workflow["jobs"]["build-ios26-unsigned-ipa"]
+        self.assertEqual("xcode-27", device["runs-on"])
+        self.assertEqual(120, device["timeout-minutes"])
+
     def test_planning_guard_precedes_planner_and_full_export_is_guarded_both_sides(self):
         planning = self.workflow["jobs"]["plan-affected-validation"]["steps"]
         check = next(step for step in planning if step.get("name") == "Validate locked SDK producer selection")
@@ -223,8 +230,6 @@ class LockedNativeWorkflowTests(unittest.TestCase):
         self.assertIn("--check-dispatch", check["run"])
         self.assertIn("toJSON(inputs)", check["env"]["HANLIN_SDK_WORKFLOW_INPUTS"])
         device = self.workflow["jobs"]["build-ios26-unsigned-ipa"]
-        self.assertEqual("xcode-27", device["runs-on"])
-        self.assertEqual(60, device["timeout-minutes"])
         export = next(step for step in device["steps"] if step.get("id") == "sdk-native-export")["run"]
         first = export.index("verify_sdk_native_locked_inputs.py")
         last = export.rindex("verify_sdk_native_locked_inputs.py")

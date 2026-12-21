@@ -29,6 +29,19 @@ hashes={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in inputs}
 scheme=ET.parse(root/'AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme')
 assert any(ref.get('BlueprintName')=='HanlinApp' for ref in scheme.iter('BuildableReference'))
 command=['xcodebuild','-resolvePackageDependencies','-project','AI_HLY.xcodeproj','-scheme','AI_HLY','-clonedSourcePackagesDirPath',str(pathlib.Path(os.environ['RUNNER_TEMP'])/'skill-format-app-sourcepackages')]
+# Optional, documented Xcode paths; the default resolver invocation stays unchanged.
+owned_paths=os.environ.get('HANLIN_RESOLVE_OWNED_PATHS','0')
+if owned_paths not in ('0','1'):
+    raise ValueError('HANLIN_RESOLVE_OWNED_PATHS must be 0 or 1')
+if owned_paths=='1':
+    owned_temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+    if not owned_temp.is_absolute():
+        raise ValueError('Owned resolver paths require absolute RUNNER_TEMP')
+    command.extend(['-packageCachePath',str(owned_temp/'skill-format-app-package-cache'),
+                    '-derivedDataPath',str(owned_temp/'skill-format-app-derived-data')])
+    # SwiftPM selects its manifest compiler module cache separately from package caches.
+    os.environ['SWIFTPM_MODULECACHE_OVERRIDE']=str(owned_temp/'skill-format-app-module-cache')
+    os.environ['TMPDIR']=str(owned_temp)
 (out/'command.json').write_text(json.dumps(command))
 status={'classification':'NOT_RUN','builds':0,'tests':0,
         'scope':'App dependency resolver only; canonical native prerequisite compilation is separate'}

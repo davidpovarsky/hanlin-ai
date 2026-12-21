@@ -164,17 +164,28 @@ window.hanlinOpenUI = {
     const channel = nativeChannel;
     if (channel?.generation === generation) native?.act(id).catch(error => reportNative(channel, error));
   },
-  async commit(generation, editSequence) {
+  async commit(generation, editSequence, validateForms = false) {
     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
+    // null explicitly means this renderer cannot validate native Form rules.
+    // Ordinary ACK-only callers retain their original reply and behavior.
+    let formsValid = null;
     if (current.target === 'swiftui') {
       const channel = nativeChannel;
       if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');
       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
       // The reply resolves only after the native state store and the document's
       // synchronous onChange have accepted the full original-interpreter value.
+      const acknowledgedState = validateForms ? JSON.stringify(encodeState(native.lastState)) : null;
       await channel.state(native.lastState, true);
       if (nativeChannel !== channel) throw new Error('Presentation replaced');
       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
+      if (validateForms) {
+        // Local Set/Reset or host updates can change state without a native edit
+        // sequence. Rules must describe the same state that crossed this ACK.
+        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
+        formsValid = native.validateFormRules();
+        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
+      }
     } else {
       // An explicit external save boundary is a supported React integration
       // point. Blur uses the original component's editing behavior; no action
@@ -183,7 +194,7 @@ window.hanlinOpenUI = {
       await reactStateAcknowledgement;
     }
     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
-    return { generation, editSequence };
+    return validateForms ? { generation, editSequence, formsValid } : { generation, editSequence };
   },
   dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; reactChannel = undefined; current = undefined; mounted?.unmount(); },
 };

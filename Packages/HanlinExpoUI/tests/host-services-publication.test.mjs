@@ -22,6 +22,7 @@ const hooks = registerHooks({
     if (specifier === 'base64-js') return {url: 'hanlin-test:base64', shortCircuit: true};
     if (specifier === './miniapp-assistant') return next('./miniapp-assistant.ts', context);
     if (specifier === './miniapp-actions') return next('./miniapp-actions.ts', context);
+    if (specifier === './apple-services') return next('./apple-services.ts', context);
     return next(specifier, context);
   },
   load(url, context, next) {

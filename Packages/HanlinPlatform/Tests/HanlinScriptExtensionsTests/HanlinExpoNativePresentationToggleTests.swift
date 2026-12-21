@@ -58,6 +58,93 @@ struct HanlinExpoNativePresentationToggleTests {
         try expect(fixture.prepare(), enabled: false, changes: 0, presses: 2)
     }
 
+    @Test("Confirmed toggles retain exact Boolean results, revision fences and session isolation",
+          arguments: [false, true])
+    func confirmedTogglesPreserveExactSelectionAndSessionBoundaries(desiredValue: Bool) throws {
+        let fixture = try Fixture(kind: .snippet, confirmed: true)
+        defer { fixture.remove() }
+        let initial = try fixture.prepare()
+        try expect(initial, enabled: false, changes: 0, presses: 0)
+        #expect(!initial.hasOutput)
+
+        let first = try command(initial, action: "switch", nonce: "confirmed-first", desired: desiredValue)
+        let changed = try fixture.prepare(action: first)
+        try expect(changed, enabled: desiredValue, changes: 1, presses: 0)
+        #expect(changed.hasOutput)
+        #expect(changed.revision == initial.revision + 1)
+
+        // A new event sets the same intended value; it must not invert the selection.
+        let second = try command(changed, action: "switch", nonce: "confirmed-second", desired: desiredValue)
+        let current = try fixture.prepare(action: second)
+        try expect(current, enabled: desiredValue, changes: 2, presses: 0)
+        #expect(current.revision == changed.revision + 1)
+        let committedBytes = try fixture.stateData()
+
+        // An acknowledged old nonce keeps the latest state even though its revision is older.
+        let replay = try fixture.prepare(action: first)
+        try expect(replay, enabled: desiredValue, changes: 2, presses: 0)
+        #expect(replay.revision == current.revision)
+        #expect(try fixture.stateData() == committedBytes)
+        let reopened = try HanlinNativePresentationExecutor.prepare(fixture.request,
+            store: .init(root: fixture.root))
+        try expect(reopened, enabled: desiredValue, changes: 2, presses: 0)
+        #expect(reopened.revision == current.revision)
+        #expect(reopened.hasOutput)
+        #expect(try fixture.stateData() == committedBytes)
+
+        let stale = try command(changed, action: "switch", nonce: "stale-new-event", desired: !desiredValue)
+        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare(action: stale) }
+        #expect(throws: HanlinNativePresentationError.self) {
+            _ = try HanlinNativePresentationExecutor.confirm(fixture.request,
+                revision: changed.revision, store: fixture.store)
+        }
+        #expect(try fixture.stateData() == committedBytes)
+
+        let expected: HanlinValue = .object(["selected": .bool(desiredValue)])
+        let output = try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: reopened.revision, store: .init(root: fixture.root))
+        #expect(output == expected)
+        #expect(String(decoding: try HanlinShortcutValueCodec.encodeJSON(output), as: UTF8.self)
+            == (desiredValue ? #"{"selected":true}"# : #"{"selected":false}"#))
+        let confirmedBytes = try fixture.stateData()
+        let late = try command(reopened, action: "switch", nonce: "after-confirmation", desired: !desiredValue)
+        #expect(throws: HanlinNativePresentationError.self) { _ = try fixture.prepare(action: late) }
+        try HanlinNativePresentationExecutor.cancel(fixture.request, store: fixture.store)
+        #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
+            revision: reopened.revision, store: fixture.store) == expected)
+        #expect(try fixture.stateData() == confirmedBytes)
+
+        let cancelled = try Fixture(kind: .snippet, confirmed: true)
+        defer { cancelled.remove() }
+        let cancelInitial = try cancelled.prepare()
+        let cancelDraft = try cancelled.prepare(action:
+            command(cancelInitial, action: "switch", nonce: "before-cancel", desired: !desiredValue))
+        try expect(cancelDraft, enabled: !desiredValue, changes: 1, presses: 0)
+        #expect(cancelDraft.hasOutput)
+        let pending = try command(cancelDraft, action: "switch", nonce: "after-cancel", desired: desiredValue)
+        try HanlinNativePresentationExecutor.cancel(cancelled.request, store: cancelled.store)
+        let cancelledBytes = try cancelled.stateData()
+        #expect(throws: HanlinNativePresentationError.self) { _ = try cancelled.prepare(action: pending) }
+        #expect(throws: HanlinNativePresentationError.self) {
+            _ = try HanlinNativePresentationExecutor.confirm(cancelled.request,
+                revision: cancelDraft.revision, store: cancelled.store)
+        }
+        #expect(try cancelled.stateData() == cancelledBytes)
+
+        // A distinct confirmed session of the same installed program remains usable.
+        let sibling = HanlinNativePresentationRequest(identity: cancelled.request.identity, kind: .snippet,
+            actionName: cancelled.request.actionName, requiresConfirmation: true)
+        let separate = try HanlinNativePresentationExecutor.prepare(sibling, store: cancelled.store)
+        try expect(separate, enabled: false, changes: 0, presses: 0)
+        #expect(!separate.hasOutput)
+        let selected = try HanlinNativePresentationExecutor.prepare(sibling, store: cancelled.store,
+            action: command(separate, action: "switch", nonce: "sibling-selection", desired: desiredValue))
+        try expect(selected, enabled: desiredValue, changes: 1, presses: 0)
+        #expect(try HanlinNativePresentationExecutor.confirm(sibling,
+            revision: selected.revision, store: cancelled.store) == expected)
+        #expect(try cancelled.stateData() == cancelledBytes)
+    }
+
     private func command(_ execution: HanlinNativePresentationExecution, action: String,
                          nonce: String, desired: Bool? = nil) throws -> HanlinWidgetActionCommand {
         guard case let .expo(_, context) = execution.prepared else {
@@ -96,7 +183,7 @@ struct HanlinExpoNativePresentationToggleTests {
         let store: HanlinScriptExtensionStore
         let request: HanlinNativePresentationRequest
 
-        init(kind: HanlinNativePresentationKind) throws {
+        init(kind: HanlinNativePresentationKind, confirmed: Bool = false) throws {
             root = FileManager.default.temporaryDirectory
                 .appending(path: "hanlin-expo-presentation-toggle-" + UUID().uuidString)
                 .resolvingSymlinksInPath()
@@ -106,7 +193,10 @@ struct HanlinExpoNativePresentationToggleTests {
                 packageID: try .init(validating: "package.expo.presentation.toggle"),
                 generation: 1, entrypointID: "panel")
             request = .init(identity: identity, kind: kind, actionName: kind == .snippet ? "present" : nil,
-                keyboard: kind == .keyboard ? .init(hasFullAccess: false) : nil)
+                keyboard: kind == .keyboard ? .init(hasFullAccess: false) : nil,
+                requiresConfirmation: confirmed ? true : nil)
+            let confirmationOutput = confirmed
+                ? ", __hanlinPresentationEffect: { output: { selected: value } }" : ""
             let program = HanlinWidgetProgram(engine: .expo,
                 sourceSHA256: String(repeating: "a", count: 64), compilerSHA256: String(repeating: "b", count: 64),
                 javaScript: """
@@ -115,7 +205,7 @@ struct HanlinExpoNativePresentationToggleTests {
                     target: "switch",
                     isOn: props.enabled === true,
                     onIsOnChange: value => ({
-                      ...props, enabled: value, changes: (props.changes || 0) + 1
+                      ...props, enabled: value, changes: (props.changes || 0) + 1\(confirmationOutput)
                     })
                   }, React.createElement(Text, {}, "מתג")),
                   React.createElement(Button, {
@@ -140,6 +230,13 @@ struct HanlinExpoNativePresentationToggleTests {
                     .init(identity: identity, displayName: "Expo keyboard", kind: .keyboard, nativePresentation: descriptor),
                     .init(identity: identity, displayName: "Expo notification", kind: .notificationUI, nativePresentation: descriptor)
                 ]))
+        }
+
+        func stateData() throws -> Data {
+            let files = try #require(FileManager.default.enumerator(at: root,
+                includingPropertiesForKeys: nil)?.allObjects as? [URL])
+            let url = try #require(files.first { $0.lastPathComponent == request.sessionID.uuidString + ".json" })
+            return try Data(contentsOf: url)
         }
 
         func prepare(action: HanlinWidgetActionCommand? = nil) throws -> HanlinNativePresentationExecution {

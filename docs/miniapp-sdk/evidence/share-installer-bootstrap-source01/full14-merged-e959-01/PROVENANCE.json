@@ -1,0 +1,149 @@
+{
+  "assembledAtUTC": "2026-12-10T00:54:19.465005+00:00",
+  "assembler": "/root/miniapps_share",
+  "copyPolicy": "Complete original bytes only; no schema or historical-status rewrites, filtering or raw-log normalization.",
+  "coverage": {
+    "AppleShareShortcutsAcceptance": "NOT_RUN",
+    "SDKNativePhaseA": "NOT_RUN",
+    "existingFixtureGeneratorAndMocksPreserved": true,
+    "fullSevenProductHanlinGeneration": "NOT_RUN",
+    "nativeUIMethods11": "NOT_RUN",
+    "originalInstallerMethods": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 14,
+      "SKIP": 0
+    },
+    "selectedMethodAlreadyIncluded": true
+  },
+  "gitOperationPerformed": false,
+  "historicalFieldsPreserved": {
+    "Actual/RESULT.json:full14": "EXIT_ZERO_PENDING_CASE_RECONCILIATION",
+    "Control/STAGED-INPUTS.json:testsExecuted": 0,
+    "Source/ENTRYPOINT-REPORT.json:full14Outcome": "NOT_RUN"
+  },
+  "inputBytes": 189189,
+  "inputCount": 9,
+  "inputVerification": [
+    {
+      "bytes": 22628,
+      "gitBlob": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/SDK/tests/test_install.py",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 28012,
+      "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "gitMode": "100755",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/SDK/install.py",
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 55791,
+      "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+      "gitMode": "100755",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 18146,
+      "gitBlob": "1fc1469b9f5ff0670f614e324baa3e2e1e64b497",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 30015,
+      "gitBlob": "503fef2271b52deb9ae98139673f6604c7a6c935",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/SDK/generate_manifest.py",
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 27514,
+      "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 4427,
+      "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 1217,
+      "gitBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "stagedPhysicalRehashed": true
+    },
+    {
+      "bytes": 1439,
+      "gitBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+      "gitMode": "100644",
+      "matchesDonorAndMergedJoin": true,
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "stagedPhysicalRehashed": true
+    }
+  ],
+  "intendedGitPrefix": "docs/miniapp-sdk/evidence/share-installer-bootstrap-source01/full14-merged-e959-01",
+  "kind": "PUBLIC_FULL14_EVIDENCE_PACKET_ASSEMBLY",
+  "laterAcceptance": "Root/ROOT-ACCEPTANCE.json",
+  "originalInputIdentityAuthority": "Control/STAGED-INPUTS.json; Source/DONOR-AND-MERGE-JOIN.json",
+  "publicationPerformed": false,
+  "resourceNotice": "msg-1427471480f54e508893803286efd3d8",
+  "schemaVersion": 1,
+  "selectedPacket": {
+    "fileBytesIncludingManifest": 59540,
+    "fileCountIncludingManifest": 29,
+    "historicalStatusesAndFailuresUnmodified": true,
+    "intendedSibling": "../selected-regression01",
+    "manifest": {
+      "bytes": 5542,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-installer-bootstrap-public-regression-plan01/packet/MANIFEST.json",
+      "sha256": "d5e1dd0ed057fd2f844bf8fafc111be5af60742d9997c56eb8918da60c14da53"
+    },
+    "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-installer-bootstrap-public-regression-plan01/packet",
+    "payloadBytes": 53998,
+    "payloadsRehashedUnchanged": 28
+  },
+  "sourceDonor": {
+    "commit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+    "parents": [
+      "17449361a75d9baf9232efad31a4158041e12f04"
+    ],
+    "tree": "15fa0d9f4d303e779f01225b9f20cb8774123e0d"
+  },
+  "sourceMerge": {
+    "commit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "parents": [
+      "92a35f7746da58b59f5d45270a18166590d78a6d",
+      "6315f47e8c49c544e35c591d1b8a98a9257cd377"
+    ],
+    "tree": "0d711e92b1fe81c92c1366e1120f505bc31cb0f7"
+  },
+  "sourceOrTestImported": false,
+  "testSwiftGeneratorInstallerNativeExecution": false
+}

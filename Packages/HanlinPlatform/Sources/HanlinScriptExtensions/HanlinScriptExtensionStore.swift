@@ -871,7 +871,7 @@ public struct HanlinScriptExtensionStore: Sendable {
         let parts = ref.split(separator: "/")
         for (index, part) in parts.enumerated() {
             let componentName = String(part)
-            descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? 0 : O_DIRECTORY))
+            descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? O_NONBLOCK : O_DIRECTORY))
             guard descriptor >= 0 else {
                 let err = errno
                 Self.recordDiagnostic(.init(

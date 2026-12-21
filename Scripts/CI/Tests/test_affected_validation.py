@@ -17,6 +17,24 @@ SPEC.loader.exec_module(planner)
 
 
 class AffectedValidationPlannerTests(unittest.TestCase):
+    def test_expo_action_service_routes_to_its_existing_native_consumers(self) -> None:
+        for files in (
+            ["Packages/HanlinExpoUI/src/miniapp-actions.ts"],
+            ["Packages/HanlinExpoUI/src/miniapp-actions.ts",
+             "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+             "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift"],
+        ):
+            with self.subTest(files=files):
+                plan = self.plan_files(files)
+                self.assertEqual(set(plan.step_outputs["simulator_ui_filter"].split(",")), {
+                    "AI_HLYUITests/HanlinExpoProductionE2ETests",
+                    "AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests",
+                })
+                self.assertTrue(plan.step_outputs["run_simulator_targeted_ui"])
+                self.assertTrue(plan.step_outputs["stage_scriptui_fixtures"])
+                self.assertFalse(plan.step_outputs["run_full_validation"])
+                self.assertFalse(plan.step_outputs["run_runtime_tooling_full_acceptance"])
+
     def test_original_source_amendment_routes_to_the_native_preservation_guard(self) -> None:
         for path in (
             "docs/hanlin-dock-v33-source-parity/SOURCE_PRESERVATION_V2.json",
@@ -1342,6 +1360,324 @@ class AffectedValidationPlannerTests(unittest.TestCase):
                 exact_test_selector="AI_HLYUITests/HanlinNativeScriptProductionE2ETests/testProductionNativeScriptParityFullRuntime",
             )
         self.assertIn("Contradictory options", str(ctx.exception))
+
+
+    def test_media_replay_dedicated_paths_require_the_existing_manual_job(self) -> None:
+        paths = [
+            "docs/a2ui/MediaReplayUI/App.swift",
+            "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+            "docs/a2ui/prepare_media_replay_ui.py",
+            "docs/a2ui/run_media_replay_ui.sh",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                self.assertNotIn(path, plan.no_impact_files)
+                self.assertEqual(
+                    plan.to_dict().get("manual_validation_requirements", []),
+                    [{
+                        "job": "a2ui-media-replay-ui",
+                        "target_validation_group": "a2ui_media_replay_ui",
+                        "affected_files": [path],
+                        "executionStatus": "NOT_RUN",
+                    }],
+                )
+                self.assertFalse(plan.is_full_validation)
+
+    def test_media_replay_manual_report_combines_only_changed_dedicated_files(self) -> None:
+        paths = [
+            "docs/a2ui/run_media_replay_ui.sh",
+            "docs/a2ui/MediaReplayUI/App.swift",
+            "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        ]
+        plan = self.plan_files(paths + [paths[0]])
+        self.assertEqual(
+            plan.to_dict().get("manual_validation_requirements", []),
+            [{
+                "job": "a2ui-media-replay-ui",
+                "target_validation_group": "a2ui_media_replay_ui",
+                "affected_files": [
+                    "docs/a2ui/MediaReplayUI/App.swift",
+                    "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+                    "docs/a2ui/run_media_replay_ui.sh",
+                ],
+                "executionStatus": "NOT_RUN",
+            }],
+        )
+        self.assertEqual(plan.no_impact_files, [])
+
+    def test_media_replay_manual_report_preserves_automatic_execution_outputs(self) -> None:
+        plan = self.plan_files(["docs/a2ui/MediaReplayUI/App.swift"])
+        prose = self.plan_files(["docs/architecture.md"])
+        self.assertEqual(plan.selected_groups, {})
+        self.assertEqual(plan.step_outputs, prose.step_outputs)
+        self.assertEqual(plan.get_selected_tests(), [])
+        self.assertIn("Manual native validation", plan.get_required_build_type())
+        summary = plan.render_markdown_summary()
+        self.assertIn("### Required Manual Validation", summary)
+        self.assertIn("a2ui-media-replay-ui", summary)
+        self.assertIn("a2ui_media_replay_ui", summary)
+        self.assertIn("NOT_RUN", summary)
+        self.assertIn("docs/a2ui/MediaReplayUI/App.swift", summary)
+        self.assertNotIn("all expensive validations safely skipped", summary)
+        self.assertNotIn("None (Documentation / Non-Runtime Change)", summary)
+
+    def test_media_replay_manual_requirement_preserves_mixed_app_routing(self) -> None:
+        app_files = ["AI_HLY/Views/ChatView.swift", "AI_HLY/MainTabView.swift"]
+        fixture = "docs/a2ui/prepare_media_replay_ui.py"
+        original_app = self.plan_files(app_files)
+        mixed = self.plan_files(app_files + [fixture])
+        self.assertIn("app_unit_tests", original_app.selected_groups)
+        self.assertEqual(mixed.selected_groups, original_app.selected_groups)
+        self.assertEqual(mixed.affected_components, original_app.affected_components)
+        expected_outputs = dict(original_app.step_outputs)
+        expected_outputs["changed_files_count"] = 3
+        self.assertEqual(mixed.step_outputs, expected_outputs)
+        self.assertEqual(mixed.get_selected_tests(), original_app.get_selected_tests())
+        self.assertEqual(
+            mixed.to_dict().get("manual_validation_requirements", []),
+            [{
+                "job": "a2ui-media-replay-ui",
+                "target_validation_group": "a2ui_media_replay_ui",
+                "affected_files": [fixture],
+                "executionStatus": "NOT_RUN",
+            }],
+        )
+        self.assertFalse(mixed.is_full_validation)
+
+    def test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact(self) -> None:
+        paths = [
+            "docs/a2ui/README.md",
+            "docs/a2ui/evidence/receipt.json",
+            "docs/a2ui/MediaReplayUI/Notes.md",
+            "docs/a2ui/MediaReplayUI/App.swift.backup",
+        ]
+        plan = self.plan_files(paths)
+        self.assertEqual(plan.no_impact_files, paths)
+        self.assertEqual(plan.selected_groups, {})
+        self.assertEqual(plan.to_dict().get("manual_validation_requirements", []), [])
+        self.assertEqual(plan.get_required_build_type(), "None (Documentation / Non-Runtime Change)")
+
+    def test_media_replay_manual_rule_preserves_unmapped_path_failure(self) -> None:
+        unknown = "UnexpectedModule/NewFeature.swift"
+        for full_validation in (False, True):
+            with self.subTest(full_validation=full_validation):
+                with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                    self.plan_files(
+                        ["docs/a2ui/MediaReplayUI/App.swift", unknown],
+                        full_validation=full_validation,
+                    )
+                self.assertEqual(ctx.exception.unmapped_paths, [unknown])
+
+    def test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage(self) -> None:
+        shared_paths = [
+            "docs/a2ui/prepare_exact_pin_proof.py",
+            "Packages/HanlinPresentationSDK/Package.swift",
+        ]
+        original_mapping = json.loads(json.dumps(self.mapping_config))
+        original_mapping.pop("manual_validation_requirements", None)
+        for path in shared_paths:
+            with self.subTest(path=path):
+                plan = self.plan_files([path])
+                original_route = planner.plan_affected_validation(
+                    mapping_config=original_mapping,
+                    changed_files=[path],
+                    base_sha="abc1234567890",
+                    head_sha="def9876543210",
+                    event_name="workflow_dispatch",
+                )
+                self.assertEqual(plan.to_dict(), original_route.to_dict())
+                self.assertEqual(plan.to_dict().get("manual_validation_requirements", []), [])
+
+    def test_media_replay_manual_requirement_remains_not_run_under_full_validation(self) -> None:
+        path = "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift"
+        plan = self.plan_files([path], full_validation=True)
+        automatic = self.plan_files(["docs/architecture.md"], full_validation=True)
+        self.assertEqual(plan.selected_groups, automatic.selected_groups)
+        self.assertEqual(plan.step_outputs, automatic.step_outputs)
+        self.assertNotIn("a2ui_media_replay_ui", plan.selected_groups)
+        self.assertEqual(
+            plan.to_dict().get("manual_validation_requirements", []),
+            [{
+                "job": "a2ui-media-replay-ui",
+                "target_validation_group": "a2ui_media_replay_ui",
+                "affected_files": [path],
+                "executionStatus": "NOT_RUN",
+            }],
+        )
+
+    def test_media_replay_manual_requirement_survives_exact_app_selection(self) -> None:
+        path = "docs/a2ui/MediaReplayUI/App.swift"
+        selector = "AI_HLYTests/AgentRoundPresentationTests"
+        plan = self.plan_files([path], exact_test_selector=selector)
+        automatic = self.plan_files(["docs/architecture.md"], exact_test_selector=selector)
+        self.assertEqual(plan.selected_groups, automatic.selected_groups)
+        self.assertEqual(plan.step_outputs, automatic.step_outputs)
+        self.assertEqual(plan.get_selected_tests(), [selector])
+        self.assertEqual(
+            plan.to_dict().get("manual_validation_requirements", []),
+            [{
+                "job": "a2ui-media-replay-ui",
+                "target_validation_group": "a2ui_media_replay_ui",
+                "affected_files": [path],
+                "executionStatus": "NOT_RUN",
+            }],
+        )
+
+
+    def test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order(self) -> None:
+        mapping = {
+            "components": {
+                "alpha": {
+                    "patterns": ["src/a.swift", "src/shared.swift"],
+                    "consumers": ["downstream"],
+                },
+                "zeta": {
+                    "patterns": ["src/z.swift", "src/shared.swift"],
+                    "consumers": ["downstream"],
+                },
+                "downstream": {"patterns": []},
+            },
+            "no_impact_patterns": ["docs/**"],
+            "validation_groups": {},
+        }
+        files = [
+            "src\\z.swift", "src/shared.swift", "src/a.swift",
+            "src/shared.swift", "docs/z.md", "docs/a.md", "docs/z.md",
+        ]
+        original_files = list(files)
+        original_mapping = json.dumps(mapping)
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(files)
+        self.assertEqual(plan.changed_files, original_files)
+        self.assertEqual(files, original_files)
+        self.assertEqual(json.dumps(mapping), original_mapping)
+        self.assertEqual(list(plan.affected_components), ["zeta", "alpha", "downstream"])
+        self.assertEqual(plan.affected_components, {
+            "zeta": [
+                "directly modified: src\\z.swift",
+                "directly modified: src/shared.swift",
+                "directly modified: src/shared.swift",
+            ],
+            "alpha": [
+                "directly modified: src/shared.swift",
+                "directly modified: src/shared.swift",
+                "directly modified: src/a.swift",
+            ],
+            "downstream": ["consumes zeta", "consumes alpha"],
+        })
+        self.assertEqual(plan.no_impact_files, ["docs/z.md", "docs/a.md", "docs/z.md"])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+
+    def test_routing_preserves_component_manual_and_no_impact_precedence(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["shared/**"]}},
+            "no_impact_patterns": ["shared/**", "docs/**"],
+            "validation_groups": {},
+            "manual_validation_requirements": {
+                "fixture": {
+                    "job": "a2ui-media-replay-ui",
+                    "target_validation_group": "a2ui_media_replay_ui",
+                    "paths": ["shared/manual.swift", "manual/only.swift"],
+                },
+            },
+        }
+        files = [
+            "manual/only.swift", "shared/auto.swift", "docs/guide.md",
+            "shared/manual.swift", "manual/only.swift",
+        ]
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(files)
+        self.assertEqual(plan.affected_components, {
+            "source": [
+                "directly modified: shared/auto.swift",
+                "directly modified: shared/manual.swift",
+            ],
+        })
+        self.assertEqual(plan.no_impact_files, ["docs/guide.md"])
+        self.assertEqual(plan.to_dict()["manual_validation_requirements"], [{
+            "job": "a2ui-media-replay-ui",
+            "target_validation_group": "a2ui_media_replay_ui",
+            "affected_files": ["manual/only.swift", "shared/manual.swift"],
+            "executionStatus": "NOT_RUN",
+        }])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+
+    def test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["src/**"]}},
+            "no_impact_patterns": ["docs/**"],
+            "validation_groups": {},
+        }
+        files = ["unknown/z.swift", "docs/guide.md", "unknown/a.swift", "unknown/z.swift"]
+        for options in (
+            {},
+            {"full_validation": True},
+            {"exact_test_selector": "AI_HLYTests/AgentRoundPresentationTests"},
+        ):
+            with self.subTest(options=options):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                        self.plan_files(files, **options)
+                self.assertEqual(
+                    ctx.exception.unmapped_paths,
+                    ["unknown/z.swift", "unknown/a.swift", "unknown/z.swift"],
+                )
+
+    def test_routing_preserves_empty_input_and_empty_pattern_lists(self) -> None:
+        for patterns in ([], [""]):
+            mapping = {
+                "components": {"source": {"patterns": patterns}},
+                "no_impact_patterns": patterns,
+                "validation_groups": {},
+            }
+            with self.subTest(patterns=patterns):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    plan = self.plan_files([])
+                self.assertEqual(plan.changed_files, [])
+                self.assertEqual(plan.affected_components, {})
+                self.assertEqual(plan.no_impact_files, [])
+        mapping = {
+            "components": {"source": {"patterns": []}},
+            "no_impact_patterns": [],
+            "validation_groups": {},
+        }
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files(["unknown/file.swift"])
+        self.assertEqual(ctx.exception.unmapped_paths, ["unknown/file.swift"])
+
+    def test_routing_preserves_per_path_pattern_short_circuit_and_errors(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["src/**", ""]}},
+            "no_impact_patterns": ["src/**", ""],
+            "validation_groups": {},
+        }
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(["src/z.swift", "src/a.swift", "src/z.swift"])
+        self.assertEqual(plan.affected_components["source"], [
+            "directly modified: src/z.swift",
+            "directly modified: src/z.swift",
+            "directly modified: src/a.swift",
+        ])
+        for mapping in (
+            {"components": {"source": {"patterns": [""]}},
+             "no_impact_patterns": ["src/**"]},
+            {"components": {"source": {"patterns": ["src/**"]}},
+             "no_impact_patterns": [""]},
+            {"components": {}, "no_impact_patterns": [""],
+             "manual_validation_requirements": {"fixture": {
+                 "job": "a2ui-media-replay-ui",
+                 "target_validation_group": "a2ui_media_replay_ui",
+                 "paths": ["src/z.swift"],
+             }}},
+            {"components": {}, "no_impact_patterns": ["other/**", ""]},
+        ):
+            with self.subTest(mapping=mapping):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    with self.assertRaisesRegex(ValueError, "empty pattern"):
+                        self.plan_files(["src/z.swift"])
+
 
 
 class TestDependencyLedgerTests(unittest.TestCase):

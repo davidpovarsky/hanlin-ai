@@ -11,7 +11,11 @@
         "testCompactNavigationKeepsDraft": "iPhone",
         "testWideNavigationKeepsDraft": "iPad",
         "testCompactLargeTextWithAttachment": "iPhone",
-        "testParameterOverlayDismissesOnComposerBackground": "iPad"
+        "testParameterOverlayDismissesOnComposerBackground": "iPad",
+        "testEnglishWideLeadingEdgeBackKeepsPanelAndDraft": "iPad",
+        "testHebrewWideLeadingEdgeBackKeepsPanelAndDraft": "iPad",
+        "testEnglishToolbarTargetsKeepPanelAndDraft": "iPad",
+        "testHebrewToolbarTargetsKeepPanelAndDraft": "iPad"
       }
     },
     "AI_HLYUITests/HanlinSidebarNavigationUITests": {
@@ -22,7 +26,8 @@
         "testPhysicalDragsAndReactivationKeepGestureConfigurationCurrent": "iPhone",
         "testSearchSelectionAndNativeBackPreserveSeparateDrafts": "iPhone",
         "testNativeHistoryRowSwipeRemainsAvailable": "iPhone",
-        "testHebrewHistoryKeepsPhysicalRevealAndMirroredControls": "iPhone"
+        "testHebrewHistoryKeepsPhysicalRevealAndMirroredControls": "iPhone",
+        "testNarrowHistoryStripInterceptsLauncherAndKeepsDraft": "iPhone"
       }
     }
   }

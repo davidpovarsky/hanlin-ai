@@ -25,12 +25,50 @@ class OriginalViewportCohortsTests(unittest.TestCase):
         selected = original["selected_tests"]
         units = [s for s in selected if s.startswith("AI_HLYTests/")]
         ui = [s for s in selected if s.startswith("AI_HLYUITests/")]
+        # Keep all fourteen original assignments, then require the five actual
+        # cases added by 675b7500, 626b85c2 and 1a18268a. Unknown cases must still
+        # fail checked_profile until their real viewport contract is assigned.
+        original_methods = {
+            MORPH: {
+                "testLargeTextLongDraftFitsWithKeyboardAndAfterPalette": "iPad",
+                "testDismissModelPickerKeepsSelectedModelAndDraft": "iPad",
+                "testRTLToolChipKeepsLongDraftAndAccessibleLabel": "iPad",
+                "testEnabledToolsChipOpensSettingsAndContextMenuDisables": "iPad",
+                "testCompactNavigationKeepsDraft": "iPhone",
+                "testWideNavigationKeepsDraft": "iPad",
+                "testCompactLargeTextWithAttachment": "iPhone",
+                "testParameterOverlayDismissesOnComposerBackground": "iPad",
+            },
+            SIDEBAR: {
+                "testHistorySeparatesPinnedAndTodayWithoutDuplicatingChats": "iPhone",
+                "testHistoryRevealKeepsDraftAndOriginalProfileRoute": "iPhone",
+                "testPhysicalDragsAndReactivationKeepGestureConfigurationCurrent": "iPhone",
+                "testSearchSelectionAndNativeBackPreserveSeparateDrafts": "iPhone",
+                "testNativeHistoryRowSwipeRemainsAvailable": "iPhone",
+                "testHebrewHistoryKeepsPhysicalRevealAndMirroredControls": "iPhone",
+            },
+        }
+        added_methods = {
+            MORPH: {
+                "testEnglishWideLeadingEdgeBackKeepsPanelAndDraft": "iPad",
+                "testHebrewWideLeadingEdgeBackKeepsPanelAndDraft": "iPad",
+                "testEnglishToolbarTargetsKeepPanelAndDraft": "iPad",
+                "testHebrewToolbarTargetsKeepPanelAndDraft": "iPad",
+            },
+            SIDEBAR: {"testNarrowHistoryStripInterceptsLauncherAndKeepsDraft": "iPhone"},
+        }
+        profile = cohorts.checked_profile()
+        self.assertEqual(set(profile["suites"]), {MORPH, SIDEBAR})
+        for suite in (MORPH, SIDEBAR):
+            self.assertFalse(set(original_methods[suite]) & set(added_methods[suite]))
+            self.assertEqual(profile["suites"][suite]["methods"],
+                             original_methods[suite] | added_methods[suite])
         value = cohorts.plan(",".join(ui))
         self.assertEqual((len(units), len(ui)), (77, 10))
         self.assertEqual(value["requested_selectors"], ui)
         wide, compact = value["cohorts"]
         self.assertEqual((wide["family"], compact["family"]), ("iPad", "iPhone"))
-        self.assertEqual((len(wide["selectors"]), len(compact["selectors"])), (14, 8))
+        self.assertEqual((len(wide["selectors"]), len(compact["selectors"])), (18, 9))
         self.assertFalse(set(wide["selectors"]) & set(compact["selectors"]))
         self.assertEqual(set(wide["selectors"] + compact["selectors"]), set(value["expanded_selectors"]))
         self.assertEqual(family_for_selectors(",".join(compact["selectors"])), "iPhone")
@@ -62,7 +100,7 @@ class OriginalViewportCohortsTests(unittest.TestCase):
         wide, compact = value["cohorts"]
         self.assertEqual(wide["selectors"], ["AI_HLYUITests"])
         self.assertEqual(wide["skip_selectors"], compact["selectors"])
-        self.assertEqual(len(compact["selectors"]), 8)
+        self.assertEqual(len(compact["selectors"]), 9)
         self.assertEqual(value["requested_selectors"], ["AI_HLYUITests"])
 
     def test_missing_or_skipped_compact_cases_cannot_be_hidden_by_a_wide_pass(self):
@@ -80,7 +118,7 @@ class OriginalViewportCohortsTests(unittest.TestCase):
             "compact": nodes(compact["selectors"])})
         self.assertEqual(result["status"], "FAILED_TESTS")
         self.assertFalse(result["union_missing"])
-        self.assertEqual(len(result["failed_cases"]), 6)
+        self.assertEqual(len(result["failed_cases"]), 10)
 
     def test_original_selector_union_requires_all14_viewport_methods(self):
         value = cohorts.plan(MORPH + "," + SIDEBAR)

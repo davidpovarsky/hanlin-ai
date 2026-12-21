@@ -1463,6 +1463,10 @@
 			isa = PBXBuildFile;
 			fileRef = AC1900000000000000000122;
 		};
+		AC1900000000000000000066 = {
+			isa = PBXBuildFile;
+			productRef = AC1900000000000000000065;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4313,6 +4317,7 @@
 				"AC1900000000000000000064" ,
 				"AC1E409F632DB8126D7CB1E2" ,
 				"AC1E8B7AA81067C4C11EC8B2" ,
+				"AC1900000000000000000066" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
@@ -4946,6 +4951,7 @@
 				"AC1800000000000000000003" ,
 				"AC1E15CE77C5FBAFFC47AC67" ,
 				"AC1EF364AE7DD5C87D78E58F" ,
+				"AC1900000000000000000065" ,
 			);
 			"productName" = "HanlinMiniApps";
 			"productReference" = "F80000000000000000000002";
@@ -7413,7 +7419,7 @@
 		AC1E55973218BB779E3F09F3 = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit";
-			requirement = { kind = revision; revision = 5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed; };
+			requirement = { kind = revision; revision = b4c9891f9f941096a31b653615ef2a66c69a4a8d; };
 		};
 /* End XCRemoteSwiftPackageReference section */
 
@@ -7701,6 +7707,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC1900000000000000000001;
 			productName = HanlinMiniAppShareUI;
+		};
+		AC1900000000000000000065 = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC1900000000000000000001;
+			productName = HanlinSchemaValidation;
 		};
 /* End XCSwiftPackageProductDependency section */
 

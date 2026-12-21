@@ -1,0 +1,488 @@
+{
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "branch": "fix/share-system-fixture-oracle-20261209-3be487f3",
+  "commitAtPreparation": null,
+  "existingGitReferences": [
+    {
+      "bytes": 1053341,
+      "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+      "copiedIntoPublication": false,
+      "gitBlob": "10a15900fd904a373a5e17137171238d484cdb85",
+      "kind": "existingGitArchive",
+      "memberCount": 132,
+      "path": "Evidence/ShareTerminalSystem-20261207/proof-compact.tar.gz",
+      "sha256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549"
+    },
+    {
+      "bytes": 388479,
+      "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+      "copiedIntoPublication": false,
+      "gitBlob": "cefee474212684f3432322516f46805b0061cf86",
+      "kind": "existingGitArchive",
+      "memberCount": 78,
+      "path": "Evidence/ShareSystemUI-20261207/proof-compact.tar.gz",
+      "sha256": "921a8faffa635c3f8fb90d758b14e5a34e563561a27d4421713476eed01c545f"
+    }
+  ],
+  "expectedParent": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "externalReferences": [
+    {
+      "bytes": 20009,
+      "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+      "currentExecution": "NOT_RUN",
+      "currentMethods": 11,
+      "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+      "kind": "originalUIFixture",
+      "path": "Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+    },
+    {
+      "bytes": 4961,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "kind": "fixedGitBasePackage",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+    },
+    {
+      "bytes": 26247,
+      "gitReconstruction": "git diff --full-index --binary <parent> <newCommit> -- <three approved product paths>",
+      "kind": "exactOriginalFullPatch",
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/PRODUCT.patch",
+      "sha256": "01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3"
+    },
+    {
+      "commit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+      "kind": "standaloneSDKBoundary",
+      "note": "No source, target, package, current44, generator or native fixture change in this publication."
+    },
+    {
+      "kind": "completeAuthorFreeze",
+      "note": "Original complete 83-row manifest remains authoritative for the full external immutable freeze; publication copies only the exact selected subset.",
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/MANIFEST.json",
+      "payloadBytes": 740506,
+      "payloadCount": 83,
+      "sha256": "14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171"
+    }
+  ],
+  "fullExternalAuthorFreeze": {
+    "allPayloadsCopiedHere": false,
+    "directory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01",
+    "manifestSHA256": "14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171",
+    "payloadBytes": 740506,
+    "payloadCount": 83
+  },
+  "kind": "SELECTIVE_SOURCE_PUBLICATION_PROVENANCE",
+  "owner": "/root/miniapps_share",
+  "products": [
+    {
+      "GitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "GitMode": "100644",
+      "bytes": 4990,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "physicalMode": "0664",
+      "physicalNlink": 1,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+    },
+    {
+      "GitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "GitMode": "100644",
+      "bytes": 20612,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "physicalMode": "0644",
+      "physicalNlink": 1,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+    },
+    {
+      "GitBlob": "7d73f8f545fd19cd80c174edfbc411b8ad2d6dac",
+      "GitMode": "100644",
+      "bytes": 3474,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "physicalMode": "0644",
+      "physicalNlink": 1,
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f"
+    }
+  ],
+  "rootAuthorization": {
+    "actualRootReviewFile": null,
+    "author": "/root",
+    "channel": "collaboration",
+    "text": "Root has now fully read your actual4498-byte REPORTcdf6 and independent11757-byte REVIEW9ffe, plus previously approved original guard/Package/README source. I accept the exact three-path restoration for local integration. Preserve inherited line60 warning/rc2 and Package0664; no whole-vector equivalence or current native claim. Send proposed exact publication set; LOCAL commit may proceed after its path list/proof size is fixed and fits cap64MiB/256MiB, with original5GiB/1GiB host gate, fixed parent0ea, product hashes unchanged and common config untouched. No push/main/ref changes outside your owned branch. Include precise README/provenance and nativeNOT_RUN; no historical archive duplication."
+  },
+  "schemaVersion": 1,
+  "selectedExactProofCopies": [
+    {
+      "bytes": 4498,
+      "copyMode": "0644",
+      "destination": "author/REPORT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/REPORT.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "cdf6d446e7023065d9da716689d2a3952f017ba3b35d940866fe51e482254445"
+    },
+    {
+      "bytes": 17364,
+      "copyMode": "0644",
+      "destination": "author/MANIFEST.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/MANIFEST.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171"
+    },
+    {
+      "bytes": 686,
+      "copyMode": "0644",
+      "destination": "author/WHOLE-REVERSALS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/WHOLE-REVERSALS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "0fb9ac62a7ae7cbb84c7d383d32c3c11ab07932458d936fd62f1bdf32a94bca3"
+    },
+    {
+      "bytes": 2658,
+      "copyMode": "0644",
+      "destination": "author/SOURCE-VECTOR-IMPACT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/SOURCE-VECTOR-IMPACT.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "b746dc57afb8248fa1350e710e7755fbe3a3e9918737938b734e0e85cc857da9"
+    },
+    {
+      "bytes": 4312,
+      "copyMode": "0644",
+      "destination": "author/CURRENT-BASE-AND-TEST-TARGET.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/CURRENT-BASE-AND-TEST-TARGET.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "b7a33d9784122d7a1125f81948c066f96b4cba6991b57b0880186c7f95973190"
+    },
+    {
+      "bytes": 1234,
+      "copyMode": "0644",
+      "destination": "author/WHITESPACE-AND-MODE-NOTE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/WHITESPACE-AND-MODE-NOTE.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "651ae6648b2321b44c43484355c6c4d13929b51517c890158bcf34b137d6d118"
+    },
+    {
+      "bytes": 8771,
+      "copyMode": "0644",
+      "destination": "provenance/ARCHIVE-LINEAGE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/ARCHIVE-LINEAGE.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "f6e247a52401c64eff67c87a419d3d9ac72bcabf0009dc406bf475bdaece5044"
+    },
+    {
+      "bytes": 2056,
+      "copyMode": "0644",
+      "destination": "provenance/REVERSE-OPERATIONS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/REVERSE-OPERATIONS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "3c5b31f5c0c7fee2619657d1abf815f66ab02bfa3914e61ed88b6aa5c84c06f0"
+    },
+    {
+      "bytes": 1248,
+      "copyMode": "0644",
+      "destination": "provenance/APP-AUGMENTATION-REVERSAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/APP-AUGMENTATION-REVERSAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "cb2c7b8277854b6dafa103b5da7db9425cc73bbfffe94b663b7e6142c82744cb"
+    },
+    {
+      "bytes": 4654,
+      "copyMode": "0644",
+      "destination": "provenance/IMPORTS-AND-CONSUMER.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/IMPORTS-AND-CONSUMER.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "6408e1f5994c7df444b265d9c11a425c98ecbca28e8c9eb53cf51a84d4b49d97"
+    },
+    {
+      "bytes": 2680,
+      "copyMode": "0644",
+      "destination": "provenance/ASSERTION-LEDGER.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/ASSERTION-LEDGER.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "e289dfefa12bc7d82cd06396b9a6fe22b45f381aaf4ef174613b3fd266b43c1a"
+    },
+    {
+      "bytes": 1376,
+      "copyMode": "0644",
+      "destination": "diagnostics/FAILED-OPERATION-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Actual/FAILED-OPERATION-TERMINAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "5061ae3fb85d3511493ca7382bed98eb94d81274f650c51b6180906543920271"
+    },
+    {
+      "bytes": 4317,
+      "copyMode": "0644",
+      "destination": "diagnostics/SOURCE-OPERATION-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Actual/SOURCE-OPERATION-TERMINAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "dc665359844f27b9ec6f973a5616948d86e9979ec2d7e23fdff470147d1ff1ec"
+    },
+    {
+      "bytes": 2892,
+      "copyMode": "0644",
+      "destination": "diagnostics/SPARSE-QUALIFICATION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Actual/SPARSE-QUALIFICATION.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "ea49bab6ab1f2b69a6a81dbf98134959552b1fb06033e5ac645ec38df7ff9a57"
+    },
+    {
+      "bytes": 10684,
+      "copyMode": "0644",
+      "destination": "diagnostics/SPARSE-FAILED-RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Actual/source-operation01/RESULT.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "cbe4b8e8a3aa2bfabb41b95eaafc0ec9338123cad25c09750f2f34895571ba5f"
+    },
+    {
+      "bytes": 3733,
+      "copyMode": "0644",
+      "destination": "diagnostics/SPARSE-RESUME-RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Actual/source-operation02/RESULT.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "be85dd03f6924c4221a3d5d48a6e64fbb7083c5984599e7ca7966139ef4bc560"
+    },
+    {
+      "bytes": 412,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/BOUNDED-GIT-READ-CORRECTION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/BOUNDED-GIT-READ-CORRECTION.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "e08c3a83ef3cd3b0e5aab2e0094a1455865f35b9849fc0e9ae5a486e5ada165a"
+    },
+    {
+      "bytes": 361,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/DISPLAY-PROJECTION-ERROR.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/DISPLAY-PROJECTION-ERROR.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "3c6436dadeb6329e3bac6585b28e17e7d53f27d6a6742bbd8b208529e1c58dab"
+    },
+    {
+      "bytes": 1302,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/INITIAL-GIT-MMAP-READ.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/INITIAL-GIT-MMAP-READ.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "2cc933d23ead08e07d52684e41fc0055656ba6cfefd5d58201aa725f0fdb3cc6"
+    },
+    {
+      "bytes": 595,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/PROPOSAL-JSON-BINDING-CORRECTION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/PROPOSAL-JSON-BINDING-CORRECTION.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "e843769b058c19724b62501951fbaf5407af6e73f213a31b83b6f0f7107a1789"
+    },
+    {
+      "bytes": 89452,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/PROPOSAL-JSON-BINDING-REFUSAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/PROPOSAL-JSON-BINDING-REFUSAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "eb8bdaadfe008dbf8a3cc9aa0635117e09007176edecdcfd6e0d05647afa2985"
+    },
+    {
+      "bytes": 2349,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/SINGLE-THREAD-SYMBOL-READ.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/SINGLE-THREAD-SYMBOL-READ.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "d77b03b3745483323b059ef60467ff0df515713faad1723123ac7023d25fcebb"
+    },
+    {
+      "bytes": 1212,
+      "copyMode": "0644",
+      "destination": "diagnostics/proposal/SYMBOL-SEARCH-MMAP-REFUSAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01/Proposal/Diagnostics/SYMBOL-SEARCH-MMAP-REFUSAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "author",
+      "sha256": "6bc8cc18a6daf5dc33fb676359cbac283d2cf889375ef552e88862ac5ce7799f"
+    },
+    {
+      "bytes": 4261,
+      "copyMode": "0644",
+      "destination": "author/custody/HANDOFF.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/custody01/HANDOFF.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "authorCustody",
+      "sha256": "1757c40cd75b1e10a6c68c6e1d88d5aafc85241a0c9386d6e100bd7c5b0fb6e3"
+    },
+    {
+      "bytes": 51496,
+      "copyMode": "0644",
+      "destination": "author/custody/READBACK.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/custody01/READBACK.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "authorCustody",
+      "sha256": "e6a69436a453bcb515285b79a762ba44b6d95e6f430774bd9b57eeac0a525b7b"
+    },
+    {
+      "bytes": 2937,
+      "copyMode": "0644",
+      "destination": "author/custody/FREEZE-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/custody01/FREEZE-TERMINAL.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "authorCustody",
+      "sha256": "30bafc3422fd35195ff97c7dd6273ebf97ef747b2f1c9e56b8a7a76fc733a0dc"
+    },
+    {
+      "bytes": 10467,
+      "copyMode": "0644",
+      "destination": "peer/ACTUAL-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/ACTUAL-CHECKS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "2809099b9e547de64187058b1dcbbd8bee1bfbbc1e0c21af730319063ba76917"
+    },
+    {
+      "bytes": 9821,
+      "copyMode": "0644",
+      "destination": "peer/CHECK-ACTUAL.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/CHECK-ACTUAL.py",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "5c9733d7957f6b4d31b322cc19590205e36b8fbc670b11089a9845671ae660b0"
+    },
+    {
+      "bytes": 9968,
+      "copyMode": "0644",
+      "destination": "peer/CHECK-PROPOSAL.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/CHECK-PROPOSAL.py",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "e50564ebb9af9b7c94269fe6b59655e4119c2e4922c28267ee1af26d6bcb7cb4"
+    },
+    {
+      "bytes": 15708,
+      "copyMode": "0644",
+      "destination": "peer/PROPOSAL-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/PROPOSAL-CHECKS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "01348201aaf668666c2260c316a529e777623ec6fc6aae9ed484ad85744c53b4"
+    },
+    {
+      "bytes": 11757,
+      "copyMode": "0644",
+      "destination": "peer/REVIEW.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/REVIEW.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "9ffe32be4ecf234209a3722454b2dfd52af10140c5197be0647dac2313749e74"
+    },
+    {
+      "bytes": 67634,
+      "copyMode": "0644",
+      "destination": "peer/REVIEWER-ACTUAL-DIAGNOSTICS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/REVIEWER-ACTUAL-DIAGNOSTICS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "720a40bed6cdbb08e82419ab8234c3ca0bd367ad0b4f9a9d09cdaec6f4d1de4a"
+    },
+    {
+      "bytes": 11375,
+      "copyMode": "0644",
+      "destination": "peer/REVIEWER-INSPECTION-DIAGNOSTICS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/REVIEWER-INSPECTION-DIAGNOSTICS.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "3d0bc2cfb1a6ef74563caed2581a51b6d11559713e3f1ac60c731ee93b12c48e"
+    },
+    {
+      "bytes": 1558,
+      "copyMode": "0644",
+      "destination": "peer/MANIFEST.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/MANIFEST.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "e3f8ac42d6decb78cc96f172a1ca6ca998121e01af626da4cc29f815c3e3a2fd"
+    },
+    {
+      "bytes": 2134,
+      "copyMode": "0644",
+      "destination": "peer/READBACK.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-restoration01/READBACK.json",
+      "originNlink": 1,
+      "originPhysicalMode": "0644",
+      "role": "independentPeer",
+      "sha256": "9fbeb00ed37f4d7025331f6a2dcf3a1542f3e120be256558735b2519eb5b501e"
+    }
+  ],
+  "sourceNativeLimits": {
+    "authored14Intersections": 0,
+    "currentHostMaterializerRecovered": false,
+    "currentUIExecution": "NOT_RUN",
+    "next20IsFollowingShortcutAction": false,
+    "original837ChangedPaths": [
+      "Packages/HanlinAppExtensionsSDK/Package.swift"
+    ],
+    "standalone44Intersections": 0,
+    "uiMethods": 11,
+    "waitCases": 19,
+    "waitExecution": "NOT_RUN",
+    "waitMethods": 10
+  },
+  "testsCompilerGeneratorMacPush": false
+}
