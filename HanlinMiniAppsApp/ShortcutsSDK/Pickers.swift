@@ -77,7 +77,7 @@ enum iTorahMixedMenuValue {
     static let typeDisplayRepresentation:TypeDisplayRepresentation = "iTorah Menu Entry"
     static let caseDisplayRepresentations:[Cases:DisplayRepresentation] = [.rich:"Rich Menu Item",.vcard:"vCard File"]
 }
-private enum iTorahPickerBindings {
+enum iTorahPickerBindings {
     static func unified(_ json:String) async throws -> (UUID,[NativePickerRecord],[iTorahUnifiedPickerValue]) {
         let records = try await PickerEngine.unified(json)
         let session = try PickerEngine.save(records)
@@ -102,7 +102,7 @@ private enum iTorahPickerBindings {
         }
         let parts=id.split(separator:":",omittingEmptySubsequences:false)
         guard parts.count==2,UUID(uuidString:String(parts[0]))==session,
-              let i=Int(parts[1]),records.indices.contains(i) else{return false}
+              let i=Int(parts[1]),id=="\(session.uuidString):\(i)",records.indices.contains(i) else{return false}
         return records[i].kind==kind
     }
 }
