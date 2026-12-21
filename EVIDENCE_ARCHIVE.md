@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `feat/unified-design-system-20261221` |
+| Parent commit before offload | `6c76298462aa7f4ad1b9f5f1f1a51a589ba7870e` |
+| Files offloaded | 10 (65,488 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/feat__unified-design-system-20261221/deduplicated-in-repo-blob-index-and-git-parent` |
+| Archive SHA256 | `deduplicated-in-repo-blob-index` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/feat__unified-design-system-20261221/MANIFEST.tsv` |
+
+Restore: `git checkout 6c76298462aa7f4ad1b9f5f1f1a51a589ba7870e -- <path>` or extract the archive above.
