@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/ci-shortcuts-sdk-read-access-20261211-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/ci-shortcuts-sdk-read-access-20261211-3be487f3` · גרסה `d6938b37da` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/ci-shortcuts-sdk-read-access-20261211-3be487f3` · גרסה `7d00844ce6` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
