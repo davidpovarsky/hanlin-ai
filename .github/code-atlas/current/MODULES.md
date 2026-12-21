@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/a2ui-native-capabilities-20261210-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/a2ui-native-capabilities-20261210-3be487f3` · גרסה `878ea23bc2` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/a2ui-native-capabilities-20261210-3be487f3` · גרסה `63004a77dc` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
