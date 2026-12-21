@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (hanlin/browser-unicode-v5-20261214-4b467304)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/browser-unicode-v5-20261214-4b467304` · גרסה `bb0e844da0` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `hanlin/browser-unicode-v5-20261214-4b467304` · גרסה `c22cfb41f4` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
