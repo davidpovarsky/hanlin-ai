@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (integration/hanlin-product-accessibility-f0c3921f)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-product-accessibility-f0c3921f` · גרסה `29b3b7432d` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-product-accessibility-f0c3921f` · גרסה `6faa4d51c2` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
