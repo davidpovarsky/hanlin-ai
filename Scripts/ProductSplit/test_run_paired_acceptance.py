@@ -323,7 +323,7 @@ class PairedSwiftTestingSelectorTests(unittest.TestCase):
         selectors, expected = runner.TEST_PLANS["miniapp_complete"]
         methods = [value.split("/") for value in selectors
                    if len(value.split("/")) == 3 and value.split("/")[1] in source_files]
-        self.assertEqual(expected, 27)
+        self.assertEqual(expected, 29)
         self.assertEqual(len(methods), 6)
         for target, suite, method in methods:
             with self.subTest(suite=suite, method=method):
@@ -333,6 +333,38 @@ class PairedSwiftTestingSelectorTests(unittest.TestCase):
                 self.assertRegex(source, r"@Test(?:\(.*\))?\s+func\s+" + re.escape(name) + r"\(\)")
                 self.assertEqual(method, name + "()",
                                  "Use the declared Swift Testing identity, not a bare name.")
+
+
+    def test_current_runtime_selection_preserves_order_and_frozen_extra26(self):
+        inventory_path = runner.ROOT / "docs/two-wave-integration/20261127/native-union-16b4af44.json"
+        raw = inventory_path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e")
+        original = json.loads(raw)["paired"]
+        old_runtime = original["miniapps"]["selectors"]
+        self.assertEqual(len(old_runtime), 25)
+        self.assertEqual(original["miniapps"]["expectedInvocations"], 25)
+        self.assertEqual(runner.TEST_PLANS["miniapp_complete"],
+                         (original["hanlin"]["selectors"], 29))
+        added = ("HanlinMiniAppsTests/CrossAppInvocationTests/"
+                 "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
+        self.assertNotIn(added, old_runtime)
+        test_source = (runner.ROOT / "HanlinMiniAppsTests/CrossAppInvocationTests.swift").read_text()
+        method = added.rsplit("/", 1)[1]
+        self.assertRegex(test_source, r"func\s+" + re.escape(method) + r"\(\)\s+async\s+throws")
+        for scope, extra26, previous_count, expected_count in (
+            ("miniapp_authoring", False, 17, 18),
+            ("miniapp_complete", False, 25, 26),
+            ("miniapp_complete", True, 25, 25),
+        ):
+            with self.subTest(scope=scope, extra26=extra26):
+                selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
+                unchanged = old_runtime[:previous_count]
+                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])
+                self.assertEqual(expected, expected_count)
+                self.assertEqual(len(selectors), expected_count)
+                self.assertEqual(selectors.count(added), 0 if extra26 else 1)
+        self.assertEqual(runner.TEST_PLANS["miniapp_authoring"][1], 27)
 
 
 if __name__ == "__main__":
