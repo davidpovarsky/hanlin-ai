@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (proposal/original-paired-selector-20261213-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/original-paired-selector-20261213-3be487f3` · גרסה `04b8f803dd` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `proposal/original-paired-selector-20261213-3be487f3` · גרסה `3ab34340de` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
