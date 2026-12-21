@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `feat/navon-skills-1221725945989556` |
+| Parent commit before offload | `bb4cb0e6e39f56114a0ef7d19ac230252adfbd82` |
+| Files offloaded | 10 (65,488 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/feat__navon-skills-1221725945989556/evidence-delta.tar.zst` |
+| Archive SHA256 | `d680e8cfa62fa24570e3caced628bd912dcd3bff514410f81ec7a9ba9fd0ddaf` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/feat__navon-skills-1221725945989556/MANIFEST.tsv` |
+
+Restore: `git checkout bb4cb0e6e39f56114a0ef7d19ac230252adfbd82 -- <path>` or extract the archive above.
