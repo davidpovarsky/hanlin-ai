@@ -3060,7 +3060,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             requestData: requestData
                         )
                         if let roundID = diagnosticsRoundID {
-                            await recorder.recordModelRequest(roundID: roundID, requestData: requestData, httpHeaders: request.allHTTPHeaderFields)
+                            await recorder.recordModelRequest(roundID: roundID, requestData: requestData, httpHeaders: request.allHTTPHeaderFields,
+                                                              catalog: modelInfo.catalogMetadata, endpoint: request.url)
                         }
                     }
                     
@@ -5361,6 +5362,7 @@ extension APIManager {
         } else {
             guard let requestAdmission else { throw HanlinHostError.staleContext }
             let chatEngine = self.chatEngineFactory()
+            let requestCatalog = modelInfo.catalogMetadata
             let fetch = await chatEngine.makeAISDKFetch(
                 onRequest: { [weak self] request in
                     let (recorder, roundID, isActive) = await MainActor.run { [weak self] () -> (AgentDiagnosticsRecorder?, UUID?, Bool) in
@@ -5369,7 +5371,8 @@ extension APIManager {
                     if isActive, let recorder, let roundID {
                         let body = request.httpBody ?? Data()
                         let headers = request.allHTTPHeaderFields ?? [:]
-                        await recorder.recordModelRequest(roundID: roundID, requestData: body, httpHeaders: headers)
+                        await recorder.recordModelRequest(roundID: roundID, requestData: body, httpHeaders: headers,
+                                                          catalog: requestCatalog, endpoint: request.url)
                     }
                 },
                 onResponse: { [weak self] request, response in

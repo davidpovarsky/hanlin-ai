@@ -51,6 +51,7 @@ actor AgentDiagnosticsRecorder {
     private let encoder: JSONEncoder
     nonisolated let journal: AgentDiagnosticsJournal
     private var lastStreamCheckpoint = Date.distantPast
+    private var textQuotes: [UUID: OpenRouterTextTokenQuote] = [:]
     private var knownCredentials: Set<String> = []
 
     static func start(
@@ -217,12 +218,15 @@ actor AgentDiagnosticsRecorder {
     func recordModelRequest(
         roundID: UUID,
         requestData: Data,
-        httpHeaders: [String: String]? = nil
+        httpHeaders: [String: String]? = nil,
+        catalog: ProviderModelCatalogMetadata? = nil,
+        endpoint: URL? = nil
     ) async {
         if session.isComplete {
             trace("LateMutationAttemptedAfterTerminal", roundID: roundID, fields: ["operation": "recordModelRequest"])
             return
         }
+        textQuotes[roundID] = nil
         guard !requestData.isEmpty else { return }
         for (name, value) in httpHeaders ?? [:] where name.lowercased().contains("authorization") || name.lowercased().contains("api-key") {
             let secret = value.hasPrefix("Bearer ") ? String(value.dropFirst(7)) : value
@@ -230,6 +234,7 @@ actor AgentDiagnosticsRecorder {
         }
 
         let requestObject = (try? JSONSerialization.jsonObject(with: requestData)) ?? [:]
+        textQuotes[roundID] = OpenRouterTextTokenQuote(catalog, endpoint: endpoint, request: requestObject)
         knownCredentials.formUnion(AgentDiagnosticsRedactor.credentials(in: [
             "headers": httpHeaders ?? [:],
             "body": requestObject
@@ -478,6 +483,13 @@ actor AgentDiagnosticsRecorder {
         if session.isComplete {
             trace("LateMutationAttemptedAfterTerminal", roundID: roundID, fields: ["operation": "finishRound"])
             return
+        }
+        if let quote = textQuotes.removeValue(forKey: roundID), error == nil,
+           let usage, usage.source == .providerReported,
+           let estimate = quote.estimateUSD(input: usage.inputTokens, output: usage.outputTokens,
+                                            read: usage.cachedInputTokens, written: usage.cacheWriteTokens,
+                                            total: usage.totalTokens) {
+            journal.stage("model.textTokenEstimateUSD", round: roundID, text: NSDecimalNumber(decimal: estimate).stringValue)
         }
         let completedAt = Date()
         let sanitizedError = error.map(AgentDiagnosticsRedactor.sanitize)

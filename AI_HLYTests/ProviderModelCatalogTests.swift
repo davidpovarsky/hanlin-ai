@@ -469,3 +469,54 @@ extension ProviderModelCatalogTests {
         #expect(model.name == "manual-model" && model.position == 7)
     }
 }
+
+@Suite("OpenRouter text-token estimates")
+struct OpenRouterTextTokenQuoteTests {
+    private func quote(_ rates: [String: String], model: String = "vendor/model",
+                       age: TimeInterval = 0, media: Bool = false, conditional: Bool = false,
+                       endpoint: String = "https://openrouter.ai/api/v1/chat/completions") -> OpenRouterTextTokenQuote? {
+        let metadata = ProviderModelCatalogMetadata(modelID: "vendor/model", source: "https://openrouter.ai/api/v1/models",
+            verifiedAt: Date(timeIntervalSinceNow: -age), pricing: rates,
+            architecture: .init(input_modalities: ["text", "image"], output_modalities: ["text"]),
+            parameters: nil, hasUnresolvedPricing: conditional)
+        let messages = [["content": [["type": media ? "image_url" : "text", "text": "fixture"]]]]
+        let body: [String: Any] = ["model": model, "messages": messages]
+        return OpenRouterTextTokenQuote(metadata, endpoint: URL(string: endpoint), request: body)
+    }
+
+    @Test func decimalPerTokenIncludesOutputOnceAndDiscountsOnlyCacheHits() throws {
+        let item = try #require(quote(["prompt": "4e-7", "completion": "1.6e-6", "input_cache_read": "1e-7"]))
+        #expect(item.estimateUSD(input: 1000, output: 100, read: 600, written: nil, total: 1100) == Decimal(string: "0.00038"))
+        #expect(item.estimateUSD(input: 1000, output: 100, read: nil, written: nil, total: 1100) == nil)
+    }
+
+    @Test func separateWriteTariffAndAmbiguousDuration() throws {
+        var rates = ["prompt": "3e-6", "completion": "15e-6", "input_cache_read": "3e-7", "input_cache_write": "3.75e-6"]
+        let item = try #require(quote(rates))
+        #expect(item.estimateUSD(input: 1000, output: 100, read: 600, written: 300, total: 1100) == Decimal(string: "0.003105"))
+        #expect(item.estimateUSD(input: 1000, output: 100, read: 600, written: nil, total: 1100) == nil)
+        rates["input_cache_write_1h"] = "6e-6"
+        let ambiguous = try #require(quote(rates))
+        #expect(ambiguous.estimateUSD(input: 1000, output: 100, read: 600, written: 300, total: 1100) == nil)
+    }
+
+    @Test func zeroIsDistinctFromInvalidOrIncompleteUsage() throws {
+        let item = try #require(quote(["prompt": "0", "completion": "0"]))
+        #expect(item.estimateUSD(input: 0, output: 0, read: 0, written: 0, total: 0) == 0)
+        #expect(item.estimateUSD(input: nil, output: 0, read: 0, written: 0, total: 0) == nil)
+        #expect(item.estimateUSD(input: 1, output: 0, read: 1, written: 0, total: 1) == nil)
+        #expect(item.estimateUSD(input: 1, output: 0, read: 0, written: 0, total: 2) == nil)
+        #expect(item.estimateUSD(input: 1, output: 0, read: -1, written: 0, total: 1) == nil)
+        #expect(item.estimateUSD(input: Int.max, output: 1, read: 0, written: 0, total: 0) == nil)
+    }
+
+    @Test func noQuoteForUnknownStaleConditionalOrMediaRequest() {
+        let rates = ["prompt": "0", "completion": "0"]
+        #expect(quote([:]) == nil)
+        #expect(quote(rates, model: "other/model") == nil)
+        #expect(quote(rates, age: 86400) == nil)
+        #expect(quote(rates, media: true) == nil)
+        #expect(quote(rates, conditional: true) == nil)
+        #expect(quote(rates, endpoint: "https://other.invalid/api/v1/chat/completions") == nil)
+    }
+}

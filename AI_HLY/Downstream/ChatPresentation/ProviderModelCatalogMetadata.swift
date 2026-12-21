@@ -77,3 +77,54 @@ struct ProviderModelCatalogMetadata: Codable, Sendable {
         return "$\(NSDecimalNumber(decimal: input).multiplying(by: million).stringValue) in / $\(NSDecimalNumber(decimal: output).multiplying(by: million).stringValue) out · 1M tokens"
     }
 }
+
+/// Snapshot for one text-only chat request. Never a provider invoice or a fee estimate.
+struct OpenRouterTextTokenQuote: Sendable {
+    private let catalog: ProviderModelCatalogMetadata
+
+    init?(_ catalog: ProviderModelCatalogMetadata?, endpoint: URL?, request: Any) {
+        guard let catalog, catalog.isFresh, catalog.priceStatus != .unknown,
+              endpoint?.absoluteString == "https://openrouter.ai/api/v1/chat/completions",
+              let body = request as? [String: Any], let model = body["model"] as? String,
+              catalog.applies(toModelName: model, providerName: "OPENROUTER"), model == catalog.modelID,
+              !["openrouter/auto", "openrouter/free"].contains(model),
+              body["models"] == nil, body["plugins"] == nil, body["audio"] == nil,
+              body["modalities"] == nil || body["modalities"] as? [String] == ["text"],
+              catalog.outputModalities == ["text"],
+              let messages = body["messages"] as? [[String: Any]], !messages.isEmpty,
+              messages.allSatisfy({ message in
+                  if message["content"] is String { return true }
+                  guard let parts = message["content"] as? [[String: Any]] else { return false }
+                  return !parts.isEmpty && parts.allSatisfy { $0["type"] as? String == "text" && $0["text"] is String }
+              }) else { return nil }
+        self.catalog = catalog
+    }
+
+    func estimateUSD(input: Int?, output: Int?, read: Int?, written: Int?, total: Int?) -> Decimal? {
+        let rates = catalog.pricingUSD
+        guard catalog.isFresh, let input, let output, input >= 0, output >= 0,
+              input <= Int.max - output, total == input + output,
+              let prompt = rates["prompt"].flatMap(ProviderModelCatalogMetadata.rate),
+              let completion = rates["completion"].flatMap(ProviderModelCatalogMetadata.rate),
+              rates["internal_reasoning"] == nil,
+              read != nil || rates["input_cache_read"] == nil,
+              written != nil || (rates["input_cache_write"] == nil && rates["input_cache_write_1h"] == nil)
+        else { return nil }
+        let reads = read ?? 0
+        let writes = written ?? 0
+        guard reads >= 0, reads <= input, writes >= 0, writes <= input - reads else { return nil }
+        // OpenRouter includes both cache buckets in prompt_tokens and reasoning in completion_tokens.
+        var cost = Decimal(input - reads - writes) * prompt + Decimal(output) * completion
+        if reads > 0 {
+            guard let rate = rates["input_cache_read"].flatMap(ProviderModelCatalogMetadata.rate) else { return nil }
+            cost += Decimal(reads) * rate
+        }
+        if writes > 0 {
+            // The aggregate write count cannot disambiguate multiple TTL tariffs.
+            guard let rate = rates["input_cache_write"].flatMap(ProviderModelCatalogMetadata.rate),
+                  rates["input_cache_write_1h"] == nil else { return nil }
+            cost += Decimal(writes) * rate
+        }
+        return cost.isNaN ? nil : cost
+    }
+}
