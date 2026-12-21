@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `it01/sdk-locked-runtime-stage-20261218` |
+| Parent commit before offload | `5e99362a92565517c88abe628cd929fd27df4531` |
+| Files offloaded | 9 (58,564 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__sdk-locked-runtime-stage-20261218/deduplicated-in-repo-blob-index-and-git-parent` |
+| Archive SHA256 | `deduplicated-in-repo-blob-index` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/it01__sdk-locked-runtime-stage-20261218/MANIFEST.tsv` |
+
+Restore: `git checkout 5e99362a92565517c88abe628cd929fd27df4531 -- <path>` or extract the archive above.
