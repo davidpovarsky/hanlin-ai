@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/hanlin-model-capsule-accessibility-f0c3921f)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/hanlin-model-capsule-accessibility-f0c3921f` · גרסה `5f16c4d73d` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/hanlin-model-capsule-accessibility-f0c3921f` · גרסה `4a359ab2ae` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
