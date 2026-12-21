@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (restore/taskviz-original-20261214-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `restore/taskviz-original-20261214-3be487f3` · גרסה `2cae953e95` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `restore/taskviz-original-20261214-3be487f3` · גרסה `2df56ece42` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
