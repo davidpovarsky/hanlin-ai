@@ -65,8 +65,11 @@ public struct HanlinBridgeSettingsView: View {
     private func connectionSection(_ presentation: BridgePresentation) -> some View {
         Section {
             LabeledContent {
-                Label(presentation.status.copy.text(in: locale), systemImage: presentation.status.symbol)
+                // One Text with the symbol inline: a Label as the value of LabeledContent drew a
+                // tall row with an empty band under the status and a short separator.
+                Text("\(Image(systemName: presentation.status.symbol)) \(presentation.status.copy.text(in: locale))")
                     .multilineTextAlignment(valueAlignment).hanlinHostSecondaryText()
+                    .accessibilityLabel(Text(verbatim: presentation.status.copy.text(in: locale)))
             } label: {
                 copy(.status).hanlinHostPrimaryText()
             }

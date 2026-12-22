@@ -39,3 +39,13 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   of a long device name looked indented.
 - **If undone:** The Device row looks broken at large text.
 - **Test:** none; it is a visual check.
+
+### The connection status is one line
+- **What:** The status value in the connection settings is one `Text` with its symbol inline, not a `Label`.
+- **Why:** Seen in Maayanot's fourth integrated app (iPad, Hebrew): a `Label` as the value of `LabeledContent`
+  drew the status row about three lines tall, with an empty band under "כבוי" and a short separator. Every
+  host shows this row, so the fix belongs here.
+- **If undone:** the tall status row with its empty band comes back in every app.
+- **Where:** `HanlinBridgeSettingsView.connectionSection`. VoiceOver reads the status text, not the symbol name.
+- **Test:** none; to be checked on a simulator screenshot (the cause is inferred from the code).
+
