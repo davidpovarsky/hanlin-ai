@@ -1,5 +1,6 @@
 import Foundation
 import HanlinExternalBridge
+import HanlinPlatformContracts
 import SwiftUI
 import Testing
 @testable import HanlinExternalBridgeUI
@@ -138,4 +139,23 @@ func disconnectAndRevocationCanInterruptPendingWork() {
     #expect(!BridgeSettingsRequest.selection(false).requiresLiveConnection)
     #expect(!BridgeSettingsRequest.writes(false).requiresLiveConnection)
     #expect(BridgeSettingsRequest.writes(true).requiresLiveConnection)
+}
+
+@Test
+func bridgeAppearanceWithoutColorsKeepsTheOriginalLook() {
+    let appearance = HanlinBridgeAppearance().inheriting(.original)
+    #expect(appearance.tint == .accentColor)
+    #expect(appearance.colors == .original)
+}
+
+@Test
+func bridgeAppearanceTakesTheHostsColorsButKeepsAnExplicitTint() {
+    let host = HanlinHostColors(background: .brown, surface: .orange, accent: .purple)
+    let inherited = HanlinBridgeAppearance().inheriting(host)
+    #expect(inherited.tint == .purple)
+    #expect(inherited.secondaryTint == .purple.opacity(0.35))
+    #expect(inherited.colors == host)
+    let explicit = HanlinBridgeAppearance(tint: .green, colors: .init(surface: .white)).inheriting(host)
+    #expect(explicit.tint == .green)
+    #expect(explicit.colors.surface == .white && explicit.colors.background == .brown)
 }

@@ -107,9 +107,19 @@ public extension EnvironmentValues {
     var hanlinChatAppearance: HanlinChatAppearance {
         // The embedding app's colours stand behind every explicit value, so chat
         // components need no second lookup. With no host colours nothing changes.
-        get { self[HanlinChatAppearanceKey.self].fillingMissing(with: .init(hostColors: hanlinHostColors)) }
+        get {
+            let explicit = hanlinExplicitChatAppearance
+            var fallback = HanlinChatAppearance(hostColors: hanlinHostColors)
+            // The host's text was chosen for the host's accent, not for a bubble colour set by hand.
+            if explicit.userMessageBackground != nil { fallback.userMessageForeground = nil }
+            return explicit.fillingMissing(with: fallback)
+        }
         set { self[HanlinChatAppearanceKey.self] = newValue }
     }
+
+    /// Only what was set by hand. Code that merges and writes the appearance back must
+    /// read this one, or the host's colours turn into explicit values and win.
+    internal var hanlinExplicitChatAppearance: HanlinChatAppearance { self[HanlinChatAppearanceKey.self] }
 }
 
 public extension View {

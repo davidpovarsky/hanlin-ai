@@ -75,7 +75,9 @@ let package = Package(
         .testTarget(name: "HanlinAgentActivityCoreTests",
                     dependencies: ["HanlinAgentActivityCore", "HanlinPresentationKit"]),
         .testTarget(name: "HanlinLocalizationTests", dependencies: ["HanlinLocalization"]),
-        .testTarget(name: "HanlinChatUITests", dependencies: ["HanlinChatUI"]),
+        .testTarget(name: "HanlinChatUITests", dependencies: [
+            "HanlinChatUI", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ]),
         .testTarget(name: "HanlinAgentTestingUITests", dependencies: [
             "HanlinAgentTestingUI",
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),

@@ -547,7 +547,7 @@ let package = Package(
         ),
         .testTarget(
             name: "HanlinChatUITests",
-            dependencies: [.target(name: "HanlinChatUI")],
+            dependencies: [.target(name: "HanlinChatUI"), .target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests"
         ),
         .testTarget(

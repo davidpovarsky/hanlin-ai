@@ -1,0 +1,33 @@
+# Fork decisions
+
+Deliberate choices in this SDK that a later change could undo by mistake. Read the entry for an area before
+you change it. Each entry gives: what, why, what breaks if it is undone, where, and the test that guards it.
+
+## Host colours
+
+### The embedding app's colours reach every Hanlin screen
+- **What:** `HanlinHostColors` holds optional colours for the screen, cards, text, separator and accent. A host
+  sets it once with `.hanlinHostColors(_:)`; `HanlinBridgeAppearance.colors` carries it for the bridge views.
+  Lists and forms are `HanlinHostList` and `HanlinHostForm`. A brand or system colour in a view is written as
+  `HanlinHostStyle.accent(or: .hanlinHLBlue)`: the host's colour, or the original.
+- **Why:** Owner decision, 2026-12-22: the SDK inherits the host app's colours, in settings and every other
+  screen. A host cannot do it from outside, because SwiftUI ignores a row background applied to a list.
+- **If undone:** White cards and blue controls inside a host with its own palette. A new screen that uses plain
+  `List`, `Form`, `.hanlinHLBlue` or `systemBackground` has the same fault.
+- **Nil is the original look.** Every value is optional and nothing is applied for nil, so other apps do not change.
+- **Not covered on purpose:** errors, warnings, status colours, swipe actions, provider logos, code and search
+  highlighting, camera overlays, colours a user picks for a chat.
+- **UIKit boundaries:** a `UIHostingController` starts a new environment. `HanlinModelHostedView` and
+  `HanlinMessagePreviewPresenter.Style` pass the colours by hand; a new boundary must do the same.
+- **Order in chat:** an explicit `HanlinChatAppearance`, then the `HostSurfaceDescriptor`, then the host colours.
+- **Where:** `Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinHostColors.swift`. It is there, and not
+  in the bridge, because every Hanlin UI module already depends on that package.
+- **Test:** `HanlinHostColorsTests`, `HanlinHostColorsMountedTests`, and the appearance tests in
+  `HanlinBridgePresentationTests`.
+
+### A wrapped value in the connection settings starts at the leading edge at accessibility sizes
+- **What:** `HanlinBridgeSettingsView.valueAlignment` is leading there and trailing otherwise.
+- **Why:** `LabeledContent` puts the value under its label at those sizes. With trailing alignment the first line
+  of a long device name looked indented.
+- **If undone:** The Device row looks broken at large text.
+- **Test:** none; it is a visual check.

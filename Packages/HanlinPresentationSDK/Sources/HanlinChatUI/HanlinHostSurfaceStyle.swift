@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 #if canImport(UIKit)
@@ -146,7 +147,8 @@ private struct HanlinHostSurfaceStyleModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityReduceTransparency) private var reducesTransparency
-    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinExplicitChatAppearance) private var appearance
+    @Environment(\.hanlinHostColors) private var hostColors
 
     func body(content: Content) -> some View {
         let surface = HanlinHostSurface(descriptor, colorScheme: colorScheme, contrast: contrast,
@@ -158,7 +160,7 @@ private struct HanlinHostSurfaceStyleModifier: ViewModifier {
             .transformEnvironment(\.font) { font in
                 if let bodyFont = resolvedAppearance.bodyFont { font = bodyFont }
             }
-            .background { resolvedAppearance.conversationBackground }
+            .background { resolvedAppearance.conversationBackground ?? hostColors.background }
     }
 }
 
