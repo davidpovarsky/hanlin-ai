@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 enum NativeToolResultCardStyle {
@@ -5,8 +6,8 @@ enum NativeToolResultCardStyle {
     static let contentPadding: CGFloat = 16
     static let sectionSpacing: CGFloat = 12
 
-    static var background: Color {
-        Color(uiColor: .secondarySystemBackground)
+    static var background: HanlinHostStyle {
+        .surface(or: Color(uiColor: .secondarySystemBackground))
     }
 
     static var separator: Color {

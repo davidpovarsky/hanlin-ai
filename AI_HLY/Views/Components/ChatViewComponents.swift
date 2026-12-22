@@ -2047,7 +2047,7 @@ struct ChatBubbleView: View {
                             }
                             .padding(8)
                             .frame(width: 120, alignment: .leading)
-                            .background(Color(.systemBackground).opacity(0.9))
+                            .background(HanlinHostStyle.background(or: Color(.systemBackground)).opacity(0.9))
                             .cornerRadius(14)
                         }
                     }
@@ -3088,7 +3088,7 @@ struct AICanvasView: View {
         ZStack {
             RoundedRectangle(cornerRadius: 20)
                 .fill((canvas.type == "python" && !pythonOutput.isEmpty)
-                      ? Color(.systemGray6) : Color(.systemBackground))
+                      ? HanlinHostStyle.surface(or: Color(.systemGray6)) : .background(or: Color(.systemBackground)))
                 .shadow(color: Color.primary.opacity(0.1), radius: 2, x: 0, y: -3)
             
             ScrollView(.horizontal, showsIndicators: false) {
@@ -4940,7 +4940,7 @@ struct AudioMessageView: View {
         // 样式
         let barSpacing: CGFloat = 2
         let playedColor = HanlinHostStyle.accent(or: .hanlinHLBluefont)
-        let unplayedColor: Color = Color.gray.opacity(0.3)
+        let unplayedColor = HanlinHostStyle.original(.gray.opacity(0.3))
 
         var body: some View {
             GeometryReader { geo in

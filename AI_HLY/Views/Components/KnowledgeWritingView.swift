@@ -311,7 +311,7 @@ struct KnowledgeWritingView: View {
             }
         }
         .padding(10)
-        .background(isSelected ? HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1) : .original(.systemGray).opacity(0.1))
+        .background(isSelected ? HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1) : .original(Color(.systemGray)).opacity(0.1))
         .cornerRadius(20)
         .animation(.spring(response: 0.5, dampingFraction: 0.6), value: isSelected)
     }
