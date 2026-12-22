@@ -1,14 +1,30 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 
-/// Hosts supply their semantic accent colors. No application's palette is embedded here.
+/// Hosts supply their semantic colors. No application's palette is embedded here.
 public struct HanlinBridgeAppearance {
     public var tint: Color
     public var secondaryTint: Color
+    /// Background, row, text and separator colours. Empty keeps the system's look.
+    public var colors: HanlinHostColors
 
-    public init(tint: Color = .accentColor, secondaryTint: Color? = nil) {
-        self.tint = tint
-        self.secondaryTint = secondaryTint ?? tint.opacity(0.35)
+    public init(tint: Color? = nil, secondaryTint: Color? = nil, colors: HanlinHostColors = .original) {
+        self.tint = tint ?? colors.accent ?? .accentColor
+        self.secondaryTint = secondaryTint ?? self.tint.opacity(0.35)
+        self.colors = colors
+    }
+
+    /// Fills what the caller left out from the host colours already in the environment.
+    func inheriting(_ inherited: HanlinHostColors) -> Self {
+        var copy = self
+        copy.colors = colors.fillingMissing(with: inherited)
+        // A tint the caller chose stays; only the default follows the inherited accent.
+        if tint == .accentColor, let accent = copy.colors.accent {
+            copy.tint = accent
+            if secondaryTint == Color.accentColor.opacity(0.35) { copy.secondaryTint = accent.opacity(0.35) }
+        }
+        return copy
     }
 }
 

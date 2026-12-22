@@ -1,5 +1,6 @@
 import Foundation
 import HanlinExternalBridge
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Place this view in the host's normal layout above its content, never as an overlay.
@@ -8,6 +9,7 @@ public struct HanlinBridgeStatusStrip: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.hanlinHostColors) private var inheritedColors
 
     private let snapshot: HanlinBridgeConnectionSnapshot
     private let appearance: HanlinBridgeAppearance
@@ -29,7 +31,7 @@ public struct HanlinBridgeStatusStrip: View {
             if presentation.showsStrip {
                 Button(action: openSettings) {
                     BridgeActivityLine(
-                        appearance: appearance,
+                        appearance: appearance.inheriting(inheritedColors),
                         animates: presentation.animates(reduceMotion: reduceMotion)
                     )
                     .frame(height: 3 / max(displayScale, 1))

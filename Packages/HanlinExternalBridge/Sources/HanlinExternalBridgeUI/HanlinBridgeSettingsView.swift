@@ -1,17 +1,20 @@
 import Foundation
 import HanlinExternalBridge
+import HanlinPlatformContracts
 import SwiftUI
 
 /// A native form for a host-owned connection. It never stores tokens, grants or document contents.
 /// Hosts own presentation and provide a new snapshot after their original authority changes state.
 public struct HanlinBridgeSettingsView: View {
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.hanlinHostColors) private var inheritedColors
     @State private var pending: BridgeSettingsRequest?
     @State private var actionFailed = false
 
     private let snapshot: HanlinBridgeConnectionSnapshot
     private let scope: HanlinBridgeScopeDisplay
-    private let appearance: HanlinBridgeAppearance
+    private let suppliedAppearance: HanlinBridgeAppearance
     private let actions: HanlinBridgeSettingsActions
 
     public init(
@@ -22,14 +25,16 @@ public struct HanlinBridgeSettingsView: View {
     ) {
         self.snapshot = snapshot
         self.scope = scope
-        self.appearance = appearance
+        self.suppliedAppearance = appearance
         self.actions = actions
     }
+
+    private var appearance: HanlinBridgeAppearance { suppliedAppearance.inheriting(inheritedColors) }
 
     public var body: some View {
         TimelineView(BridgeLeaseSchedule(expiry: snapshot.leaseExpiresAt)) { timeline in
             let presentation = BridgePresentation(snapshot: snapshot, now: max(timeline.date, .now))
-            Form {
+            HanlinHostForm {
                 connectionSection(presentation)
                 scopeSection
                 permissionsSection(presentation)
@@ -38,6 +43,7 @@ public struct HanlinBridgeSettingsView: View {
             }
             .formStyle(.grouped)
         }
+        .hanlinHostColors(appearance.colors)
         .tint(appearance.tint)
         .navigationTitle(BridgeCopy.settings.text(in: locale))
         .task(id: pending) {
@@ -60,9 +66,9 @@ public struct HanlinBridgeSettingsView: View {
         Section {
             LabeledContent {
                 Label(presentation.status.copy.text(in: locale), systemImage: presentation.status.symbol)
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(valueAlignment).hanlinHostSecondaryText()
             } label: {
-                copy(.status)
+                copy(.status).hanlinHostPrimaryText()
             }
             valueRow(.app, snapshot.appDisplayName)
             valueRow(.device, snapshot.deviceDisplayName)
@@ -70,9 +76,9 @@ public struct HanlinBridgeSettingsView: View {
                 Text(verbatim: snapshot.clientNames.isEmpty
                      ? BridgeCopy.noClients.text(in: locale)
                      : snapshot.clientNames.joined(separator: ", "))
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(valueAlignment).hanlinHostSecondaryText()
             } label: {
-                copy(.clients)
+                copy(.clients).hanlinHostPrimaryText()
             }
 
             if presentation.mayConnect {
@@ -97,19 +103,19 @@ public struct HanlinBridgeSettingsView: View {
                 LabeledContent {
                     ProgressView().accessibilityHidden(true)
                 } label: {
-                    copy(.pending)
+                    copy(.pending).hanlinHostPrimaryText()
                 }
                 .accessibilityElement(children: .combine)
             }
             if actionFailed {
-                copy(.actionFailed).foregroundStyle(.secondary)
+                copy(.actionFailed).hanlinSecondaryForeground()
             } else if let error = BridgePresentation.errorCopy(for: snapshot.lastErrorCode) {
-                copy(error).foregroundStyle(.secondary)
+                copy(error).hanlinSecondaryForeground()
             }
         } header: {
-            copy(.connection)
+            copy(.connection).hanlinHostSecondaryText()
         } footer: {
-            copy(.availability)
+            copy(.availability).hanlinHostSecondaryText()
         }
     }
 
@@ -121,7 +127,7 @@ public struct HanlinBridgeSettingsView: View {
                 if let workspace = scope.workspace, !workspace.isEmpty { valueRow(.workspace, workspace) }
                 if let document = scope.document, !document.isEmpty { valueRow(.document, document) }
             } header: {
-                copy(.scope)
+                copy(.scope).hanlinHostSecondaryText()
             }
         }
     }
@@ -129,9 +135,9 @@ public struct HanlinBridgeSettingsView: View {
     private func permissionsSection(_ presentation: BridgePresentation) -> some View {
         Section {
             LabeledContent {
-                copy(snapshot.allowsSelection ? .allowed : .notAllowed)
+                copy(snapshot.allowsSelection ? .allowed : .notAllowed).hanlinHostSecondaryText()
             } label: {
-                copy(.selectedText)
+                copy(.selectedText).hanlinHostPrimaryText()
             }
             if actions.supports(.selection(!snapshot.allowsSelection)) {
                 actionButton(
@@ -141,9 +147,9 @@ public struct HanlinBridgeSettingsView: View {
                 )
             }
             LabeledContent {
-                copy(snapshot.allowsWrites ? .allowed : .notAllowed)
+                copy(snapshot.allowsWrites ? .allowed : .notAllowed).hanlinHostSecondaryText()
             } label: {
-                copy(.writeAccess)
+                copy(.writeAccess).hanlinHostPrimaryText()
             }
             if actions.supports(.writes(!snapshot.allowsWrites)) {
                 actionButton(
@@ -153,51 +159,51 @@ public struct HanlinBridgeSettingsView: View {
                 )
             }
         } header: {
-            copy(.permissions)
+            copy(.permissions).hanlinHostSecondaryText()
         } footer: {
-            copy(.permissionExplanation)
+            copy(.permissionExplanation).hanlinHostSecondaryText()
         }
     }
 
     private var toolsSection: some View {
         Section {
             if snapshot.allowedTools.isEmpty {
-                copy(.noTools).foregroundStyle(.secondary)
+                copy(.noTools).hanlinSecondaryForeground()
             } else {
                 ForEach(snapshot.allowedTools) { tool in
                     LabeledContent {
                         copy(tool.readOnly ? .readOnly : .changesContent)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     } label: {
-                        Text(verbatim: tool.title)
+                        Text(verbatim: tool.title).hanlinHostPrimaryText()
                     }
                 }
             }
         } header: {
-            copy(.tools)
+            copy(.tools).hanlinHostSecondaryText()
         }
     }
 
     private var activitySection: some View {
         Section {
             if snapshot.audit.isEmpty {
-                copy(.noActivity).foregroundStyle(.secondary)
+                copy(.noActivity).hanlinSecondaryForeground()
             } else {
                 ForEach(snapshot.audit.suffix(20).reversed()) { entry in
                     LabeledContent {
                         Text(entry.date, format: .dateTime.hour().minute())
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     } label: {
-                        Text(verbatim: auditTitle(entry))
+                        Text(verbatim: auditTitle(entry)).hanlinHostPrimaryText()
                         copy(BridgePresentation.auditCopy(for: entry.outcome))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     }
                     .accessibilityElement(children: .combine)
                 }
             }
         } header: {
-            copy(.activity)
+            copy(.activity).hanlinHostSecondaryText()
         }
     }
 
@@ -225,11 +231,15 @@ public struct HanlinBridgeSettingsView: View {
 
     private func valueRow(_ title: BridgeCopy, _ value: String) -> some View {
         LabeledContent {
-            Text(verbatim: value).multilineTextAlignment(.trailing)
+            Text(verbatim: value).multilineTextAlignment(valueAlignment).hanlinHostSecondaryText()
         } label: {
-            copy(title)
+            copy(title).hanlinHostPrimaryText()
         }
     }
+
+    /// At accessibility sizes LabeledContent puts the value under its label. A long value
+    /// that wraps there must start where the label starts, or its first line looks indented.
+    private var valueAlignment: TextAlignment { dynamicTypeSize.isAccessibilitySize ? .leading : .trailing }
 
     private func copy(_ key: BridgeCopy) -> Text {
         Text(verbatim: key.text(in: locale))

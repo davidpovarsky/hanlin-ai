@@ -19,9 +19,13 @@ let package = Package(
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
         ]),
-        .target(name: "HanlinExternalBridgeUI", dependencies: ["HanlinExternalBridge"], resources: [.process("Resources")]),
+        .target(name: "HanlinExternalBridgeUI", dependencies: [
+            "HanlinExternalBridge", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ], resources: [.process("Resources")]),
         .testTarget(name: "HanlinExternalBridgeTests", dependencies: ["HanlinExternalBridge", "HanlinExternalBridgeUI"]),
-        .testTarget(name: "HanlinExternalBridgeUITests", dependencies: ["HanlinExternalBridgeUI"])
+        .testTarget(name: "HanlinExternalBridgeUITests", dependencies: [
+            "HanlinExternalBridgeUI", .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ])
     ],
     swiftLanguageModes: [.v6]
 )

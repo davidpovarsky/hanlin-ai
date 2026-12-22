@@ -1,4 +1,5 @@
 import HanlinExternalBridge
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Custom native navigation roots may not render SwiftUI toolbar items.
@@ -28,6 +29,7 @@ private struct HanlinBridgeHostChrome: ViewModifier {
     }
     @Environment(\.scenePhase) private var phase
     @Environment(\.locale) private var locale
+    @Environment(\.hanlinHostColors) private var inheritedColors
     @State private var presentsSettings = false
     let scene: HanlinBridgeHostScene
     let appearance: HanlinBridgeAppearance
@@ -73,6 +75,8 @@ private struct HanlinBridgeHostChrome: ViewModifier {
                             }
                         }
                 }
+                // Also colours the notice and the toolbar, which stand outside the settings view.
+                .hanlinHostColors(appearance.inheriting(inheritedColors).colors)
             }
             .task(id: ObjectIdentifier(scene)) { await scene.observe() }
             .task(id: AvailabilityObservation(scene: ObjectIdentifier(scene), active: phase == .active)) {
@@ -87,7 +91,7 @@ private struct HanlinBridgeHostChrome: ViewModifier {
     private func notice(_ copy: BridgeHostCopy) -> some View {
         Text(verbatim: copy.text(in: locale))
             .font(.callout)
-            .foregroundStyle(.secondary)
+            .hanlinSecondaryForeground()
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .accessibilityIdentifier("hanlin.bridge.hostNotice")
