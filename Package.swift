@@ -82,7 +82,7 @@ let package = Package(
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
         .package(url: "https://github.com/scinfu/SwiftSoup", revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
         .package(url: "https://github.com/SwiftyJSON/SwiftyJSON.git", exact: "5.0.1"),
-        .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "e856a2ce36460f5a29ff71447fdb764f60446865"),
+        .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "9b09ea0eb8d5fea2845882d42ce12f8600121321"),
         .package(url: "https://github.com/tree-sitter/tree-sitter", revision: "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"),
         .package(url: "https://github.com/tree-sitter/tree-sitter-bash", revision: "a06c2e4415e9bc0346c6b86d401879ffb44058f7"),
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
