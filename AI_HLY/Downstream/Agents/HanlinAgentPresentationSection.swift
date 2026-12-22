@@ -71,9 +71,9 @@ struct HanlinAgentPresentationSection: View {
                     .accessibilityIdentifier("hanlin-agent-presentation-preview-unavailable")
             }
         } header: {
-            Text(HanlinAgentPresentationText.string("Chat appearance"))
+            Text(HanlinAgentPresentationText.string("Chat appearance")).hanlinHostSecondaryText()
         } footer: {
-            Text(HanlinAgentPresentationText.string("The selected presentation is pinned for new conversations. Existing messages keep their original presentation."))
+            Text(HanlinAgentPresentationText.string("The selected presentation is pinned for new conversations. Existing messages keep their original presentation.")).hanlinHostSecondaryText()
         }
     }
 }

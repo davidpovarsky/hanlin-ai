@@ -27,7 +27,7 @@ struct MCPServersSettingsView: View {
                 }
                 .accessibilityIdentifier("hanlin-mcp-add-remote-server-link")
             }
-            Section(MCPL10n.string("Servers")) {
+            Section(header: Text(MCPL10n.string("Servers")).hanlinHostSecondaryText()) {
                 if provider.servers.isEmpty {
                     ContentUnavailableView(
                         MCPL10n.string("No MCP servers configured"),

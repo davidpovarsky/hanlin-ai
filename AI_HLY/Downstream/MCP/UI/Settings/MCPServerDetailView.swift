@@ -18,7 +18,7 @@ struct MCPServerDetailView: View {
     var body: some View {
         HanlinHostForm {
             if requiresRepair {
-                Section(MCPL10n.string("Installation repair")) {
+                Section(header: Text(MCPL10n.string("Installation repair")).hanlinHostSecondaryText()) {
                     Text(MCPL10n.string(
                         "This server installation is incomplete or uses an outdated path. Repair it by reinstalling the same version."
                     ))
@@ -31,7 +31,7 @@ struct MCPServerDetailView: View {
                     }
                 }
             }
-            Section(MCPL10n.string("Server")) {
+            Section(header: Text(MCPL10n.string("Server")).hanlinHostSecondaryText()) {
                 TextField(MCPL10n.string("Display name"), text: $draft.displayName)
                 LabeledContent(MCPL10n.string("Package"), value: draft.packageName)
                 LabeledContent(MCPL10n.string("Version"), value: draft.resolvedVersion)
@@ -85,7 +85,7 @@ struct MCPServerDetailView: View {
                     MCPServerDiagnosticsView(server: draft)
                 }
             }
-            Section(MCPL10n.string("Package management")) {
+            Section(header: Text(MCPL10n.string("Package management")).hanlinHostSecondaryText()) {
                 Button(MCPL10n.string("Update")) { replacePackage(latestCompatible: true) }
                     .disabled(replacingPackage)
                 Button(MCPL10n.string("Repair / Reinstall")) {
@@ -99,7 +99,7 @@ struct MCPServerDetailView: View {
                     Text(error).foregroundStyle(.red)
                 }
             }
-            Section(MCPL10n.string("Compatibility")) {
+            Section(header: Text(MCPL10n.string("Compatibility")).hanlinHostSecondaryText()) {
                 ForEach(draft.compatibility.findings) { finding in
                     Label(finding.localizedMessage, systemImage: finding.severity == .unsupported ? "xmark.octagon" : "exclamationmark.triangle")
                 }

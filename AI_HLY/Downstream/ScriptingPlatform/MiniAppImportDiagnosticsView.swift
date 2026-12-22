@@ -70,7 +70,7 @@ struct MiniAppImportDiagnosticsView: View {
                         .accessibilityIdentifier("hanlin-import-repair-status")
                 }
             } footer: {
-                Text("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package.", bundle: HanlinLocalization.bundle)
+                Text("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package.", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()
             }
 
             ForEach(files, id: \.self) { file in
@@ -83,13 +83,13 @@ struct MiniAppImportDiagnosticsView: View {
                     }
                 } header: {
                     if file.isEmpty {
-                        Text("Package", bundle: HanlinLocalization.bundle).textCase(nil)
+                        Text("Package", bundle: HanlinLocalization.bundle).textCase(nil).hanlinHostSecondaryText()
                     } else {
                         Text(verbatim: file)
                             .font(HanlinTypography.caption.monospaced())
                             .environment(\.layoutDirection, .leftToRight)
                             .textSelection(.enabled)
-                            .textCase(nil)
+                            .textCase(nil).hanlinHostSecondaryText()
                     }
                 }
             }

@@ -4629,7 +4629,7 @@ struct SystemMessageSettingsView: View {
         NavigationStack {
             HanlinHostForm {
                 // 系统提示词设置
-                Section(header: Text("选择系统提示词", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("选择系统提示词", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     Picker(hanlin: "提示词设置", selection: $useSystemMessage) {
                         Text("默认系统消息", bundle: HanlinLocalization.bundle).tag(true)
                         Text("自定义系统消息", bundle: HanlinLocalization.bundle).tag(false)
@@ -4640,7 +4640,7 @@ struct SystemMessageSettingsView: View {
                 
                 // 如果不使用默认系统消息，则展示编辑区域
                 if !useSystemMessage {
-                    Section(header: Text("编辑 System 角色消息", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text("编辑 System 角色消息", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         TextEditor(text: $systemMessage)
                             .frame(height: 300)
                         
@@ -4681,14 +4681,14 @@ struct SystemMessageSettingsView: View {
                     }
                 } else {
                     // 使用默认系统消息时的提示
-                    Section(header: Text("使用默认提示词", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text("使用默认提示词", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         Text("推荐使用默认系统消息，AI翰林院专为群聊对话模式优化。", bundle: HanlinLocalization.bundle)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
                 
                 // 说明文字
-                Section(header: Text("说明", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("说明", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     Text("这里设定的 System 角色的消息在大模型中起着至关重要的作用，通常用于设定对话的上下文、风格、身份与行为边界，是构建高质量对话系统的关键机制之一。", bundle: HanlinLocalization.bundle)
                 }
             }

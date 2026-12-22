@@ -191,7 +191,7 @@ public struct NativeAppTextStudioAnalysisView: View {
             }
 
             if let analysis {
-                Section("Statistics") {
+                Section(header: Text("Statistics").hanlinHostSecondaryText()) {
                     LabeledContent("Characters", value: "\(analysis.characters)")
                     LabeledContent("Without Spaces", value: "\(analysis.charactersWithoutSpaces)")
                     LabeledContent("Words", value: "\(analysis.words)")
@@ -200,7 +200,7 @@ public struct NativeAppTextStudioAnalysisView: View {
                     LabeledContent("Lines", value: "\(analysis.lines)")
                 }
 
-                Section("Top Words") {
+                Section(header: Text("Top Words").hanlinHostSecondaryText()) {
                     if analysis.topWords.isEmpty {
                         Text("No repeated words found.").hanlinSecondaryForeground()
                     } else {
@@ -210,7 +210,7 @@ public struct NativeAppTextStudioAnalysisView: View {
                     }
                 }
 
-                Section("Detected Content") {
+                Section(header: Text("Detected Content").hanlinHostSecondaryText()) {
                     NativeAppTextStudioDetectedList(title: "Links", values: analysis.links)
                     NativeAppTextStudioDetectedList(title: "Emails", values: analysis.emails)
                     NativeAppTextStudioDetectedList(title: "Numbers", values: analysis.numbers)
@@ -304,14 +304,14 @@ private struct NativeAppTextStudioHistoryDetailView: View {
 
     var body: some View {
         HanlinHostList {
-            Section("Operation") {
+            Section(header: Text("Operation").hanlinHostSecondaryText()) {
                 LabeledContent("Name", value: item.operation)
                 LabeledContent("Date") { Text(item.createdAt, style: .date) }
             }
-            Section("Input") {
+            Section(header: Text("Input").hanlinHostSecondaryText()) {
                 Text(item.input).textSelection(.enabled)
             }
-            Section("Output") {
+            Section(header: Text("Output").hanlinHostSecondaryText()) {
                 Text(item.output).textSelection(.enabled)
             }
         }
@@ -345,7 +345,7 @@ public struct NativeAppTextStudioTransformView: View {
 
     public var body: some View {
         HanlinHostList {
-            Section("Transformation") {
+            Section(header: Text("Transformation").hanlinHostSecondaryText()) {
                 Picker("Operation", selection: $transform) {
                     ForEach(NativeAppTextStudioTransform.allCases) { item in
                         Text(item.title).tag(item)
@@ -360,13 +360,13 @@ public struct NativeAppTextStudioTransformView: View {
                 .disabled(store.draft.isEmpty)
             }
 
-            Section("Before") {
+            Section(header: Text("Before").hanlinHostSecondaryText()) {
                 Text(store.draft.isEmpty ? "No text in the editor." : store.draft)
                     .foregroundStyle(store.draft.isEmpty ? .secondary : .primary)
                     .textSelection(.enabled)
             }
 
-            Section("After") {
+            Section(header: Text("After").hanlinHostSecondaryText()) {
                 Text(output.isEmpty ? "Run a transformation to see the result." : output)
                     .foregroundStyle(output.isEmpty ? .secondary : .primary)
                     .textSelection(.enabled)

@@ -74,7 +74,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                 if case .version(_, let latest) = mode {
                     LabeledContent(text("workspace.expectedLatest"), value: latest.formatted())
                 }
-            } footer: { Text(text("workspace.editReceiptFooter")) }
+            } footer: { Text(text("workspace.editReceiptFooter")).hanlinHostSecondaryText() }
 
             if !mode.isMetadata {
                 Section {
@@ -103,7 +103,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                         TextEditor(text: $textContent).frame(minHeight: 180)
                             .accessibilityLabel(text("workspace.textContent"))
                     }
-                } footer: { Text(text("workspace.newContentFooter")) }
+                } footer: { Text(text("workspace.newContentFooter")).hanlinHostSecondaryText() }
             }
 
             Section {
@@ -118,7 +118,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
                             displayedComponents: [.date, .hourAndMinute])
                     }
                 }
-            } footer: { Text(text("workspace.retentionFooter")) }
+            } footer: { Text(text("workspace.retentionFooter")).hanlinHostSecondaryText() }
             if let error { Section { Text(error).foregroundStyle(.red).textSelection(.enabled) } }
             if submitting { Section { ProgressView(text("workspace.saving")) } }
         }

@@ -72,7 +72,7 @@ struct SkillExecutionPlanSection: View {
     }
 
     var body: some View {
-        Section(SkillL10n.string("Compatibility")) {
+        Section(header: Text(SkillL10n.string("Compatibility")).hanlinHostSecondaryText()) {
             Picker(hanlin: "Action", selection: $path) {
                 Text("Instructions", bundle: HanlinLocalization.bundle).tag("")
                 ForEach(scripts) { Text($0.relativePath).tag($0.relativePath) }

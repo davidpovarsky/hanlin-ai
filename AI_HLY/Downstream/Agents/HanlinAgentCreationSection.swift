@@ -16,7 +16,7 @@ struct HanlinAgentCreationSection: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        Section(HanlinAgentEditorText.string("Create with AI")) {
+        Section(header: Text(HanlinAgentEditorText.string("Create with AI")).hanlinHostSecondaryText()) {
             TextField(HanlinAgentEditorText.string("What should this agent do?"), text: $goal, axis: .vertical)
                 .lineLimit(2...6)
                 .disabled(request != nil)

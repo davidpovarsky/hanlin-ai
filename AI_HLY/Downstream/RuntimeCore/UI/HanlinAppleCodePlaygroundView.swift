@@ -229,7 +229,7 @@ private struct ApplePlaygroundRunsView: View {
                             }
                         }
                         Text(run.sourceSHA256).font(.caption2.monospaced()).textSelection(.enabled)
-                    } header: { Text(run.operationID ?? text("playground.freeCode")) }
+                    } header: { Text(run.operationID ?? text("playground.freeCode")).hanlinHostSecondaryText() }
                 }
             }
             .navigationTitle(text("playground.results"))

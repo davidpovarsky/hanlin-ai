@@ -95,7 +95,7 @@ private struct HanlinApplePhotoDetailView: View {
             }
 
             if let preview = controller.preview {
-                Section(HanlinApplePhotosText.string("photosNative.preview")) {
+                Section(header: Text(HanlinApplePhotosText.string("photosNative.preview")).hanlinHostSecondaryText()) {
                     NativeUIEmbeddedImage(block: previewBlock(preview))
                     LabeledContent(HanlinApplePhotosText.string("photosNative.bytes"),
                         value: ByteCountFormatter.string(fromByteCount: Int64(preview.byteCount), countStyle: .file))
@@ -119,7 +119,7 @@ private struct HanlinApplePhotoDetailView: View {
             }
 
             if controller.assetID != nil {
-                Section(HanlinApplePhotosText.string("photosNative.previewOptions")) {
+                Section(header: Text(HanlinApplePhotosText.string("photosNative.previewOptions")).hanlinHostSecondaryText()) {
                     Toggle(HanlinApplePhotosText.string("photosNative.fullSize"), isOn: $fullSize)
                     if !fullSize {
                         LabeledContent(HanlinApplePhotosText.string("photosNative.width")) {
@@ -147,7 +147,7 @@ private struct HanlinApplePhotoDetailView: View {
             }
 
             if let asset = controller.asset {
-                Section(HanlinApplePhotosText.string("photosNative.details")) {
+                Section(header: Text(HanlinApplePhotosText.string("photosNative.details")).hanlinHostSecondaryText()) {
                     NativeUIRenderer(blocks: [detailsBlock(asset)], presentationMode: .expanded, onLaunchRequest: nil)
                     DisclosureGroup(HanlinApplePhotosText.string("photosNative.allMetadata")) {
                         Text(metadataJSON(asset)).font(.system(.footnote, design: .monospaced)).textSelection(.enabled)
@@ -167,7 +167,7 @@ private struct HanlinApplePhotoDetailView: View {
             }
 
             if !controller.resources.isEmpty {
-                Section(HanlinApplePhotosText.string("photosNative.resources")) {
+                Section(header: Text(HanlinApplePhotosText.string("photosNative.resources")).hanlinHostSecondaryText()) {
                     ForEach(controller.resources, id: \.reference.index) { resource in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(resource.reference.filename ?? resource.reference.contentType).font(.headline)
@@ -189,7 +189,7 @@ private struct HanlinApplePhotoDetailView: View {
                 }
             }
             if !controller.warnings.isEmpty {
-                Section(HanlinApplePhotosText.string("photosNative.nativeNotes")) {
+                Section(header: Text(HanlinApplePhotosText.string("photosNative.nativeNotes")).hanlinHostSecondaryText()) {
                     ForEach(controller.warnings, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
                 }
             }

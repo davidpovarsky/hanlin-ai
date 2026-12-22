@@ -79,9 +79,9 @@ private struct HanlinWorkspaceRunList: View {
                     }
                     .accessibilityIdentifier("hanlin-workspace-run-" + entry.run.id.uuidString)
                 }
-            } footer: { Text(text("workspace.runSourceFooter")) }
+            } footer: { Text(text("workspace.runSourceFooter")).hanlinHostSecondaryText() }
             if !center.warnings.isEmpty {
-                Section(text("workspace.historyWarnings")) {
+                Section(header: Text(text("workspace.historyWarnings")).hanlinHostSecondaryText()) {
                     ForEach(Array(center.warnings.enumerated()), id: \.offset) {
                         Text($0.element).font(.callout).textSelection(.enabled)
                     }
@@ -162,7 +162,7 @@ private struct HanlinWorkspaceArtifactGallery: View {
                 DisclosureGroup(text("workspace.originalOwner")) {
                     HanlinWorkspaceIdentityView(identity: center.handle.identity)
                 }
-            } footer: { Text(text(entry.temporary ? "workspace.temporaryFooter" : "workspace.ownerFooter")) }
+            } footer: { Text(text(entry.temporary ? "workspace.temporaryFooter" : "workspace.ownerFooter")).hanlinHostSecondaryText() }
             if groups.isEmpty {
                 ContentUnavailableView(text("workspace.noArtifacts"), systemImage: "archivebox",
                     description: Text(text("workspace.noArtifactsDetail")))
@@ -175,29 +175,29 @@ private struct HanlinWorkspaceArtifactGallery: View {
                         } label: { HanlinWorkspaceArtifactSummary(artifact: artifact) }
                         .accessibilityIdentifier("hanlin-artifact-" + artifact.referenceID)
                     }
-                } header: { Text(group.versions.first?.title ?? group.id.uuidString) }
+                } header: { Text(group.versions.first?.title ?? group.id.uuidString).hanlinHostSecondaryText() }
             }
             if let last = center.lastCreated {
-                Section(text("workspace.savedVersion")) {
+                Section(header: Text(text("workspace.savedVersion")).hanlinHostSecondaryText()) {
                     HanlinWorkspaceArtifactSummary(artifact: center.artifact(last.referenceID) ?? last)
                 }
             }
             if let forgotten = center.lastForgotten {
-                Section(text("workspace.versionForgotten")) { Text(forgotten).font(.caption).textSelection(.enabled) }
+                Section(header: Text(text("workspace.versionForgotten")).hanlinHostSecondaryText()) { Text(forgotten).font(.caption).textSelection(.enabled) }
             }
             if let cleaned = center.lastCleanedReferences {
-                Section(text("workspace.cleanupReceipt")) {
+                Section(header: Text(text("workspace.cleanupReceipt")).hanlinHostSecondaryText()) {
                     LabeledContent(text("workspace.removedCount"), value: cleaned.count.formatted())
                     ForEach(cleaned, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
                 }
             }
             if !center.exports.isEmpty {
-                Section(text("workspace.exportReceipts")) {
+                Section(header: Text(text("workspace.exportReceipts")).hanlinHostSecondaryText()) {
                     ForEach(center.exports) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
                 }
             }
             if !center.imports.isEmpty {
-                Section(text("workspace.importReceipts")) {
+                Section(header: Text(text("workspace.importReceipts")).hanlinHostSecondaryText()) {
                     ForEach(center.imports, id: \.file.virtualPath) {
                         HanlinWorkspaceFileReceiptView(receipt: $0, handle: center.handle)
                     }

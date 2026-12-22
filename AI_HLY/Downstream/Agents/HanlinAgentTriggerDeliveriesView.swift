@@ -73,7 +73,7 @@ private struct HanlinTriggerDeliveriesContent: View {
                         LabeledContent(text("trigger.delivery.testMatches"), value: count.formatted())
                         Text(eventID).font(.caption).textSelection(.enabled)
                     }
-                } footer: { Text(text("trigger.delivery.savedFooter")) }
+                } footer: { Text(text("trigger.delivery.savedFooter")).hanlinHostSecondaryText() }
             }
             Section {
                 if center.deliveries.isEmpty {
@@ -88,9 +88,9 @@ private struct HanlinTriggerDeliveriesContent: View {
                     }
                     .accessibilityIdentifier("hanlin-trigger-delivery-" + delivery.id.uuidString)
                 }
-            } header: { Text(text("trigger.delivery.history")) }
+            } header: { Text(text("trigger.delivery.history")).hanlinHostSecondaryText() }
             if !center.rejections.isEmpty {
-                Section(text("trigger.delivery.rejections")) {
+                Section(header: Text(text("trigger.delivery.rejections")).hanlinHostSecondaryText()) {
                     ForEach(center.rejections) { rejection in
                         DisclosureGroup {
                             Text(rejection.message).textSelection(.enabled)
@@ -106,7 +106,7 @@ private struct HanlinTriggerDeliveriesContent: View {
                 }
             }
             if let error = center.hostError {
-                Section(text("trigger.delivery.hostStatus")) { Text(error).textSelection(.enabled) }
+                Section(header: Text(text("trigger.delivery.hostStatus")).hanlinHostSecondaryText()) { Text(error).textSelection(.enabled) }
             }
         }
         .refreshable { center.refresh() }
@@ -215,17 +215,17 @@ private struct HanlinTriggerDeliveryDetailView: View {
                         }
                     }
                 }
-            } footer: { Text(text("trigger.delivery.controlFooter")) }
+            } footer: { Text(text("trigger.delivery.controlFooter")).hanlinHostSecondaryText() }
 
             if let controller = center.controller(delivery) {
                 if live, let approval = controller.pendingApproval,
                    controller.sessionOwner.pendingApprovalRowID == delivery.responseRowID {
-                    Section(text("trigger.delivery.hostRequest")) {
+                    Section(header: Text(text("trigger.delivery.hostRequest")).hanlinHostSecondaryText()) {
                         HanlinWorkflowOriginalApprovalView(owner: controller.sessionOwner, requestID: approval.id)
                     }
                 }
                 if let message = controller.messages.first(where: { $0.id == delivery.responseRowID }) {
-                    Section(text("trigger.delivery.activity")) {
+                    Section(header: Text(text("trigger.delivery.activity")).hanlinHostSecondaryText()) {
                         HanlinToolActivityView(message: message, controller: controller, isActive: live)
                     }
                 }
@@ -251,7 +251,7 @@ private struct HanlinTriggerDeliveryDetailView: View {
                     catch { center.error = error.localizedDescription }
                 } label: { Label(text("trigger.delivery.export"), systemImage: "square.and.arrow.up") }
                 LabeledContent(text("trigger.delivery.deliveryID"), value: delivery.id.uuidString)
-            } footer: { Text(text("trigger.delivery.receiptFooter")) }
+            } footer: { Text(text("trigger.delivery.receiptFooter")).hanlinHostSecondaryText() }
             .font(.callout).textSelection(.enabled)
         }
         .refreshable { center.refresh(); center.observe(deliveryID) }

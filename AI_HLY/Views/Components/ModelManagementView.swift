@@ -146,7 +146,7 @@ struct ModelManagementView: View {
                 } else {
                     // 模型列表
                     HanlinHostList {
-                        Section(footer: Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))) {
+                        Section(footer: Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                             Toggle(String(localized: "自动模型能力探测", bundle: HanlinLocalization.bundle), isOn: Binding(
                                 get: { apiKey.autoProbeCapabilities },
                                 set: { newValue in
@@ -173,8 +173,7 @@ struct ModelManagementView: View {
                                             .font(HanlinTypography.caption)
                                     }
                                     .buttonStyle(.plain)
-                                }
-                            ) {
+                                }.hanlinHostSecondaryText()) {
                                 if isAddedModelsExpanded {
                                     ForEach(filteredCompanyModels, id: \.id) { model in
                                         ModelRowView(
@@ -197,7 +196,7 @@ struct ModelManagementView: View {
                         }
 
                         // 可添加的模型
-                        Section(header: Text("可用模型 (\(filteredAPIModels.count))", bundle: HanlinLocalization.bundle)) {
+                        Section(header: Text("可用模型 (\(filteredAPIModels.count))", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                             ForEach(filteredAPIModels, id: \.id) { model in
                                 let providerName = (model.owned_by?.isEmpty == false)
                                     ? model.owned_by ?? ""

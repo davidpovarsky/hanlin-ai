@@ -179,7 +179,7 @@ struct SkillEditorView: View {
                     }
                 }
 
-                Section(header: Text(SkillL10n.string("Identifier"))) {
+                Section(header: Text(SkillL10n.string("Identifier")).hanlinHostSecondaryText()) {
                     if case .create = mode {
                         TextField(hanlin: "my-skill-id", text: $rawID)
                             .autocorrectionDisabled()
@@ -198,7 +198,7 @@ struct SkillEditorView: View {
                     }
                 }
 
-                Section(header: Text(SkillL10n.string("Title"))) {
+                Section(header: Text(SkillL10n.string("Title")).hanlinHostSecondaryText()) {
                     TextField(SkillL10n.string("Title"), text: $title)
                         .accessibilityIdentifier("hanlin-skill-editor-name-input")
                     if let err = titleValidationError {
@@ -209,20 +209,20 @@ struct SkillEditorView: View {
                     }
                 }
 
-                Section(header: Text(SkillL10n.string("Description"))) {
+                Section(header: Text(SkillL10n.string("Description")).hanlinHostSecondaryText()) {
                     TextField(SkillL10n.string("Description"), text: $summary, axis: .vertical)
                         .lineLimit(2...4)
                         .accessibilityIdentifier("hanlin-skill-editor-desc-input")
                 }
 
-                Section(header: Text(SkillL10n.string("Instructions"))) {
+                Section(header: Text(SkillL10n.string("Instructions")).hanlinHostSecondaryText()) {
                     TextEditor(text: $instructions)
                         .frame(minHeight: 180)
                         .font(HanlinTypography.body)
                         .accessibilityIdentifier("hanlin-skill-editor-instructions-input")
                 }
 
-                Section(header: Text(SkillL10n.string("Preferred Canonical Tools"))) {
+                Section(header: Text(SkillL10n.string("Preferred Canonical Tools")).hanlinHostSecondaryText()) {
                     let entries = availableCanonicalTools
                     if entries.isEmpty {
                         Text(SkillL10n.string("No canonical tools registered."))
@@ -274,11 +274,11 @@ struct SkillEditorView: View {
                     }
                 }
 
-                Section(header: Text(SkillL10n.string("Trigger Hints (comma-separated)"))) {
+                Section(header: Text(SkillL10n.string("Trigger Hints (comma-separated)")).hanlinHostSecondaryText()) {
                     TextField(hanlin: "hint1, hint2", text: $triggerHintsText)
                 }
 
-                Section(header: Text(SkillL10n.string("Keywords (comma-separated)"))) {
+                Section(header: Text(SkillL10n.string("Keywords (comma-separated)")).hanlinHostSecondaryText()) {
                     TextField(hanlin: "keyword1, keyword2", text: $keywordsText)
                 }
             }

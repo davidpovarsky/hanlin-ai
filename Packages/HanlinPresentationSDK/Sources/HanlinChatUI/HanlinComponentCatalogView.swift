@@ -15,7 +15,7 @@ public struct HanlinComponentCatalogView: View {
 
     public var body: some View {
         HanlinHostList {
-            Section(hanlin: "Typography") {
+            Section(header: Text("Typography", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 Text("Large title", bundle: HanlinLocalization.bundle).font(HanlinTypography.largeTitle)
                 Text("Title", bundle: HanlinLocalization.bundle).font(HanlinTypography.title)
                 Text("Section heading", bundle: HanlinLocalization.bundle).font(HanlinTypography.title2)
@@ -28,7 +28,7 @@ public struct HanlinComponentCatalogView: View {
                 Text("Caption", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption)
                 Text("Metadata", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2)
             }
-            Section(hanlin: "System controls") {
+            Section(header: Text("System controls", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 Toggle(hanlin: "Enabled", isOn: $isEnabled)
                 Picker(hanlin: "Selection", selection: $selected) {
                     Text("First", bundle: HanlinLocalization.bundle).tag(0)
@@ -41,7 +41,7 @@ public struct HanlinComponentCatalogView: View {
                     Button(hanlin: "Second action", systemImage: "square.and.arrow.up") {}
                 }
             }
-            Section(hanlin: "Inline search") {
+            Section(header: Text("Inline search", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 #if canImport(UIKit)
                 HanlinSearchField(text: $query, prompt: String(localized: "Search", bundle: HanlinLocalization.bundle),
                     accessibilityIdentifier: "hanlin-catalog-search")
@@ -49,7 +49,7 @@ public struct HanlinComponentCatalogView: View {
                 TextField(hanlin: "Search", text: $query)
                 #endif
             }
-            Section(hanlin: "Appearance") {
+            Section(header: Text("Appearance", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 Label(hanlin: "Accent", systemImage: "circle.fill").foregroundStyle(.tint)
                 Label(hanlin: "Primary text", systemImage: "textformat").foregroundStyle(.primary)
                 Label(hanlin: "Secondary text", systemImage: "textformat").hanlinSecondaryForeground()

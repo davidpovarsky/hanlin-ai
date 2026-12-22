@@ -44,21 +44,21 @@ struct UserInfoView: View {
                 .frame(maxWidth: .infinity, alignment: .center)
             }
             
-            Section(header: Text(String(localized: "模型应该怎么称呼你？", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "模型应该怎么称呼你？", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 TextField(String(localized: "请输入你的昵称", bundle: HanlinLocalization.bundle), text: $name)
             }
 
-            Section(header: Text(String(localized: "做一段自我介绍吧！", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "做一段自我介绍吧！", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 TextEditor(text: $userInfo)
                     .frame(height: 100)
             }
 
-            Section(header: Text(String(localized: "模型需要注意什么？", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "模型需要注意什么？", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 TextEditor(text: $userRequirements)
                     .frame(height: 160)
             }
 
-            Section(header: Text(String(localized: "注意：用户信息的设置会让模型的回复更符合你的习惯，但是会消耗更多的tokens。", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "注意：用户信息的设置会让模型的回复更符合你的习惯，但是会消耗更多的tokens。", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
                     saveUserInfo()
                 }
@@ -276,7 +276,7 @@ struct SelectEmbeddingModelView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
-            Section(header: Text(String(localized: "选择向量模型（仅启用一个）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "选择向量模型（仅启用一个）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(models, id: \.name) { model in
                     HStack {
                         
@@ -413,7 +413,7 @@ struct SelectTTSModelView: View {
             }
             
             // 列表选择区域
-            Section(header: Text(String(localized: "选择语音模型（仅启用一个）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "选择语音模型（仅启用一个）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(models, id: \.name) { model in
                     HStack {
                         
@@ -720,7 +720,7 @@ struct SelectOptimizationModelView: View {
     
     var body: some View {
         HanlinHostForm {
-            Section(header: Text(String(localized: "文本优化模型", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "文本优化模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 
                 VStack(alignment: .center) {
                     Image(systemName: "paintbrush.pointed")
@@ -774,7 +774,7 @@ struct SelectOptimizationModelView: View {
                 }
             }
             
-            Section(header: Text(String(localized: "视觉优化模型", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "视觉优化模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 VStack(alignment: .center) {
                     Image(systemName: "paintbrush")
                         .font(HanlinTypography.largeTitle)

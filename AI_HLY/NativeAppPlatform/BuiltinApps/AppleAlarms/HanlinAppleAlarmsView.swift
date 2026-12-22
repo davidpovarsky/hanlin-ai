@@ -194,7 +194,7 @@ private struct HanlinAppleAlarmDetailView: View {
                 if controller.busyIDs.contains(alarm.id) { ProgressView(text("Updating alarm")) }
             }
             if let schedule = alarm.schedule {
-                Section(text("Schedule")) {
+                Section(header: Text(text("Schedule")).hanlinHostSecondaryText()) {
                     switch schedule.kind {
                     case .fixed:
                         if let date = schedule.fixedDate {
@@ -213,7 +213,7 @@ private struct HanlinAppleAlarmDetailView: View {
                 }
             }
             if alarm.preAlertSeconds != nil || alarm.snoozeSeconds != nil {
-                Section(text("Duration")) {
+                Section(header: Text(text("Duration")).hanlinHostSecondaryText()) {
                     if let seconds = alarm.preAlertSeconds {
                         LabeledContent(text("Countdown duration"), value: HanlinAppleAlarmDisplay.duration(seconds))
                     }
@@ -222,7 +222,7 @@ private struct HanlinAppleAlarmDetailView: View {
                     }
                 }
             }
-            Section(text("Actions")) {
+            Section(header: Text(text("Actions")).hanlinHostSecondaryText()) {
                 ForEach(HanlinAppleAlarmDisplay.actions(for: alarm), id: \.self) { operation in
                     let action = HanlinAppleAlarmDisplay.action(operation)
                     Button(role: operation == .cancel ? .destructive : nil) {
@@ -244,7 +244,7 @@ private struct HanlinAppleAlarmDetailView: View {
                     }
                 }
             }
-            Section(text("Alarm ID")) {
+            Section(header: Text(text("Alarm ID")).hanlinHostSecondaryText()) {
                 Text(alarm.id.uuidString).font(.caption.monospaced()).textSelection(.enabled)
             }
         }

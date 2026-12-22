@@ -60,7 +60,7 @@ struct HanlinAgentWorkflowLibraryView: View {
                 }
                 .onMove { workflows.move(fromOffsets: $0, toOffset: $1) }
             } footer: {
-                Text(text("Workflow changes are saved with the agent. Existing runs keep their original workflow revision."))
+                Text(text("Workflow changes are saved with the agent. Existing runs keep their original workflow revision.")).hanlinHostSecondaryText()
             }
             Section {
                 newWorkflowMenu
@@ -166,9 +166,9 @@ private struct HanlinWorkflowDefinitionEditor: View {
                         set: { draft.maximumParallelSteps = $0.flatMap { Int(exactly: $0) } }),
                     integer: true, validity: validity)
             } footer: {
-                Text(text("Leave parallelism empty to use supported capacity. Dependencies decide which steps can run together."))
+                Text(text("Leave parallelism empty to use supported capacity. Dependencies decide which steps can run together.")).hanlinHostSecondaryText()
             }
-            Section(text("Workflow steps")) {
+            Section(header: Text(text("Workflow steps")).hanlinHostSecondaryText()) {
                 NavigationLink {
                     HanlinWorkflowStepsEditor(steps: $draft.steps, title: text("Workflow steps"),
                         workflowID: draft.id, library: library, capabilities: capabilities, agents: agents,
@@ -179,7 +179,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
                 }
                 NavigationLink(text("Expressions and conditions")) { HanlinWorkflowExpressionHelpView() }
             }
-            Section(text("Inputs and outputs")) {
+            Section(header: Text(text("Inputs and outputs")).hanlinHostSecondaryText()) {
                 HanlinWorkflowCodableField(text("Input schema"), key: "workflow-input-schema",
                     value: $draft.inputSchema, validity: validity).id("schema-" + fieldGeneration.uuidString)
                 HanlinWorkflowCodableField(text("Default inputs"), key: "workflow-default-inputs",
@@ -204,7 +204,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
                     .font(.caption).textSelection(.enabled)
                 LabeledContent(text("Revision"), value: (original?.revision ?? 1).formatted())
             } footer: {
-                Text(text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes."))
+                Text(text("A changed saved definition advances its revision when applied. The agent must then be saved to keep the changes.")).hanlinHostSecondaryText()
             }
             if !invalidFields.isEmpty {
                 Section {
@@ -262,7 +262,7 @@ struct HanlinWorkflowExpressionHelpView: View {
                 Text(text("Conditions support equals, exists, all, any and not. Nested workflows use the definitions saved in this agent."))
             }
             ForEach(examples, id: \.0) { example in
-                Section(example.0) {
+                Section(header: Text(example.0).hanlinHostSecondaryText()) {
                     Text(example.1).font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
                 }

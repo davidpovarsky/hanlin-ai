@@ -750,7 +750,7 @@ struct ListView: View {
                 Text(section.title)
                     .font(HanlinTypography.subheadline.weight(.semibold))
                     .textCase(nil)
-                    .accessibilityIdentifier("hanlin-history-section-\(section.id.rawValue)")
+                    .accessibilityIdentifier("hanlin-history-section-\(section.id.rawValue)").hanlinHostSecondaryText()
             }
         }
     }

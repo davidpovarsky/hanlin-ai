@@ -30,7 +30,7 @@ struct HanlinAppleDeveloperPlaygroundView: View {
                         Label(text("playground.profileAPIDisabled"), systemImage: "lock")
                             .hanlinSecondaryForeground()
                     }
-                } footer: { Text(text("playground.profileScopeExplanation")) }
+                } footer: { Text(text("playground.profileScopeExplanation")).hanlinHostSecondaryText() }
             }
             if let scope = catalog.scope {
                 Section {
@@ -79,10 +79,10 @@ struct HanlinAppleDeveloperPlaygroundView: View {
                     Text(text("playground.capabilities"))
                     Spacer()
                     Text(catalog.visibleOperations.count.formatted())
-                }
+                }.hanlinHostSecondaryText()
             } footer: {
                 if let observed = catalog.observedAt {
-                    Text(text("playground.catalogObserved") + " " + observed.formatted())
+                    Text(text("playground.catalogObserved") + " " + observed.formatted()).hanlinHostSecondaryText()
                 }
             }
         }
@@ -154,7 +154,7 @@ private struct HanlinAppleCapabilityDetailView: View {
                     HanlinAppleCodePlaygroundView(descriptor: descriptor, scope: scope)
                 } label: { Label(text("playground.tryCode"), systemImage: "chevron.left.forwardslash.chevron.right") }
             }
-            Section(text("playground.availability")) {
+            Section(header: Text(text("playground.availability")).hanlinHostSecondaryText()) {
                 LabeledContent(text("playground.implementation"), value: descriptor.implementationStatus)
                 LabeledContent(text("playground.runtimeAvailability"), value: descriptor.runtimeAvailability)
                 LabeledContent(text("playground.minimumOS"), value: descriptor.minimumIOSVersion)
@@ -169,37 +169,37 @@ private struct HanlinAppleCapabilityDetailView: View {
                     ForEach(observation.notes, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
                 }
             }
-            Section(text("playground.nativeContract")) {
+            Section(header: Text(text("playground.nativeContract")).hanlinHostSecondaryText()) {
                 Text(descriptor.swiftSymbol).font(.body.monospaced()).textSelection(.enabled)
                     .environment(\.layoutDirection, .leftToRight)
                 ApplePlaygroundCodeDisclosure(title: text("playground.requestSchema"), code: descriptor.requestSchemaJSON)
                 ApplePlaygroundCodeDisclosure(title: text("playground.responseSchema"), code: descriptor.responseSchemaJSON)
             }
-            Section(text("playground.consumerSupport")) {
+            Section(header: Text(text("playground.consumerSupport")).hanlinHostSecondaryText()) {
                 ApplePlaygroundDictionaryRows(values: descriptor.exposure)
                 if !descriptor.toolIDs.isEmpty {
                     LabeledContent(text("playground.builtInTools"), value: descriptor.toolIDs.joined(separator: ", "))
                 }
             }
-            Section(text("playground.requirements")) {
+            Section(header: Text(text("playground.requirements")).hanlinHostSecondaryText()) {
                 values(text("playground.frameworks"), descriptor.frameworks)
                 values(text("playground.entitlements"), descriptor.requiredEntitlements)
                 values(text("playground.usageDescriptions"), descriptor.usageDescriptions)
                 values(text("playground.executionContexts"), descriptor.allowedContexts)
                 ForEach(descriptor.limitations, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
             }
-            Section(text("playground.verification")) {
+            Section(header: Text(text("playground.verification")).hanlinHostSecondaryText()) {
                 ApplePlaygroundDictionaryRows(values: descriptor.verification)
                 ForEach(descriptor.errorSemantics, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
             }
-            Section(text("playground.examples")) {
+            Section(header: Text(text("playground.examples")).hanlinHostSecondaryText()) {
                 if descriptor.examples.isEmpty { Text(text("playground.noNativeExample")).hanlinSecondaryForeground() }
                 ForEach(Array(descriptor.examples.enumerated()), id: \.offset) { _, example in
                     ApplePlaygroundCodeDisclosure(title: example.consumer + " · " + example.language, code: example.code)
                     LabeledContent(text("playground.exampleVerification"), value: example.verification)
                 }
             }
-            Section(text("playground.documentation")) {
+            Section(header: Text(text("playground.documentation")).hanlinHostSecondaryText()) {
                 ForEach(descriptor.documentationURLs, id: \.self) { value in
                     if let url = URL(string: value) {
                         Link(destination: url) { Label(value, systemImage: "arrow.up.right.square") }

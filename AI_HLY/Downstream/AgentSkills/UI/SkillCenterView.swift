@@ -190,7 +190,7 @@ struct SkillCenterView: View {
                 }
             } else {
                 if !filteredCustomSkills.isEmpty && (filterSegment == .all || filterSegment == .custom) {
-                    Section(header: Text(SkillL10n.string("Custom & Imported Skills"))) {
+                    Section(header: Text(SkillL10n.string("Custom & Imported Skills")).hanlinHostSecondaryText()) {
                         ForEach(filteredCustomSkills) { record in
                             skillRow(descriptor: record.descriptor, isStored: true)
                         }
@@ -198,7 +198,7 @@ struct SkillCenterView: View {
                 }
 
                 if !filteredSystemSkills.isEmpty && (filterSegment == .all || filterSegment == .system || filterSegment == .overrides) {
-                    Section(header: Text(SkillL10n.string("System & Mini App Skills"))) {
+                    Section(header: Text(SkillL10n.string("System & Mini App Skills")).hanlinHostSecondaryText()) {
                         ForEach(filteredSystemSkills) { skill in
                             skillRow(descriptor: skill, isStored: false)
                         }

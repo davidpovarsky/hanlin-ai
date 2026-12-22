@@ -13,7 +13,7 @@ struct MCPServerInstallView: View {
 
     var body: some View {
         HanlinHostForm {
-            Section(MCPL10n.string("Package source")) {
+            Section(header: Text(MCPL10n.string("Package source")).hanlinHostSecondaryText()) {
                 TextField(MCPL10n.string("Package name or .tgz URL"), text: $packageInput)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -36,7 +36,7 @@ struct MCPServerInstallView: View {
             }
 
             if let preview {
-                Section(MCPL10n.string("Preview")) {
+                Section(header: Text(MCPL10n.string("Preview")).hanlinHostSecondaryText()) {
                     LabeledContent(MCPL10n.string("Package"), value: preview.packageName)
                     LabeledContent(MCPL10n.string("Version"), value: preview.version)
                     if let summary = preview.summary { Text(summary) }

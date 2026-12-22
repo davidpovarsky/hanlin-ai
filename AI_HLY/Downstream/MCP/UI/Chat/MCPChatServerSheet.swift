@@ -36,7 +36,7 @@ public struct MCPChatServerSheet: View {
                         Button(MCPL10n.string("Disable All for This Chat")) { update([]) }
                     }
                 }
-                Section(MCPL10n.string("Servers")) {
+                Section(header: Text(MCPL10n.string("Servers")).hanlinHostSecondaryText()) {
                     ForEach(available) { server in
                         Toggle(isOn: Binding(
                             get: { selected.contains(server.id) },

@@ -72,7 +72,7 @@ struct HanlinAgentConfigurationView: View {
                 } label: {
                     LabeledContent(HanlinTeamText.value("library"), value: profile.teams.count.formatted())
                 }
-            } footer: { Text(HanlinTeamText.value("savedWithAgent")) }
+            } footer: { Text(HanlinTeamText.value("savedWithAgent")).hanlinHostSecondaryText() }
             Section {
                 NavigationLink {
                     HanlinAgentWorkflowLibraryView(workflows: $profile.workflows,
@@ -81,7 +81,7 @@ struct HanlinAgentConfigurationView: View {
                     LabeledContent(text("Workflows"), value: profile.workflows.count.formatted())
                 }
             } footer: {
-                Text(text("Create, edit and reuse workflows with variables, conditions and dependencies."))
+                Text(text("Create, edit and reuse workflows with variables, conditions and dependencies.")).hanlinHostSecondaryText()
             }
             if let existingModel {
                 Section {
@@ -100,7 +100,7 @@ struct HanlinAgentConfigurationView: View {
                     } label: {
                         Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
                     }
-                } footer: { Text(HanlinWorkflowRunText.value("workflow.run.savedFooter")) }
+                } footer: { Text(HanlinWorkflowRunText.value("workflow.run.savedFooter")).hanlinHostSecondaryText() }
             }
             Section {
                 NavigationLink {
@@ -138,7 +138,7 @@ struct HanlinAgentConfigurationView: View {
                 } label: { Label(text("Export agent"), systemImage: "square.and.arrow.up") }
                 .disabled(!invalidFields.isEmpty)
             } footer: {
-                Text(text("Import changes this draft. Save the agent to keep the changes."))
+                Text(text("Import changes this draft. Save the agent to keep the changes.")).hanlinHostSecondaryText()
             }
         }
         .id(editGeneration)
@@ -245,9 +245,9 @@ struct HanlinAgentConfigurationView: View {
                 }
                 .navigationTitle(text("Add capabilities"))
             } label: { Label(text("Add tools, Skills, MCP or MiniApps"), systemImage: "plus.circle") }
-        } header: { Text(text("Tools and capabilities")) }
+        } header: { Text(text("Tools and capabilities")).hanlinHostSecondaryText() }
         footer: {
-            Text(text("Direct tools are sent in the first model request. Other tools can be discovered when needed. Availability and system permissions are checked when they run."))
+            Text(text("Direct tools are sent in the first model request. Other tools can be discovered when needed. Availability and system permissions are checked when they run.")).hanlinHostSecondaryText()
         }
     }
 
@@ -280,14 +280,14 @@ struct HanlinAgentConfigurationView: View {
                                 }))
                         }
                     }
-                    Section(text("Additional knowledge references")) {
+                    Section(header: Text(text("Additional knowledge references")).hanlinHostSecondaryText()) {
                         HanlinAgentLineListField(title: text("Knowledge references"), values: $profile.knowledgeReferences)
                     }
                 }
                 .navigationTitle(text("Knowledge sources"))
             }
-        } header: { Text(text("Memory, knowledge and API access")) }
-        footer: { Text(text("References point to existing knowledge. Apple operation IDs come from the capability catalog; an empty selected list allows none.")) }
+        } header: { Text(text("Memory, knowledge and API access")).hanlinHostSecondaryText() }
+        footer: { Text(text("References point to existing knowledge. Apple operation IDs come from the capability catalog; an empty selected list allows none.")).hanlinHostSecondaryText() }
     }
 
     private var profileReference: Binding<String> {
@@ -375,8 +375,8 @@ struct HanlinAgentConfigurationView: View {
                         }
                 }
             }
-        } header: { Text(text("Agent Home")) }
-        footer: { Text(text("Write one conversation starter per line. Selecting a starter fills the composer so you can review it before sending.")) }
+        } header: { Text(text("Agent Home")).hanlinHostSecondaryText() }
+        footer: { Text(text("Write one conversation starter per line. Selecting a starter fills the composer so you can review it before sending.")).hanlinHostSecondaryText() }
     }
 
     private var childSection: some View {
@@ -404,12 +404,12 @@ struct HanlinAgentConfigurationView: View {
                 }
             } label: { Label(text("Add subagent"), systemImage: "person.badge.plus") }
             Toggle(text("Allow dynamic subagents"), isOn: $profile.runtime.allowsDynamicChildren)
-        } header: { Text(text("Subagents and teams")) }
+        } header: { Text(text("Subagents and teams")).hanlinHostSecondaryText() }
     }
 
     @ViewBuilder private var historySection: some View {
         if let existingModel, !existingModel.agentProfileHistory.isEmpty {
-            Section(text("Version history")) {
+            Section(header: Text(text("Version history")).hanlinHostSecondaryText()) {
                 ForEach(existingModel.agentProfileHistory.sorted { $0.revision > $1.revision }, id: \.revision) { revision in
                     Button {
                         replaceDraft(with: revision, preservingTriggerIdentity: true)
@@ -481,8 +481,8 @@ private struct HanlinAgentRuntimeSection: View {
                 HanlinAgentJSONField(text("Response schema"), key: "responseSchema",
                     value: $runtime.responseSchema, validity: validity)
             }
-        } header: { Text(text("Execution")) }
-        footer: { Text(text("Leave limits empty to use all supported capacity. Provider, device and system limits still apply.")) }
+        } header: { Text(text("Execution")).hanlinHostSecondaryText() }
+        footer: { Text(text("Leave limits empty to use all supported capacity. Provider, device and system limits still apply.")).hanlinHostSecondaryText() }
     }
 }
 
@@ -517,8 +517,8 @@ private struct HanlinAgentToolExportSection: View {
                     title: agentName))
                 editorIDs.append(UUID())
             } label: { Label(text("Expose an agent action"), systemImage: "plus.circle") }
-        } header: { Text(text("Agent as a Tool")) }
-        footer: { Text(text("Other agents can call these named actions with the declared input and output schemas.")) }
+        } header: { Text(text("Agent as a Tool")).hanlinHostSecondaryText() }
+        footer: { Text(text("Other agents can call these named actions with the declared input and output schemas.")).hanlinHostSecondaryText() }
     }
 
     private func exportEditor(_ index: Int, editorID: UUID) -> some View {

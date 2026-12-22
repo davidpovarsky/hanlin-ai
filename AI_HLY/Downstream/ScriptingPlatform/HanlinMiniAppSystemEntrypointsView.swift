@@ -145,7 +145,7 @@ struct HanlinMiniAppCaptureSection: View {
 
     var body: some View {
         if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct, !records.isEmpty {
-            Section("Camera") {
+            Section(header: Text("Camera").hanlinHostSecondaryText()) {
                 ForEach(records) { record in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(record.entrypoint.id).font(.headline)
@@ -170,7 +170,7 @@ struct HanlinMiniAppCaptureSection: View {
         if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct,
            package.entrypoints.contains(where: { $0.kind == .spotlight }),
            let error = HanlinMiniAppSystemEntrypoints.shared.spotlightError {
-            Section("Spotlight") { Text(error).hanlinSecondaryForeground() }
+            Section(header: Text("Spotlight").hanlinHostSecondaryText()) { Text(error).hanlinSecondaryForeground() }
         }
     }
 }

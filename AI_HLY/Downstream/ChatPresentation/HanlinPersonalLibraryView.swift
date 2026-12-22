@@ -73,7 +73,7 @@ struct HanlinPersonalLibraryView: View {
     var body: some View {
         NavigationStack {
             HanlinHostList {
-                Section(hanlin: "Personal library") {
+                Section(header: Text("Personal library", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     Button { sheet = .knowledge } label: {
                         Label(hanlin: "Knowledge", systemImage: "books.vertical")
                     }

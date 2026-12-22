@@ -6,13 +6,13 @@ struct MCPDiagnosticsView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(MCPL10n.string("Node host status")) {
+            Section(header: Text(MCPL10n.string("Node host status")).hanlinHostSecondaryText()) {
                 MCPRuntimeStatusView(snapshot: provider.runtimeSnapshot)
                 NavigationLink(MCPL10n.string("View runtime logs")) {
                     MCPServerLogsView(server: nil)
                 }
             }
-            Section(MCPL10n.string("Servers")) {
+            Section(header: Text(MCPL10n.string("Servers")).hanlinHostSecondaryText()) {
                 ForEach(provider.servers) { server in
                     NavigationLink(server.displayName) {
                         MCPServerDiagnosticsView(server: server)
@@ -55,7 +55,7 @@ struct MCPServerDiagnosticsView: View {
 
     var body: some View {
         HanlinHostForm {
-            Section(MCPL10n.string("Runtime phase")) {
+            Section(header: Text(MCPL10n.string("Runtime phase")).hanlinHostSecondaryText()) {
                 LabeledContent(MCPL10n.string("Runtime phase"), value: phaseTitle)
                 LabeledContent(MCPL10n.string("Generation"), value: "\(status.generation)")
                 if let message = status.message {
@@ -86,7 +86,7 @@ struct MCPServerDiagnosticsView: View {
                     MCPServerLogsView(server: server)
                 }
             }
-            Section(MCPL10n.string("Package path diagnostics")) {
+            Section(header: Text(MCPL10n.string("Package path diagnostics")).hanlinHostSecondaryText()) {
                 LabeledContent(
                     MCPL10n.string("Server ID"),
                     value: pathDiagnostics.serverID.uuidString.lowercased()

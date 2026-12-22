@@ -6,7 +6,7 @@ struct SkillCompatibilityUnknownSection: View {
     let identifierScope: String
 
     var body: some View {
-        Section(header: Text(SkillL10n.string("Compatibility"))) {
+        Section(header: Text(SkillL10n.string("Compatibility")).hanlinHostSecondaryText()) {
             LabeledContent(SkillL10n.string("Status"), value: SkillL10n.string("Unknown"))
                 .accessibilityValue(SkillL10n.string("Unknown"))
                 .accessibilityIdentifier("hanlin-skill-\(identifierScope)-compatibility-status")

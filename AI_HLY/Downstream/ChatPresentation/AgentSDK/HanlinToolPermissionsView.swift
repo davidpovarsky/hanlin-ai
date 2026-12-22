@@ -39,7 +39,7 @@ struct HanlinToolPermissionsView: View {
                     }
                 }
             } footer: {
-                Text(String(localized: "Remembered permissions apply across your conversations on this device. System permissions remain controlled in Settings.", bundle: HanlinLocalization.bundle))
+                Text(String(localized: "Remembered permissions apply across your conversations on this device. System permissions remain controlled in Settings.", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()
             }
             if !grants.isEmpty {
                 Section {

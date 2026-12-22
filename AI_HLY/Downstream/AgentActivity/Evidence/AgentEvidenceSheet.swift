@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct AgentEvidenceSheet: View {
@@ -40,7 +41,7 @@ struct AgentEvidenceSheet: View {
                                 }
                             } header: {
                                 Text(group.title)
-                                    .font(HanlinTypography.headline)
+                                    .font(HanlinTypography.headline).hanlinHostSecondaryText()
                             }
                         }
                     }

@@ -404,7 +404,7 @@ private struct HanlinRichDocumentInsertion: View {
                                 Label { localized("Add row") } icon: { Image(systemName: "plus.circle") }
                             }
                             .accessibilityIdentifier("hanlin-rich-insert-add-row")
-                        } header: { localized("Items") }
+                        } header: { localized("Items").hanlinHostSecondaryText() }
                     } else {
                         VStack(alignment: .leading, spacing: 8) {
                             insertionHint(template).font(.callout).hanlinSecondaryForeground()

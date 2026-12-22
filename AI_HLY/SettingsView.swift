@@ -44,7 +44,7 @@ struct SettingsView: View {
 
         NavigationStack {
             HanlinHostList {
-                Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     NavigationLink(destination: UserInfoView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "用户信息", bundle: HanlinLocalization.bundle), systemImage: "person")
                     }
@@ -79,7 +79,7 @@ struct SettingsView: View {
                             .foregroundColor(.hanlinHLRed)
                     }
                 }
-                Section(header: Text(String(localized: "模型", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     Button { showsModels = true } label: {
                         Label(hanlin: "Models", systemImage: "square.stack.3d.up")
                     }
@@ -104,7 +104,7 @@ struct SettingsView: View {
                             .foregroundColor(.hanlinHLRed)
                     }
                 }
-                Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     NavigationLink(destination: MCPServersSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(MCPL10n.string("MCP Servers"), systemImage: "server.rack")
                     }
@@ -167,12 +167,12 @@ struct SettingsView: View {
                         }
                     }
                 }
-                Section(header: Text(String(localized: "通用", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "通用", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     NavigationLink(destination: GeneralSettingsView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "通用", bundle: HanlinLocalization.bundle), systemImage: "gearshape")
                     }
                 }
-                Section(header: Text(String(localized: "Developer / Diagnostics", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "Developer / Diagnostics", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     NavigationLink {
                         HanlinComponentCatalogView()
                             .onAppear { isPushed = true }
@@ -201,7 +201,7 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("hanlin-agent-diagnostics-link")
                 }
-                Section(header: Text(String(localized: "帮助", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "帮助", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     Button(action: {
                         showSafariGuide = true
                     }) {
@@ -225,7 +225,7 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("hanlin-help-costs-link")
                 }
-                Section(header: Text(String(localized: "软件", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "软件", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     NavigationLink(destination: SoftwareIntroView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "软件介绍", bundle: HanlinLocalization.bundle), systemImage: "text.book.closed")
                     }

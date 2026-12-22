@@ -139,9 +139,9 @@ public struct HanlinAgentTestingView: View {
                 editingCase = .init(name: "", prompt: "")
             }
             .accessibilityIdentifier("hanlin-agent-testing-add-case")
-        } header: { Text(testingText("Suite")) }
+        } header: { Text(testingText("Suite")).hanlinHostSecondaryText() }
         footer: {
-            Text(testingText("Edit prompts, fixtures and checks in each case. Suite JSON also exposes the original tool, event and artifact requirements."))
+            Text(testingText("Edit prompts, fixtures and checks in each case. Suite JSON also exposes the original tool, event and artifact requirements.")).hanlinHostSecondaryText()
         }
         .disabled(workspace.isBusy || fileReadTask != nil)
     }
@@ -174,8 +174,8 @@ public struct HanlinAgentTestingView: View {
             TextField(testingText("Repetitions"), value: $workspace.repetitions, format: .number)
                 .disabled(workspace.isBusy || fileReadTask != nil)
                 .accessibilityIdentifier("hanlin-agent-testing-repetitions")
-        } header: { Text(testingText("Versions and configurations")) }
-        footer: { Text(testingText("Choose saved versions and a positive repetition count. Each run retains the exact selected definitions.")) }
+        } header: { Text(testingText("Versions and configurations")).hanlinHostSecondaryText() }
+        footer: { Text(testingText("Choose saved versions and a positive repetition count. Each run retains the exact selected definitions.")).hanlinHostSecondaryText() }
     }
 
     @ViewBuilder
@@ -223,7 +223,7 @@ public struct HanlinAgentTestingView: View {
                     }
                 }
             }
-        } header: { Text(testingText("Execution")) }
+        } header: { Text(testingText("Execution")).hanlinHostSecondaryText() }
     }
 
     private var reportsSection: some View {
@@ -245,8 +245,8 @@ public struct HanlinAgentTestingView: View {
             }
             .disabled(workspace.completedRuns.reduce(0, { $0 + $1.report.observations.count }) < 2)
             .accessibilityIdentifier("hanlin-agent-testing-compare")
-        } header: { Text(testingText("Reports")) }
-        footer: { Text(testingText("Statuses describe the declared checks and evidence for each observation. Manual review remains separate.")) }
+        } header: { Text(testingText("Reports")).hanlinHostSecondaryText() }
+        footer: { Text(testingText("Statuses describe the declared checks and evidence for each observation. Manual review remains separate.")).hanlinHostSecondaryText() }
     }
 
     private func readSuite(from url: URL) {
@@ -304,7 +304,7 @@ private struct HanlinAgentTestCaseEditor: View {
     var body: some View {
         NavigationStack {
             HanlinHostForm {
-                Section(testingText("Case")) {
+                Section(header: Text(testingText("Case")).hanlinHostSecondaryText()) {
                     TextField(testingText("Case name"), text: $draft.name)
                         .accessibilityIdentifier("hanlin-agent-testing-case-name")
                     TextEditor(text: $draft.prompt)
@@ -312,7 +312,7 @@ private struct HanlinAgentTestCaseEditor: View {
                         .accessibilityLabel(testingText("Prompt"))
                         .accessibilityIdentifier("hanlin-agent-testing-prompt")
                 }
-                Section(testingText("Expected response")) {
+                Section(header: Text(testingText("Expected response")).hanlinHostSecondaryText()) {
                     Toggle(testingText("Require exact text"), isOn: $usesExpectedText)
                         .accessibilityIdentifier("hanlin-agent-testing-exact-text-toggle")
                     if usesExpectedText {
@@ -328,8 +328,8 @@ private struct HanlinAgentTestCaseEditor: View {
                 }
                 Section {
                     jsonEditor($fixtures, label: "Fixture inputs", identifier: "hanlin-agent-testing-fixtures")
-                } header: { Text(testingText("Fixture inputs")) }
-                footer: { Text(testingText("Fixture identifiers and data use the existing test definition. They do not grant file or tool access.")) }
+                } header: { Text(testingText("Fixture inputs")).hanlinHostSecondaryText() }
+                footer: { Text(testingText("Fixture identifiers and data use the existing test definition. They do not grant file or tool access.")).hanlinHostSecondaryText() }
                 Section {
                     ForEach(criteria.indices, id: \.self) { index in
                         TextField(testingText("Review criterion"), text: $criteria[index], axis: .vertical)
@@ -344,8 +344,8 @@ private struct HanlinAgentTestCaseEditor: View {
                     .onDelete { criteria.remove(atOffsets: $0) }
                     Button(testingText("Add review criterion"), systemImage: "plus") { criteria.append("") }
                         .accessibilityIdentifier("hanlin-agent-testing-add-criterion")
-                } header: { Text(testingText("Manual review")) }
-                footer: { Text(testingText("Review criteria remain pending after deterministic checks pass.")) }
+                } header: { Text(testingText("Manual review")).hanlinHostSecondaryText() }
+                footer: { Text(testingText("Review criteria remain pending after deterministic checks pass.")).hanlinHostSecondaryText() }
                 if let problem { Section { Text(problem).foregroundStyle(.red) } }
             }
             .navigationTitle(testingText("Edit case"))
@@ -411,7 +411,7 @@ private struct HanlinAgentSuiteJSONEditor: View {
                         .accessibilityLabel(testingText("Suite JSON"))
                         .accessibilityIdentifier("hanlin-agent-testing-suite-json")
                 } footer: {
-                    Text(testingText("This is the original Codable suite, including tool, event and artifact requirements. Schema bytes use the original base64 Data representation."))
+                    Text(testingText("This is the original Codable suite, including tool, event and artifact requirements. Schema bytes use the original base64 Data representation.")).hanlinHostSecondaryText()
                 }
                 if problem {
                     Text(testingText("The document is not a valid suite. The current suite was kept."))
@@ -445,7 +445,7 @@ private struct HanlinAgentTestReportView: View {
     var body: some View {
         let rows = run.rows
         HanlinHostList {
-            Section(testingText("Run")) {
+            Section(header: Text(testingText("Run")).hanlinHostSecondaryText()) {
                 LabeledContent(testingText("Suite revision"), value: run.report.suiteRevision.formatted())
                 LabeledContent(testingText("Run ID"), value: run.report.id.uuidString)
                 LabeledContent(testingText("Started")) { Text(run.report.startedAt, format: .dateTime) }
@@ -457,7 +457,7 @@ private struct HanlinAgentTestReportView: View {
                         value: rows.filter { $0.status == status }.count.formatted())
                 }
             }
-            Section(testingText("Observations")) {
+            Section(header: Text(testingText("Observations")).hanlinHostSecondaryText()) {
                 ForEach(rows) { row in
                     NavigationLink {
                         switch row {
@@ -535,9 +535,9 @@ private struct HanlinAgentTestUnpreparedView: View {
                 if let failure = observation.failureCode {
                     LabeledContent(testingText("Failure code"), value: failure)
                 }
-            } header: { Text(testingText("Observation")) }
+            } header: { Text(testingText("Observation")).hanlinHostSecondaryText() }
             footer: {
-                Text(testingText("No run was started for this row. Usage and execution evidence were not reported."))
+                Text(testingText("No run was started for this row. Usage and execution evidence were not reported.")).hanlinHostSecondaryText()
             }
             DisclosureGroup(testingText("Version snapshot")) {
                 HanlinAgentTestingJSONView(value: observation.variant)
@@ -555,7 +555,7 @@ private struct HanlinAgentTestObservationView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(testingText("Observation")) {
+            Section(header: Text(testingText("Observation")).hanlinHostSecondaryText()) {
                 LabeledContent(testingText("Status"), value: HanlinAgentTestingCopy.status(observation.status))
                 LabeledContent(testingText("Version"), value: observation.variant.id)
                 LabeledContent(testingText("Configuration"), value: observation.variant.configurationID)
@@ -568,7 +568,7 @@ private struct HanlinAgentTestObservationView: View {
                     LabeledContent(testingText("Failure code"), value: failure)
                 }
             }
-            Section(testingText("Response")) {
+            Section(header: Text(testingText("Response")).hanlinHostSecondaryText()) {
                 if observation.finalText.isEmpty {
                     Text(testingText("No response text.")).hanlinSecondaryForeground()
                 } else {
@@ -582,7 +582,7 @@ private struct HanlinAgentTestObservationView: View {
                     #endif
                 }
             }
-            Section(testingText("Evidence declaration")) {
+            Section(header: Text(testingText("Evidence declaration")).hanlinHostSecondaryText()) {
                 if let evidence = observation.evidence {
                     LabeledContent(testingText("Evidence kind"), value: HanlinAgentTestingCopy.evidence(evidence.kind))
                     LabeledContent(testingText("Source revision"), value: evidence.sourceRevision)
@@ -594,7 +594,7 @@ private struct HanlinAgentTestObservationView: View {
                     Text(testingText("Not reported")).hanlinSecondaryForeground()
                 }
             }
-            Section(testingText("Assertions")) {
+            Section(header: Text(testingText("Assertions")).hanlinHostSecondaryText()) {
                 ForEach(Array(observation.assertions.enumerated()), id: \.offset) { _, assertion in
                     VStack(alignment: .leading) {
                         Label(assertion.name, systemImage: assertion.passed ? "checkmark.circle" : "xmark.circle")
@@ -603,23 +603,23 @@ private struct HanlinAgentTestObservationView: View {
                 }
             }
             if !observation.reviewCriteria.isEmpty {
-                Section(testingText("Manual review")) {
+                Section(header: Text(testingText("Manual review")).hanlinHostSecondaryText()) {
                     ForEach(Array(observation.reviewCriteria.enumerated()), id: \.offset) { _, criterion in
                         Text(criterion).textSelection(.enabled)
                     }
                 }
             }
-            Section(testingText("Observed events")) {
+            Section(header: Text(testingText("Observed events")).hanlinHostSecondaryText()) {
                 ForEach(Array(observation.eventKinds.enumerated()), id: \.offset) { _, event in
                     Text(HanlinAgentTestingCopy.event(event))
                 }
             }
-            Section(testingText("Requested tools")) {
+            Section(header: Text(testingText("Requested tools")).hanlinHostSecondaryText()) {
                 ForEach(Array(observation.requestedToolNames.enumerated()), id: \.offset) { _, name in
                     Text(name).textSelection(.enabled)
                 }
             }
-            Section(testingText("Original receipts")) {
+            Section(header: Text(testingText("Original receipts")).hanlinHostSecondaryText()) {
                 ForEach(Array(observation.receipts.enumerated()), id: \.offset) { _, receipt in
                     DisclosureGroup(receipt.result.invocationID.rawValue) {
                         HanlinAgentTestingJSONView(value: receipt)
@@ -636,8 +636,8 @@ private struct HanlinAgentTestObservationView: View {
                         if let hash = artifact.sha256 { Text(hash).font(.caption.monospaced()).textSelection(.enabled) }
                     }
                 }
-            } header: { Text(testingText("Artifacts")) }
-            footer: { Text(testingText("References are evidence metadata. Opening an artifact requires its original access permission.")) }
+            } header: { Text(testingText("Artifacts")).hanlinHostSecondaryText() }
+            footer: { Text(testingText("References are evidence metadata. Opening an artifact requires its original access permission.")).hanlinHostSecondaryText() }
             DisclosureGroup(testingText("Version snapshot")) {
                 HanlinAgentTestingJSONView(value: observation.variant)
             }
@@ -677,7 +677,7 @@ private struct HanlinAgentTestingComparisonView: View {
                         if let reason = comparison.reason { Text(HanlinAgentTestingCopy.reason(reason)) }
                     }
                 } footer: {
-                    Text(testingText("Differences describe these observations. They are not a quality score or statistical conclusion."))
+                    Text(testingText("Differences describe these observations. They are not a quality score or statistical conclusion.")).hanlinHostSecondaryText()
                 }
                 .accessibilityIdentifier("hanlin-agent-testing-comparison-result")
             }

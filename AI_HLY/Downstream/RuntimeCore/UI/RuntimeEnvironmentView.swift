@@ -63,7 +63,7 @@ struct RuntimeEnvironmentView: View {
             if let message = model.message { Section { Text(message).font(HanlinTypography.caption).foregroundStyle(.red) } }
             ForEach(RuntimeEditableScope.allCases) { scope in
                 let entries = model.items.filter { $0.scope == scope.value }
-                Section(RuntimeL10n.string(scope.title)) {
+                Section(header: Text(RuntimeL10n.string(scope.title)).hanlinHostSecondaryText()) {
                     if entries.isEmpty { Text(RuntimeL10n.string("No variables in this scope")).hanlinSecondaryForeground() }
                     ForEach(entries) { item in
                         Toggle(isOn: Binding(get: { item.isEnabled }, set: { model.setEnabled($0, item: item) })) {

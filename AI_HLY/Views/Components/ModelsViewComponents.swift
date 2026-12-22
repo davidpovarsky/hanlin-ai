@@ -51,7 +51,7 @@ struct AddOnlineModelView: View {
     var body: some View {
         NavigationStack {
             HanlinHostForm {
-                Section(header: Text(String(localized: "基本信息", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "基本信息", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     TextField(String(localized: "系统名称（用于API请求，参考官方API）", bundle: HanlinLocalization.bundle), text: $name)
                     TextField(String(localized: "显示名称（自定义）", bundle: HanlinLocalization.bundle), text: $displayName)
                     
@@ -72,7 +72,7 @@ struct AddOnlineModelView: View {
                     }
                 }
                 
-                Section(header: Text(String(localized: "价格", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "价格", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     HStack(spacing: 10) {
                         Image(systemName: "yensign")
                             .resizable()
@@ -89,7 +89,7 @@ struct AddOnlineModelView: View {
                     }
                 }
                 
-                Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     HStack(spacing: 10) {
                         Image(systemName: "eye.slash")
                             .resizable()
@@ -429,7 +429,7 @@ struct LocalModelDownloadView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
                 
-                Section(header: Text(String(localized: "快速下载本地模型", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "快速下载本地模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     Picker(String(localized: "下载源", bundle: HanlinLocalization.bundle), selection: $selectedSource) {
                         ForEach(DownloadSource.allCases, id: \.self) { source in
                             Text(source.rawValue)
@@ -468,7 +468,7 @@ struct LocalModelDownloadView: View {
                     }
                 }
                 
-                Section(header: Text(String(localized: "上传 GGUF 文件以使用本地模型", bundle: HanlinLocalization.bundle))){
+                Section(header: Text(String(localized: "上传 GGUF 文件以使用本地模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()){
                     Button(action: {
                         isShowingFileImporter = true
                     }) {
@@ -802,7 +802,7 @@ struct AddAgentView: View {
                     record.id != draftHandle?.id && HanlinNewAgentDrafts.openDraftName(record) != nil
                 }
                 if !available.isEmpty {
-                    Section(HanlinAgentEditorText.string("Saved drafts")) {
+                    Section(header: Text(HanlinAgentEditorText.string("Saved drafts")).hanlinHostSecondaryText()) {
                         ForEach(available) { record in
                             if let id = record.id, let name = HanlinNewAgentDrafts.openDraftName(record) {
                                 Button(name) { switchDraft(to: id) }
@@ -840,13 +840,13 @@ struct AddAgentView: View {
                 }
                 
                 // 智能体名称
-                Section(header: Text(String(localized: "智能体名称", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "智能体名称", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     TextField(String(localized: "输入名称", bundle: HanlinLocalization.bundle), text: $displayName)
                         .accessibilityIdentifier("hanlin-agent-editor-name")
                 }
                 
                 // 智能体名称与人物设定
-                Section(header: Text(String(localized: "智能体设定", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "智能体设定", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     
                     TextEditor(text: $characterDesign)
                         .frame(height: 150)
@@ -951,7 +951,7 @@ struct AddAgentView: View {
                 }
                 
                 // 基座模型选择
-                Section(header: Text(String(localized: "基础模型", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "基础模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     Picker(String(localized: "选择基础模型", bundle: HanlinLocalization.bundle), selection: $selectedModel) {
                         ForEach(filteredBaseModel, id: \.id) { model in
                             Text(model.presentationName)
@@ -984,7 +984,7 @@ struct AddAgentView: View {
                 }
 
                 // 默认隐藏设置
-                Section(header: Text(String(localized: "显示设置", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "显示设置", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     Toggle(String(localized: "默认隐藏智能体", bundle: HanlinLocalization.bundle), isOn: $isHidden)
                 }
                 .hanlinHostTint(or: .hanlinHLBlue)
@@ -1328,13 +1328,13 @@ struct EditModelSheetView: View {
         NavigationStack {
             HanlinHostForm {
                 // 名称编辑
-                Section(header: Text(model.identity == "agent" ? String(localized: "编辑智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型名称", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(model.identity == "agent" ? String(localized: "编辑智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型名称", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     TextField(model.identity == "agent" ? String(localized: "智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $editedDisplayName)
                 }
 
                 // 功能支持开关（模型专用）
                 if model.identity?.lowercased() == "model", model.systemProvision == false, model.company != "LOCAL" {
-                    Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Toggle(String(localized: "支持文本生成", bundle: HanlinLocalization.bundle), isOn: $editedSupportsTextGen).iconLabel("character")
                         Toggle(String(localized: "支持视觉理解", bundle: HanlinLocalization.bundle), isOn: $editedSupportsMultimodal).iconLabel("photo.on.rectangle.angled")
                         Toggle(String(localized: "支持深度思考", bundle: HanlinLocalization.bundle), isOn: $editedSupportsReasoning).iconLabel("atom")
@@ -1351,14 +1351,14 @@ struct EditModelSheetView: View {
 
                 // 智能体人物概述
                 if model.identity == "agent" {
-                    Section(header: Text(String(localized: "编辑智能体描述", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "编辑智能体描述", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         TextField(HanlinAgentEditorText.string("Summary"), text: $editedBriefDescription, axis: .vertical)
                     }
                 }
 
                 // 智能体人物设定
                 if model.identity == "agent" {
-                    Section(header: Text(String(localized: "编辑智能体设定", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "编辑智能体设定", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         TextEditor(text: $editedCharacterDesign)
                             .frame(height: 150)
                         autoFillAndInputToolbar
@@ -1367,7 +1367,7 @@ struct EditModelSheetView: View {
                 
                 // 智能体可选基座模型
                 if model.identity == "agent" {
-                    Section(header: Text(String(localized: "编辑基础模型", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "编辑基础模型", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Picker(String(localized: "选择基础模型", bundle: HanlinLocalization.bundle), selection: $selectedBaseModel) {
                             ForEach(filteredBaseModels, id: \.id) { model in
                                 Text(model.presentationName)
@@ -1395,7 +1395,7 @@ struct EditModelSheetView: View {
 
                 // 复制智能体
                 if model.identity == "agent" {
-                    Section(header: Text(String(localized: "复制智能体", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "复制智能体", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(String(localized: "通过选择新的基础模型复制该智能体", bundle: HanlinLocalization.bundle))
                         Picker(String(localized: "选择基础模型", bundle: HanlinLocalization.bundle), selection: $selectedCopyBaseModel) {
                             Text(HanlinAgentEditorText.string("Do not create a copy")).tag(nil as AllModels?)
@@ -1599,7 +1599,7 @@ struct EditModelSheetView: View {
                 }
             }
         } header: {
-            Text(String(localized: "Prompt cache", bundle: HanlinLocalization.bundle))
+            Text(String(localized: "Prompt cache", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 Text(cachePresetExplanation)
@@ -1607,7 +1607,7 @@ struct EditModelSheetView: View {
                     localized: "Only supported options are shown. Cache writes and longer lifetimes may have different costs; the provider decides whether a request can be reused.",
                     bundle: HanlinLocalization.bundle
                 ))
-            }
+            }.hanlinHostSecondaryText()
         }
     }
 

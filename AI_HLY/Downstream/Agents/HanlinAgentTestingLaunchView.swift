@@ -279,7 +279,7 @@ private struct HanlinAgentTestingEnvironmentView: View {
 
     var body: some View {
         HanlinHostForm {
-            Section(HanlinAgentTestingAppText.string("Captured versions")) {
+            Section(header: Text(HanlinAgentTestingAppText.string("Captured versions")).hanlinHostSecondaryText()) {
                 LabeledContent(HanlinAgentTestingAppText.string("Current draft"),
                                value: snapshot.profile.name)
                 LabeledContent(HanlinAgentTestingAppText.string("Revision"),
@@ -300,9 +300,9 @@ private struct HanlinAgentTestingEnvironmentView: View {
                 Text(environment.evidence.environmentDescription)
                     .textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-agent-testing-app-runtime")
-            } header: { Text(HanlinAgentTestingAppText.string("Environment declaration")) }
+            } header: { Text(HanlinAgentTestingAppText.string("Environment declaration")).hanlinHostSecondaryText() }
             footer: {
-                Text(HanlinAgentTestingAppText.string("These are observed app-build and runtime facts, not a passing result or proof of native effects. Actual observations retain their own evidence."))
+                Text(HanlinAgentTestingAppText.string("These are observed app-build and runtime facts, not a passing result or proof of native effects. Actual observations retain their own evidence.")).hanlinHostSecondaryText()
             }
             Section {
                 Text(HanlinAgentTestingAppText.string("Configuration identity covers the captured model and runtime settings. The original application resolves current credentials, availability and permissions for each run."))

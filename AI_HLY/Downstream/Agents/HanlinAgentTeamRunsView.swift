@@ -58,11 +58,11 @@ private struct HanlinTeamRunsContent: View {
                             } icon: { Image(systemName: "play.circle") }
                         }.accessibilityIdentifier("hanlin-team-run-" + definition.id.uuidString)
                     }
-                } header: { Text(text("savedTeams")) }
-                footer: { Text(text("savedRunFooter")) }
+                } header: { Text(text("savedTeams")).hanlinHostSecondaryText() }
+                footer: { Text(text("savedRunFooter")).hanlinHostSecondaryText() }
             }
             if !started.isEmpty {
-                Section(text("startedHere")) {
+                Section(header: Text(text("startedHere")).hanlinHostSecondaryText()) {
                     ForEach(started, id: \.self) { id in
                         if let definition = center.startedDefinitions[id], let controller = center.controllers[id] {
                             NavigationLink {
@@ -95,10 +95,10 @@ private struct HanlinTeamRunsContent: View {
                         }
                     }.accessibilityIdentifier("hanlin-team-history-" + entry.invocationID.uuidString)
                 }
-            } header: { Text(text("history")) }
-            footer: { Text(text("historyFooter")) }
+            } header: { Text(text("history")).hanlinHostSecondaryText() }
+            footer: { Text(text("historyFooter")).hanlinHostSecondaryText() }
             if !center.warnings.isEmpty {
-                Section(text("historyWarnings")) {
+                Section(header: Text(text("historyWarnings")).hanlinHostSecondaryText()) {
                     ForEach(Array(center.warnings.enumerated()), id: \.offset) { Text($0.element).hanlinSecondaryForeground().textSelection(.enabled) }
                 }
             }
@@ -131,7 +131,7 @@ private struct HanlinTeamStartView: View {
                 LabeledContent(text("profileRevision"), value: profile.revision.formatted())
                 LabeledContent(text("revision"), value: definition.revision.formatted())
                 LabeledContent(text("scheduling"), value: text("scheduling." + definition.scheduling.rawValue))
-            } footer: { Text(text("newConversationFooter")) }
+            } footer: { Text(text("newConversationFooter")).hanlinHostSecondaryText() }
             Section {
                 HanlinAgentJSONField(text("inputs"), key: "team-run-inputs", value: $inputs, requiredObject: true) { key, valid in
                     if valid { invalidFields.remove(key) } else { invalidFields.insert(key) }
@@ -155,8 +155,8 @@ private struct HanlinTeamStartView: View {
                             ?? center.candidates.first(where: { $0.id == member.agent?.agentID })?.name ?? text("unavailable"))
                     }
                 }
-            } header: { Text(text("assignments")) }
-            footer: { Text(text("assignmentFooter")) }
+            } header: { Text(text("assignments")).hanlinHostSecondaryText() }
+            footer: { Text(text("assignmentFooter")).hanlinHostSecondaryText() }
             Section {
                 Button {
                     do {
@@ -193,7 +193,7 @@ private struct HanlinTeamRecordedRunView: View {
                     }
                 }
                 ForEach(entry.definition.members) { definition in
-                    Section(definition.title) {
+                    Section(header: Text(definition.title).hanlinHostSecondaryText()) {
                         let receipts = entry.members.filter { $0.memberID == definition.id }
                         if receipts.isEmpty { Text(text("noMemberReceipt")).hanlinSecondaryForeground() }
                         ForEach(receipts) { member in

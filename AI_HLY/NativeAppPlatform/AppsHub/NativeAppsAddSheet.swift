@@ -32,7 +32,7 @@ struct NativeAppsAddSheet: View {
 
                 let hidden = items.filter { host.isHidden($0.id) }
                 if !hidden.isEmpty {
-                    Section(hanlin: "Hidden Apps") {
+                    Section(header: Text("Hidden Apps", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         ForEach(hidden) { item in
                             Button {
                                 host.setHidden(false, appID: item.id)
@@ -49,7 +49,7 @@ struct NativeAppsAddSheet: View {
                 let compiledSwiftAppIDs = Set(items.filter { $0.engine == .swift }.map(\.id))
                 let legacyPackages = scriptingPlatform.installedPackages.filter { !compiledSwiftAppIDs.contains($0.appID) }
                 if !legacyPackages.isEmpty {
-                    Section(hanlin: "Scripting Packages") {
+                    Section(header: Text("Scripting Packages", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         ForEach(legacyPackages, id: \.self) { package in
                             let livePackage = scriptingPlatform.installedPackages.first(where: { $0.record.installedPackageID == package.record.installedPackageID }) ?? package
                             let name = livePackage.manifest?.name ?? livePackage.record.packageID.rawValue
@@ -144,7 +144,7 @@ struct NativeAppsAddSheet: View {
                     }
                 }
 
-                Section(hanlin: "Bundled Swift Apps") {
+                Section(header: Text("Bundled Swift Apps", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(items.filter({ $0.engine == .swift })) { item in
                         Label(
                             item.descriptor.name.preferredValue(forLocale: Locale.current.identifier),

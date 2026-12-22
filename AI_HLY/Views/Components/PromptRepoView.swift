@@ -362,7 +362,7 @@ struct PromptTitleEditView: View {
     var body: some View {
         NavigationView {
             HanlinHostForm {
-                Section(header: Text(String(localized: "标题", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "标题", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     // 使用 TextField 编辑标题
                     TextField(String(localized: "请输入新的标题", bundle: HanlinLocalization.bundle), text: $title)
                         .autocapitalization(.none)

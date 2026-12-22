@@ -18,7 +18,7 @@ struct HanlinToolConsentSheet: View {
                         : String(localized: "This operation uses Hanlin’s access. Review its request before allowing it once.", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
-                Section(hanlin: "Request") {
+                Section(header: Text("Request", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     Text(String(decoding: request.originalArgumentsJSON ?? Data(), as: UTF8.self))
                         .font(HanlinTypography.footnote.monospaced())
                         .textSelection(.enabled)

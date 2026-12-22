@@ -101,7 +101,7 @@ struct RuntimeCenterView<ToolSettings: View>: View {
                 }
             }
 
-            Section(RuntimeL10n.string("On-device runtimes")) {
+            Section(header: Text(RuntimeL10n.string("On-device runtimes")).hanlinHostSecondaryText()) {
                 ForEach(localRuntimes, id: \.0) { kind, title, image in
                     RuntimeCard(
                         kind: kind,
@@ -115,12 +115,12 @@ struct RuntimeCenterView<ToolSettings: View>: View {
                 }
             }
 
-            Section(RuntimeL10n.string("Additional execution environments")) {
+            Section(header: Text(RuntimeL10n.string("Additional execution environments")).hanlinHostSecondaryText()) {
                 ExternalRuntimeRow(title: RuntimeL10n.string("Piston Remote Python"), detail: RuntimeL10n.string("Remote service · Python 3.10 · network required"), image: "network")
                 ExternalRuntimeRow(title: RuntimeL10n.string("Browser JavaScript / WebKit"), detail: RuntimeL10n.string("Available inside the existing browser and canvas flows"), image: "globe")
             }
 
-            Section(RuntimeL10n.string("Management")) {
+            Section(header: Text(RuntimeL10n.string("Management")).hanlinHostSecondaryText()) {
                 NavigationLink {
                     HanlinAppleDeveloperPlaygroundView()
                 } label: {
@@ -136,7 +136,7 @@ struct RuntimeCenterView<ToolSettings: View>: View {
                     .disabled(model.isBusy)
             }
 
-            Section(RuntimeL10n.string("Runtime tools")) { toolSettings }
+            Section(header: Text(RuntimeL10n.string("Runtime tools")).hanlinHostSecondaryText()) { toolSettings }
         }
         .navigationTitle(RuntimeL10n.string("Runtime diagnostics"))
         .task {
@@ -172,14 +172,14 @@ struct RuntimePackagesView<ToolSettings: View>: View {
 
     var body: some View {
         HanlinHostList {
-            Section(RuntimeL10n.string("Installed packages")) {
+            Section(header: Text(RuntimeL10n.string("Installed packages")).hanlinHostSecondaryText()) {
                 NavigationLink(RuntimeL10n.string("Node.js packages")) { NodePackagesView() }
                 NavigationLink(RuntimeL10n.string("Python packages")) { PythonPackagesView() }
             }
-            Section(RuntimeL10n.string("Execution settings")) {
+            Section(header: Text(RuntimeL10n.string("Execution settings")).hanlinHostSecondaryText()) {
                 NavigationLink(RuntimeL10n.string("Environment variables")) { RuntimeEnvironmentView() }
             }
-            Section(RuntimeL10n.string("Tool permissions")) {
+            Section(header: Text(RuntimeL10n.string("Tool permissions")).hanlinHostSecondaryText()) {
                 toolSettings
             }
         }

@@ -54,7 +54,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
 
             if artifact.removedAt == nil {
                 if let file = HanlinWorkspaceArtifactPresentation.previewFile(artifact) {
-                    Section(text("workspace.previewAndShare")) {
+                    Section(header: Text(text("workspace.previewAndShare")).hanlinHostSecondaryText()) {
                         NativeRetainedFileRow(reference: file, onLaunchRequest: nil)
                             .environment(\.nativeUIRetainedFileAccess,
                                 .workspace(center.handle, artifactReference: artifact.referenceID))
@@ -76,7 +76,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
                         do { try center.forget(artifact) } catch { self.error = error.localizedDescription }
                     } label: { Label(text("workspace.forgetVersion"), systemImage: "trash") }
                     .accessibilityIdentifier("hanlin-artifact-forget-" + artifact.referenceID)
-                } footer: { Text(text("workspace.forgetFooter")) }
+                } footer: { Text(text("workspace.forgetFooter")).hanlinHostSecondaryText() }
             } else {
                 Section { Text(text("workspace.tombstoneFooter")) }
             }
@@ -85,17 +85,17 @@ struct HanlinWorkspaceArtifactDetailView: View {
                     Button { editor = .version(artifact, expectedLatestVersion: latest) } label: {
                         Label(text("workspace.newVersion"), systemImage: "doc.badge.plus")
                     }
-                } footer: { Text(text("workspace.versionFooter")) }
+                } footer: { Text(text("workspace.versionFooter")).hanlinHostSecondaryText() }
             }
 
             let receipts = center.exports.filter { $0.originalReference == artifact.referenceID }
             if !receipts.isEmpty {
-                Section(text("workspace.exportReceipts")) {
+                Section(header: Text(text("workspace.exportReceipts")).hanlinHostSecondaryText()) {
                     ForEach(receipts) { HanlinWorkspaceFileReceiptView(receipt: $0.receipt, handle: center.handle) }
                 }
             }
 
-            Section(text("workspace.provenance")) {
+            Section(header: Text(text("workspace.provenance")).hanlinHostSecondaryText()) {
                 LabeledContent(text("workspace.source"),
                     value: text(artifact.source.kind == .hostFile ? "workspace.hostFile" : "workspace.toolResult"))
                 if let call = artifact.provenance.call {
@@ -157,7 +157,7 @@ private struct HanlinWorkspaceArtifactExportView: View {
                 HanlinWorkspaceArtifactSummary(artifact: artifact)
                 TextField(text("workspace.fileName"), text: $fileName)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
-            } footer: { Text(text("workspace.exportFooter")) }
+            } footer: { Text(text("workspace.exportFooter")).hanlinHostSecondaryText() }
             if exporting { Section { ProgressView(text("workspace.exporting")) } }
             if let error { Section { Text(error).foregroundStyle(.red).textSelection(.enabled) } }
         }
@@ -222,9 +222,9 @@ struct HanlinWorkspaceArtifactReadView: View {
                         Button(text("workspace.cancelRead")) { cancel() }
                     }
                 }
-            } footer: { Text(text("workspace.readFooter")) }
+            } footer: { Text(text("workspace.readFooter")).hanlinHostSecondaryText() }
             if let slice {
-                Section(text("workspace.content")) {
+                Section(header: Text(text("workspace.content")).hanlinHostSecondaryText()) {
                     LabeledContent(text("workspace.returnedOffset"), value: slice.offset.formatted())
                     LabeledContent(text("workspace.returnedBytes"), value: slice.data.count.formatted())
                     LabeledContent(text("workspace.totalBytes"), value: slice.totalBytes.formatted())

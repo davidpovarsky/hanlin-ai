@@ -188,17 +188,17 @@ struct HanlinCoreAIModelImportView: View {
                     .disabled(!canImport)
                     .accessibilityIdentifier("hanlin-coreai-import-start")
                 } header: {
-                    Text(HanlinCoreAIModelImportText.string("Local model"))
+                    Text(HanlinCoreAIModelImportText.string("Local model")).hanlinHostSecondaryText()
                 } footer: {
                     Text(HanlinCoreAIModelImportText.string(
                         "The model is added to your library after the import completes. Your selected folder is kept."
-                    ))
+                    )).hanlinHostSecondaryText()
                 }
 
                 statusSection
 
                 if let pickerError {
-                    Section(HanlinCoreAIModelImportText.string("Could not select folder")) {
+                    Section(header: Text(HanlinCoreAIModelImportText.string("Could not select folder")).hanlinHostSecondaryText()) {
                         Text(pickerError)
                             .textSelection(.enabled)
                             .accessibilityIdentifier("hanlin-coreai-import-picker-error")
@@ -286,7 +286,7 @@ struct HanlinCoreAIModelImportView: View {
                     .hanlinSecondaryForeground()
             }
         case .failed(let message):
-            Section(HanlinCoreAIModelImportText.string("Import failed")) {
+            Section(header: Text(HanlinCoreAIModelImportText.string("Import failed")).hanlinHostSecondaryText()) {
                 Text(message)
                     .textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-coreai-import-error")

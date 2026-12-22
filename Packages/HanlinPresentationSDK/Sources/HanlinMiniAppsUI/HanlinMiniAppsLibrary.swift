@@ -90,7 +90,7 @@ public struct HanlinMiniAppsLibrary: View {
         } detail: {
             if let item = items.first(where: { $0.id == selection }) {
                 HanlinHostForm {
-                    Section(item.descriptor.name.resolved(locale: locale)) {
+                    Section(header: Text(item.descriptor.name.resolved(locale: locale)).hanlinHostSecondaryText()) {
                         Text(item.descriptor.description.resolved(locale: locale))
                         LabeledContent(hanlin: "Runtime", value: item.engine.displayName)
                         LabeledContent(hanlin: "App identity", value: item.id.rawValue)

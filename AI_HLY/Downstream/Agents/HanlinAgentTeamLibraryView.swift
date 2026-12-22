@@ -53,7 +53,7 @@ struct HanlinAgentTeamLibraryView: View {
                     .swipeActions { Button(text("delete"), role: .destructive) { remove(team.id) } }
                 }
                 .onMove { profile.teams.move(fromOffsets: $0, toOffset: $1) }
-            } footer: { Text(text("savedWithAgent")) }
+            } footer: { Text(text("savedWithAgent")).hanlinHostSecondaryText() }
             Section {
                 Button { editing = .init(draft: .init(title: text("newTeam"), goal: ""), original: nil) } label: {
                     Label(text("create"), systemImage: "plus.circle")
@@ -61,7 +61,7 @@ struct HanlinAgentTeamLibraryView: View {
                 .accessibilityIdentifier("hanlin-team-create")
                 Button { importing = true } label: { Label(text("import"), systemImage: "square.and.arrow.down") }
                 Toggle(text("allowDynamic"), isOn: $profile.runtime.allowsDynamicChildren)
-            } footer: { Text(text("dynamicFooter")) }
+            } footer: { Text(text("dynamicFooter")).hanlinHostSecondaryText() }
         }
         .navigationTitle(text("library"))
         .navigationBarTitleDisplayMode(.inline)
@@ -136,7 +136,7 @@ private struct HanlinTeamDefinitionEditor: View {
                         Text(text("scheduling." + mode.rawValue)).tag(mode)
                     }
                 }
-            } footer: { Text(text("schedulingFooter")) }
+            } footer: { Text(text("schedulingFooter")).hanlinHostSecondaryText() }
             Section {
                 NavigationLink {
                     HanlinTeamMembersEditor(definition: $draft, owner: owner,
@@ -146,7 +146,7 @@ private struct HanlinTeamDefinitionEditor: View {
                     Label(text("dynamicDisabled"), systemImage: "exclamationmark.circle").hanlinSecondaryForeground()
                 }
             }
-            Section(text("inputSchema")) {
+            Section(header: Text(text("inputSchema")).hanlinHostSecondaryText()) {
                 HanlinWorkflowCodableField(text("inputSchema"), key: "team-input-schema",
                     value: $draft.inputSchema, validity: validity)
             }
@@ -167,8 +167,8 @@ private struct HanlinTeamDefinitionEditor: View {
                         }))
                     .disabled(draft.outputMemberIDs.isEmpty)
                 }
-            } header: { Text(text("outputs")) }
-            footer: { Text(text("outputsFooter")) }
+            } header: { Text(text("outputs")).hanlinHostSecondaryText() }
+            footer: { Text(text("outputsFooter")).hanlinHostSecondaryText() }
             DisclosureGroup(text("definitionJSON")) {
                 Text((try? HanlinWorkflowJSON.display(draft)) ?? "")
                     .font(.system(.caption, design: .monospaced)).textSelection(.enabled)

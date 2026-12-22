@@ -282,7 +282,7 @@ private struct EditKeyContent: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
-                Section(header: Text("API Key", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("API Key", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: Binding(
                         get: { credentialDraft.text },
                         set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
@@ -293,7 +293,7 @@ private struct EditKeyContent: View {
                 }
                 // 自定义供应商或LAN供应商显示请求地址设置
                 if key.company == "LAN" || key.from == .custom {
-                    Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(verbatim: String(localized: "例如：http://127.0.0.1:1234/v1/chat/completions", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
                         TextField(String(localized: "请输入请求地址", bundle: HanlinLocalization.bundle), text: Binding(
@@ -307,7 +307,7 @@ private struct EditKeyContent: View {
                 }
                 // 测试 API 按钮及状态显示（局域网模型和自定义供应商不显示）
                 if key.company != "LAN" && key.from != .custom {
-                    Section(header: Text(String(localized: "API 测试", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "API 测试", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         // 模型选择器（如果有可测试的模型）
                         if !testableModels.isEmpty {
                             Picker(String(localized: "测试模型", bundle: HanlinLocalization.bundle), selection: $selectedTestModelName) {
@@ -363,7 +363,7 @@ private struct EditKeyContent: View {
                 }
                 // 刷新模型列表按钮和已添加模型展示（仅对支持的厂商显示）
                 if shouldShowModelRefresh(for: key) {
-                    Section(header: Text(String(localized: "模型管理", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "模型管理", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         // 刷新模型列表按钮
                         Button {
                             showModelManagement = true
@@ -630,16 +630,16 @@ struct AddCustomProviderForm: View {
                 .frame(maxWidth: .infinity, alignment: .center)
             }
 
-            Section(header: Text(String(localized: "供应商名称", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "供应商名称", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 TextField(String(localized: "请输入供应商名称", bundle: HanlinLocalization.bundle), text: $providerName)
             }
 
-            Section(header: Text("API Key", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text("API Key", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 SecureField(String(localized: "请输入 API 密钥", bundle: HanlinLocalization.bundle), text: $apiKey)
                 ProviderCredentialStorageNotice(canMigrate: false, performMigration: {})
             }
 
-            Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Text(String(localized: "例如：https://api.example.com/v1/chat/completions", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption)
                     .hanlinSecondaryForeground(or: .secondary)
@@ -821,26 +821,26 @@ struct SearchSettingView: View {
             }
             
             // 检索设置部分
-            Section(header: Text(String(localized: "模型在需要时主动搜索", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "模型在需要时主动搜索", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Toggle(String(localized: "启用主动搜索", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { searchEnable },
                     set: { searchEnable = $0 }))
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "搜索结果数量（范围：5-20）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "搜索结果数量（范围：5-20）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Stepper(value: $searchCount, in: 5...20) {
                     Text("搜索结果数量：\(searchCount)", bundle: HanlinLocalization.bundle)
                 }
             }
             
-            Section(header: Text(String(localized: "搜索时同时搜索中英文内容", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "搜索时同时搜索中英文内容", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Toggle(String(localized: "中英文双语检索", bundle: HanlinLocalization.bundle), isOn: $bilingualSearch)
                     .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             // 搜索 API 配置及厂商选择部分
-            Section(header: Text(String(localized: "搜索引擎选择（最多只能开启一个）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "搜索引擎选择（最多只能开启一个）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(sortedSearchKeys) { key in
                     HStack {
                         // 点击左侧区域进入编辑 API 配置界面
@@ -909,7 +909,7 @@ struct SearchSettingView: View {
                 }
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "联网信息检索", bundle: HanlinLocalization.bundle), systemImage: "network")
                 Label(String(localized: "学术论文检索", bundle: HanlinLocalization.bundle), systemImage: "graduationcap")
                 Label(String(localized: "网页信息阅读", bundle: HanlinLocalization.bundle), systemImage: "text.and.command.macwindow")
@@ -1016,7 +1016,7 @@ struct SearchSettingView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
                 if key.company == "AUTOMATIC_KEYLESS" {
-                    Section(header: Text(String(localized: "运行模式", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "运行模式", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(String(localized: "内置三级自动回退策略：", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.subheadline)
@@ -1034,13 +1034,13 @@ struct SearchSettingView: View {
                         .padding(.vertical, 4)
                     }
                     
-                    Section(header: Text(String(localized: "服务说明与限制", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "服务说明与限制", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(String(localized: "无需 API Key。公共端点受网络连通性、服务商速率及配额限制，不承诺无限制可用。", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.footnote)
                             .hanlinSecondaryForeground(or: .secondary)
                     }
                     
-                    Section(header: Text(String(localized: "诊断测试", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "诊断测试", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
                                 Button(String(localized: "测试自动搜索", bundle: HanlinLocalization.bundle)) {
@@ -1080,7 +1080,7 @@ struct SearchSettingView: View {
                         }
                     }
                 } else {
-                    Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: Binding(
                             get: { credentialDraft.text },
                             set: { credentialDraft.replaceText($0) }
@@ -1246,26 +1246,26 @@ struct KnowledgeSettingView: View {
                 .frame(maxWidth: .infinity, alignment: .center)
             }
             
-            Section(header: Text(String(localized: "模型在需要时主动翻找知识背包", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "模型在需要时主动翻找知识背包", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Toggle(String(localized: "启用主动翻找", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { knowledgeEnable },
                     set: { knowledgeEnable = $0 }))
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "翻找结果数量（范围：5-20）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "翻找结果数量（范围：5-20）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Stepper(value: $knowledgeCount, in: 5...20) {
                     Text("翻找结果数量：\(knowledgeCount)", bundle: HanlinLocalization.bundle)
                 }
             }
             
-            Section(header: Text(String(localized: "匹配度阈值（范围：0.05 - 1.0）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "匹配度阈值（范围：0.05 - 1.0）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Stepper(value: $knowledgeSimilarity, in: 0.05...1.0, step: 0.05) {
                     Text(String(format: String(localized: "匹配度阈值：%.2f", bundle: HanlinLocalization.bundle), knowledgeSimilarity))
                 }
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "知识背包翻找", bundle: HanlinLocalization.bundle), systemImage: "backpack")
                 Label(String(localized: "知识文档撰写", bundle: HanlinLocalization.bundle), systemImage: "text.document")
             }
@@ -1365,7 +1365,7 @@ struct MapSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "地图引擎选择（最多只能开启一个）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "地图引擎选择（最多只能开启一个）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(sortedMapKeys) { key in
                     HStack {
                         // 左侧区域：点击可进入 API 配置界面（APPLEMAPP 不可配置 API）
@@ -1412,7 +1412,7 @@ struct MapSettingView: View {
                 }
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "用户定位查询", bundle: HanlinLocalization.bundle), systemImage: "location")
                 Label(String(localized: "特定位置搜索", bundle: HanlinLocalization.bundle), systemImage: "mappin.and.ellipse")
                 Label(String(localized: "附近兴趣搜索", bundle: HanlinLocalization.bundle), systemImage: "mecca")
@@ -1554,7 +1554,7 @@ struct MapSettingView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                     }
                     
-                    Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle))) {
+                    Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         SecureField(String(localized: "请输入 API Key", bundle: HanlinLocalization.bundle), text: Binding(
                             get: { credentialDraft.text },
                             set: { credentialDraft.replaceText($0) }
@@ -1633,7 +1633,7 @@ struct CalendarSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "查找日历事件", bundle: HanlinLocalization.bundle), systemImage: "calendar.badge.checkmark")
                 Label(String(localized: "查找提醒事项", bundle: HanlinLocalization.bundle), systemImage: "checklist")
                 Label(String(localized: "新增日历事件", bundle: HanlinLocalization.bundle), systemImage: "calendar.badge.plus")
@@ -1709,7 +1709,7 @@ struct CodeSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "渲染网页内容", bundle: HanlinLocalization.bundle), systemImage: "macwindow.badge.plus")
                 Label(String(localized: "运行程序代码", bundle: HanlinLocalization.bundle), systemImage: "apple.terminal")
             }
@@ -1783,7 +1783,7 @@ struct HealthSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "查询步数距离", bundle: HanlinLocalization.bundle), systemImage: "figure.walk")
                 Label(String(localized: "查询能量消耗", bundle: HanlinLocalization.bundle), systemImage: "flame")
                 Label(String(localized: "查询营养摄入", bundle: HanlinLocalization.bundle), systemImage: "bubbles.and.sparkles")
@@ -1859,7 +1859,7 @@ struct CanvasSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "创建信息画布", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.outline")
                 Label(String(localized: "编辑画布内容", bundle: HanlinLocalization.bundle), systemImage: "pencil.and.scribble")
                 Label(String(localized: "运行画布代码", bundle: HanlinLocalization.bundle), systemImage: "play.circle")
@@ -1954,7 +1954,7 @@ struct WeatherSettingView: View {
                 .hanlinHostTint(or: .hanlinHLBlue)
             }
             
-            Section(header: Text(String(localized: "天气服务商选择（最多只能开启一个）", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "天气服务商选择（最多只能开启一个）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(sortedWeatherKeys) { key in
                     HStack {
                         // 点击进入 API 配置界面
@@ -1992,7 +1992,7 @@ struct WeatherSettingView: View {
                 }
             }
             
-            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Label(String(localized: "查询实时天气", bundle: HanlinLocalization.bundle), systemImage: "cloud.sun")
                 Label(String(localized: "未来天气预报", bundle: HanlinLocalization.bundle), systemImage: "calendar")
             }
@@ -2105,7 +2105,7 @@ struct WeatherSettingView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
                 
-                Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "密钥", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     SecureField(String(localized: "请输入 API Key", bundle: HanlinLocalization.bundle), text: Binding(
                         get: { credentialDraft.text },
                         set: { credentialDraft.replaceText($0) }
@@ -2120,7 +2120,7 @@ struct WeatherSettingView: View {
                     }
                 }
                 
-                Section(header: Text(String(localized: "请求地址", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "请求地址", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     TextField(String(localized: "请输入 API Host", bundle: HanlinLocalization.bundle), text: Binding(
                         get: { key.requestURL },
                         set: { key.requestURL = $0 }

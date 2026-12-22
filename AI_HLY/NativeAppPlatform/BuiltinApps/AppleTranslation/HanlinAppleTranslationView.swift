@@ -89,7 +89,7 @@ private struct HanlinAppleTranslationEditor: View {
             }
             if let result = controller.result { resultSection(result) }
             if !controller.responses.isEmpty {
-                Section(HanlinAppleTranslationText.value("translations")) {
+                Section(header: Text(HanlinAppleTranslationText.value("translations")).hanlinHostSecondaryText()) {
                     ForEach(controller.responses, id: \.requestIndex) { response in
                         HanlinAppleTranslationResponseView(response: response)
                     }
@@ -113,7 +113,7 @@ private struct HanlinAppleTranslationEditor: View {
     }
 
     private var languageSection: some View {
-        Section(HanlinAppleTranslationText.value("languages")) {
+        Section(header: Text(HanlinAppleTranslationText.value("languages")).hanlinHostSecondaryText()) {
             languagePicker("source", selection: $controller.draft.sourceLanguage, automatic: "automaticSource")
             languagePicker("target", selection: $controller.draft.targetLanguage, automatic: "preferredTarget")
             Picker(HanlinAppleTranslationText.value("strategy"), selection: $controller.draft.preferredStrategy) {
@@ -154,7 +154,7 @@ private struct HanlinAppleTranslationEditor: View {
     }
 
     private var inputSection: some View {
-        Section(HanlinAppleTranslationText.value("input")) {
+        Section(header: Text(HanlinAppleTranslationText.value("input")).hanlinHostSecondaryText()) {
             Toggle(HanlinAppleTranslationText.value("batch"), isOn: $controller.draft.isBatch)
             if controller.draft.isBatch {
                 Text(HanlinAppleTranslationText.value("batchLanguageExplanation"))
@@ -223,7 +223,7 @@ private struct HanlinAppleTranslationEditor: View {
     }
 
     private func resultSection(_ result: HanlinTranslationResult) -> some View {
-        Section(HanlinAppleTranslationText.value("nativeResult")) {
+        Section(header: Text(HanlinAppleTranslationText.value("nativeResult")).hanlinHostSecondaryText()) {
             LabeledContent(HanlinAppleTranslationText.value("operation"),
                 value: HanlinAppleTranslationText.value("operation." + result.operation.rawValue))
             if let availability = result.languageAvailability {

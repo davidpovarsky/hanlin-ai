@@ -126,7 +126,7 @@ struct SkillImportView: View {
 
     private func previewView(_ staged: StagedSkillPackage) -> some View {
         HanlinHostList {
-            Section(header: Text("Skill Metadata", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text("Skill Metadata", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text(staged.parsedMarkdown.name)
@@ -153,7 +153,7 @@ struct SkillImportView: View {
             SkillCompatibilityUnknownSection(identifierScope: "import")
 
             if !staged.metadata.preferredToolIDs.isEmpty {
-                Section(header: Text("Preferred Tools", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("Preferred Tools", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(staged.metadata.preferredToolIDs, id: \.self) { tool in
                         HStack {
                             Image(systemName: "wrench.and.screwdriver")
@@ -167,7 +167,7 @@ struct SkillImportView: View {
             }
 
             if !staged.metadata.triggerHints.isEmpty {
-                Section(header: Text("Trigger Hints", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("Trigger Hints", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(staged.metadata.triggerHints, id: \.self) { hint in
                         Text(hint)
                             .font(HanlinTypography.footnote)
@@ -175,7 +175,7 @@ struct SkillImportView: View {
                 }
             }
 
-            Section(header: Text("Included Resources (\(staged.resources.count))", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text("Included Resources (\(staged.resources.count))", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 if staged.resources.isEmpty {
                     Text("No additional resources.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
@@ -202,7 +202,7 @@ struct SkillImportView: View {
                 }
             }
 
-            Section(header: Text("Package Origin & Integrity", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text("Package Origin & Integrity", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 if let origin = staged.originURL {
                     LabeledContent(hanlin: "Origin URL", value: origin)
                         .accessibilityIdentifier("hanlin-skill-import-origin-url")

@@ -313,7 +313,7 @@ struct HanlinMiniAppTransferView: View {
                 }
             }
             if let receipt {
-                Section(hanlin: "Transfer copy") {
+                Section(header: Text("Transfer copy", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     LabeledContent(hanlin: "Installed packages", value: receipt.packageCount.formatted())
                     LabeledContent(hanlin: "Size", value: ByteCountFormatter.string(fromByteCount: receipt.byteCount,
                                                                             countStyle: .file))

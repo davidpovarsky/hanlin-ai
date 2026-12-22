@@ -49,7 +49,7 @@ struct TranslationDicView: View {
                 .frame(maxWidth: .infinity, alignment: .center)
             }
             // MARK: 翻译输入区
-            Section(header: Text(String(localized: "输入翻译词汇", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "输入翻译词汇", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 
                 TextField(String(localized: "内容1", bundle: HanlinLocalization.bundle), text: $contentOne)
                 
@@ -78,7 +78,7 @@ struct TranslationDicView: View {
             }
             
             // MARK: 翻译词典列表
-            Section(header: Text(String(localized: "翻译词典", bundle: HanlinLocalization.bundle))) {
+            Section(header: Text(String(localized: "翻译词典", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 if translationEntries.isEmpty {
                     Text(String(localized: "暂无翻译记录", bundle: HanlinLocalization.bundle))
                         .foregroundColor(.gray)
@@ -217,7 +217,7 @@ struct EditTranslationView: View {
     var body: some View {
         NavigationView {
             HanlinHostForm {
-                Section(header: Text(String(localized: "编辑翻译词汇", bundle: HanlinLocalization.bundle))) {
+                Section(header: Text(String(localized: "编辑翻译词汇", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     TextField(String(localized: "内容1", bundle: HanlinLocalization.bundle), text: $contentOne)
                     
                     HStack {

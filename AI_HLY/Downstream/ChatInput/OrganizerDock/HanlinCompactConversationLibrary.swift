@@ -89,7 +89,7 @@ struct HanlinCompactConversationLibrary: View {
                             .font(HanlinTypography.subheadline.weight(.semibold))
                             .textCase(nil)
                             .accessibilityIdentifier("hanlin-history-section-\(section.id.rawValue)")
-                            .accessibilityHidden(!isPresented)
+                            .accessibilityHidden(!isPresented).hanlinHostSecondaryText()
                     }
                 }
             }

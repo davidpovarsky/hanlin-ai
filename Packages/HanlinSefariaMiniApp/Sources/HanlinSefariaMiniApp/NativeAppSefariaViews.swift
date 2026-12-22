@@ -107,7 +107,7 @@ public struct NativeAppSefariaHomeView: View {
                 .padding(.vertical, 6)
             }
 
-            Section("Explore Topics") {
+            Section(header: Text("Explore Topics").hanlinHostSecondaryText()) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(topics, id: \.self) { topic in
@@ -130,7 +130,7 @@ public struct NativeAppSefariaHomeView: View {
                 }
             }
 
-            Section("Recent Searches") {
+            Section(header: Text("Recent Searches").hanlinHostSecondaryText()) {
                 if store.recentQueries.isEmpty {
                     Text("Your recent searches will appear here.")
                         .hanlinSecondaryForeground()
@@ -205,7 +205,7 @@ public struct NativeAppSefariaSearchView: View {
                 }
             }
 
-            Section("Results") {
+            Section(header: Text("Results").hanlinHostSecondaryText()) {
                 if !isLoading && results.isEmpty {
                     Text(query.isEmpty ? "Enter a search above." : "No results yet.")
                         .hanlinSecondaryForeground()
@@ -325,7 +325,7 @@ public struct NativeAppSefariaSettingsView: View {
 
     public var body: some View {
         HanlinHostForm {
-            Section("Reading") {
+            Section(header: Text("Reading").hanlinHostSecondaryText()) {
                 Picker("Text Language", selection: $store.preferredLanguage) {
                     ForEach(NativeAppSefariaLanguage.allCases) { language in
                         Text(language.title).tag(language)
@@ -333,7 +333,7 @@ public struct NativeAppSefariaSettingsView: View {
                 }
             }
 
-            Section("Data") {
+            Section(header: Text("Data").hanlinHostSecondaryText()) {
                 LabeledContent("Recent Searches", value: "\(store.recentQueries.count)")
                 LabeledContent("Saved Sources", value: "\(store.savedSources.count)")
                 Button("Clear Recent Searches", role: .destructive) {
@@ -344,7 +344,7 @@ public struct NativeAppSefariaSettingsView: View {
                 }
             }
 
-            Section("Architecture") {
+            Section(header: Text("Architecture").hanlinHostSecondaryText()) {
                 Text("Views, Assistant tools and chat cards all consume NativeAppSefariaSearchService and NativeAppSefariaSourceService from Core.")
                     .font(.footnote)
                     .hanlinSecondaryForeground()

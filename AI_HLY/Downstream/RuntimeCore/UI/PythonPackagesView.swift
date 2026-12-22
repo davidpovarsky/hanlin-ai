@@ -64,7 +64,7 @@ struct PythonPackagesView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(RuntimeL10n.string("Python package or source")) {
+            Section(header: Text(RuntimeL10n.string("Python package or source")).hanlinHostSecondaryText()) {
                 TextField(RuntimeL10n.string("Requirement, URL or local path"), text: $model.packageName)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -115,7 +115,7 @@ struct PythonPackagesView: View {
             }
 
             if let preview = model.preview {
-                Section(RuntimeL10n.string("Package details")) {
+                Section(header: Text(RuntimeL10n.string("Package details")).hanlinHostSecondaryText()) {
                     LabeledContent(RuntimeL10n.string("Package"), value: preview.name)
                     LabeledContent(RuntimeL10n.string("Version"), value: preview.version)
                     if let summary = preview.summary { Text(summary) }
@@ -125,7 +125,7 @@ struct PythonPackagesView: View {
                 .accessibilityIdentifier("hanlin-python-preview-section")
             }
 
-            Section(RuntimeL10n.string("Installed Python packages")) {
+            Section(header: Text(RuntimeL10n.string("Installed Python packages")).hanlinHostSecondaryText()) {
                 if model.installed.isEmpty {
                     ContentUnavailableView(RuntimeL10n.string("No local Python packages"), systemImage: "shippingbox")
                         .accessibilityIdentifier("hanlin-python-empty-state")

@@ -104,7 +104,7 @@ private struct HanlinAppHistoryContent: View {
                             .accessibilityIdentifier("hanlin-app-history-row-\(row.conversationID.uuidString)")
                         }
                     } header: {
-                        if let title = section.title { Text(title).textCase(nil) }
+                        if let title = section.title { Text(title).textCase(nil).hanlinHostSecondaryText() }
                     }
                 }
 

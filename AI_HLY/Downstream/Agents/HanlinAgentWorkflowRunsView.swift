@@ -81,8 +81,8 @@ private struct HanlinWorkflowRunsContent: View {
                         }
                         .accessibilityIdentifier("hanlin-workflow-run-definition-" + definition.id.uuidString)
                     }
-                } header: { Text(text("workflow.run.savedDefinitions")) }
-                footer: { Text(text("workflow.run.savedFooter")) }
+                } header: { Text(text("workflow.run.savedDefinitions")).hanlinHostSecondaryText() }
+                footer: { Text(text("workflow.run.savedFooter")).hanlinHostSecondaryText() }
             }
             if !center.preparingRequests.isEmpty {
                 Section {
@@ -93,7 +93,7 @@ private struct HanlinWorkflowRunsContent: View {
                 }
             }
             if !center.approvals.isEmpty {
-                Section(text("workflow.run.pendingRequests")) {
+                Section(header: Text(text("workflow.run.pendingRequests")).hanlinHostSecondaryText()) {
                     ForEach(center.approvals) { approval in
                         HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id)
                     }
@@ -113,9 +113,9 @@ private struct HanlinWorkflowRunsContent: View {
                     }
                     .accessibilityIdentifier("hanlin-workflow-history-" + entry.run.id.uuidString)
                 }
-            } header: { Text(text("workflow.run.history")) }
+            } header: { Text(text("workflow.run.history")).hanlinHostSecondaryText() }
             if !center.historyWarnings.isEmpty {
-                Section(text("workflow.run.historyWarnings")) {
+                Section(header: Text(text("workflow.run.historyWarnings")).hanlinHostSecondaryText()) {
                     ForEach(Array(center.historyWarnings.enumerated()), id: \.offset) { item in
                         Text(item.element).font(.callout).hanlinSecondaryForeground().textSelection(.enabled)
                     }
@@ -179,7 +179,7 @@ private struct HanlinWorkflowStartView: View {
                 if !definition.summary.isEmpty { Text(definition.summary) }
                 LabeledContent(text("workflow.run.profileRevision"), value: profile.revision.formatted())
                 LabeledContent(text("workflow.run.workflowRevision"), value: definition.revision.formatted())
-            } footer: { Text(text("workflow.run.newConversationFooter")) }
+            } footer: { Text(text("workflow.run.newConversationFooter")).hanlinHostSecondaryText() }
             Section {
                 HanlinAgentJSONField(text("workflow.run.inputs"), key: "workflow-run-inputs", value: $inputs,
                     requiredObject: true) { key, valid in
@@ -191,7 +191,7 @@ private struct HanlinWorkflowStartView: View {
                         .font(.system(.caption, design: .monospaced))
                         .textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
                 }
-            } footer: { Text(text("workflow.run.inputFooter")) }
+            } footer: { Text(text("workflow.run.inputFooter")).hanlinHostSecondaryText() }
             Section {
                 Button {
                     do {
@@ -286,7 +286,7 @@ private struct HanlinWorkflowRunDetailView: View {
                 LabeledContent(text("workflow.run.createdAt")) { Text(entry.run.createdAt, format: .dateTime) }
             } footer: {
                 if !center.hasLiveOwner(entry), [.running, .pauseRequested, .queued].contains(entry.run.state) {
-                    Text(text("workflow.run.noLiveClaim"))
+                    Text(text("workflow.run.noLiveClaim")).hanlinHostSecondaryText()
                 }
             }
             Section {
@@ -314,15 +314,15 @@ private struct HanlinWorkflowRunDetailView: View {
                             .font(.caption).hanlinSecondaryForeground()
                     }
                 }
-            } footer: { Text(text("workflow.run.controlFooter")) }
+            } footer: { Text(text("workflow.run.controlFooter")).hanlinHostSecondaryText() }
             if !center.approvals.isEmpty {
-                Section(text("workflow.run.pendingRequests")) {
+                Section(header: Text(text("workflow.run.pendingRequests")).hanlinHostSecondaryText()) {
                     ForEach(center.approvals) { approval in
                         HanlinWorkflowOriginalApprovalView(owner: approval.owner, requestID: approval.id)
                     }
                 }
             }
-            Section(text("workflow.run.checkpoints")) {
+            Section(header: Text(text("workflow.run.checkpoints")).hanlinHostSecondaryText()) {
                 ForEach(entry.run.checkpoints.keys.sorted(), id: \.self) { path in
                     if let checkpoint = entry.run.checkpoints[path] {
                         checkpointRow(checkpoint, entry: entry)
@@ -421,7 +421,7 @@ private struct HanlinWorkflowInterventionView: View {
                 HanlinWorkflowCodableField(text("workflow.run.variablePatch"), key: "workflow-run-patch", value: $patch) { key, valid in
                     if valid { invalid.remove(key) } else { invalid.insert(key) }
                 }
-            } footer: { Text(text("workflow.run.interventionFooter")) }
+            } footer: { Text(text("workflow.run.interventionFooter")).hanlinHostSecondaryText() }
             if canRepairInputs || updatesInputs {
                 Section {
                     Toggle(text("workflow.run.updateInputs"), isOn: Binding(get: { updatesInputs }, set: { enabled in
@@ -435,7 +435,7 @@ private struct HanlinWorkflowInterventionView: View {
                                 if valid { invalid.remove(key) } else { invalid.insert(key) }
                             }
                     }
-                } footer: { Text(text("workflow.run.inputRepairFooter")) }
+                } footer: { Text(text("workflow.run.inputRepairFooter")).hanlinHostSecondaryText() }
             }
             if let error { Section { Text(error).foregroundStyle(.red).textSelection(.enabled) } }
         }

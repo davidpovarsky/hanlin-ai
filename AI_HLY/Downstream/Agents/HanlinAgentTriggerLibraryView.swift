@@ -71,7 +71,7 @@ struct HanlinAgentTriggerLibraryView: View {
                     }
                 }
                 .onMove { profile.triggers.move(fromOffsets: $0, toOffset: $1) }
-            } footer: { Text(text("trigger.draftFooter")) }
+            } footer: { Text(text("trigger.draftFooter")).hanlinHostSecondaryText() }
             Section {
                 Button {
                     editing = .init(draft: HanlinTriggerEditing.blank(workflows: profile.workflows), original: nil)
@@ -168,7 +168,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                         Text(text("trigger.mode." + $0.rawValue)).tag($0)
                     }
                 }
-            } footer: { Text(text("trigger.enableFooter")) }
+            } footer: { Text(text("trigger.enableFooter")).hanlinHostSecondaryText() }
             sourceSection.id("source-" + generation.uuidString)
             targetSection.id("target-" + generation.uuidString)
             mappingSection.id("mapping-" + generation.uuidString)
@@ -194,7 +194,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                 LabeledContent(text("trigger.id"), value: draft.id.uuidString)
                     .font(.caption).textSelection(.enabled)
                 LabeledContent(text("trigger.revision"), value: (original?.revision ?? 1).formatted())
-            } footer: { Text(text("trigger.revisionFooter")) }
+            } footer: { Text(text("trigger.revisionFooter")).hanlinHostSecondaryText() }
             if !invalidFields.isEmpty {
                 Section {
                     Label(text("trigger.invalidFields"), systemImage: "exclamationmark.circle")
@@ -243,8 +243,8 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                     value: Binding(get: { draft.filter ?? filter }, set: { draft.filter = $0 }),
                     validity: validity)
             }
-        } header: { Text(text("trigger.source")) }
-        footer: { Text(text("trigger.sourceFooter")) }
+        } header: { Text(text("trigger.source")).hanlinHostSecondaryText() }
+        footer: { Text(text("trigger.sourceFooter")).hanlinHostSecondaryText() }
     }
 
     private var targetSection: some View {
@@ -298,8 +298,8 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                 }
             }
             HanlinTriggerConversationField(value: $draft.conversationID, validity: validity)
-        } header: { Text(text("trigger.destination")) }
-        footer: { Text(text("trigger.targetFooter")) }
+        } header: { Text(text("trigger.destination")).hanlinHostSecondaryText() }
+        footer: { Text(text("trigger.targetFooter")).hanlinHostSecondaryText() }
     }
 
     private var mappingSection: some View {
@@ -316,8 +316,8 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
             Text("/event/payload\n/event/kind\n/event/sourceID\n/event/correlationID\n/event/occurredAt")
                 .font(.system(.caption, design: .monospaced))
                 .textSelection(.enabled).environment(\.layoutDirection, .leftToRight)
-        } header: { Text(text("trigger.mapping")) }
-        footer: { Text(text("trigger.mappingFooter")) }
+        } header: { Text(text("trigger.mapping")).hanlinHostSecondaryText() }
+        footer: { Text(text("trigger.mappingFooter")).hanlinHostSecondaryText() }
     }
 
     private var deliverySection: some View {
@@ -354,8 +354,8 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
                         set: { draft.readOnlyRetry?.delaySeconds = $0 ?? 0 }),
                     positive: false, placeholder: "0", validity: validity)
             }
-        } header: { Text(text("trigger.delivery")) }
-        footer: { Text(text("trigger.deliveryFooter")) }
+        } header: { Text(text("trigger.delivery")).hanlinHostSecondaryText() }
+        footer: { Text(text("trigger.deliveryFooter")).hanlinHostSecondaryText() }
     }
 }
 
@@ -420,7 +420,7 @@ private struct HanlinTriggerPreviewView: View {
                 }.disabled(!invalidFields.isEmpty)
             }
             if let result {
-                Section(text("trigger.previewResult")) {
+                Section(header: Text(text("trigger.previewResult")).hanlinHostSecondaryText()) {
                     Label(text(result.matches ? "trigger.match" : "trigger.noMatch"),
                           systemImage: result.matches ? "checkmark.circle" : "minus.circle")
                     if let inputs = result.inputs {

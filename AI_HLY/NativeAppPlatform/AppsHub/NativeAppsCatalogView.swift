@@ -160,7 +160,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             } header: {
                 Text(title)
                     .font(HanlinTypography.title2.bold())
-                    .accessibilityIdentifier("hanlin-miniapps-section-\(engine.rawValue)")
+                    .accessibilityIdentifier("hanlin-miniapps-section-\(engine.rawValue)").hanlinHostSecondaryText()
             }
         }
     }
@@ -225,18 +225,18 @@ private struct MiniAppDescriptorDetailView: View {
     var body: some View {
         NavigationStack {
             HanlinHostList {
-                Section(hanlin: "Mini App") {
+                Section(header: Text("Mini App", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     LabeledContent(hanlin: "Name", value: item.descriptor.name.preferredValue(forLocale: Locale.current.identifier))
                     LabeledContent(hanlin: "ID", value: item.id.rawValue)
                     LabeledContent(hanlin: "Engine", value: item.engine.displayName)
                     LabeledContent(hanlin: "Version", value: item.descriptor.version.rawValue)
                 }
-                Section(hanlin: "Canonical entrypoints") {
+                Section(header: Text("Canonical entrypoints", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(Array(item.descriptor.entryPoints.enumerated()), id: \.offset) { _, entrypoint in
                         LabeledContent(entrypoint.kind.rawValue, value: entrypoint.runtimeProfile?.rawValue ?? "compiled-swift")
                     }
                 }
-                Section(hanlin: "Capabilities") {
+                Section(header: Text("Capabilities", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(item.descriptor.capabilities, id: \.id) { capability in
                         Text(capability.id.rawValue)
                     }

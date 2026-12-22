@@ -16,7 +16,7 @@ struct AgentDiagnosticsView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(String(localized: "Detailed Agent Logs", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Detailed Agent Logs", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Picker(String(localized: "Recording level", bundle: HanlinLocalization.bundle), selection: $levelRaw) {
                     Text(String(localized: "Off", bundle: HanlinLocalization.bundle)).tag(AgentDiagnosticsLevel.off.rawValue)
                     Text(String(localized: "Metadata only", bundle: HanlinLocalization.bundle)).tag(AgentDiagnosticsLevel.metadataOnly.rawValue)
@@ -39,7 +39,7 @@ struct AgentDiagnosticsView: View {
                     .font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
 
-            Section(String(localized: "Log folder", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Log folder", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 LabeledContent(String(localized: "Storage used", bundle: HanlinLocalization.bundle), value: ByteCountFormatter.string(fromByteCount: storageBytes, countStyle: .file))
                 if storageBytes > 512 * 1024 * 1024 {
                     Label(String(localized: "Diagnostic files use substantial storage. Review and delete sessions you no longer need.", bundle: HanlinLocalization.bundle), systemImage: "externaldrive.badge.exclamationmark")
@@ -58,7 +58,7 @@ struct AgentDiagnosticsView: View {
                 }
             }
 
-            Section(String(localized: "Sessions", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Sessions", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 if sessions.isEmpty {
                     Text(String(localized: "No detailed agent logs", bundle: HanlinLocalization.bundle))
                         .hanlinSecondaryForeground()
@@ -159,7 +159,7 @@ private struct AgentDiagnosticsSessionView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(String(localized: "Overview", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Overview", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 LabeledContent(String(localized: "Provider", bundle: HanlinLocalization.bundle), value: file.session.providerID)
                 LabeledContent(String(localized: "Model", bundle: HanlinLocalization.bundle), value: file.session.modelID)
                 LabeledContent(String(localized: "Status", bundle: HanlinLocalization.bundle), value: file.session.status)
@@ -167,12 +167,12 @@ private struct AgentDiagnosticsSessionView: View {
                 LabeledContent(String(localized: "Tools", bundle: HanlinLocalization.bundle), value: "\(file.session.efficiency.toolCallCount)")
                 LabeledContent(String(localized: "Tokens", bundle: HanlinLocalization.bundle), value: file.session.totals.totalTokens.map(String.init) ?? String(localized: "Unavailable", bundle: HanlinLocalization.bundle))
             }
-            Section(String(localized: "Prompt cache", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Prompt cache", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 cacheUsageRows(file.session.promptCacheSummary)
                 Text(String(localized: "Cache tokens are provider-reported input tokens. Missing data is unavailable, not zero. These counts are not a price or a cost estimate.", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
-            Section(String(localized: "Model rounds", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Model rounds", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 ForEach(file.session.rounds.sorted(by: { $0.index < $1.index })) { round in
                     DisclosureGroup("Round \(round.index) — \(round.trigger)") {
                         Text("Input: \(round.usage.inputTokens.map(String.init) ?? "—") · Output: \(round.usage.outputTokens.map(String.init) ?? "—") · \(round.usage.source.rawValue)", bundle: HanlinLocalization.bundle)
@@ -190,7 +190,7 @@ private struct AgentDiagnosticsSessionView: View {
                     }
                 }
             }
-            Section(String(localized: "Files", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text(String(localized: "Files", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                 Picker(String(localized: "Offline replay API format", bundle: HanlinLocalization.bundle), selection: $replayAPIType) {
                     ForEach(["OpenAI", "Anthropic", "Gemini"], id: \.self) { Text($0).tag($0) }
                 }
@@ -228,7 +228,7 @@ private struct AgentDiagnosticsSessionView: View {
                 ShareLink(item: file.textURL) { Label(String(localized: "Open readable log", bundle: HanlinLocalization.bundle), systemImage: "doc.text") }
             }
             if !file.session.efficiency.warnings.isEmpty {
-                Section(String(localized: "Warnings", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text(String(localized: "Warnings", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                     ForEach(file.session.efficiency.warnings, id: \.self) { warning in
                         Text(warning)
                     }
@@ -264,15 +264,15 @@ private struct AgentDiagnosticsSessionView: View {
         }) { export in
             NavigationStack {
                 HanlinHostList {
-                    Section(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(export.preview).font(HanlinTypography.caption).textSelection(.enabled)
                     }
-                    Section(String(localized: "Conversation preview", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text(String(localized: "Conversation preview", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(String(localized: "Preview shows up to 65,536 characters from the readable log. The archive may contain additional conversation content.", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption).hanlinSecondaryForeground()
                         Text(export.conversationPreview).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)
                     }
-                    Section(String(localized: "Files", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text(String(localized: "Files", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         ForEach(export.includedFiles, id: \.self) { Text($0).font(HanlinTypography.caption) }
                         ForEach(export.missingFiles, id: \.self) { Text($0).font(HanlinTypography.caption).foregroundStyle(.orange) }
                     }
@@ -289,7 +289,7 @@ private struct AgentDiagnosticsSessionView: View {
         .sheet(item: $rawReview) { review in
             NavigationStack {
                 HanlinHostList {
-                    Section(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         Text(String(localized: "Preview shows up to 65,536 characters. Sharing includes the full redacted report, not the encrypted source or device key.", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption).hanlinSecondaryForeground()
                         Text(String(review.text.prefix(65_536))).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)

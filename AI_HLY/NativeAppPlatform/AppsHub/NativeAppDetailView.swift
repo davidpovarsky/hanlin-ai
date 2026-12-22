@@ -36,7 +36,7 @@ struct NativeAppDetailView: View {
                         .hanlinSecondaryForeground()
                 }
 
-                Section(hanlin: "Entry Points") {
+                Section(header: Text("Entry Points", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(module.manifest.entryPoints.sorted { $0.rawValue < $1.rawValue }, id: \.self) { entry in
                         LabeledContent(entry.title, value: entry.rawValue)
                     }
@@ -44,7 +44,7 @@ struct NativeAppDetailView: View {
 
                 let capabilities = module.capabilities(context: context)
                 if !capabilities.isEmpty {
-                    Section(hanlin: "Capabilities") {
+                    Section(header: Text("Capabilities", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         ForEach(capabilities) { request in
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
@@ -62,7 +62,7 @@ struct NativeAppDetailView: View {
                     }
                 }
 
-                Section(hanlin: "Assistant Tools") {
+                Section(header: Text("Assistant Tools", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     let tools = module.assistantTools(context: context)
                     if tools.isEmpty {
                         Text("No Assistant entry points", bundle: HanlinLocalization.bundle)

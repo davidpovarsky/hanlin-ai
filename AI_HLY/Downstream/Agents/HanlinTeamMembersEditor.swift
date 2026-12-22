@@ -41,7 +41,7 @@ struct HanlinTeamMembersEditor: View {
                             label: { Label(kind.title, systemImage: kind.symbol) }
                     }
                 } label: { Label(text("addMember"), systemImage: "plus.circle") }
-            } footer: { Text(text("memberOrderFooter")) }
+            } footer: { Text(text("memberOrderFooter")).hanlinHostSecondaryText() }
         }
         .navigationTitle(text("members"))
         .navigationBarTitleDisplayMode(.inline)
@@ -76,8 +76,8 @@ private struct HanlinTeamMemberEditor: View {
             selectionSection
             Section {
                 HanlinWorkflowCodableField(text("taskExpression"), key: key + "task", value: $member.task, validity: validity)
-            } header: { Text(text("task")) }
-            footer: { Text(text("taskFooter")) }
+            } header: { Text(text("task")).hanlinHostSecondaryText() }
+            footer: { Text(text("taskFooter")).hanlinHostSecondaryText() }
             Section {
                 ForEach(peers.filter { $0.id != member.id }) { peer in
                     Toggle(peer.title, isOn: Binding(get: { member.dependencies.contains(peer.id) }, set: { selected in
@@ -85,8 +85,8 @@ private struct HanlinTeamMemberEditor: View {
                         if selected { member.dependencies.append(peer.id) }
                     }))
                 }
-            } header: { Text(text("dependencies")) }
-            footer: { Text(text("dependenciesFooter")) }
+            } header: { Text(text("dependencies")).hanlinHostSecondaryText() }
+            footer: { Text(text("dependenciesFooter")).hanlinHostSecondaryText() }
             Section {
                 Toggle(text("requireOutputSchema"), isOn: Binding(get: { member.outputSchema != nil }, set: {
                     member.outputSchema = $0 ? .object(["type": .string("object")]) : nil
@@ -95,7 +95,7 @@ private struct HanlinTeamMemberEditor: View {
                 if member.outputSchema != nil {
                     HanlinAgentJSONField(text("outputSchema"), key: key + "output", value: $member.outputSchema, validity: validity)
                 }
-            } footer: { Text(text("outputSchemaFooter")) }
+            } footer: { Text(text("outputSchemaFooter")).hanlinHostSecondaryText() }
         }
         .navigationTitle(member.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -135,7 +135,7 @@ private struct HanlinTeamMemberEditor: View {
                     }
                 }
                 NavigationLink(text("agentConfiguration")) { HanlinAgentConfigurationView(profile: dynamic) }
-            } footer: { Text(text("dynamicTemplateFooter")) }
+            } footer: { Text(text("dynamicTemplateFooter")).hanlinHostSecondaryText() }
         }
         if let routing = Binding($member.routing) {
             Section {
@@ -203,7 +203,7 @@ private struct HanlinTeamRoutingEditor: View {
                         Text(text("routingMode." + $0.rawValue)).tag($0)
                     }
                 }
-            } footer: { Text(text("routingModeFooter")) }
+            } footer: { Text(text("routingModeFooter")).hanlinHostSecondaryText() }
             candidateSection
             ruleSection
             Section {
@@ -211,7 +211,7 @@ private struct HanlinTeamRoutingEditor: View {
                     Text(text("none")).tag(nil as UUID?)
                     ForEach(routing.candidates) { Text(name($0.agentID)).tag(Optional($0.agentID)) }
                 }
-            } footer: { Text(text("fallbackFooter")) }
+            } footer: { Text(text("fallbackFooter")).hanlinHostSecondaryText() }
             Section {
                 ForEach(HanlinAgentModelFeature.allCases, id: \.self) { feature in
                     Toggle(text("feature." + feature.rawValue), isOn: Binding(
@@ -220,7 +220,7 @@ private struct HanlinTeamRoutingEditor: View {
                             if selected { routing.requiredModelFeatures.append(feature) }
                         }))
                 }
-            } header: { Text(text("modelFeatures")) }
+            } header: { Text(text("modelFeatures")).hanlinHostSecondaryText() }
             Section {
                 ForEach(routing.requiredCapabilities, id: \.selectionKey) { attachment in
                     VStack(alignment: .leading, spacing: 3) {
@@ -238,8 +238,8 @@ private struct HanlinTeamRoutingEditor: View {
                         }.padding()
                     }.navigationTitle(text("requiredCapabilities"))
                 }
-            } header: { Text(text("requiredCapabilities")) }
-            footer: { Text(text("matchingFooter")) }
+            } header: { Text(text("requiredCapabilities")).hanlinHostSecondaryText() }
+            footer: { Text(text("matchingFooter")).hanlinHostSecondaryText() }
         }
         .navigationTitle(text("routing"))
         .navigationBarTitleDisplayMode(.inline)
@@ -265,7 +265,7 @@ private struct HanlinTeamRoutingEditor: View {
                     Button(row.presentationName) { routing.candidates.append(.init(agentID: row.id)) }
                 }
             } label: { Label(text("addCandidate"), systemImage: "person.badge.plus") }
-        } header: { Text(text("candidates")) }
+        } header: { Text(text("candidates")).hanlinHostSecondaryText() }
     }
 
     private var ruleSection: some View {
@@ -290,7 +290,7 @@ private struct HanlinTeamRoutingEditor: View {
                 routing.rules.append(.init(condition: .exists("/inputs/value"), agentID: candidate.agentID))
             } label: { Label(text("addRule"), systemImage: "plus.circle") }
             .disabled(routing.candidates.isEmpty)
-        } header: { Text(text("rules")) }
-        footer: { Text(text("rulesFooter")) }
+        } header: { Text(text("rules")).hanlinHostSecondaryText() }
+        footer: { Text(text("rulesFooter")).hanlinHostSecondaryText() }
     }
 }

@@ -38,7 +38,7 @@ struct ScriptingPackageImportView: View {
                 .accessibilityIdentifier("hanlin-share-inbox-link")
             }
             if !platform.resumeCommandRejections.isEmpty {
-                Section(hanlin: "Queued Actions") {
+                Section(header: Text("Queued Actions", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     Label(hanlin: "Some saved actions couldn’t be read.", systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange)
                         .accessibilityIdentifier("hanlin-pending-action-warning")
@@ -53,7 +53,7 @@ struct ScriptingPackageImportView: View {
                         .accessibilityIdentifier("hanlin-import-error-message")
                 } header: {
                     Text("Import Error", bundle: HanlinLocalization.bundle)
-                        .accessibilityIdentifier("hanlin-import-error")
+                        .accessibilityIdentifier("hanlin-import-error").hanlinHostSecondaryText()
                 }
             }
 
@@ -92,7 +92,7 @@ struct ScriptingPackageImportView: View {
                 }
                 let stagedFiles = stagedDocumentPackages
                 if !stagedFiles.isEmpty {
-                    Section(hanlin: "Shared Packages") {
+                    Section(header: Text("Shared Packages", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                         ForEach(stagedFiles, id: \.self) { fileURL in
                             Button {
                                 print("HANLIN_IMPORT_PACKAGE_TAPPED url=\(fileURL.lastPathComponent)")
@@ -171,13 +171,13 @@ private struct ScriptingImportPreviewSections: View {
     let platform: HanlinScriptingPlatform
 
     var body: some View {
-        Section(hanlin: "Package") {
+        Section(header: Text("Package", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
             LabeledContent(hanlin: "Name", value: preview.manifest?.name ?? preview.source.originalFileName)
             if let version = preview.manifest?.version { LabeledContent(hanlin: "Version", value: version) }
             LabeledContent(hanlin: "Trust", value: preview.source.trust.rawValue)
             LabeledContent(hanlin: "SHA-256", value: String(preview.source.contentSHA256.prefix(16)) + "…")
         }
-        Section(hanlin: "Entry Points") {
+        Section(header: Text("Entry Points", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
             ForEach(preview.entrypoints, id: \.id) { entrypoint in
                 VStack(alignment: .leading, spacing: 4) {
                     LabeledContent(entrypoint.kind.rawValue, value: entrypoint.sourcePath)
@@ -191,7 +191,7 @@ private struct ScriptingImportPreviewSections: View {
             }
         }
         if !preview.findings.isEmpty {
-            Section(hanlin: "Compatibility") {
+            Section(header: Text("Compatibility", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 ForEach(Array(preview.findings.enumerated()), id: \.offset) { _, finding in
                     Label(
                         finding.message,
@@ -290,7 +290,7 @@ struct ScriptingInstalledPackageDetailView: View {
 
     private func installedPackageList(_ package: HanlinStoredPackageSnapshot) -> some View {
         HanlinHostList {
-            Section(hanlin: "Package") {
+            Section(header: Text("Package", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 LabeledContent(hanlin: "Name", value: package.manifest?.name ?? package.record.packageID.rawValue)
                 LabeledContent(hanlin: "Version", value: package.record.version.rawValue)
                 LabeledContent(hanlin: "Generation", value: String(package.record.activeGeneration))
@@ -299,7 +299,7 @@ struct ScriptingInstalledPackageDetailView: View {
             if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct {
                 HanlinMiniAppCaptureSection(package: package, platform: platform)
             }
-            Section(hanlin: "Entry Points") {
+            Section(header: Text("Entry Points", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 ForEach(package.entrypoints, id: \.id) { entrypoint in
                     VStack(alignment: .leading) {
                         LabeledContent(entrypoint.kind.rawValue, value: entrypoint.sourcePath)
@@ -310,7 +310,7 @@ struct ScriptingInstalledPackageDetailView: View {
                 }
             }
             if package.enabled, hasNativeWidget(package) {
-                Section(hanlin: "Widget instances") {
+                Section(header: Text("Widget instances", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(widgetInstances, id: \.entityID) { instance in
                         LabeledContent(instance.displayName, value: instance.engine.rawValue)
                         if instance.engine == .scriptwidget {
@@ -399,7 +399,7 @@ struct ScriptingInstalledPackageDetailView: View {
                 }
             }
             if package.availableGenerations.count > 1 {
-                Section(hanlin: "Versions") {
+                Section(header: Text("Versions", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(package.availableGenerations.reversed(), id: \.self) { generation in
                         Button {
                             Task { await platform.rollback(packageID, to: generation) }

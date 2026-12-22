@@ -47,10 +47,10 @@ struct NativeAssistantToolGroupSettingsView: View {
                             isGroupEnabled
                                 ? String(localized: "This app's enabled functions are available to the model", bundle: HanlinLocalization.bundle)
                                 : String(localized: "This app is disabled; function preferences are preserved", bundle: HanlinLocalization.bundle)
-                        )
+                        ).hanlinHostSecondaryText()
                     }
 
-                    Section(String(localized: "Functions", bundle: HanlinLocalization.bundle)) {
+                    Section(header: Text(String(localized: "Functions", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
                         ForEach(group.toolEntries) { entry in
                             Toggle(isOn: toolEnabledBinding(for: entry)) {
                                 VStack(alignment: .leading, spacing: 4) {

@@ -209,7 +209,7 @@ public struct NativeAppWikipediaArticleDetailView: View {
                 NativeAppWikipediaSummaryCard(summary: summary, mode: .fullApp)
             }
 
-            Section("Actions") {
+            Section(header: Text("Actions").hanlinHostSecondaryText()) {
                 Button {
                     store.toggleSaved(summary)
                 } label: {
@@ -235,7 +235,7 @@ public struct NativeAppWikipediaArticleDetailView: View {
                 }
             }
 
-            Section("Related Articles") {
+            Section(header: Text("Related Articles").hanlinHostSecondaryText()) {
                 if loadsRelated {
                     ProgressView()
                 } else if related.isEmpty {
@@ -311,7 +311,7 @@ public struct NativeAppWikipediaHomeView: View {
                 .padding(.vertical, 6)
             }
 
-            Section("Explore Topics") {
+            Section(header: Text("Explore Topics").hanlinHostSecondaryText()) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(topics, id: \.self) { topic in
@@ -334,7 +334,7 @@ public struct NativeAppWikipediaHomeView: View {
                 }
             }
 
-            Section("Recent Searches") {
+            Section(header: Text("Recent Searches").hanlinHostSecondaryText()) {
                 if store.recentQueries.isEmpty {
                     Text("Your recent searches will appear here.")
                         .hanlinSecondaryForeground()
@@ -409,7 +409,7 @@ public struct NativeAppWikipediaSearchView: View {
                 }
             }
 
-            Section("Results") {
+            Section(header: Text("Results").hanlinHostSecondaryText()) {
                 if !isLoading && results.isEmpty {
                     Text(query.isEmpty ? "Enter a search above." : "No results yet.")
                         .hanlinSecondaryForeground()
@@ -544,7 +544,7 @@ public struct NativeAppWikipediaSettingsView: View {
 
     public var body: some View {
         HanlinHostForm {
-            Section("Language") {
+            Section(header: Text("Language").hanlinHostSecondaryText()) {
                 Picker("Language", selection: $store.language) {
                     ForEach(NativeAppWikipediaLanguage.allCases) { language in
                         Text(language.title).tag(language)
@@ -552,7 +552,7 @@ public struct NativeAppWikipediaSettingsView: View {
                 }
             }
 
-            Section("Data") {
+            Section(header: Text("Data").hanlinHostSecondaryText()) {
                 LabeledContent("Recent Searches", value: "\(store.recentQueries.count)")
                 LabeledContent("Saved Articles", value: "\(store.savedArticles.count)")
                 Button("Clear Recent Searches", role: .destructive) {
@@ -563,7 +563,7 @@ public struct NativeAppWikipediaSettingsView: View {
                 }
             }
 
-            Section("Architecture") {
+            Section(header: Text("Architecture").hanlinHostSecondaryText()) {
                 Text("The app UI and Assistant tools both call NativeAppWikipediaSearchService and NativeAppWikipediaSummaryService from Core.")
                     .font(.footnote)
                     .hanlinSecondaryForeground()

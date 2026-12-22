@@ -52,7 +52,7 @@ struct NodePackagesView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(RuntimeL10n.string("npm package")) {
+            Section(header: Text(RuntimeL10n.string("npm package")).hanlinHostSecondaryText()) {
                 TextField(RuntimeL10n.string("Package name"), text: $model.packageName)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .accessibilityIdentifier("hanlin-npm-package-name-field")
@@ -87,7 +87,7 @@ struct NodePackagesView: View {
 
             if let item = model.preview { NodePackageDetailsView(item: item) }
 
-            Section(RuntimeL10n.string("Installed global packages")) {
+            Section(header: Text(RuntimeL10n.string("Installed global packages")).hanlinHostSecondaryText()) {
                 if model.installed.isEmpty {
                     ContentUnavailableView(RuntimeL10n.string("No global Node packages"), systemImage: "shippingbox")
                         .accessibilityIdentifier("hanlin-npm-empty-state")
@@ -125,7 +125,7 @@ private struct NodePackageDetailsView: View {
     let item: NodePackageDetails
 
     var body: some View {
-        Section(RuntimeL10n.string("Package details")) {
+        Section(header: Text(RuntimeL10n.string("Package details")).hanlinHostSecondaryText()) {
             LabeledContent(RuntimeL10n.string("Package"), value: item.name)
             LabeledContent(RuntimeL10n.string("Version"), value: item.version)
             if let summary = item.summary { Text(summary) }

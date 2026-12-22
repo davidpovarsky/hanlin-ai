@@ -88,7 +88,7 @@ private struct HanlinSavedCalendarItemSheet: View {
                             Section {
                                 Text(notes).textSelection(.enabled)
                             } header: {
-                                Text("Notes", bundle: HanlinLocalization.bundle)
+                                Text("Notes", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()
                             }
                         }
                     }

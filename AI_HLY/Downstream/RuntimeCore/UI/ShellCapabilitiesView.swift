@@ -7,7 +7,7 @@ struct ShellCapabilitiesView: View {
 
     var body: some View {
         HanlinHostList {
-            Section(RuntimeL10n.string("ios_system runtime")) {
+            Section(header: Text(RuntimeL10n.string("ios_system runtime")).hanlinHostSecondaryText()) {
                 LabeledContent(RuntimeL10n.string("Version"), value: "3.0.5")
                 LabeledContent(RuntimeL10n.string("Source"), value: "holzschu/ios_system")
                 Text(RuntimeL10n.string("Commands run in-process inside an app-scoped miniRoot. This is not Linux and there is no interactive terminal."))
@@ -15,7 +15,7 @@ struct ShellCapabilitiesView: View {
                 if let error { Text(error).font(HanlinTypography.caption).foregroundStyle(.red) }
             }
 
-            Section(RuntimeL10n.string("Verified commands")) {
+            Section(header: Text(RuntimeL10n.string("Verified commands")).hanlinHostSecondaryText()) {
                 ForEach(ShellRuntimeService.capabilities) { capability in
                     Label {
                         VStack(alignment: .leading) {

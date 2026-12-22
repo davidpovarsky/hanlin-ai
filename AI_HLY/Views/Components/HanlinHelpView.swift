@@ -51,7 +51,7 @@ struct HanlinHelpView: View {
         Section {
             Text(body, bundle: HanlinLocalization.bundle).textSelection(.enabled)
         } header: {
-            Text(title, bundle: HanlinLocalization.bundle)
+            Text(title, bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()
         }
     }
 }
@@ -75,7 +75,7 @@ struct HanlinSupportView: View {
 
     var body: some View {
         HanlinHostForm {
-            Section(hanlin: "Support information") {
+            Section(header: Text("Support information", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 Text("Share these build details and the steps that reproduce the issue with the person who supplied your Hanlin build. Review any screenshots or logs before sharing.", bundle: HanlinLocalization.bundle)
                 Text(details).textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-support-details")
@@ -92,7 +92,7 @@ struct HanlinSupportView: View {
                 }
                 .accessibilityIdentifier("hanlin-support-share")
             }
-            Section(hanlin: "Hanlin project") {
+            Section(header: Text("Hanlin project", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 Link(hanlin: "Project source", destination: URL(string: "https://github.com/davidpovarsky/hanlin-ai")!)
                     .accessibilityIdentifier("hanlin-project-source")
             }

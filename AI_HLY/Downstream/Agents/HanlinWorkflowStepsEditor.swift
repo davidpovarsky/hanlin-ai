@@ -51,7 +51,7 @@ struct HanlinWorkflowStepsEditor: View {
                 } label: { Label(text("Add step"), systemImage: "plus.circle") }
                 .accessibilityIdentifier("hanlin-workflow-add-step")
             } footer: {
-                Text(text("New steps follow the previous step. Edit dependencies to run independent steps in parallel. Reordering the list does not change dependencies."))
+                Text(text("New steps follow the previous step. Edit dependencies to run independent steps in parallel. Reordering the list does not change dependencies.")).hanlinHostSecondaryText()
             }
         }
         .navigationTitle(title)
@@ -87,9 +87,9 @@ private struct HanlinWorkflowStepEditor: View {
                 LabeledContent(text("Step type"), value: HanlinWorkflowEditing.title(step.kind))
                 LabeledContent(text("Step ID"), value: step.id).font(.caption.monospaced()).textSelection(.enabled)
             }
-            Section { actionFields } header: { Text(HanlinWorkflowEditing.title(step.kind)) }
+            Section { actionFields } header: { Text(HanlinWorkflowEditing.title(step.kind)).hanlinHostSecondaryText() }
             if [.tool, .appleAPI, .agent, .workflow].contains(step.kind) {
-                Section(text("Arguments")) {
+                Section(header: Text(text("Arguments")).hanlinHostSecondaryText()) {
                     HanlinWorkflowCodableField(text("Arguments expression"), key: path + "/arguments",
                         value: $step.arguments, validity: validity)
                         .id(argumentGeneration)
@@ -97,17 +97,17 @@ private struct HanlinWorkflowStepEditor: View {
             }
             dependencies
             if step.kind == .branch {
-                Section(text("Branches")) {
+                Section(header: Text(text("Branches")).hanlinHostSecondaryText()) {
                     nested(text("When true"), steps: $step.steps, suffix: "then")
                     nested(text("Otherwise"), steps: $step.otherwise, suffix: "else")
                 }
             } else if step.kind == .forEach {
-                Section(text("Loop body")) { nested(text("Edit repeated steps"), steps: $step.steps, suffix: "loop") }
+                Section(header: Text(text("Loop body")).hanlinHostSecondaryText()) { nested(text("Edit repeated steps"), steps: $step.steps, suffix: "loop") }
             }
             Section {
                 nested(text("On failure"), steps: $step.onFailure, suffix: "failure")
             } footer: {
-                Text(text("Failure steps run only after a confirmed failure. An uncertain external write requires reconciliation before it can be retried."))
+                Text(text("Failure steps run only after a confirmed failure. An uncertain external write requires reconciliation before it can be retried.")).hanlinHostSecondaryText()
             }
             NavigationLink(text("Expressions and conditions")) { HanlinWorkflowExpressionHelpView() }
         }
@@ -233,8 +233,8 @@ private struct HanlinWorkflowStepEditor: View {
                         }
                     }
             }
-        } header: { Text(text("Wait for these steps")) }
-        footer: { Text(text("Every selected dependency must finish before this step starts. Dependencies stay inside the same group.")) }
+        } header: { Text(text("Wait for these steps")).hanlinHostSecondaryText() }
+        footer: { Text(text("Every selected dependency must finish before this step starts. Dependencies stay inside the same group.")).hanlinHostSecondaryText() }
     }
 
     private func nested(_ title: String, steps: Binding<[HanlinWorkflowStep]>, suffix: String) -> some View {

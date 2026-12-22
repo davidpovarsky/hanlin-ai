@@ -85,10 +85,10 @@ struct ChavrusaShareInboxView: View {
                     } else {
                         deliveryControls(for: batch)
                     }
-                } header: { Text(batch.createdAt, style: .date) }
+                } header: { Text(batch.createdAt, style: .date).hanlinHostSecondaryText() }
             }
             if !legacyItems.isEmpty {
-                Section(hanlin: "Earlier Shared Items") {
+                Section(header: Text("Earlier Shared Items", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     ForEach(legacyItems) { item in
                         if let text = item.text { Text(text).textSelection(.enabled) }
                         else if let url = item.url, !url.isFileURL { Text(url.absoluteString).textSelection(.enabled) }

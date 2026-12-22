@@ -14,6 +14,12 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   screen. A host cannot do it from outside, because SwiftUI ignores a row background applied to a list.
 - **If undone:** White cards and blue controls inside a host with its own palette. A new screen that uses plain
   `List`, `Form`, `.hanlinHLBlue` or `systemBackground` has the same fault.
+- **Section headers and footers** end with `.hanlinHostSecondaryText()`, because the system's grey is about 3:1 on
+  a beige page. A new section must do the same; a plain `Section("Title")` keeps the system grey. Menus are left
+  out: the system draws their titles.
+- **Primary text in general lists** stays the system's label colour. A foreground style on a whole list may also
+  recolour its buttons, so it would have to be set on each text. A host whose text is not the label colour sees
+  the difference.
 - **Nil is the original look.** Every value is optional and nothing is applied for nil, so other apps do not change.
 - **Not covered on purpose:** errors, warnings, status colours, swipe actions, provider logos, code and search
   highlighting, camera overlays, colours a user picks for a chat.
@@ -26,6 +32,8 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   `HanlinBridgePresentationTests`.
 
 ### A wrapped value in the connection settings starts at the leading edge at accessibility sizes
+- **Affects every app:** this is not tied to host colours. Every app that shows the connection settings gets it,
+  at accessibility text sizes only. At other sizes nothing changes.
 - **What:** `HanlinBridgeSettingsView.valueAlignment` is leading there and trailing otherwise.
 - **Why:** `LabeledContent` puts the value under its label at those sizes. With trailing alignment the first line
   of a long device name looked indented.

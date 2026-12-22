@@ -62,8 +62,8 @@ struct HanlinTriggerScheduleSection: View {
                 HanlinAgentOptionalNumberField(text("trigger.toleranceSeconds"), key: "trigger-schedule-tolerance",
                     value: $schedule.latenessToleranceSeconds, positive: false, placeholder: "0", validity: validity)
             }
-        } header: { Text(text("trigger.scheduleTitle")) }
-        footer: { Text(text("trigger.scheduleFooter")) }
+        } header: { Text(text("trigger.scheduleTitle")).hanlinHostSecondaryText() }
+        footer: { Text(text("trigger.scheduleFooter")).hanlinHostSecondaryText() }
     }
 }
 
@@ -94,7 +94,7 @@ private struct HanlinTriggerCalendarComponentsView: View {
                 field("weekdayOrdinal", path: \.weekdayOrdinal)
                 field("weekOfMonth", path: \.weekOfMonth)
                 field("weekOfYear", path: \.weekOfYear)
-            } footer: { Text(HanlinTriggerText.value("trigger.componentsFooter")) }
+            } footer: { Text(HanlinTriggerText.value("trigger.componentsFooter")).hanlinHostSecondaryText() }
         }
         .navigationTitle(HanlinTriggerText.value("trigger.calendarComponents"))
         .navigationBarTitleDisplayMode(.inline)

@@ -159,7 +159,7 @@ struct SkillDetailView: View {
     }
 
     private var summarySection: some View {
-        Section(header: Text(SkillL10n.string("Description"))) {
+        Section(header: Text(SkillL10n.string("Description")).hanlinHostSecondaryText()) {
             Text(descriptor?.summary.preferredValue() ?? "")
                 .font(HanlinTypography.subheadline)
                 .accessibilityIdentifier("hanlin-skill-detail-description")
@@ -167,7 +167,7 @@ struct SkillDetailView: View {
     }
 
     private var instructionsSection: some View {
-        Section(header: Text(SkillL10n.string("Instructions"))) {
+        Section(header: Text(SkillL10n.string("Instructions")).hanlinHostSecondaryText()) {
             if instructionsText.isEmpty {
                 Text("No instructions provided.", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.footnote)
@@ -182,7 +182,7 @@ struct SkillDetailView: View {
     }
 
     private var preferredToolsSection: some View {
-        Section(header: Text(SkillL10n.string("Preferred Tools"))) {
+        Section(header: Text(SkillL10n.string("Preferred Tools")).hanlinHostSecondaryText()) {
             let tools = descriptor?.preferredToolIDs ?? []
             if tools.isEmpty {
                 Text("None specified.", bundle: HanlinLocalization.bundle)
@@ -238,7 +238,7 @@ struct SkillDetailView: View {
                     .accessibilityIdentifier("hanlin-skill-detail-add-resource-button")
                 }
             }
-        }) {
+        }.hanlinHostSecondaryText()) {
             if resources.isEmpty {
                 Text(SkillL10n.string("No resources"))
                     .font(HanlinTypography.footnote)
@@ -307,7 +307,7 @@ struct SkillDetailView: View {
     @ViewBuilder
     private var sourceMetadataSection: some View {
         if let rec = record, (rec.originURL != nil || rec.sha256 != nil) {
-            Section(header: Text("Package Origin & Integrity", bundle: HanlinLocalization.bundle)) {
+            Section(header: Text("Package Origin & Integrity", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 if let origin = rec.originURL {
                     LabeledContent(hanlin: "Origin URL", value: origin)
                         .accessibilityIdentifier("hanlin-skill-detail-origin-url")
@@ -474,14 +474,14 @@ struct SkillDetailView: View {
                     }
                 }
 
-                Section(header: Text("Resource Relative Path", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("Resource Relative Path", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     TextField(hanlin: "references/guide.md", text: $newResourcePath)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .accessibilityIdentifier("hanlin-skill-resource-path-input")
                 }
 
-                Section(header: Text("Content", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("Content", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     TextEditor(text: $newResourceContent)
                         .frame(minHeight: 180)
                         .font(HanlinTypography.body.monospaced())
@@ -511,7 +511,7 @@ struct SkillDetailView: View {
     private func binaryMetadataSheet(_ res: SkillResourceFile) -> some View {
         NavigationStack {
             HanlinHostList {
-                Section(header: Text("Binary Resource Info", bundle: HanlinLocalization.bundle)) {
+                Section(header: Text("Binary Resource Info", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                     LabeledContent(hanlin: "Relative Path", value: res.relativePath)
                     LabeledContent(hanlin: "File Size", value: ByteCountFormatter.string(fromByteCount: res.byteCount, countStyle: .file))
                     LabeledContent(hanlin: "Bytes", value: "\(res.byteCount)")
@@ -541,7 +541,7 @@ struct SkillDetailView: View {
                     }
                 }
 
-                Section(header: Text(res.relativePath)) {
+                Section(header: Text(res.relativePath).hanlinHostSecondaryText()) {
                     TextEditor(text: $editingResourceContent)
                         .frame(minHeight: 220)
                         .font(HanlinTypography.body.monospaced())

@@ -30,7 +30,7 @@ struct MCPRemoteServerSettingsView: View {
 
     var body: some View {
         HanlinHostForm {
-            Section(MCPL10n.string("Remote HTTPS MCP server")) {
+            Section(header: Text(MCPL10n.string("Remote HTTPS MCP server")).hanlinHostSecondaryText()) {
                 TextField(MCPL10n.string("Display name"), text: $displayName)
                     .accessibilityIdentifier("hanlin-mcp-remote-name")
                 TextField(MCPL10n.string("Server address"), text: $endpointText)
@@ -47,7 +47,7 @@ struct MCPRemoteServerSettingsView: View {
             .disabled(isBusy)
 
             if let server = savedServer {
-                Section(MCPL10n.string("Connection")) {
+                Section(header: Text(MCPL10n.string("Connection")).hanlinHostSecondaryText()) {
                     LabeledContent(MCPL10n.string("Status"), value: statusText(for: server))
                     if !provider.isRemoteAccountLinkingAvailable {
                         Text(MCPL10n.string("Account linking is unavailable until the host configures a trusted identity provider."))
