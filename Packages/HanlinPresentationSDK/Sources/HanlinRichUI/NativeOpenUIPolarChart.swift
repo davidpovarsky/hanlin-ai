@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI) && (canImport(UIKit) || canImport(AppKit))
+import HanlinPlatformContracts
 import SwiftUI
 import Foundation
 import HanlinPresentationKit
@@ -148,7 +149,7 @@ struct NativeOpenUIPolarChart: View {
             if data.isEmpty {
                 Text(String(localized: "No chart data", table: "OpenUINativeComponents",
                             bundle: HanlinLocalization.bundle))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .accessibilityIdentifier("openui-native-\(kind.rawValue)-empty")
             } else {
                 if data.canPlot {
@@ -166,7 +167,7 @@ struct NativeOpenUIPolarChart: View {
                 } else {
                     Text(String(localized: "These values are shown as data because this chart cannot plot them.",
                                 table: "OpenUINativeComponents", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.callout).foregroundStyle(.secondary)
+                        .font(HanlinTypography.callout).hanlinSecondaryForeground()
                         .accessibilityIdentifier("openui-native-\(kind.rawValue)-data-fallback")
                 }
                 DisclosureGroup(isExpanded: $showsData) {

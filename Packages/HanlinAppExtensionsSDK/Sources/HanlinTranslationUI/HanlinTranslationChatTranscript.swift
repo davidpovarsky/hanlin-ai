@@ -128,6 +128,7 @@ private struct HanlinTranslationMessageRow: View {
     @Environment(\.layoutDirection) private var direction
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.hanlinHostColors) private var hostColors
 
     var body: some View {
         Group {
@@ -185,7 +186,7 @@ private struct HanlinTranslationMessageRow: View {
         HanlinMessagePreviewPresenter.present(
             from: source, at: point, preferredWidth: containerWidth,
             style: .init(locale: locale, layoutDirection: direction,
-                colorScheme: colorScheme, dynamicTypeSize: dynamicTypeSize),
+                colorScheme: colorScheme, dynamicTypeSize: dynamicTypeSize, hostColors: hostColors),
             actions: actions
         ) {
             HanlinMessageMarkdownView(text: message.content)

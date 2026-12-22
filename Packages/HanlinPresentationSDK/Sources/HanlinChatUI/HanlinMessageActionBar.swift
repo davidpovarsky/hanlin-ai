@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinLocalization
@@ -61,7 +62,7 @@ public struct HanlinMessageActionBar: View {
                 Image(systemName: "text.redaction")
                     .font(HanlinTypography.fixed(size: size_15, weight: .medium))
                     .frame(width: size_24, height: size_24)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .clipShape(Circle())
             }
             .buttonStyle(PlainButtonStyle())
@@ -77,9 +78,9 @@ public struct HanlinMessageActionBar: View {
                         .scaledToFit()
                         .padding(2)
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .clipShape(Circle())
-                        .tint(.hanlinHLBluefont)
+                        .hanlinHostTint(or: .hanlinHLBluefont)
                 } else {
                     Image(systemName: isSpeaking ? "pause.circle" : "waveform")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
@@ -96,7 +97,7 @@ public struct HanlinMessageActionBar: View {
             if isSpeechPreparing {
                 Text("正在请求", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.fixed(size: size_12, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .transition(.opacity.combined(with: .move(edge: .leading)))
             }
 
@@ -110,9 +111,9 @@ public struct HanlinMessageActionBar: View {
                         .scaledToFit()
                         .padding(2)
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .clipShape(Circle())
-                        .tint(.hanlinHLBluefont)
+                        .hanlinHostTint(or: .hanlinHLBluefont)
                 } else if translated {
                     ZStack(alignment: .center) {
                         Image(hanlinAsset: "translate")
@@ -121,7 +122,7 @@ public struct HanlinMessageActionBar: View {
                             .scaledToFit()
                             .padding(2)
                             .frame(width: size_20, height: size_20)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                             .clipShape(Circle())
 
                         Image(systemName: "line.diagonal")
@@ -142,7 +143,7 @@ public struct HanlinMessageActionBar: View {
                         .scaledToFit()
                         .padding(2)
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .clipShape(Circle())
                 }
             }
@@ -153,7 +154,7 @@ public struct HanlinMessageActionBar: View {
             if isTranslating {
                 Text("正在翻译", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.fixed(size: size_12, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .transition(.opacity.combined(with: .move(edge: .leading)))
             }
 
@@ -164,7 +165,7 @@ public struct HanlinMessageActionBar: View {
                 Image(systemName: isPersonallySaved ? "bookmark.fill" : "bookmark")
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
                     .frame(width: size_24, height: size_24)
-                    .foregroundStyle(isPersonallySaved ? Color.hanlinHLBluefont : .secondary)
+                    .foregroundStyle(isPersonallySaved ? HanlinHostStyle.accent(or: .hanlinHLBluefont) : .original(.secondary))
             }
             .disabled(!state.canSavePersonal)
             .accessibilityLabel(String(localized: "Save for myself", bundle: HanlinLocalization.bundle))
@@ -178,7 +179,7 @@ public struct HanlinMessageActionBar: View {
                 Image(systemName: "backpack")
                     .font(HanlinTypography.fixed(size: size_14, weight: .medium))
                     .frame(width: size_24, height: size_24)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .clipShape(Circle())
             }
             .buttonStyle(PlainButtonStyle())
@@ -199,7 +200,7 @@ public struct HanlinMessageActionBar: View {
                     Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90")
                         .font(HanlinTypography.fixed(size: size_15, weight: .medium))
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .clipShape(Circle())
                 }
                 .buttonStyle(PlainButtonStyle())

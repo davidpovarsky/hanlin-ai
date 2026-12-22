@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 #if canImport(UIKit)
@@ -276,7 +277,7 @@ public struct HanlinToolActivityHeader: View {
             ForEach(compact ? Array(sources.prefix(8)) : Array(sources.suffix(6))) { source in
                 AsyncImage(url: source.iconURL) { image in image.resizable().scaledToFit() }
                 placeholder: {
-                    Image(systemName: "globe").font(HanlinTypography.caption2).foregroundStyle(.secondary)
+                    Image(systemName: "globe").font(HanlinTypography.caption2).hanlinSecondaryForeground()
                 }
                 .frame(width: 17, height: 17)
                 .padding(3)

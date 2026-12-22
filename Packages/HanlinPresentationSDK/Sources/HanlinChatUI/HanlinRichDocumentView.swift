@@ -1,4 +1,5 @@
 #if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+import HanlinPlatformContracts
 import SwiftUI
 import Foundation
 import Observation
@@ -33,7 +34,7 @@ public struct HanlinRichDocumentView: View {
         VStack(alignment: .leading, spacing: 14) {
             if session.isUnavailable, let error = session.error {
                 Label { localized(error) } icon: { Image(systemName: "exclamationmark.circle") }
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-rich-document-error")
                 if !document.plainText.isEmpty { Text(document.plainText).textSelection(.enabled) }
             } else {
@@ -52,7 +53,7 @@ public struct HanlinRichDocumentView: View {
                     }
                 }
                 if let error = session.error {
-                    localized(error).font(.callout).foregroundStyle(.secondary)
+                    localized(error).font(.callout).hanlinSecondaryForeground()
                         .accessibilityIdentifier("hanlin-rich-document-state-error")
                 }
             }
@@ -278,7 +279,7 @@ public struct HanlinRichDocumentEditor: View {
 
     private var arrangementSheet: some View {
             NavigationStack {
-                List {
+                HanlinHostList {
                     ForEach(partDrafts) { part in
                         HStack {
                             switch part.payload {
@@ -358,7 +359,7 @@ private struct HanlinRichDocumentInsertion: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 if template == .action {
                     Picker(selection: $actionID) {
                         localized("Choose action").tag("")
@@ -406,7 +407,7 @@ private struct HanlinRichDocumentInsertion: View {
                         } header: { localized("Items") }
                     } else {
                         VStack(alignment: .leading, spacing: 8) {
-                            insertionHint(template).font(.callout).foregroundStyle(.secondary)
+                            insertionHint(template).font(.callout).hanlinSecondaryForeground()
                             TextEditor(text: $content).frame(minHeight: 150)
                                 .accessibilityLabel(Text("Content", bundle: HanlinLocalization.bundle))
                                 .accessibilityIdentifier("hanlin-rich-insert-content")

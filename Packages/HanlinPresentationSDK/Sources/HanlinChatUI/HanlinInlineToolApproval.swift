@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 
@@ -22,6 +23,7 @@ public struct HanlinInlineToolApproval: View {
     @ScaledMetric(relativeTo: .footnote) private var titleSize: CGFloat = 14
 
     @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostColors) private var hostColors
     private var blue: Color { appearance.toolAccent ?? Color(red: 0.28, green: 0.49, blue: 0.80) }
     private var ink: Color {
         appearance.toolInk ?? (colorScheme == .dark
@@ -34,9 +36,9 @@ public struct HanlinInlineToolApproval: View {
             : Color(red: 0.952, green: 0.971, blue: 0.990))
     }
     private var allowButtonFill: Color {
-        colorScheme == .dark
+        hostColors.background ?? (colorScheme == .dark
             ? Color(red: 0.18, green: 0.25, blue: 0.35)
-            : Color.white.opacity(0.82)
+            : Color.white.opacity(0.82))
     }
 
     public init(requestID: String, toolName: String, reviewText: String, remembersDecision: Bool = false,
@@ -105,7 +107,7 @@ public struct HanlinInlineToolApproval: View {
             HanlinAnimatedDisclosure(isExpanded: detailsExpanded, spacing: 0) {
                 Text(toolName)
                     .font(HanlinTypography.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .textSelection(.enabled)
                     .padding(.leading, 27)
                 HanlinToolDetailsText(reviewText, maximumHeight: 240,
@@ -154,13 +156,13 @@ public struct HanlinInlineToolApproval: View {
                 }
             } else {
                 Text("Request details are unavailable.", bundle: HanlinLocalization.bundle)
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text(LocalizedStringKey(remembersDecision
                 ? "This permission will also apply in your other conversations."
                 : "Review this operation before allowing it once."), bundle: HanlinLocalization.bundle)
-                .font(HanlinTypography.caption2).foregroundStyle(.secondary)
+                .font(HanlinTypography.caption2).hanlinSecondaryForeground()
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -170,7 +172,7 @@ public struct HanlinInlineToolApproval: View {
         HStack(spacing: 7) {
             Button(role: .cancel) { submit(false) } label: {
                 Text("Deny", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .padding(.horizontal, 9).frame(minHeight: 36)
                     .contentShape(Rectangle())
             }

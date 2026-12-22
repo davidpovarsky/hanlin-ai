@@ -35,6 +35,7 @@ public struct HanlinPresentationProfileStyleResolution: Equatable, Sendable {
 
 #if canImport(SwiftUI)
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 private struct HanlinPresentationProfileStyleModifier: ViewModifier {
@@ -75,7 +76,7 @@ public struct HanlinPresentationProfileStyleNotice: View {
                 }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .hanlinSecondaryForeground()
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .accessibilityElement(children: .combine)

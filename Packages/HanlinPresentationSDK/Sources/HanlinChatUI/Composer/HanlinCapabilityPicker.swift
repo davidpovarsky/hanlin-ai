@@ -83,9 +83,9 @@ public struct HanlinCapabilityPicker: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(capability.title).font(.subheadline.weight(.semibold))
                 if !capability.summary.isEmpty {
-                    Text(capability.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    Text(capability.summary).font(.caption).hanlinSecondaryForeground().lineLimit(2)
                 }
-                Text(capability.reference.kind.composerTitle).font(.caption2).foregroundStyle(.secondary)
+                Text(capability.reference.kind.composerTitle).font(.caption2).hanlinSecondaryForeground()
             }
             Spacer(minLength: 4)
             Image(systemName: attachments.contains { $0.reference.id == capability.id }

@@ -2,6 +2,7 @@ import HanlinLocalization
 #if canImport(UIKit)
 import A2UICore
 import HanlinPresentationKit
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import QuickLook
@@ -156,7 +157,7 @@ public struct HanlinSourceCard: View {
             } else if metadata == nil {
                 ProgressView(hanlin: "Loading link preview")
             }
-            if failed { Text("Preview unavailable. You can still open the source.", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            if failed { Text("Preview unavailable. You can still open the source.", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).hanlinSecondaryForeground() }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -212,13 +213,13 @@ private struct HanlinRichMediaThumbnail: View {
             } else if requested {
                 if failed {
                     VStack(spacing: 8) {
-                        Image(systemName: "photo.badge.exclamationmark").foregroundStyle(.secondary)
+                        Image(systemName: "photo.badge.exclamationmark").hanlinSecondaryForeground()
                         Button(hanlin: "Retry image") { failed = false; retry += 1 }
                     }
                     .accessibilityLabel(Text("Image unavailable", bundle: HanlinLocalization.bundle))
                 } else { ProgressView(hanlin: "Loading image") }
             } else {
-                Image(systemName: "photo").font(HanlinTypography.largeTitle).foregroundStyle(.secondary)
+                Image(systemName: "photo").font(HanlinTypography.largeTitle).hanlinSecondaryForeground()
                     .accessibilityLabel(description)
             }
         }

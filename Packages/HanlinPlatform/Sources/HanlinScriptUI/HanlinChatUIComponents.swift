@@ -5,6 +5,7 @@
 // Reused across main app and Translation Provider compact chat.
 
 import HanlinChatCore
+import HanlinPlatformContracts
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -67,6 +68,9 @@ public struct HanlinChatSendButton: View {
         self.action = action
     }
 
+    /// A tint chosen by the caller stays; only the default follows the host.
+    private var sendStyle: HanlinHostStyle { tint == .accentColor ? .accent(or: tint) : .original(tint) }
+
     public var body: some View {
         Button {
             if canSend && !isStreaming { action() }
@@ -74,7 +78,7 @@ public struct HanlinChatSendButton: View {
             Image(systemName: presentationMode == .compact ? "arrow.up.circle.fill" : "arrowtriangle.up.circle.fill")
                 .resizable()
                 .frame(width: size, height: size)
-                .foregroundStyle(canSend && !isStreaming ? tint : Color.chatSystemGray4)
+                .foregroundStyle(canSend && !isStreaming ? sendStyle : .original(.chatSystemGray4))
         }
         .disabled(!canSend || isStreaming)
         .accessibilityLabel("Send")
@@ -114,9 +118,9 @@ public struct HanlinChatMessageBubble: View {
     private var assistantAvatar: some View {
         Image(systemName: "sparkles")
             .font(.caption)
-            .foregroundStyle(.white)
+            .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
             .padding(6)
-            .background(Color.accentColor, in: Circle())
+            .background(HanlinHostStyle.accent(or: .accentColor), in: Circle())
     }
 
     private var assistantContent: some View {
@@ -127,27 +131,27 @@ public struct HanlinChatMessageBubble: View {
                         .controlSize(.small)
                     Text("Thinking...")
                         .font(presentationMode == .compact ? .subheadline : .body)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
                 .padding(presentationMode == .compact ? 12 : 14)
             } else {
                 Text(message.content)
                     .font(presentationMode == .compact ? .subheadline : .body)
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(HanlinHostStyle.foreground(or: .primary))
                     .textSelection(.enabled)
                     .padding(presentationMode == .compact ? 12 : 14)
             }
         }
-        .background(Color.chatSecondaryBackground, in: RoundedRectangle(cornerRadius: 16))
+        .background(HanlinHostStyle.surface(or: .chatSecondaryBackground), in: RoundedRectangle(cornerRadius: 16))
     }
 
     private var userContent: some View {
         Text(message.content)
             .font(presentationMode == .compact ? .subheadline : .body)
-            .foregroundStyle(.white)
+            .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
             .textSelection(.enabled)
             .padding(presentationMode == .compact ? 12 : 14)
-            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 16))
+            .background(HanlinHostStyle.accent(or: .accentColor), in: RoundedRectangle(cornerRadius: 16))
     }
 }
 
@@ -198,7 +202,7 @@ public struct HanlinChatComposer: View {
                 .lineLimit(1...4)
                 .font(presentationMode == .compact ? .subheadline : .body)
                 .padding(10)
-                .background(Color.chatSecondaryBackground, in: RoundedRectangle(cornerRadius: 18))
+                .background(HanlinHostStyle.surface(or: .chatSecondaryBackground), in: RoundedRectangle(cornerRadius: 18))
                 .focused($isInputFocused)
                 .onSubmit {
                     if canSend && !isStreaming {
@@ -228,7 +232,7 @@ public struct HanlinChatComposer: View {
         }
         .padding(.horizontal, presentationMode == .compact ? 12 : 16)
         .padding(.vertical, 8)
-        .background(Color.chatSystemBackground)
+        .background(HanlinHostStyle.background(or: .chatSystemBackground))
     }
 }
 

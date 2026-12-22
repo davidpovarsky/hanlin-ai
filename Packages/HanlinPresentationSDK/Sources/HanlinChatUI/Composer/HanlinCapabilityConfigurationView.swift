@@ -62,7 +62,7 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
         VStack(alignment: .leading, spacing: 14) {
             Label(capability.title, systemImage: capability.systemImage).font(.headline)
             if !capability.summary.isEmpty {
-                Text(capability.summary).font(.subheadline).foregroundStyle(.secondary)
+                Text(capability.summary).font(.subheadline).hanlinSecondaryForeground()
             }
             if !capability.actions.isEmpty {
                 Picker(String(localized: "hanlin.composer.capabilities.action", bundle: HanlinLocalization.bundle),
@@ -98,7 +98,7 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
             }
             if panels.isEmpty && capability.actions.isEmpty {
                 Text("hanlin.composer.capabilities.attachedExplanation", bundle: HanlinLocalization.bundle)
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).hanlinSecondaryForeground()
             }
             ForEach(issues) { issue in
                 Label(String(localized: String.LocalizationValue(issue.message), table: "ComposerNativeTools", bundle: HanlinLocalization.bundle),
@@ -109,7 +109,7 @@ public struct HanlinCapabilityConfigurationView<CustomPanel: View>: View {
                 Text("hanlin.composer.capabilities.done", bundle: HanlinLocalization.bundle)
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
             .disabled(!issues.isEmpty || hasUnsupportedPanel)
             .accessibilityIdentifier("hanlin-capability-configuration-done")
         }
@@ -177,7 +177,7 @@ private struct HanlinCapabilityFieldView: View {
                 HanlinCapabilityNumberField(title: field.title, value: numericValue,
                                             accessibilityID: "hanlin-capability-input-\(field.key)")
                 Text("hanlin.composer.temporal.seconds", tableName: "ComposerNativeTools", bundle: HanlinLocalization.bundle)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).hanlinSecondaryForeground()
             case .date, .time, .dateTime:
                 HanlinCapabilityTemporalField(field: field, value: numericValue)
             case .dateRange:

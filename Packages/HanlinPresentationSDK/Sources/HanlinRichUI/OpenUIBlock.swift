@@ -1,4 +1,5 @@
 #if canImport(SwiftUI) && canImport(WebKit) && (canImport(UIKit) || canImport(AppKit))
+import HanlinPlatformContracts
 import SwiftUI
 import WebKit
 import Observation
@@ -50,7 +51,7 @@ public struct OpenUIBlock: View {
                         .accessibilityHidden(target == .swiftui)
                         .allowsHitTesting(target == .react)
                     if let error = runtime.error {
-                        Text(error).font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(error).font(HanlinTypography.caption).hanlinSecondaryForeground().textSelection(.enabled)
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -59,7 +60,7 @@ public struct OpenUIBlock: View {
                     ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
             } else {
                 Text(String(localized: "Preview unavailable", table: "AgentPresentation", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground().textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-openui-preview-unavailable")
             }
         }

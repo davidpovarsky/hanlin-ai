@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(UIKit) && canImport(WebKit)
+import HanlinPlatformContracts
 import SwiftUI
 import WebKit
 
@@ -50,7 +51,7 @@ private struct HanlinRequestedYouTubePlayer: View {
                 }
                 .accessibilityIdentifier("hanlin-youtube-load")
                 .disabled(!isEnabled || scenePhase != .active)
-                if failed { Text("This video could not be played here.", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary) }
+                if failed { Text("This video could not be played here.", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground() }
             }
             Link(hanlin: "Open in YouTube", destination: video.sourceURL)
                 .accessibilityIdentifier("hanlin-youtube-source")

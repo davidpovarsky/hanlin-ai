@@ -21,6 +21,7 @@ public enum ChatDisclosureGeometry {
 }
 
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 #if canImport(UIKit)
@@ -267,7 +268,7 @@ public struct HanlinMotionDisclosureStyle: DisclosureGroupStyle {
                     configuration.label
                     Image(systemName: "chevron.down")
                         .font(HanlinTypography.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))
                         .animation(motion.disclosureAnimation(expanding: configuration.isExpanded), value: configuration.isExpanded)
                 }

@@ -1,4 +1,5 @@
 #if os(iOS) && canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Placement is deliberately host-owned: add the toolbar variant to a native
@@ -119,7 +120,7 @@ public struct HanlinLauncher: View {
                     .font(.body.weight(.semibold))
                     .frame(width: 40, height: 40)
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(.glassProminent).hanlinHostProminentLabel()
             .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityLabel(labels.send)
             .accessibilityIdentifier("hanlin-quick-send")

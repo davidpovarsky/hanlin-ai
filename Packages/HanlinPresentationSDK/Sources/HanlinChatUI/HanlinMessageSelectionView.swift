@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinLocalization
@@ -69,13 +70,13 @@ public struct HanlinMessageSelectionView<Document: View>: View {
                 }) {
                     Image(systemName: "character.cursor.ibeam")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .frame(width: buttonSize, height: buttonSize)
                 }
                 .background(
                     HanlinVisualEffectBlur(style: .systemThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .modifier(HanlinFeedbackModifier(.success, trigger: shouldSelectAll))
 
@@ -84,13 +85,13 @@ public struct HanlinMessageSelectionView<Document: View>: View {
                 Button(action: saveKnowledge) {
                     Image(systemName: isSaved ? "checkmark" : "backpack")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(isSaved ? .hanlinHLGreen : .hanlinHLBluefont)
+                        .foregroundStyle(isSaved ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBluefont))
                         .frame(width: buttonSize, height: buttonSize)
                 }
                 .background(
                     HanlinVisualEffectBlur(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: isSaved ? .hanlinHLGreen : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(isSaved ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isSaved)
                 .modifier(HanlinFeedbackModifier(.success, trigger: isSaved))
@@ -102,13 +103,13 @@ public struct HanlinMessageSelectionView<Document: View>: View {
                 Button(action: copy) {
                     Image(systemName: isCopy ? "checkmark" : "square.on.square")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(isCopy ? .hanlinHLGreen : .hanlinHLBluefont)
+                        .foregroundStyle(isCopy ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBluefont))
                         .frame(width: buttonSize, height: buttonSize)
                 }
                 .background(
                     HanlinVisualEffectBlur(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: isCopy ? .hanlinHLGreen : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(isCopy ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .modifier(HanlinFeedbackModifier(.success, trigger: isCopy))
                 .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isCopy)

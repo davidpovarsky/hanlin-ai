@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Per-view overrides for the original Hanlin surfaces. Nil retains that
@@ -86,6 +87,15 @@ public struct HanlinChatAppearance: Sendable {
         return result
     }
 
+    init(hostColors: HanlinHostColors) {
+        self.init(composerAccent: hostColors.accent, composerHighlight: hostColors.accent,
+            capabilityAccent: hostColors.accent, toolAccent: hostColors.accent,
+            toolInk: hostColors.foreground, toolSurface: hostColors.surface, activeTitle: hostColors.accent,
+            shimmerColors: hostColors.accent.map { accent in [0, 0.2, 0.6, 1, 0.6, 0.2, 0].map { accent.opacity($0) } },
+            userMessageBackground: hostColors.accent, userMessageForeground: hostColors.accentForeground,
+            conversationBackground: hostColors.background)
+    }
+
     public static let original = Self()
 }
 
@@ -95,7 +105,9 @@ private struct HanlinChatAppearanceKey: EnvironmentKey {
 
 public extension EnvironmentValues {
     var hanlinChatAppearance: HanlinChatAppearance {
-        get { self[HanlinChatAppearanceKey.self] }
+        // The embedding app's colours stand behind every explicit value, so chat
+        // components need no second lookup. With no host colours nothing changes.
+        get { self[HanlinChatAppearanceKey.self].fillingMissing(with: .init(hostColors: hanlinHostColors)) }
         set { self[HanlinChatAppearanceKey.self] = newValue }
     }
 }

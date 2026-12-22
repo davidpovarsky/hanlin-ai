@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI) && canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 
@@ -17,7 +18,7 @@ public struct HanlinSourcesButton: View {
                 HStack(spacing: 6) {
                     ForEach(Array(sources.prefix(3))) { source in HanlinSourceIcon(url: source.iconURL) }
                     Text(title).font(appearance.sourceFont ?? HanlinTypography.caption.weight(.medium))
-                    Text("\(sources.count)", bundle: HanlinLocalization.bundle).font(appearance.metadataFont ?? HanlinTypography.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Text("\(sources.count)", bundle: HanlinLocalization.bundle).font(appearance.metadataFont ?? HanlinTypography.caption.monospacedDigit()).hanlinSecondaryForeground()
                 }.padding(.horizontal, 10).padding(.vertical, 7)
                     .background(.quaternary, in: Capsule())
             }.buttonStyle(.plain).accessibilityIdentifier("hanlin-all-sources")
@@ -27,6 +28,7 @@ public struct HanlinSourcesButton: View {
 
 public struct HanlinSourcesList: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.hanlinHostColors) private var hostColors
     @Environment(\.hanlinChatAppearance) private var appearance
     public let sources: [HanlinSourceReference]
     public let title: String
@@ -66,7 +68,7 @@ public struct HanlinSourcesList: View {
         .presentationSizing(.form)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .presentationBackground(.regularMaterial)
+        .presentationBackground(hostColors.background.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.regularMaterial))
         .accessibilityIdentifier("hanlin-scoped-sources")
     }
 }

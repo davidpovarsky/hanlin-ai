@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinLocalization
@@ -69,7 +70,7 @@ public struct HanlinMessageImageAttachments: View {
             }
         }
         .padding(6)
-        .background(temporaryRecord ? .primary.opacity(0.9) : Color.hanlinHLBlue.opacity(0.9))
+        .background(temporaryRecord ? HanlinHostStyle.original(.primary).opacity(0.9) : .accent(or: .hanlinHLBlue).opacity(0.9))
         .clipShape(HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5))
     }
     private var assistantBody: some View {
@@ -102,7 +103,7 @@ public struct HanlinMessageImageAttachments: View {
         .padding(6)
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(Color.hanlinHLBluefont.opacity(0.3), lineWidth: 1)
+                .stroke(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.3), lineWidth: 1)
         )
         .cornerRadius(20)
     }

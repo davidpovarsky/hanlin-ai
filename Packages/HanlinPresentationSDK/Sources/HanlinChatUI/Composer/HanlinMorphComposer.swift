@@ -4,6 +4,7 @@ import HanlinLocalization
 // The authorized ChatViewBottom host supplies live editor, action, navigation
 // and session state; this component does not own those values.
 
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 
@@ -365,7 +366,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     private var toolbarText: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title(activePage)).font(HanlinTypography.headline.weight(.semibold))
-            Text(subtitle(activePage)).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            Text(subtitle(activePage)).font(HanlinTypography.caption).hanlinSecondaryForeground()
         }
         .contentTransition(.identity)
         .transaction { $0.animation = nil }

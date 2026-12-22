@@ -1,5 +1,6 @@
 #if canImport(SwiftUI)
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -19,7 +20,7 @@ public struct HanlinSourceIcon: View {
             if let image {
                 image.resizable().scaledToFit()
             } else {
-                Image(systemName: "globe").foregroundStyle(.secondary)
+                Image(systemName: "globe").hanlinSecondaryForeground()
             }
         }
         .frame(width: 16, height: 16)

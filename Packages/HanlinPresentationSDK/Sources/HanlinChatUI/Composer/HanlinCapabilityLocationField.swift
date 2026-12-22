@@ -73,7 +73,7 @@ struct HanlinCapabilityLocationField: View {
                 .accessibilityIdentifier("hanlin-capability-location-map")
 
                 Text("hanlin.composer.capabilities.mapHint", bundle: HanlinLocalization.bundle)
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).hanlinSecondaryForeground()
                 Button {
                     if let visibleCenter { select(visibleCenter) }
                 } label: {

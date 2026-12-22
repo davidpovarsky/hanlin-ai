@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinMiniAppCore
 #if canImport(UIKit)
@@ -111,7 +112,7 @@ public struct NativeAppWikipediaSummaryCard: View {
                 .font(.title3.weight(.semibold))
 
             if let description = summary.description, !description.isEmpty {
-                Text(description).font(.subheadline).foregroundStyle(.secondary)
+                Text(description).font(.subheadline).hanlinSecondaryForeground()
             }
 
             if !summary.extract.isEmpty {
@@ -203,7 +204,7 @@ public struct NativeAppWikipediaArticleDetailView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 NativeAppWikipediaSummaryCard(summary: summary, mode: .fullApp)
             }
@@ -254,7 +255,7 @@ public struct NativeAppWikipediaArticleDetailView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(item.title)
-                                Text(item.description).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                Text(item.description).font(.caption).hanlinSecondaryForeground().lineLimit(2)
                             }
                         }
                     }
@@ -299,13 +300,13 @@ public struct NativeAppWikipediaHomeView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Explore the World's Knowledge", systemImage: "globe.americas.fill")
                         .font(.title3.weight(.semibold))
                     Text("The full reader and the Assistant tools use the same search and summary services.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
                 .padding(.vertical, 6)
             }
@@ -336,7 +337,7 @@ public struct NativeAppWikipediaHomeView: View {
             Section("Recent Searches") {
                 if store.recentQueries.isEmpty {
                     Text("Your recent searches will appear here.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 } else {
                     ForEach(store.recentQueries, id: \.self) { query in
                         NavigationLink {
@@ -383,7 +384,7 @@ public struct NativeAppWikipediaSearchView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 TextField("Search Wikipedia", text: $query)
                     .textInputAutocapitalization(.never)
@@ -411,7 +412,7 @@ public struct NativeAppWikipediaSearchView: View {
             Section("Results") {
                 if !isLoading && results.isEmpty {
                     Text(query.isEmpty ? "Enter a search above." : "No results yet.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
 
                 ForEach(results) { result in
@@ -427,7 +428,7 @@ public struct NativeAppWikipediaSearchView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(result.title).font(.headline)
                             if !result.description.isEmpty {
-                                Text(result.description).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                                Text(result.description).font(.subheadline).hanlinSecondaryForeground().lineLimit(2)
                             }
                         }
                         .padding(.vertical, 4)
@@ -495,7 +496,7 @@ public struct NativeAppWikipediaSavedView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             if store.savedArticles.isEmpty {
                 ContentUnavailableView(
                     "No Saved Articles",
@@ -515,7 +516,7 @@ public struct NativeAppWikipediaSavedView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(article.title).font(.headline)
                             if let description = article.description, !description.isEmpty {
-                                Text(description).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                Text(description).font(.caption).hanlinSecondaryForeground().lineLimit(2)
                             }
                         }
                     }
@@ -542,7 +543,7 @@ public struct NativeAppWikipediaSettingsView: View {
     }
 
     public var body: some View {
-        Form {
+        HanlinHostForm {
             Section("Language") {
                 Picker("Language", selection: $store.language) {
                     ForEach(NativeAppWikipediaLanguage.allCases) { language in
@@ -565,7 +566,7 @@ public struct NativeAppWikipediaSettingsView: View {
             Section("Architecture") {
                 Text("The app UI and Assistant tools both call NativeAppWikipediaSearchService and NativeAppWikipediaSummaryService from Core.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .navigationTitle("Settings")

@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 
@@ -64,11 +65,13 @@ public enum HanlinMessagePreviewPresenter {
         public let layoutDirection: LayoutDirection
         public let colorScheme: ColorScheme
         public let dynamicTypeSize: DynamicTypeSize
+        public let hostColors: HanlinHostColors
 
         public init(locale: Locale, layoutDirection: LayoutDirection,
-                    colorScheme: ColorScheme, dynamicTypeSize: DynamicTypeSize) {
+                    colorScheme: ColorScheme, dynamicTypeSize: DynamicTypeSize,
+                    hostColors: HanlinHostColors = .original) {
             self.locale = locale; self.layoutDirection = layoutDirection
-            self.colorScheme = colorScheme; self.dynamicTypeSize = dynamicTypeSize
+            self.colorScheme = colorScheme; self.dynamicTypeSize = dynamicTypeSize; self.hostColors = hostColors
         }
     }
     public typealias Action = HanlinMessageAction
@@ -144,7 +147,9 @@ private struct HanlinMessagePreview<Content: View>: View {
         .environment(\.layoutDirection, style.layoutDirection)
         .environment(\.colorScheme, style.colorScheme)
         .environment(\.dynamicTypeSize, style.dynamicTypeSize)
-        .background(.background)
+        .background(style.hostColors.background.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.background))
+        // UIKit presents this in its own hosting controller, which inherits no environment.
+        .hanlinHostColors(style.hostColors)
         .accessibilityIdentifier("hanlin-message-preview")
     }
 }

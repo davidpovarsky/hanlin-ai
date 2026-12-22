@@ -47,16 +47,17 @@ public struct HanlinMiniAppsLibrary: View {
     public var body: some View {
         NavigationSplitView {
             List(selection: $selection) {
-                ForEach(filtered) { item in
+                HanlinHostRows { ForEach(filtered) { item in
                     NavigationLink(value: item.id) {
                         LabeledContent(item.descriptor.name.resolved(locale: locale)) {
                             Text(item.descriptor.summary.resolved(locale: locale))
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                     }
                     .accessibilityIdentifier("hanlin-miniapp-\(item.id.rawValue)")
-                }
+                } }
             }
+            .hanlinHostScreen()
             .navigationTitle(Text("MiniApps", bundle: HanlinLocalization.bundle))
             .searchable(text: $search, prompt: Text("Search apps", bundle: HanlinLocalization.bundle))
             .refreshable { await reload() }
@@ -88,7 +89,7 @@ public struct HanlinMiniAppsLibrary: View {
             }
         } detail: {
             if let item = items.first(where: { $0.id == selection }) {
-                Form {
+                HanlinHostForm {
                     Section(item.descriptor.name.resolved(locale: locale)) {
                         Text(item.descriptor.description.resolved(locale: locale))
                         LabeledContent(hanlin: "Runtime", value: item.engine.displayName)
@@ -107,6 +108,7 @@ public struct HanlinMiniAppsLibrary: View {
                 }
             } else {
                 ContentUnavailableView(hanlin: "Select an app", systemImage: "square.grid.2x2")
+                    .hanlinHostScreen()
             }
         }
         .task { await reload() }

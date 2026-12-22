@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinPresentationKit
@@ -72,7 +73,7 @@ public struct HanlinImageViewer: View {
                 .background(
                     HanlinVisualEffectBlur(style: .systemThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .clipShape(Circle())
                 .buttonStyle(.plain)
@@ -95,7 +96,7 @@ public struct HanlinImageViewer: View {
                 .background(
                     HanlinVisualEffectBlur(style: .systemThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .clipShape(Circle())
                 .buttonStyle(.plain)

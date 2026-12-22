@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -129,7 +130,7 @@ public struct NativeAppTextStudioEditorView: View {
                 .font(.body.monospaced())
                 .padding(12)
                 #if canImport(UIKit)
-                .background(Color(uiColor: .secondarySystemGroupedBackground))
+                .background(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemGroupedBackground)))
                 #endif
 
             Divider()
@@ -147,7 +148,7 @@ public struct NativeAppTextStudioEditorView: View {
                 Spacer()
                 Text("\(store.draft.count) characters")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                 Button {
                     pasteboard.writeString(store.draft)
                 } label: {
@@ -179,7 +180,7 @@ public struct NativeAppTextStudioAnalysisView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Button {
                     analyze()
@@ -201,7 +202,7 @@ public struct NativeAppTextStudioAnalysisView: View {
 
                 Section("Top Words") {
                     if analysis.topWords.isEmpty {
-                        Text("No repeated words found.").foregroundStyle(.secondary)
+                        Text("No repeated words found.").hanlinSecondaryForeground()
                     } else {
                         ForEach(analysis.topWords) { item in
                             LabeledContent(item.word, value: "\(item.count)")
@@ -245,7 +246,7 @@ private struct NativeAppTextStudioDetectedList: View {
     var body: some View {
         DisclosureGroup("\(title) (\(values.count))") {
             if values.isEmpty {
-                Text("None").foregroundStyle(.secondary)
+                Text("None").hanlinSecondaryForeground()
             } else {
                 ForEach(values, id: \.self) { value in
                     Text(value).textSelection(.enabled)
@@ -265,7 +266,7 @@ public struct NativeAppTextStudioHistoryView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             if store.history.isEmpty {
                 ContentUnavailableView(
                     "No History",
@@ -281,7 +282,7 @@ public struct NativeAppTextStudioHistoryView: View {
                             Text(item.operation).font(.headline)
                             Text(item.createdAt, style: .date)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                             Text(item.output).font(.caption).lineLimit(2)
                         }
                     }
@@ -302,7 +303,7 @@ private struct NativeAppTextStudioHistoryDetailView: View {
     let item: NativeAppTextStudioHistoryItem
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section("Operation") {
                 LabeledContent("Name", value: item.operation)
                 LabeledContent("Date") { Text(item.createdAt, style: .date) }
@@ -343,7 +344,7 @@ public struct NativeAppTextStudioTransformView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section("Transformation") {
                 Picker("Operation", selection: $transform) {
                     ForEach(NativeAppTextStudioTransform.allCases) { item in

@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinLocalization
@@ -62,7 +63,7 @@ public struct HanlinMessageDocumentAttachments: View {
             }
         }
         .padding(6)
-        .background(temporaryRecord ? .primary.opacity(0.8) : Color.hanlinHLBlue.opacity(0.8))
+        .background(temporaryRecord ? HanlinHostStyle.original(.primary).opacity(0.8) : .accent(or: .hanlinHLBlue).opacity(0.8))
         .clipShape(HanlinMessageCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5))
     }
 

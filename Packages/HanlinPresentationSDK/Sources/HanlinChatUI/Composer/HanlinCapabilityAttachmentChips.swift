@@ -34,7 +34,7 @@ public struct HanlinCapabilityAttachmentChips: View {
                             }
                             if let onRemove {
                                 Button { onRemove(attachment.id) } label: {
-                                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                                    Image(systemName: "xmark.circle.fill").hanlinSecondaryForeground()
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(String(localized: "hanlin.composer.capabilities.remove",
@@ -44,7 +44,7 @@ public struct HanlinCapabilityAttachmentChips: View {
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(Color.accentColor.opacity(0.1), in: Capsule())
+                        .background(HanlinHostStyle.accent(or: .accentColor).opacity(0.1), in: Capsule())
                         .accessibilityElement(children: .contain)
                     }
                 }
@@ -60,7 +60,7 @@ public struct HanlinCapabilityAttachmentChips: View {
                 Text(attachment.title).font(.subheadline.weight(.medium)).lineLimit(1)
                 let detail = summary(for: attachment)
                 if !detail.isEmpty {
-                    Text(detail).font(.caption2).lineLimit(1).foregroundStyle(.secondary)
+                    Text(detail).font(.caption2).lineLimit(1).hanlinSecondaryForeground()
                 }
             }
         } icon: {

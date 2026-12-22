@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinAgentActivityCore
 import HanlinChatUI
@@ -310,7 +311,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
         private var selectableText: some View {
             Text(text)
                 .font(HanlinTypography.footnote)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("hanlin-reasoning-expanded-text")
@@ -448,11 +449,11 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     private func delegationDetails(_ receipt: AgentDelegationActivity) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if !receipt.role.isEmpty {
-                Text(receipt.role).font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                Text(receipt.role).font(HanlinTypography.footnote).hanlinSecondaryForeground()
                     .textSelection(.enabled)
             }
             Text([receipt.providerID, receipt.modelID].filter { !$0.isEmpty }.joined(separator: " · "))
-                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                .font(HanlinTypography.caption).hanlinSecondaryForeground()
                 .textSelection(.enabled)
             let result = receipt.resultText ?? run?.transcriptItems.filter { $0.kind == .assistantText }
                 .compactMap(\.text).joined(separator: "\n") ?? ""
@@ -630,7 +631,7 @@ public nonisolated struct HanlinAgentActivityView: View, Equatable {
     private static func technicalText(_ text: String) -> some View {
         #if canImport(UIKit)
         HanlinToolDetailsText(AgentDiagnosticsRedactor.sanitize(text))
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
+        .background(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemBackground)), in: RoundedRectangle(cornerRadius: 8))
         #else
         HanlinToolDetailsText(AgentDiagnosticsRedactor.sanitize(text))
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8))

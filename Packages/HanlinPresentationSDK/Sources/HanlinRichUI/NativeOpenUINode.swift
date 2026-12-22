@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI) && canImport(Charts) && (canImport(UIKit) || canImport(AppKit))
+import HanlinPlatformContracts
 import SwiftUI
 import Charts
 import HanlinPresentationKit
@@ -71,7 +72,7 @@ struct NativeOpenUINode: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(text("label")).font(HanlinTypography.subheadline.weight(.medium))
                 children(props["input"])
-                if !text("hint").isEmpty { Text(text("hint")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+                if !text("hint").isEmpty { Text(text("hint")).font(HanlinTypography.caption).hanlinSecondaryForeground() }
             }
         case "Buttons":
             if text("direction") == "column" { VStack(alignment: .leading) { children(props["buttons"]) } }
@@ -185,7 +186,7 @@ struct NativeOpenUINode: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(itemProps["label"]?.string ?? name)
                         if let description = itemProps["description"]?.string, !description.isEmpty {
-                            Text(description).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            Text(description).font(HanlinTypography.caption).hanlinSecondaryForeground()
                         }
                     }
                 }
@@ -276,7 +277,7 @@ struct NativeOpenUINode: View {
                     if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
                 }
                 if let subtitle = item["subtitle"]?.string, !subtitle.isEmpty {
-                    markdown(subtitle).font(HanlinTypography.subheadline).foregroundStyle(.secondary)
+                    markdown(subtitle).font(HanlinTypography.subheadline).hanlinSecondaryForeground()
                 }
             }
         }
@@ -316,7 +317,7 @@ struct NativeOpenUINode: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(text("title", fallback: text("heading"))).font(HanlinTypography.headline)
                 let detail = text("subtitle", fallback: text("description"))
-                if !detail.isEmpty { Text(detail).font(HanlinTypography.subheadline).foregroundStyle(.secondary) }
+                if !detail.isEmpty { Text(detail).font(HanlinTypography.subheadline).hanlinSecondaryForeground() }
             }
         case "Title": Text(text("text")).font(HanlinTypography.title2.weight(.semibold)).textSelection(.enabled)
         case "Conclusion": markdown(text("text")).font(HanlinTypography.body.weight(.medium)).textSelection(.enabled)
@@ -324,7 +325,7 @@ struct NativeOpenUINode: View {
         case "Text", "BoldText":
             VStack(alignment: .leading) {
                 Text(text("value")).fontWeight(type == "BoldText" ? .semibold : .regular)
-                if !text("subtext").isEmpty { Text(text("subtext")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+                if !text("subtext").isEmpty { Text(text("subtext")).font(HanlinTypography.caption).hanlinSecondaryForeground() }
             }.textSelection(.enabled)
         case "Label": Text(text("text")).font(HanlinTypography.subheadline)
         case "CodeBlock": ScrollView(.horizontal) { Text(text("codeString")).font(HanlinTypography.callout.monospaced()).textSelection(.enabled) }
@@ -347,7 +348,7 @@ struct NativeOpenUINode: View {
             }.padding(.leading, 10).overlay(alignment: .leading) { Rectangle().fill(.secondary.opacity(0.4)).frame(width: 2) }
         default:
             Text("This component is unavailable in the native renderer.", bundle: HanlinLocalization.bundle)
-                .font(HanlinTypography.callout).foregroundStyle(.secondary)
+                .font(HanlinTypography.callout).hanlinSecondaryForeground()
                 .accessibilityIdentifier("hanlin-openui-unsupported-component")
         }
     }
@@ -508,7 +509,7 @@ struct NativeOpenUINode: View {
         HStack(alignment: .top) {
             if text("variant") == "image", let item = props["image"]?.object {
                 image(url: item["src"]?.string ?? "", alt: item["alt"]?.string ?? "").frame(width: 44)
-            } else { Text("\(index + 1).", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary) }
+            } else { Text("\(index + 1).", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground() }
             VStack(alignment: .leading) {
                 Text(props["title"]?.string ?? "").fontWeight(.medium)
                 children(props["subtitle"] ?? props["details"])
@@ -542,11 +543,11 @@ struct NativeOpenUINode: View {
     @ViewBuilder private func image(url: String, alt: String) -> some View {
         if configuration.policy == .localPreview {
             // No URL is resolved or loaded in preview, including local file URLs.
-            Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+            Text(alt).hanlinSecondaryForeground().accessibilityLabel(alt)
         } else {
             AsyncImage(url: URL(string: url)) { phase in
                 if let image = phase.image { image.resizable().scaledToFit() }
-                else { Text(alt).foregroundStyle(.secondary) }
+                else { Text(alt).hanlinSecondaryForeground() }
             }.accessibilityLabel(alt)
         }
     }

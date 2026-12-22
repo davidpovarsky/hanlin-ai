@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinMiniAppCore
 #if canImport(UIKit)
@@ -95,13 +96,13 @@ public struct NativeAppSefariaHomeView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Jewish texts, one shared Core", systemImage: "books.vertical")
                         .font(.title3.weight(.semibold))
                     Text("The full reader and the Assistant tools use the same search and source services.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
                 .padding(.vertical, 6)
             }
@@ -132,7 +133,7 @@ public struct NativeAppSefariaHomeView: View {
             Section("Recent Searches") {
                 if store.recentQueries.isEmpty {
                     Text("Your recent searches will appear here.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 } else {
                     ForEach(store.recentQueries, id: \.self) { query in
                         NavigationLink {
@@ -179,7 +180,7 @@ public struct NativeAppSefariaSearchView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 TextField("Reference, topic or phrase", text: $query)
                     .textInputAutocapitalization(.never)
@@ -207,7 +208,7 @@ public struct NativeAppSefariaSearchView: View {
             Section("Results") {
                 if !isLoading && results.isEmpty {
                     Text(query.isEmpty ? "Enter a search above." : "No results yet.")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
 
                 ForEach(results) { result in
@@ -220,7 +221,7 @@ public struct NativeAppSefariaSearchView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(result.title).font(.headline)
-                            Text(result.ref).font(.caption).foregroundStyle(.secondary)
+                            Text(result.ref).font(.caption).hanlinSecondaryForeground()
                             if !result.snippet.isEmpty {
                                 Text(result.snippet).font(.subheadline).lineLimit(3)
                             }
@@ -280,7 +281,7 @@ public struct NativeAppSefariaSavedView: View {
     }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             if store.savedSources.isEmpty {
                 ContentUnavailableView(
                     "No Saved Sources",
@@ -296,7 +297,7 @@ public struct NativeAppSefariaSavedView: View {
                             Text(source.ref).font(.headline)
                             Text(source.combinedText)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .lineLimit(3)
                         }
                     }
@@ -323,7 +324,7 @@ public struct NativeAppSefariaSettingsView: View {
     }
 
     public var body: some View {
-        Form {
+        HanlinHostForm {
             Section("Reading") {
                 Picker("Text Language", selection: $store.preferredLanguage) {
                     ForEach(NativeAppSefariaLanguage.allCases) { language in
@@ -346,7 +347,7 @@ public struct NativeAppSefariaSettingsView: View {
             Section("Architecture") {
                 Text("Views, Assistant tools and chat cards all consume NativeAppSefariaSearchService and NativeAppSefariaSourceService from Core.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .navigationTitle("Settings")

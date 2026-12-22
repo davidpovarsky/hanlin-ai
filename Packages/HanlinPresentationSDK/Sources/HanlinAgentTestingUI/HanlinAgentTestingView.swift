@@ -29,7 +29,7 @@ public struct HanlinAgentTestingView: View {
     }
 
     public var body: some View {
-        Form {
+        HanlinHostForm {
             suiteSection
             variantsSection
             executionSection
@@ -115,7 +115,7 @@ public struct HanlinAgentTestingView: View {
                 } label: {
                     VStack(alignment: .leading) {
                         Text(testCase.name.isEmpty ? testingText("Untitled case") : testCase.name)
-                        Text(testCase.prompt).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        Text(testCase.prompt).font(.caption).hanlinSecondaryForeground().lineLimit(2)
                     }
                 }
                 .accessibilityIdentifier("hanlin-agent-testing-case-" + testCase.id.uuidString.lowercased())
@@ -149,7 +149,7 @@ public struct HanlinAgentTestingView: View {
     private var variantsSection: some View {
         Section {
             if workspace.variants.isEmpty {
-                Text(testingText("No test versions were supplied.")).foregroundStyle(.secondary)
+                Text(testingText("No test versions were supplied.")).hanlinSecondaryForeground()
             }
             ForEach(Array(workspace.variants.enumerated()), id: \.offset) { _, variant in
                 Toggle(isOn: Binding(
@@ -162,7 +162,7 @@ public struct HanlinAgentTestingView: View {
                     VStack(alignment: .leading) {
                         Text(variant.profile.name)
                         Text(variant.id + " · " + variant.configurationID)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                     }
                 }
                 .disabled(workspace.isBusy || fileReadTask != nil)
@@ -192,7 +192,7 @@ public struct HanlinAgentTestingView: View {
                     .accessibilityIdentifier("hanlin-agent-testing-progress")
                 if workspace.phase == .stopping {
                     Text(testingText("Waiting for the current operation and its receipts to finish."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                 }
                 if let request = workspace.activeRequest {
                     LabeledContent(testingText("Current case"), value: request.testCase.name)
@@ -235,7 +235,7 @@ public struct HanlinAgentTestingView: View {
                     VStack(alignment: .leading) {
                         Text(run.snapshot.suite.name)
                         Text(run.report.startedAt, format: .dateTime)
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                     }
                 }
                 .accessibilityIdentifier("hanlin-agent-testing-report-" + run.id.uuidString.lowercased())
@@ -303,7 +303,7 @@ private struct HanlinAgentTestCaseEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 Section(testingText("Case")) {
                     TextField(testingText("Case name"), text: $draft.name)
                         .accessibilityIdentifier("hanlin-agent-testing-case-name")
@@ -402,7 +402,7 @@ private struct HanlinAgentSuiteJSONEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 Section {
                     TextEditor(text: $text)
                         .font(.system(.body, design: .monospaced))
@@ -444,7 +444,7 @@ private struct HanlinAgentTestReportView: View {
 
     var body: some View {
         let rows = run.rows
-        List {
+        HanlinHostList {
             Section(testingText("Run")) {
                 LabeledContent(testingText("Suite revision"), value: run.report.suiteRevision.formatted())
                 LabeledContent(testingText("Run ID"), value: run.report.id.uuidString)
@@ -518,7 +518,7 @@ private struct HanlinAgentTestUnpreparedView: View {
     let suite: HanlinAgentTestSuite
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 LabeledContent(testingText("Status"), value: HanlinAgentTestingCopy.status(
                     HanlinAgentTestingWorkspace.MatrixRow.unprepared(observation).status))
@@ -554,7 +554,7 @@ private struct HanlinAgentTestObservationView: View {
     let suite: HanlinAgentTestSuite
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(testingText("Observation")) {
                 LabeledContent(testingText("Status"), value: HanlinAgentTestingCopy.status(observation.status))
                 LabeledContent(testingText("Version"), value: observation.variant.id)
@@ -570,7 +570,7 @@ private struct HanlinAgentTestObservationView: View {
             }
             Section(testingText("Response")) {
                 if observation.finalText.isEmpty {
-                    Text(testingText("No response text.")).foregroundStyle(.secondary)
+                    Text(testingText("No response text.")).hanlinSecondaryForeground()
                 } else {
                     #if canImport(UIKit)
                     HanlinMessageMarkdownView(text: observation.finalText)
@@ -591,7 +591,7 @@ private struct HanlinAgentTestObservationView: View {
                         Text(reference).textSelection(.enabled)
                     }
                 } else {
-                    Text(testingText("Not reported")).foregroundStyle(.secondary)
+                    Text(testingText("Not reported")).hanlinSecondaryForeground()
                 }
             }
             Section(testingText("Assertions")) {
@@ -659,7 +659,7 @@ private struct HanlinAgentTestingComparisonView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Picker(testingText("Before"), selection: $beforeID) { options }
                 .accessibilityIdentifier("hanlin-agent-testing-before")
             Picker(testingText("After"), selection: $afterID) { options }

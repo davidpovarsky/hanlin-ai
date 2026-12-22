@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 
@@ -13,7 +14,7 @@ public struct HanlinComponentCatalogView: View {
     public init() {}
 
     public var body: some View {
-        List {
+        HanlinHostList {
             Section(hanlin: "Typography") {
                 Text("Large title", bundle: HanlinLocalization.bundle).font(HanlinTypography.largeTitle)
                 Text("Title", bundle: HanlinLocalization.bundle).font(HanlinTypography.title)
@@ -51,7 +52,7 @@ public struct HanlinComponentCatalogView: View {
             Section(hanlin: "Appearance") {
                 Label(hanlin: "Accent", systemImage: "circle.fill").foregroundStyle(.tint)
                 Label(hanlin: "Primary text", systemImage: "textformat").foregroundStyle(.primary)
-                Label(hanlin: "Secondary text", systemImage: "textformat").foregroundStyle(.secondary)
+                Label(hanlin: "Secondary text", systemImage: "textformat").hanlinSecondaryForeground()
                 LabeledContent(hanlin: "Minimum touch target", value: "\(Int(HanlinControlMetrics.minimumHitTarget)) pt")
                 LabeledContent(hanlin: "Page inset", value: "\(Int(HanlinControlMetrics.pageInset)) pt")
             }

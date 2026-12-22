@@ -1,5 +1,6 @@
 import HanlinLocalization
 #if canImport(SwiftUI) && canImport(UIKit) && canImport(WebKit)
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinPresentationKit
 import UIKit
@@ -76,7 +77,7 @@ public struct ChatCodeFenceView: View {
                 Text(requiresRestart
                      ? String(localized: "The preview stopped responding. Reopen the app to try again. You can still read or share the source.", bundle: HanlinLocalization.bundle)
                      : String(localized: "Preview is unavailable. The complete source remains available to copy, share or expand.", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
                 if !requiresRestart {
                     Button(String(localized: "Retry preview", bundle: HanlinLocalization.bundle)) { failed = false; retry += 1 }
                         .font(HanlinTypography.caption)
@@ -84,7 +85,7 @@ public struct ChatCodeFenceView: View {
             }
         }
         .padding(12)
-        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+        .background(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemBackground)), in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-code-fence-\(kind)-\(blockID)")
         .onGeometryChange(for: Bool.self) { $0.size.width >= 700 } action: { wide in
