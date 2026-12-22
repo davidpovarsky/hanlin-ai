@@ -55,7 +55,7 @@ private struct HanlinWorkspaceRunList: View {
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 if center.entries.isEmpty {
                     ContentUnavailableView(text("workspace.noRuns"), systemImage: "folder",
@@ -71,10 +71,10 @@ private struct HanlinWorkspaceRunList: View {
                                 .font(.headline)
                             if !entry.conversationTitle.isEmpty { Text(entry.conversationTitle).font(.subheadline) }
                             Text(text(entry.run.isDelegated ? "workspace.childRun" : "workspace.rootRun"))
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).hanlinSecondaryForeground()
                             Text(entry.run.id.uuidString).font(.system(.caption2, design: .monospaced))
-                                .foregroundStyle(.secondary).textSelection(.enabled)
-                            if entry.temporary { Text(text("workspace.temporary")).font(.caption).foregroundStyle(.secondary) }
+                                .hanlinSecondaryForeground().textSelection(.enabled)
+                            if entry.temporary { Text(text("workspace.temporary")).font(.caption).hanlinSecondaryForeground() }
                         }
                     }
                     .accessibilityIdentifier("hanlin-workspace-run-" + entry.run.id.uuidString)
@@ -148,7 +148,7 @@ private struct HanlinWorkspaceArtifactGallery: View {
     }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Text(entry.run.profileName ?? text("workspace.originalRun")).font(.headline)
                 LabeledContent(text("workspace.runID"), value: entry.run.id.uuidString).font(.caption).textSelection(.enabled)
@@ -235,13 +235,13 @@ struct HanlinWorkspaceArtifactSummary: View {
             Label(artifact.title, systemImage: artifact.removedAt == nil ? "doc" : "doc.badge.ellipsis")
                 .font(.headline)
             Text(text("workspace.version") + " " + artifact.version.formatted() + " · " + artifact.mimeType)
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).hanlinSecondaryForeground()
             HStack {
                 Text(ByteCountFormatter.string(fromByteCount: Int64(artifact.byteCount), countStyle: .file))
                 Text("·")
                 Text(text(artifact.removedAt == nil ? "workspace.active" : "workspace.removed"))
-            }.font(.caption).foregroundStyle(.secondary)
-            Text(artifact.updatedAt, style: .relative).font(.caption).foregroundStyle(.secondary)
+            }.font(.caption).hanlinSecondaryForeground()
+            Text(artifact.updatedAt, style: .relative).font(.caption).hanlinSecondaryForeground()
         }
     }
 }
@@ -269,11 +269,11 @@ struct HanlinWorkspaceFileReceiptView: View {
                 .environment(\.nativeUIRetainedFileAccess, .workspace(handle))
             if receipt.publicationDurable == false {
                 Text(HanlinWorkspaceText.value("workspace.exportDurabilityNote"))
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).hanlinSecondaryForeground()
             }
             if let error = receipt.registrationError {
                 Text(HanlinWorkspaceText.value("workspace.fileIndexWarning"))
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).hanlinSecondaryForeground()
                 Text(error).font(.caption).textSelection(.enabled)
             }
         }

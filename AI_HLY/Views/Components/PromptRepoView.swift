@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 18/3/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -80,13 +81,13 @@ struct PromptRepoView: View {
     
     /// 主列表视图（支持拖拽排序与左滑删除）
     private var promptListView: some View {
-        List {
+        HanlinHostList(rows: .screen) {
             if searchText.isEmpty {
                 VStack(alignment: .center) {
                     Image(systemName: "tray.full")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "在提示词库中提前编辑好提示词，在群聊中快速应用，提升对话效率并保持聊天记录的简洁清晰。", bundle: HanlinLocalization.bundle))
@@ -101,7 +102,7 @@ struct PromptRepoView: View {
                 .background(
                     BlurView(style: .systemThinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 20))
-                        .shadow(color: .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .visualEffect { content, proxy in
                     content.hueRotation(Angle(degrees: proxy.frame(in: .global).origin.y / 15))
@@ -281,7 +282,7 @@ struct PromptRepoView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24) // 调整大小
-                    .foregroundColor(.hanlinHLBluefont) // 颜色变为 .hlBlue
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont)) // 颜色变为 .hlBlue
                 
                 Text(highlightedName(for: item))
                     .font(HanlinTypography.title2)
@@ -299,7 +300,7 @@ struct PromptRepoView: View {
             // 内容简介
             Text(item.content ?? String(localized: "暂无内容", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.body)
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
                 .lineLimit(2) // 限制最多 2 行
                 .multilineTextAlignment(.leading)
                 .frame(minHeight: 60, maxHeight: 60)
@@ -308,7 +309,7 @@ struct PromptRepoView: View {
             HStack {
                 Text(formattedDate(item.timestamp))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                 
                 Spacer()
                 
@@ -324,8 +325,8 @@ struct PromptRepoView: View {
                         .fontWeight(.bold)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 8)
-                        .background(Color.hanlinHLBlue)
-                        .foregroundColor(.white)
+                        .background(HanlinHostStyle.accent(or: .hanlinHLBlue))
+                        .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                         .clipShape(Capsule())
                 }
                 .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -335,7 +336,7 @@ struct PromptRepoView: View {
         .background(
             BlurView(style: .systemThinMaterial) // 毛玻璃背景
                 .clipShape(RoundedRectangle(cornerRadius: 20))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
         .visualEffect { content, proxy in
             content
@@ -360,7 +361,7 @@ struct PromptTitleEditView: View {
 
     var body: some View {
         NavigationView {
-            Form {
+            HanlinHostForm {
                 Section(header: Text(String(localized: "标题", bundle: HanlinLocalization.bundle))) {
                     // 使用 TextField 编辑标题
                     TextField(String(localized: "请输入新的标题", bundle: HanlinLocalization.bundle), text: $title)
@@ -432,7 +433,7 @@ struct PromptDetailView: View {
             buttonActions()
         }
         .padding(12)
-        .background(Color(.systemGray6))
+        .background(HanlinHostStyle.background(or: Color(uiColor: .systemGray6)))
         .onAppear {
             isTextFocused = true
             estimatedTokens = estimateTokens(for: content)
@@ -468,7 +469,7 @@ struct PromptDetailView: View {
             if showPhotoSourceOptions {
                 Text(String(localized: "选择OCR的图片来源", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption.bold())
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
                 sourceSelector
@@ -483,7 +484,7 @@ struct PromptDetailView: View {
         .background(
             BlurView(style: .systemThinMaterial) // 毛玻璃背景
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
         .animation(.spring(response: 0.5, dampingFraction: 0.6, blendDuration: 0.4), value: showPhotoSourceOptions)
         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -729,16 +730,16 @@ struct PromptDetailView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showCameraPicker)
                     Text(String(localized: "拍摄照片", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -759,16 +760,16 @@ struct PromptDetailView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showImagePicker)
                     Text(String(localized: "相册选择", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)

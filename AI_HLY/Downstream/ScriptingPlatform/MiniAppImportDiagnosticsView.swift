@@ -23,7 +23,7 @@ struct MiniAppImportDiagnosticsView: View {
     }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 LabeledContent(hanlin: "Package", value: platform.preview?.manifest?.name
                     ?? platform.preview?.source.originalFileName ?? String(localized: "Imported package", bundle: HanlinLocalization.bundle))
@@ -37,11 +37,11 @@ struct MiniAppImportDiagnosticsView: View {
                 } else if platform.preview == nil {
                     Text("TypeScript validation has not run. The original package is kept with the import diagnostic.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 } else {
                     Text("TypeScript validation has not run because a complete authoring project was not recognized. Package compatibility was inspected. If only compiled JavaScript is available, original TypeScript types cannot be reconstructed.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
             }
 
@@ -151,13 +151,13 @@ private struct MiniAppImportDiagnosticRow: View {
             if let line = diagnostic.line {
                 Text("Line \(line), column \(diagnostic.column ?? 1)", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
             Text(diagnostic.message)
             if let remediation = diagnostic.remediation, !remediation.isEmpty {
                 Text(remediation)
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .textSelection(.enabled)

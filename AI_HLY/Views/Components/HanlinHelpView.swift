@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Offline help for the existing Hanlin navigation and original runtimes.
@@ -9,7 +10,7 @@ struct HanlinHelpView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        List {
+        HanlinHostList {
             if topic == .guide {
                 helpSection("Start a conversation",
                     "Open Profile, then Models to configure a provider and select a chat model. A text optimization model is optional for ordinary conversations.")
@@ -73,7 +74,7 @@ struct HanlinSupportView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(hanlin: "Support information") {
                 Text("Share these build details and the steps that reproduce the issue with the person who supplied your Hanlin build. Review any screenshots or logs before sharing.", bundle: HanlinLocalization.bundle)
                 Text(details).textSelection(.enabled)

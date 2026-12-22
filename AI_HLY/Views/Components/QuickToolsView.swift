@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 27/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import NaturalLanguage
 import HanlinScriptDeviceServices
@@ -77,10 +78,10 @@ struct TranslationView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     Text(String(localized: "即时翻译", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.fixed(size: 28, weight: .bold))
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     Spacer()
                 }
                 .padding(.horizontal, 6)
@@ -103,7 +104,7 @@ struct TranslationView: View {
                         .accessibilityIdentifier("hanlin-writing-tool-input")
                         .padding(10)
                         .frame(height: 100)
-                        .background(Color(.systemBackground))
+                        .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                         .cornerRadius(20)
                         .focused($isInputActive)
                         .onChange(of: inputText) {
@@ -152,11 +153,11 @@ struct TranslationView: View {
                                 Image(systemName: "arrowtriangle.down.circle.fill")
                                     .resizable()
                                     .frame(width: 32, height: 32)
-                                    .foregroundColor(Color(.hanlinHLBluefont))
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                     .padding(8)
                             }
                         }
-                        .background(Color(.hanlinHLBluefont).opacity(0.1))
+                        .background(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1))
                         .clipShape(Circle())
                         .buttonStyle(.plain)
                         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -182,7 +183,7 @@ struct TranslationView: View {
                         Spacer()
                     }
                     .padding()
-                    .background(Color(.systemBackground))
+                    .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                     .cornerRadius(20)
                     .frame(minHeight: 100)
                     .cornerRadius(20)
@@ -202,7 +203,7 @@ struct TranslationView: View {
                             Image(systemName: "text.redaction")
                                 .font(HanlinTypography.fixed(size: 14, weight: .medium))
                                 .frame(width: 24, height: 24)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
@@ -222,7 +223,7 @@ struct TranslationView: View {
                                     .scaledToFit()
                                     .padding(2)
                                     .frame(width: 24, height: 24)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .clipShape(Circle())
                             } else {
                                 Image(systemName: tts.isSpeaking ? "pause.circle" : "waveform")
@@ -259,7 +260,7 @@ struct TranslationView: View {
                 .background(
                     BlurView(style: .systemUltraThinMaterial) // 毛玻璃背景
                         .clipShape(RoundedRectangle(cornerRadius: 20))
-                        .shadow(color: .hanlinHLBluefont, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBluefont), radius: 1)
                 )
                 
                 Button(action: {
@@ -269,11 +270,11 @@ struct TranslationView: View {
                     Label(String(localized: "翻译词典", bundle: HanlinLocalization.bundle), systemImage: "character.book.closed")
                         .padding()
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .background(
                             BlurView(style: .systemUltraThinMaterial)
                                 .clipShape(RoundedRectangle(cornerRadius: 20))
-                                .shadow(color: .hanlinHLBlue, radius: 1)
+                                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                         )
                 }
                 .buttonStyle(.plain)
@@ -525,7 +526,7 @@ struct PolishView: View {
                         .accessibilityIdentifier("hanlin-writing-tool-input")
                         .padding(10)
                         .frame(height: 100)
-                        .background(Color(.systemBackground))
+                        .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                         .cornerRadius(20)
                         .focused($isInputActive)
                     
@@ -638,7 +639,7 @@ struct PolishView: View {
                         Spacer()
                     }
                     .padding()
-                    .background(Color(.systemBackground))
+                    .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                     .cornerRadius(20)
                     .frame(minHeight: 100)
                     .cornerRadius(20)
@@ -655,7 +656,7 @@ struct PolishView: View {
                             Image(systemName: "text.redaction")
                                 .font(HanlinTypography.fixed(size: 14, weight: .medium))
                                 .frame(width: 24, height: 24)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
@@ -673,7 +674,7 @@ struct PolishView: View {
                                     .scaledToFit()
                                     .padding(2)
                                     .frame(width: 24, height: 24)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .clipShape(Circle())
                             } else {
                                 Image(systemName: tts.isSpeaking ? "pause.circle" : "waveform")
@@ -905,7 +906,7 @@ struct SummaryView: View {
                         .accessibilityIdentifier("hanlin-writing-tool-input")
                         .padding(10)
                         .frame(height: 100)
-                        .background(Color(.systemBackground))
+                        .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                         .cornerRadius(20)
                         .focused($isInputActive)
                         .onChange(of: inputText) {
@@ -940,7 +941,7 @@ struct SummaryView: View {
                                             }
                                         }
                                         .padding(6)
-                                        .background(Color(.systemBackground))
+                                        .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                                         .cornerRadius(20)
                                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                                     }
@@ -1013,7 +1014,7 @@ struct SummaryView: View {
                         Spacer()
                     }
                     .padding()
-                    .background(Color(.systemBackground))
+                    .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                     .cornerRadius(20)
                     .frame(minHeight: 100)
                     .cornerRadius(20)
@@ -1031,7 +1032,7 @@ struct SummaryView: View {
                             Image(systemName: "text.redaction")
                                 .font(HanlinTypography.fixed(size: 14, weight: .medium))
                                 .frame(width: 24, height: 24)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
@@ -1050,7 +1051,7 @@ struct SummaryView: View {
                                     .scaledToFit()
                                     .padding(2)
                                     .frame(width: 24, height: 24)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .clipShape(Circle())
                             } else {
                                 Image(systemName: tts.isSpeaking ? "pause.circle" : "waveform")
@@ -1323,7 +1324,7 @@ private func background(for model: AllModels, isSelected: Bool) -> some View {
             endPoint: .bottomTrailing
         )
     } else {
-        (isSelected ? Color(.hanlinHLBluefont) : Color(.systemGray)).opacity(0.1)
+        Rectangle().fill((isSelected ? HanlinHostStyle.accent(or: Color(.hanlinHLBluefont)) : .original(Color(.systemGray))).opacity(0.1))
     }
 }
 

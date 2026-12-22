@@ -1,4 +1,5 @@
 import Observation
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -50,7 +51,7 @@ struct NodePackagesView: View {
     @State private var model = NodePackagesModel()
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(RuntimeL10n.string("npm package")) {
                 TextField(RuntimeL10n.string("Package name"), text: $model.packageName)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -93,10 +94,10 @@ struct NodePackagesView: View {
                 }
                 ForEach(model.installed) { item in
                     VStack(alignment: .leading, spacing: 6) {
-                        NavigationLink { List { NodePackageDetailsView(item: item) }.navigationTitle(item.name) } label: {
+                        NavigationLink { HanlinHostList { NodePackageDetailsView(item: item) }.navigationTitle(item.name) } label: {
                             VStack(alignment: .leading) {
                                 Text(item.name)
-                                Text(item.version).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                Text(item.version).font(HanlinTypography.caption).hanlinSecondaryForeground()
                             }
                         }
                         Button(RuntimeL10n.string("Import Probe")) { model.probe(item) }
@@ -111,7 +112,7 @@ struct NodePackagesView: View {
                 if let probeOutput = model.probeOutput { Text(probeOutput).font(HanlinTypography.caption.monospaced()).textSelection(.enabled) }
             }
 
-            Section { Text(RuntimeL10n.string("Packages are installed transactionally. Supported setup scripts run automatically.")) .font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            Section { Text(RuntimeL10n.string("Packages are installed transactionally. Supported setup scripts run automatically.")) .font(HanlinTypography.caption).hanlinSecondaryForeground() }
         }
         .navigationTitle(RuntimeL10n.string("Node Packages"))
         .task { await model.reload() }
@@ -134,7 +135,7 @@ private struct NodePackageDetailsView: View {
             if !item.dependencies.isEmpty { LabeledContent(RuntimeL10n.string("Dependencies"), value: item.dependencies.joined(separator: ", ")) }
             if let lifecycle = item.lifecycle {
                 LabeledContent(RuntimeL10n.string("Lifecycle scripts"), value: lifecycle.actions.isEmpty ? RuntimeL10n.string("None") : RuntimeL10n.format("%d planned actions", lifecycle.actions.count))
-                if !lifecycle.actions.isEmpty { Text(RuntimeL10n.string("Supported setup scripts run automatically.")) .font(HanlinTypography.caption).foregroundStyle(.secondary) }
+                if !lifecycle.actions.isEmpty { Text(RuntimeL10n.string("Supported setup scripts run automatically.")) .font(HanlinTypography.caption).hanlinSecondaryForeground() }
             }
             ForEach(item.findings ?? []) { finding in
                 Label(finding.message, systemImage: finding.severity == "unsupported" ? "xmark.octagon" : "exclamationmark.triangle")

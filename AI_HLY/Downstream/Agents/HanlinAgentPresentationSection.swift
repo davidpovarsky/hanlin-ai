@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinPlatformContracts
 import SwiftUI
 
 /// The existing agent editor retains ownership of its pinned profile binding.
@@ -66,7 +67,7 @@ struct HanlinAgentPresentationSection: View {
             } else {
                 Text(HanlinAgentPresentationText.string("Preview unavailable"))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-agent-presentation-preview-unavailable")
             }
         } header: {

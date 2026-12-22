@@ -41,7 +41,7 @@ struct HanlinAgentConfigurationView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("Summary"), text: $profile.summary, axis: .vertical)
                 HanlinAgentLineListField(title: HanlinTeamText.value("roles"), values: $profile.roles)
@@ -215,7 +215,7 @@ struct HanlinAgentConfigurationView: View {
                     HStack {
                         Text(selection.attachment.title).font(.headline)
                         Spacer()
-                        if let action = selection.attachment.actionID { Text(action).font(.caption).foregroundStyle(.secondary) }
+                        if let action = selection.attachment.actionID { Text(action).font(.caption).hanlinSecondaryForeground() }
                     }
                     Picker(text("Exposure"), selection: $selection.exposure) {
                         ForEach(HanlinAgentToolExposure.allCases, id: \.self) {
@@ -228,7 +228,7 @@ struct HanlinAgentConfigurationView: View {
                         }
                     } else {
                         Label(text("Unavailable on this device"), systemImage: "exclamationmark.circle")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                     }
                 }
             }
@@ -269,7 +269,7 @@ struct HanlinAgentConfigurationView: View {
                 }
             }
             NavigationLink(text("Knowledge sources")) {
-                Form {
+                HanlinHostForm {
                     Section {
                         ForEach(knowledge) { record in
                             Toggle(record.name, isOn: Binding(
@@ -416,12 +416,12 @@ struct HanlinAgentConfigurationView: View {
                     } label: {
                         VStack(alignment: .leading) {
                             Text(text("Restore revision") + " \(revision.revision)")
-                            Text(revision.name).font(.caption).foregroundStyle(.secondary)
+                            Text(revision.name).font(.caption).hanlinSecondaryForeground()
                         }
                     }
                     .accessibilityIdentifier("hanlin-agent-restore-\(revision.revision)")
                 }
-                Text(text("Restoring creates a new revision when you save.")).font(.caption).foregroundStyle(.secondary)
+                Text(text("Restoring creates a new revision when you save.")).font(.caption).hanlinSecondaryForeground()
             }
         }
     }

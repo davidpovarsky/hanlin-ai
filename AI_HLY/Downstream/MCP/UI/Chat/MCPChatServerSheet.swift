@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 public struct MCPChatServerSheet: View {
@@ -24,7 +25,7 @@ public struct MCPChatServerSheet: View {
 
     public var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section {
                     LabeledContent(MCPL10n.string("MCP master switch"), value: provider.configuration.isEnabled ? MCPL10n.string("Enabled") : MCPL10n.string("Disabled"))
                 }
@@ -50,14 +51,14 @@ public struct MCPChatServerSheet: View {
                                         .font(HanlinTypography.caption)
                                 }
                                 Text(statusText(for: server))
-                                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
                             }
                         }
                     }
                 }
                 Section { NavigationLink(MCPL10n.string("Open MCP settings")) { MCPServersSettingsView() } }
                 if let selectionError {
-                    Section { Text(selectionError).foregroundStyle(.secondary) }
+                    Section { Text(selectionError).hanlinSecondaryForeground() }
                 }
             }
             .navigationTitle(MCPL10n.string("MCP Servers"))

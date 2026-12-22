@@ -216,11 +216,11 @@ struct ChatEmbeddedResultHost<Content: View, ExpandedContent: View>: View {
         } label: {
           Image(systemName: action.systemImage ?? "arrow.up.right.square")
             .font(HanlinTypography.fixed(size: 16, weight: .medium))
-            .foregroundColor(.hanlinHLBluefont)
+            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
             .padding(8)
             .background(BlurView(style: .systemUltraThinMaterial))
             .clipShape(Circle())
-            .shadow(color: .hanlinHLBlue, radius: 1)
+            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(action.title)
@@ -234,11 +234,11 @@ struct ChatEmbeddedResultHost<Content: View, ExpandedContent: View>: View {
         } label: {
           Image(systemName: iconName(for: expansion.mode))
             .font(HanlinTypography.fixed(size: 16, weight: .medium))
-            .foregroundColor(.hanlinHLBluefont)
+            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
             .padding(8)
             .background(BlurView(style: .systemUltraThinMaterial))
             .clipShape(Circle())
-            .shadow(color: .hanlinHLBlue, radius: 1)
+            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel(for: expansion.mode))
@@ -292,7 +292,7 @@ struct ChatEmbeddedResultHost<Content: View, ExpandedContent: View>: View {
         HStack(alignment: .center) {
           Text(title)
             .font(HanlinTypography.caption.weight(.medium))
-            .foregroundStyle(.secondary)
+            .hanlinSecondaryForeground()
             .lineLimit(1)
           Spacer(minLength: 8)
         }
@@ -317,7 +317,7 @@ struct ChatEmbeddedResultHost<Content: View, ExpandedContent: View>: View {
     .background(
       BlurView(style: .systemThinMaterial)
         .cornerRadius(20)
-        .shadow(color: .hanlinHLBlue, radius: 1)
+        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
     )
   }
 

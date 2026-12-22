@@ -1,5 +1,6 @@
 import HanlinLocalization
 import SwiftData
+import HanlinPlatformContracts
 import SwiftUI
 
 /// A transient navigation request; the original SwiftData record remains the owner.
@@ -71,7 +72,7 @@ struct HanlinPersonalLibraryView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section(hanlin: "Personal library") {
                     Button { sheet = .knowledge } label: {
                         Label(hanlin: "Knowledge", systemImage: "books.vertical")
@@ -138,7 +139,7 @@ private struct HanlinCanvasLibraryView: View {
     }
 
     var body: some View {
-        List(records, id: \.id) { record in
+        HanlinHostList { ForEach(records, id: \.id) { record in
             Button {
                 guard let id = record.id else { return }
                 let message = record.messages?.filter { $0.showCanvas == true }
@@ -148,12 +149,12 @@ private struct HanlinCanvasLibraryView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text((record.canvas?.title.isEmpty == false ? record.canvas?.title : nil) ?? String(localized: "Canvas", bundle: HanlinLocalization.bundle))
                     Text(record.name ?? String(localized: "Chat", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
-                    Text("Open in conversation", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2).foregroundStyle(.secondary)
+                        .font(HanlinTypography.caption).hanlinSecondaryForeground()
+                    Text("Open in conversation", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2).hanlinSecondaryForeground()
                 }
             }
             .accessibilityIdentifier("hanlin-library-canvas-\(record.id?.uuidString ?? "unavailable")")
-        }
+        } }
         .navigationTitle(Text("Canvas", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-canvas-library")
         .searchable(text: $query)

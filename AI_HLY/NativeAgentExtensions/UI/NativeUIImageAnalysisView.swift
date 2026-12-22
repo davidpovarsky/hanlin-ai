@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinLocalization
@@ -89,10 +90,10 @@ struct NativeUIImageAnalysisView: View {
                     if loading { ProgressView(text("visionImage.loading")) }
                     if preview == nil && !loading {
                         Text(text("visionImage.coordinatesOnly"))
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                     }
                     if let previewError {
-                        Text(previewError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(previewError).font(.caption).hanlinSecondaryForeground().textSelection(.enabled)
                     }
                     if presentationMode == .expanded {
                         controls
@@ -102,7 +103,7 @@ struct NativeUIImageAnalysisView: View {
                 }
             } else {
                 Label(text("visionImage.invalidGeometry"), systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .task(id: sourceRequest) { await loadSource(sourceRequest) }
@@ -192,7 +193,7 @@ struct NativeUIImageAnalysisView: View {
                         Button(text("visionImage.reloadPreview")) {
                             previewDimension = requestedPreviewDimension; refreshID = UUID()
                         }.disabled(requestedPreviewDimension <= 0 || loading)
-                        Text(text("visionImage.previewDimensionDetail")).font(.caption).foregroundStyle(.secondary)
+                        Text(text("visionImage.previewDimensionDetail")).font(.caption).hanlinSecondaryForeground()
                     }
                 }.padding(.top, 6)
             }
@@ -225,9 +226,9 @@ struct NativeUIImageAnalysisView: View {
                 if let cropped = analysis.cropToInstances {
                     LabeledContent(text("visionImage.outputCropped"), value: text(cropped ? "visionImage.yes" : "visionImage.no"))
                 }
-                Text(text("visionImage.cropDetail")).font(.caption).foregroundStyle(.secondary)
+                Text(text("visionImage.cropDetail")).font(.caption).hanlinSecondaryForeground()
                 if analysis.observations.contains(where: \.hasClippedGeometry) {
-                    Text(text("visionImage.clippedGeometry")).font(.caption).foregroundStyle(.secondary)
+                    Text(text("visionImage.clippedGeometry")).font(.caption).hanlinSecondaryForeground()
                 }
             }.font(.subheadline).textSelection(.enabled).padding(.top, 6)
         }
@@ -239,7 +240,7 @@ struct NativeUIImageAnalysisView: View {
         return VStack(alignment: .leading, spacing: 8) {
             Text(text("visionImage.observations") + " · " + rows.count.formatted() + "/" + analysis.observations.count.formatted())
                 .font(.headline)
-            if analysis.observations.isEmpty { Text(text("visionImage.noObservations")).foregroundStyle(.secondary) }
+            if analysis.observations.isEmpty { Text(text("visionImage.noObservations")).hanlinSecondaryForeground() }
             ForEach(rows) { item in
                 DisclosureGroup {
                     NativeUIImageObservationDetails(observation: item.value)
@@ -348,7 +349,7 @@ private struct NativeUIImageObservationDetails: View {
                 Text("x: \(bounds.x), y: \(bounds.y), w: \(bounds.width), h: \(bounds.height)")
                     .font(.caption.monospaced()).environment(\.layoutDirection, .leftToRight)
             }
-            if !observation.hasGeometry { Text(text("visionImage.noGeometry")).foregroundStyle(.secondary) }
+            if !observation.hasGeometry { Text(text("visionImage.noGeometry")).hanlinSecondaryForeground() }
             pointGroup("visionImage.corners", values: observation.corners)
             pointGroup("visionImage.points", values: observation.points)
             ForEach(observation.landmarks.keys.sorted(), id: \.self) { name in

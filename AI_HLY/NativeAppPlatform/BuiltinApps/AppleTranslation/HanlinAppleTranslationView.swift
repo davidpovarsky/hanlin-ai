@@ -1,5 +1,6 @@
 #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(Translation)
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 @preconcurrency import Translation
 import HanlinScriptDeviceServices
@@ -75,7 +76,7 @@ private struct HanlinAppleTranslationEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             languageSection
             inputSection
             actionsSection
@@ -98,7 +99,7 @@ private struct HanlinAppleTranslationEditor: View {
                 Section {
                     Button(HanlinAppleTranslationText.value("useUnreturned")) { controller.useUnreturnedItems() }
                     Text(HanlinAppleTranslationText.value("useUnreturnedExplanation"))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                 }
             }
         }
@@ -122,7 +123,7 @@ private struct HanlinAppleTranslationEditor: View {
                 }
             }
             Text(HanlinAppleTranslationText.value("strategyExplanation"))
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).hanlinSecondaryForeground()
             Picker(HanlinAppleTranslationText.value("mode"), selection: $controller.draft.mode) {
                 ForEach(HanlinTranslationMode.allCases, id: \.rawValue) { mode in
                     Text(HanlinAppleTranslationText.value("mode." + mode.rawValue)).tag(mode)
@@ -130,11 +131,11 @@ private struct HanlinAppleTranslationEditor: View {
             }
             Text(HanlinAppleTranslationText.value(controller.draft.mode == .installed
                 ? "installedExplanation" : "interactiveExplanation"))
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).hanlinSecondaryForeground()
             Button(HanlinAppleTranslationText.value("refreshLanguages")) { controller.submit(.supportedLanguages) }
             if languages.isEmpty {
                 Text(HanlinAppleTranslationText.value("languageSupportUnknown"))
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).hanlinSecondaryForeground()
             }
         }.disabled(controller.isWorking)
     }
@@ -157,7 +158,7 @@ private struct HanlinAppleTranslationEditor: View {
             Toggle(HanlinAppleTranslationText.value("batch"), isOn: $controller.draft.isBatch)
             if controller.draft.isBatch {
                 Text(HanlinAppleTranslationText.value("batchLanguageExplanation"))
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).hanlinSecondaryForeground()
                 EditButton()
                 ForEach($controller.draft.items) { $item in
                     HanlinAppleTranslationInputView(item: $item)
@@ -181,14 +182,14 @@ private struct HanlinAppleTranslationEditor: View {
                 Label(HanlinAppleTranslationText.value("translate"), systemImage: "translate")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
             .accessibilityIdentifier("hanlin-translation-submit")
             Button(HanlinAppleTranslationText.value("pairStatus")) { controller.submit(.languagePairStatus) }
             Button(HanlinAppleTranslationText.value("textStatus")) { controller.submit(.textLanguageStatus) }
             Button(HanlinAppleTranslationText.value("readiness")) { controller.submit(.sessionReadiness) }
             Button(HanlinAppleTranslationText.value("prepare")) { controller.submit(.prepareLanguages) }
             Text(HanlinAppleTranslationText.value("prepareExplanation"))
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).hanlinSecondaryForeground()
         }.disabled(controller.isWorking)
     }
 
@@ -206,7 +207,7 @@ private struct HanlinAppleTranslationEditor: View {
                     }
                 }
                 if let stage = controller.stage {
-                    Text(stageLabel(stage)).font(.footnote).foregroundStyle(.secondary)
+                    Text(stageLabel(stage)).font(.footnote).hanlinSecondaryForeground()
                 }
                 if let completed = controller.completedUnitCount, let total = controller.totalUnitCount {
                     Text(String(format: HanlinAppleTranslationText.value("progressUnits"),
@@ -215,7 +216,7 @@ private struct HanlinAppleTranslationEditor: View {
                 }
                 if controller.status == .cancelled, !controller.responses.isEmpty {
                     Text(HanlinAppleTranslationText.value("cancelledPartial"))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                 }
             }
         }
@@ -286,7 +287,7 @@ private struct HanlinAppleTranslationInputView: View {
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 Text(HanlinAppleTranslationText.value("formattingExplanation"))
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).hanlinSecondaryForeground()
                 TextEditor(text: $item.spansJSON).font(.system(.footnote, design: .monospaced))
                     .frame(minHeight: 110).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .environment(\.layoutDirection, .leftToRight)
@@ -304,9 +305,9 @@ private struct HanlinAppleTranslationResponseView: View {
                 .font(.headline)
             if let identifier = response.clientIdentifier { Text(identifier).font(.caption).textSelection(.enabled) }
             Text(response.sourceLanguage + " → " + response.targetLanguage)
-                .font(.caption).foregroundStyle(.secondary).environment(\.layoutDirection, .leftToRight)
+                .font(.caption).hanlinSecondaryForeground().environment(\.layoutDirection, .leftToRight)
             formatted(response.sourceText, spans: response.sourceSpans)
-                .foregroundStyle(.secondary).textSelection(.enabled)
+                .hanlinSecondaryForeground().textSelection(.enabled)
                 .environment(\.locale, Locale(identifier: response.sourceLanguage))
             formatted(response.targetText, spans: response.targetSpans)
                 .textSelection(.enabled).environment(\.locale, Locale(identifier: response.targetLanguage))

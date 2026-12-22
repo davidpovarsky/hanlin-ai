@@ -1,10 +1,11 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPServerEnvironmentView: View {
     @Binding var variables: [MCPEnvironmentDraft]
 
     var body: some View {
-        List {
+        HanlinHostList {
             ForEach($variables) { $variable in
                 VStack(alignment: .leading, spacing: 8) {
                     TextField(MCPL10n.string("Variable name"), text: $variable.name)

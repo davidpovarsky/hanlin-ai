@@ -9,6 +9,7 @@ import HanlinLocalization
 //  and hosts the `View All` matchedTransitionSource(id: "all-conversations", in: libraryZoom).
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -64,7 +65,7 @@ struct HanlinCompactRecentChats: View {
         HStack(alignment: .firstTextBaseline) {
             Text(String(localized: "Recent Conversations", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.fixed(size: 16, weight: .regular))
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .accessibilityIdentifier("hanlin-compact-recent-header")
 
             Spacer()
@@ -76,7 +77,7 @@ struct HanlinCompactRecentChats: View {
                         .font(HanlinTypography.fixed(size: 11, weight: .semibold))
                 }
                 .font(HanlinTypography.fixed(size: 14, weight: .medium))
-                .foregroundStyle(Color.hanlinHLBluefont)
+                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
             }
@@ -94,10 +95,10 @@ struct HanlinCompactRecentChats: View {
             HStack(spacing: 10) {
                 Image(systemName: "bubble.left.and.bubble.right")
                     .font(HanlinTypography.subheadline)
-                    .foregroundStyle(Color.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 Text(String(localized: "No recent conversations yet. Type a message below to start.", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.subheadline)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -184,7 +185,7 @@ struct HanlinRecentConversationRow: View {
             if record.isPinned {
                 Image(systemName: "pin.fill")
                     .font(HanlinTypography.fixed(size: 11, weight: .semibold))
-                    .foregroundStyle(Color.hanlinHLBluefont.opacity(0.75))
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.75))
             }
         }
         .frame(height: 54)

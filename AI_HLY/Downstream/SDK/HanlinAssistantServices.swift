@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinLocalization
 import HanlinHostContracts
@@ -71,7 +72,7 @@ public struct HanlinAssistantSettingsView: View {
     public init(service: HanlinAssistantServices) { self.service = service }
 
     public var body: some View {
-        List {
+        HanlinHostList {
             NavigationLink {
                 MCPServersSettingsView()
             } label: {

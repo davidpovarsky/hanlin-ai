@@ -1,6 +1,7 @@
 import HanlinChatUI
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Resolves only immutable presentation metadata. No conversation or agent is created.
@@ -151,7 +152,7 @@ private struct HanlinAgentPresentationPreviewContent: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(HanlinAgentPresentationText.string("Interactive preview. Messages and controls stay on this screen."))
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .accessibilityIdentifier("hanlin-agent-preview-notice")
 
                     HanlinChatUI.HanlinUserMessageBubble(
@@ -179,7 +180,7 @@ private struct HanlinAgentPresentationPreviewContent: View {
                         .accessibilityIdentifier("hanlin-agent-preview-local-message")
                         Text(HanlinAgentPresentationText.string("Your message was added only to this preview."))
                             .font(HanlinTypography.footnote)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     }
                 }
                 .padding(16)
@@ -222,7 +223,7 @@ private struct HanlinAgentPresentationPreviewContent: View {
             if isActivityExpanded {
                 Text(HanlinAgentPresentationText.string("Use Preview controls to switch between active and completed sample activity."))
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-agent-preview-activity-detail")
             }
         }

@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPServerInstallView: View {
@@ -11,7 +12,7 @@ struct MCPServerInstallView: View {
     @State private var working = false
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(MCPL10n.string("Package source")) {
                 TextField(MCPL10n.string("Package name or .tgz URL"), text: $packageInput)
                     .textInputAutocapitalization(.never)
@@ -55,7 +56,7 @@ struct MCPServerInstallView: View {
                             .foregroundStyle(findingColor(finding.severity))
                     }
                     Button(MCPL10n.string("Install")) { Task { await install() } }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
                         .disabled(preview.compatibility.verdict == .unsupported || working || spec == nil)
                         .accessibilityIdentifier("hanlin-mcp-install-button")
                 }

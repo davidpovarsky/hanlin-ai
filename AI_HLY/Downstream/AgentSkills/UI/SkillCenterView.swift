@@ -178,13 +178,13 @@ struct SkillCenterView: View {
     @State private var importInitialTab: Int = 0
 
     var body: some View {
-        List {
+        HanlinHostList {
             filterPickerSection
 
             if filteredCustomSkills.isEmpty && filteredSystemSkills.isEmpty {
                 Section {
                     Text(SkillL10n.string("No skills found"))
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.vertical, 20)
                 }
@@ -388,7 +388,7 @@ private struct SkillCenterSkillRow: View {
         HStack(spacing: 12) {
             Image(systemName: iconName)
                 .font(HanlinTypography.title2)
-                .foregroundColor(.accentColor)
+                .foregroundStyle(HanlinHostStyle.accent(or: .accentColor))
                 .frame(width: 32)
 
             NavigationLink(destination: SkillDetailView(skillID: skillID)) {
@@ -409,12 +409,12 @@ private struct SkillCenterSkillRow: View {
                     }
                     Text(descriptor.summary.preferredValue())
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .lineLimit(2)
                     Label(SkillL10n.string("Compatibility") + " · " + compatibility.statusSummary,
                           systemImage: compatibility.entries.isEmpty ? "questionmark.circle" : "list.bullet")
                         .font(HanlinTypography.caption2)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .accessibilityLabel(SkillL10n.string("Compatibility"))
                         .accessibilityValue(compatibility.statusSummary)
                         .accessibilityIdentifier("hanlin-skill-center-compatibility-\(skillID.rawValue)")

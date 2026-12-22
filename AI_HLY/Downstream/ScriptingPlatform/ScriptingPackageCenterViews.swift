@@ -30,7 +30,7 @@ struct ScriptingPackageImportView: View {
 
     var body: some View {
         @Bindable var platform = platform
-        List {
+        HanlinHostList {
             Section {
                 NavigationLink { ChavrusaShareInboxView(platform: platform) } label: {
                     Label(hanlin: "Shared Items", systemImage: "tray.and.arrow.down")
@@ -43,7 +43,7 @@ struct ScriptingPackageImportView: View {
                         .foregroundStyle(.orange)
                         .accessibilityIdentifier("hanlin-pending-action-warning")
                     Text("Other actions can still run. The unreadable items were kept for recovery.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                        .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
             }
             if case let .failed(message) = platform.activity {
@@ -88,7 +88,7 @@ struct ScriptingPackageImportView: View {
                     .accessibilityIdentifier("hanlin-file-importer")
                     Text("Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. Hanlin copies it into private staging and performs Import Preview without executing package code.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
                 let stagedFiles = stagedDocumentPackages
                 if !stagedFiles.isEmpty {
@@ -183,10 +183,10 @@ private struct ScriptingImportPreviewSections: View {
                     LabeledContent(entrypoint.kind.rawValue, value: entrypoint.sourcePath)
                     LabeledContent(hanlin: "Runtime", value: entrypoint.runtimeProfile.rawValue)
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                     Text(runtimeReason(entrypoint.runtimeProfile))
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
             }
         }
@@ -289,7 +289,7 @@ struct ScriptingInstalledPackageDetailView: View {
     }
 
     private func installedPackageList(_ package: HanlinStoredPackageSnapshot) -> some View {
-        List {
+        HanlinHostList {
             Section(hanlin: "Package") {
                 LabeledContent(hanlin: "Name", value: package.manifest?.name ?? package.record.packageID.rawValue)
                 LabeledContent(hanlin: "Version", value: package.record.version.rawValue)
@@ -305,7 +305,7 @@ struct ScriptingInstalledPackageDetailView: View {
                         LabeledContent(entrypoint.kind.rawValue, value: entrypoint.sourcePath)
                         LabeledContent(hanlin: "Runtime", value: entrypoint.runtimeProfile.rawValue)
                             .font(HanlinTypography.caption)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     }
                 }
             }
@@ -347,7 +347,7 @@ struct ScriptingInstalledPackageDetailView: View {
                     .disabled(sourceInstanceID.isEmpty || newInstanceName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .accessibilityIdentifier("hanlin-widget-create-instance")
                     Text("Choose these names in the Home Screen widget configuration. Two placements selecting the same instance share state; separate instances keep independent state.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        .font(HanlinTypography.caption).hanlinSecondaryForeground()
 
                     if let diag = storageDiagnostic ?? platform.widgetPublicationDiagnostic(for: packageID) {
                         VStack(alignment: .leading, spacing: 6) {
@@ -357,11 +357,11 @@ struct ScriptingInstalledPackageDetailView: View {
                                 .accessibilityIdentifier("hanlin-widget-storage-error-headline")
                             Text("Diagnostic ID: \(diag.correlationID) • \(diag.phase.rawValue) (\(diag.decisionPoint.rawValue))", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption.monospaced())
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .accessibilityIdentifier("hanlin-widget-storage-diagnostic-id")
                             Text(diag.summary)
                                 .font(HanlinTypography.caption)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                             HStack(spacing: 12) {
                                 Button {
                                     Task {
@@ -373,7 +373,7 @@ struct ScriptingInstalledPackageDetailView: View {
                                 } label: {
                                     Label(hanlin: "Retry Widget Publication", systemImage: "arrow.clockwise")
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
                                 .controlSize(.small)
                                 .disabled(isRetryingPublication)
                                 .accessibilityIdentifier("hanlin-widget-republish-retry")
@@ -409,7 +409,7 @@ struct ScriptingInstalledPackageDetailView: View {
                                 Spacer()
                                 if generation == package.record.activeGeneration {
                                     Label(hanlin: "Active", systemImage: "checkmark.circle.fill")
-                                        .foregroundStyle(.secondary)
+                                        .hanlinSecondaryForeground()
                                 }
                             }
                         }
@@ -486,7 +486,7 @@ private struct MiniAppScriptWidgetActivityControls: View {
             .buttonStyle(.borderless)
             .disabled(isRunning)
             if isRunning { ProgressView() }
-            if let status { Text(status).font(HanlinTypography.footnote).foregroundStyle(.secondary) }
+            if let status { Text(status).font(HanlinTypography.footnote).hanlinSecondaryForeground() }
             if let failure { Text(failure).font(HanlinTypography.footnote).foregroundStyle(.red) }
         }
     }

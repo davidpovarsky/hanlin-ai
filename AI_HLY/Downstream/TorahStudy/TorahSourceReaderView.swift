@@ -1,6 +1,7 @@
 import HanlinPresentationKit
 import HanlinLocalization
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 import TorahLibraryKit
 
@@ -38,7 +39,7 @@ public struct TorahSourceReaderView: View {
                             if let before = studySource.contextBefore, !before.isEmpty {
                                 Text(before)
                                     .font(HanlinTypography.body)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .environment(\.layoutDirection, .rightToLeft)
                             }
 
@@ -50,7 +51,7 @@ public struct TorahSourceReaderView: View {
                             if let after = studySource.contextAfter, !after.isEmpty {
                                 Text(after)
                                     .font(HanlinTypography.body)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .environment(\.layoutDirection, .rightToLeft)
                             }
 
@@ -90,13 +91,13 @@ public struct TorahSourceReaderView: View {
                 .font(HanlinTypography.headline)
             Text(studySource.locator.positionValue)
                 .font(HanlinTypography.subheadline)
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
 
             let version = studySource.versionMetadata.versionTitle
             if !version.isEmpty {
                 Text(version)
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             }
         }
     }
@@ -112,7 +113,7 @@ public struct TorahSourceReaderView: View {
             let match = String(primary[range])
             let after = String(primary[range.upperBound...])
 
-            return Text(before) + Text(match).bold().foregroundColor(.accentColor) + Text(after)
+            return Text(before) + Text(match).bold().foregroundStyle(HanlinHostStyle.accent(or: .accentColor)) + Text(after)
         }
 
         // Token-based fallback highlight if exact match not found
@@ -121,7 +122,7 @@ public struct TorahSourceReaderView: View {
             let before = String(primary[..<range.lowerBound])
             let match = String(primary[range])
             let after = String(primary[range.upperBound...])
-            return Text(before) + Text(match).bold().foregroundColor(.accentColor) + Text(after)
+            return Text(before) + Text(match).bold().foregroundStyle(HanlinHostStyle.accent(or: .accentColor)) + Text(after)
         }
 
         return Text(primary)
@@ -146,12 +147,12 @@ public struct TorahSourceReaderView: View {
                         Spacer()
                         Text(link.category)
                             .font(HanlinTypography.caption2)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     }
                     if !link.primaryText.isEmpty {
                         Text(link.primaryText)
                             .font(HanlinTypography.footnote)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                             .lineLimit(2)
                             .environment(\.layoutDirection, .rightToLeft)
                     }

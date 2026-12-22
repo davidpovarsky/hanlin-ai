@@ -125,7 +125,7 @@ struct SkillImportView: View {
     }
 
     private func previewView(_ staged: StagedSkillPackage) -> some View {
-        List {
+        HanlinHostList {
             Section(header: Text("Skill Metadata", bundle: HanlinLocalization.bundle)) {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
@@ -144,7 +144,7 @@ struct SkillImportView: View {
                     if !staged.parsedMarkdown.description.isEmpty {
                         Text(staged.parsedMarkdown.description)
                             .font(HanlinTypography.subheadline)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     }
                 }
                 .padding(.vertical, 4)
@@ -158,7 +158,7 @@ struct SkillImportView: View {
                         HStack {
                             Image(systemName: "wrench.and.screwdriver")
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                             Text(tool)
                                 .font(HanlinTypography.subheadline.monospaced())
                         }
@@ -179,7 +179,7 @@ struct SkillImportView: View {
                 if staged.resources.isEmpty {
                     Text("No additional resources.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .accessibilityIdentifier("hanlin-skill-import-preview-resources-empty")
                 } else {
                     ForEach(staged.resources) { res in
@@ -189,13 +189,13 @@ struct SkillImportView: View {
                                     .font(HanlinTypography.footnote.monospaced())
                                 Text(ByteCountFormatter.string(fromByteCount: res.byteCount, countStyle: .file))
                                     .font(HanlinTypography.caption2)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                             Spacer()
                             if res.isBinary {
                                 Text("Binary", bundle: HanlinLocalization.bundle)
                                     .font(HanlinTypography.caption2)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                     }
@@ -210,7 +210,7 @@ struct SkillImportView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("SHA-256", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     Text(staged.sha256)
                         .font(HanlinTypography.caption2.monospaced())
                         .foregroundColor(.primary)
@@ -237,7 +237,7 @@ struct SkillImportView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
                         .accessibilityIdentifier("hanlin-skill-import-install-button")
 
                         Button(role: .cancel) {
@@ -260,12 +260,12 @@ struct SkillImportView: View {
         VStack(spacing: 20) {
             Image(systemName: "doc.zipper")
                 .font(HanlinTypography.fixed(size: 48))
-                .foregroundColor(.accentColor)
+                .foregroundStyle(HanlinHostStyle.accent(or: .accentColor))
                 .padding(.top, 30)
 
             Text(SkillL10n.string("Select a ZIP package or a SKILL.md file. Previewing does not run scripts."))
                 .font(HanlinTypography.subheadline)
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
@@ -276,7 +276,7 @@ struct SkillImportView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
             .disabled(isProcessing)
             .accessibilityIdentifier("hanlin-skill-import-select-file-button")
             .padding(.horizontal, 40)
@@ -314,13 +314,13 @@ struct SkillImportView: View {
         VStack(spacing: 20) {
             Image(systemName: "network")
                 .font(HanlinTypography.fixed(size: 48))
-                .foregroundColor(.accentColor)
+                .foregroundStyle(HanlinHostStyle.accent(or: .accentColor))
                 .padding(.top, 30)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(SkillL10n.string("Skill Archive URL"))
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
 
                 TextField(hanlin: "https://example.com/skill-bundle.zip", text: $urlString)
                     .textFieldStyle(.roundedBorder)
@@ -338,7 +338,7 @@ struct SkillImportView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
             .disabled(isProcessing || urlString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityIdentifier("hanlin-skill-import-url-button")
             .padding(.horizontal, 40)
@@ -347,7 +347,7 @@ struct SkillImportView: View {
                 ProgressView(SkillL10n.string("Downloading & Inspecting..."))
                 Text(downloadProgressDescription)
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-skill-download-progress")
             }
         }

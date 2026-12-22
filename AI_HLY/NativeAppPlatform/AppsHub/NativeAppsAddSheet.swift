@@ -16,11 +16,11 @@ struct NativeAppsAddSheet: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section {
                     Text("Swift apps are compiled into Hanlin. Dynamic packages (NativeScript, Expo) are importable.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.subheadline)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
 
                     NavigationLink {
                         ScriptingPackageImportView(platform: scriptingPlatform)
@@ -85,17 +85,17 @@ struct NativeAppsAddSheet: View {
                                             .foregroundStyle(.primary)
                                         Text(livePackage.record.packageID.rawValue)
                                             .font(HanlinTypography.caption)
-                                            .foregroundStyle(.secondary)
+                                            .hanlinSecondaryForeground()
                                     }
                                     Spacer()
                                     if !livePackage.enabled {
                                         Text("Disabled", bundle: HanlinLocalization.bundle)
                                             .font(HanlinTypography.caption)
-                                            .foregroundStyle(.secondary)
+                                            .hanlinSecondaryForeground()
                                     } else if !hasLaunchableApp && hasWidget {
                                         Text("Widget", bundle: HanlinLocalization.bundle)
                                             .font(HanlinTypography.caption2.weight(.medium))
-                                            .foregroundStyle(.secondary)
+                                            .hanlinSecondaryForeground()
                                     }
                                 }
                                 .contentShape(Rectangle())

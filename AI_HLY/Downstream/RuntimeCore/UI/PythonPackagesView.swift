@@ -1,5 +1,6 @@
 import HanlinLocalization
 import Observation
+import HanlinPlatformContracts
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -62,7 +63,7 @@ struct PythonPackagesView: View {
     @State private var importsPackage = false
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(RuntimeL10n.string("Python package or source")) {
                 TextField(RuntimeL10n.string("Requirement, URL or local path"), text: $model.packageName)
                     .textInputAutocapitalization(.never)
@@ -131,13 +132,13 @@ struct PythonPackagesView: View {
                 }
                 ForEach(model.installed) { item in
                     VStack(alignment: .leading, spacing: 6) {
-                        HStack { Text(item.name); Spacer(); Text(item.version).foregroundStyle(.secondary) }
+                        HStack { Text(item.name); Spacer(); Text(item.version).hanlinSecondaryForeground() }
                         Text(ByteCountFormatter.string(fromByteCount: item.storageBytes, countStyle: .file)).font(HanlinTypography.caption)
-                        if !item.dependencyRequirements.isEmpty { Text(item.dependencyRequirements.joined(separator: ", ")).font(HanlinTypography.caption2).foregroundStyle(.secondary) }
+                        if !item.dependencyRequirements.isEmpty { Text(item.dependencyRequirements.joined(separator: ", ")).font(HanlinTypography.caption2).hanlinSecondaryForeground() }
                         if let dependencies = item.resolvedDependencies, !dependencies.isEmpty {
                             Text(dependencies.map { "\($0.name) \($0.version)" }.joined(separator: ", "))
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                         Button(RuntimeL10n.string("Import Probe")) { model.probe(item) }
                             .buttonStyle(.borderless)
@@ -152,7 +153,7 @@ struct PythonPackagesView: View {
                 if let probeOutput = model.probeOutput { Text(probeOutput).font(HanlinTypography.caption.monospaced()).textSelection(.enabled) }
             }
 
-            Section { Text(RuntimeL10n.string("Install compatible wheels, local packages and source distributions. Source builds use compatible Python backends. Native extensions must be packaged and signed with this app.")) .font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            Section { Text(RuntimeL10n.string("Install compatible wheels, local packages and source distributions. Source builds use compatible Python backends. Native extensions must be packaged and signed with this app.")) .font(HanlinTypography.caption).hanlinSecondaryForeground() }
         }
         .navigationTitle(RuntimeL10n.string("Python Packages"))
         .fileImporter(isPresented: $importsPackage, allowedContentTypes: [.folder, .data]) { result in

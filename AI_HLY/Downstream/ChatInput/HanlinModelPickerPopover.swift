@@ -7,6 +7,7 @@ import HanlinLocalization
 //  searchable provider-grouped catalog. UIKit owns the presentation geometry.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 #if canImport(HanlinAgentCore)
@@ -35,8 +36,9 @@ struct HanlinModelPickerPopover: View {
 
     private var reduceModelMotion: Bool { reduceMotion || !nativePopoverPresentation }
 
+    @Environment(\.hanlinHostColors) private var hostColors
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        temporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
     }
 
     // SDK owns registration and identity; this view only projects visibility.
@@ -193,7 +195,7 @@ struct HanlinModelPickerPopover: View {
                    let current = models[safe: selectedModelIndex] {
                     Text(current.company ?? "")
                         .font(HanlinTypography.caption2.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
                         .background(accentColor.opacity(0.1), in: Capsule())
@@ -247,7 +249,7 @@ struct HanlinModelPickerPopover: View {
 
                         Image(systemName: "chevron.forward")
                             .font(HanlinTypography.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     }
                     .padding(.horizontal, HanlinControlMetrics.pageInset)
                     .padding(.vertical, 9)
@@ -316,7 +318,7 @@ struct HanlinModelPickerPopover: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(group.provider)
                                 .font(HanlinTypography.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .padding(.horizontal, 10)
                                 .padding(.top, 2)
 

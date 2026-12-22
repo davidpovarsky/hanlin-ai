@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 10/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -42,7 +43,7 @@ struct SettingsView: View {
         let noEmbeddingModel = userInfo?.chooseEmbeddingModel?.isEmpty ?? true
 
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
                     NavigationLink(destination: UserInfoView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "用户信息", bundle: HanlinLocalization.bundle), systemImage: "person")

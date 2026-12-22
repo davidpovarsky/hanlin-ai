@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 1/4/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -83,7 +84,7 @@ struct MemoryArchiveView: View {
                         TextEditor(text: $memoryContent)
                             .scrollContentBackground(.hidden)    // 隐藏默认滚动视图背景
                             .background(Color.clear)             // 背景设为透明
-                            .foregroundColor(.hanlinHLBluefont)        // 文本颜色
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))        // 文本颜色
                     }
                     .padding(.horizontal, 12)
                     .visualEffect { content, proxy in
@@ -105,11 +106,11 @@ struct MemoryArchiveView: View {
                                 Text(String(localized: "取消", bundle: HanlinLocalization.bundle))
                             }
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             .padding(6)
                             .background(BlurView(style: .systemUltraThinMaterial))
                             .clipShape(Capsule())
-                            .shadow(color: .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                         }
                         .hanlinFeedback(.impact, trigger: isFeedBack)
                     }
@@ -132,12 +133,12 @@ struct MemoryArchiveView: View {
                                 Text(String(localized: "保存", bundle: HanlinLocalization.bundle))
                             }
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.white)
+                            .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                             .padding(6)
-                            .background(.hanlinHLBlue)
+                            .background(HanlinHostStyle.accent(or: .hanlinHLBlue))
                             .background(BlurView(style: .systemUltraThinMaterial))
                             .clipShape(Capsule())
-                            .shadow(color: .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                         }
                         .hanlinFeedback(.impact, trigger: isFeedBack)
                     }
@@ -168,14 +169,14 @@ struct MemoryArchiveView: View {
     }
 
     private var memoryListView: some View {
-        List {
+        HanlinHostList(rows: .screen) {
             if searchText.isEmpty {
                 // MARK: 信息提示区
                 VStack(alignment: .center) {
                     Image(systemName: "archivebox")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "记忆档案功能用于聊天，受支持的模型会自动在聊天时记住你的喜好并在需要的时候主动回忆这些喜好。", bundle: HanlinLocalization.bundle))
@@ -185,7 +186,7 @@ struct MemoryArchiveView: View {
                     
                     HStack {
                         Toggle(String(localized: "启用记忆功能", bundle: HanlinLocalization.bundle), isOn: memoryEnabledBinding)
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                     }
                     
 //                    HStack {
@@ -200,7 +201,7 @@ struct MemoryArchiveView: View {
                 .background(
                     BlurView(style: .systemThinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 20))
-                        .shadow(color: .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .visualEffect { content, proxy in
                     content.hueRotation(Angle(degrees: proxy.frame(in: .global).origin.y / 15))
@@ -242,14 +243,14 @@ struct MemoryArchiveView: View {
                             Image(systemName: "arrow.up.heart")
                             Text(String(localized: "灌输新记忆", bundle: HanlinLocalization.bundle))
                         }
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     }
                     .frame(maxWidth: .infinity)
                     .background(
                         BlurView(style: .systemThinMaterial)
                             .clipShape(RoundedRectangle(cornerRadius: 20))
-                            .shadow(color: .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                     )
                     .visualEffect { content, proxy in
                         content.hueRotation(Angle(degrees: proxy.frame(in: .global).origin.y / 15))
@@ -263,7 +264,7 @@ struct MemoryArchiveView: View {
                     Image(systemName: "heart.slash")
                     Text(String(localized: "记忆功能已关闭", bundle: HanlinLocalization.bundle))
                 }
-                .foregroundColor(.hanlinHLBluefont)
+                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
                 .padding()
@@ -288,14 +289,14 @@ struct MemoryArchiveView: View {
                 Spacer()
                 Text(formattedDate(memory.timestamp))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             }
         }
         .padding()
         .background(
             BlurView(style: .systemThinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 20))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
         .visualEffect { content, proxy in
             content.hueRotation(Angle(degrees: proxy.frame(in: .global).origin.y / 15))

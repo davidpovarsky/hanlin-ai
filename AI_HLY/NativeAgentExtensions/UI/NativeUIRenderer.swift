@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Provider-neutral compact and expanded rendering for Native UI tool results.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import QuickLook
 import UIKit
@@ -64,11 +65,11 @@ struct NativeUIToolResultContainer: View {
                     } label: {
                         Image(systemName: "arrow.down.backward.and.arrow.up.forward")
                             .font(HanlinTypography.fixed(size: 16, weight: .medium))
-                            .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                            .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                             .padding(8)
                             .background(BlurView(style: .systemUltraThinMaterial))
                             .clipShape(Circle())
-                            .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                     }
                     .buttonStyle(.plain)
                 }
@@ -79,10 +80,10 @@ struct NativeUIToolResultContainer: View {
         .background(
             BlurView(style: .systemThinMaterial)
                 .cornerRadius(20)
-                .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
         )
         .frame(maxWidth: effectiveWidth * 0.95, alignment: .leading)
-        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
         .sheet(item: $sheetPayload) { payload in
             NativeUIExpandedView(payload: payload, onLaunchRequest: onLaunchRequest)
                 .presentationDetents([.large])
@@ -252,7 +253,7 @@ private struct NativeCardView: View {
                 if let subtitle = block.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(HanlinTypography.subheadline)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(presentationMode == .compact ? 2 : nil)
                         .nativeTextSelection(presentationMode == .expanded)
                 }
@@ -287,7 +288,7 @@ private struct NativeCardView: View {
                 if let footnote = block.footnote, !footnote.isEmpty {
                     Text(footnote)
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(presentationMode == .compact ? 2 : nil)
                         .nativeTextSelection(presentationMode == .expanded)
                 }
@@ -332,7 +333,7 @@ private struct NativeSearchResultsView: View {
                 if let subtitle = block.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(HanlinTypography.subheadline)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(presentationMode == .compact ? 1 : nil)
                 }
 
@@ -390,7 +391,7 @@ struct NativeUIItemRows: View {
                 Text(String(format: String(localized: "%lld more results", bundle: HanlinLocalization.bundle),
                     Int64(block.items.count - visibleItems.count)))
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
     }
@@ -405,7 +406,7 @@ struct NativeUIItemRows: View {
             if let subtitle = item.subtitle, !subtitle.isEmpty {
                 Text(subtitle)
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .lineLimit(1)
             }
             if let body = item.body, !body.isEmpty {
@@ -426,7 +427,7 @@ struct NativeUIItemRows: View {
                 if let subtitle = item.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .textSelection(.enabled)
                 }
                 if let body = item.body, !body.isEmpty {
@@ -529,7 +530,7 @@ struct NativeRetainedFileRow: View {
             Text(reference.mimeType + " · " + ByteCountFormatter.string(
                 fromByteCount: Int64(reference.byteCount), countStyle: .file))
                 .font(HanlinTypography.caption)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
             NativeActionControlGroup(actions: [
                 NativeUIAction(id: "preview-" + reference.sha256, type: .previewFile,
                     title: NativeResultText.value("nativeResults.previewFile"), file: reference),

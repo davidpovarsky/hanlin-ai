@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct NativeToolResultCardContainer<Content: View>: View {
@@ -33,7 +34,7 @@ struct NativeToolResultCardContainer<Content: View>: View {
             HStack(alignment: .firstTextBaseline, spacing: 9) {
                 Image(systemName: systemImage)
                     .font(HanlinTypography.fixed(size: 20, weight: .medium))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
@@ -42,7 +43,7 @@ struct NativeToolResultCardContainer<Content: View>: View {
                     if let subtitle, !subtitle.isEmpty {
                         Text(subtitle)
                             .font(HanlinTypography.caption)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                             .lineLimit(2)
                     }
                 }

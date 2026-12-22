@@ -3,6 +3,7 @@ import HanlinLocalization
 import HanlinScriptStore
 import HanlinScriptExtensions
 import QuickLook
+import HanlinPlatformContracts
 import SwiftUI
 
 struct ChavrusaShareInboxView: View {
@@ -23,17 +24,17 @@ struct ChavrusaShareInboxView: View {
     @State private var draftFailure = ""
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 if useInChat != nil {
                     Text("Choose a batch to add its text, links and files to your current draft. Nothing is sent until you tap Send.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                        .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 } else {
                     Text("These items are saved on this device. Choose a MiniApp action to send a batch. Its actual status and result appear below.", bundle: HanlinLocalization.bundle)
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                        .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
                 if batches.isEmpty && legacyItems.isEmpty && !loadFailed {
-                    Text("No shared items yet", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+                    Text("No shared items yet", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground()
                 }
             }
             if loadFailed || hasUnreadableItems {
@@ -60,7 +61,7 @@ struct ChavrusaShareInboxView: View {
                             .accessibilityIdentifier("hanlin-share-file-\(item.id.uuidString.lowercased())")
                         case .rejected:
                             Label(hanlin: "This item could not be loaded from the source app.", systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                     }
                     if let useInChat {
@@ -155,7 +156,7 @@ struct ChavrusaShareInboxView: View {
             }
         } else if platform.shareActionTargets.isEmpty {
             Text("No installed MiniApp currently declares a supported share action.", bundle: HanlinLocalization.bundle)
-                .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                .font(HanlinTypography.footnote).hanlinSecondaryForeground()
         } else {
             Menu(hanlin: "Choose MiniApp action") {
                 ForEach(platform.shareActionTargets) { target in

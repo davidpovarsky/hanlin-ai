@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 24/3/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -60,13 +61,13 @@ struct APIKeysView: View {
     }
     
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "key.2.on.ring")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "点击名称或钥匙设置厂商密钥，并打开厂商开关以使用该厂商的模型", bundle: HanlinLocalization.bundle))
@@ -108,7 +109,7 @@ struct APIKeysView: View {
                             Spacer()
                             if isAPISettingAllowed(for: key) {
                                 Image(systemName: "key")
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             }
                         }
                     }
@@ -125,7 +126,7 @@ struct APIKeysView: View {
                             }
                         ))
                         .labelsHidden()
-                        .tint(.hanlinHLBlue)
+                        .hanlinHostTint(or: .hanlinHLBlue)
                         // 当 API Key 无效时，不允许通过 Toggle 开启厂商
                         .disabled(!hasValidAPIKey(for: key))
                     }
@@ -139,7 +140,7 @@ struct APIKeysView: View {
                     showAddCustomProvider = true
                 } label: {
                     Image(systemName: "plus")
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 }
             }
         }
@@ -241,7 +242,7 @@ private struct EditKeyContent: View {
     }
 
     var body: some View {
-            Form {
+            HanlinHostForm {
                 Section {
                     VStack(alignment: .center) {
                         // 自定义供应商使用 defaultIcon
@@ -332,7 +333,7 @@ private struct EditKeyContent: View {
                             } else if testableModels.isEmpty {
                                 Text(String(localized: "无可用模型", bundle: HanlinLocalization.bundle))
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                         if let errorMessage = testErrorMessage, !errorMessage.isEmpty {
@@ -369,11 +370,11 @@ private struct EditKeyContent: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "arrow.triangle.2.circlepath")
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 Text(String(localized: "刷新模型列表", bundle: HanlinLocalization.bundle))
                                 Spacer()
                                 Image(systemName: "chevron.right")
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                         .buttonStyle(PlainButtonStyle())
@@ -612,7 +613,7 @@ struct AddCustomProviderForm: View {
     @State private var validationMessage = ""
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(hanlinAsset: "defaultIcon")
@@ -641,7 +642,7 @@ struct AddCustomProviderForm: View {
             Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle))) {
                 Text(String(localized: "例如：https://api.example.com/v1/chat/completions", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
 
                 TextField(String(localized: "请输入请求地址", bundle: HanlinLocalization.bundle), text: $requestURL)
                     .keyboardType(.URL)
@@ -653,14 +654,14 @@ struct AddCustomProviderForm: View {
                         completeURL()
                     }
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 }
             }
 
             Section {
                 Text(String(localized: "💡 提示：此功能适用于兼容 OpenAI API 格式的服务，如 LocalAI、Ollama 等本地部署服务，或其他第三方 API 服务", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             }
         }
         .navigationTitle(String(localized: "新增自定义供应商", bundle: HanlinLocalization.bundle))
@@ -801,14 +802,14 @@ struct SearchSettingView: View {
     }
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             // 顶部说明区域：统一介绍搜索配置的意义
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "magnifyingglass")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置搜索功能，以便在聊天对话时获取互联网内容，提升回答效果。个性化的设置能最大程度的平衡你的需求与检索带来的成本消耗", bundle: HanlinLocalization.bundle))
@@ -824,7 +825,7 @@ struct SearchSettingView: View {
                 Toggle(String(localized: "启用主动搜索", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { searchEnable },
                     set: { searchEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "搜索结果数量（范围：5-20）", bundle: HanlinLocalization.bundle))) {
@@ -835,7 +836,7 @@ struct SearchSettingView: View {
             
             Section(header: Text(String(localized: "搜索时同时搜索中英文内容", bundle: HanlinLocalization.bundle))) {
                 Toggle(String(localized: "中英文双语检索", bundle: HanlinLocalization.bundle), isOn: $bilingualSearch)
-                    .tint(.hanlinHLBlue)
+                    .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             // 搜索 API 配置及厂商选择部分
@@ -886,7 +887,7 @@ struct SearchSettingView: View {
                                 Spacer()
                                 
                                 Image(systemName: "key")
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             }
                         }
                         .buttonStyle(PlainButtonStyle())
@@ -902,7 +903,7 @@ struct SearchSettingView: View {
                                 }
                             ))
                             .labelsHidden()
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
                     }
                 }
@@ -973,7 +974,7 @@ struct SearchSettingView: View {
     @ViewBuilder
     private func editKeyView(for key: SearchKeys) -> some View {
         NavigationView {
-            Form {
+            HanlinHostForm {
                 Section {
                     VStack(alignment: .center) {
                         Image(hanlinAsset: getCompanyIcon(for: key.company ?? "Unknown"))
@@ -990,7 +991,7 @@ struct SearchSettingView: View {
 
                             Text(String(localized: "内置免密钥自动搜索服务，根据网络状况与速率限制自动在 You.com、Tavily 和 Keenable 之间平滑回退，即开即用。", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.footnote)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                                 .multilineTextAlignment(.center)
                                 .padding(.top, 2)
                                 .padding(.bottom, 6)
@@ -1022,13 +1023,13 @@ struct SearchSettingView: View {
                                 .fontWeight(.semibold)
                             Text("1. You.com Keyless (~100/day/IP)", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                             Text("2. Tavily Keyless (Keyless Fallback)", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                             Text("3. Keenable Public (Public Search)", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                         }
                         .padding(.vertical, 4)
                     }
@@ -1036,7 +1037,7 @@ struct SearchSettingView: View {
                     Section(header: Text(String(localized: "服务说明与限制", bundle: HanlinLocalization.bundle))) {
                         Text(String(localized: "无需 API Key。公共端点受网络连通性、服务商速率及配额限制，不承诺无限制可用。", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.footnote)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     }
                     
                     Section(header: Text(String(localized: "诊断测试", bundle: HanlinLocalization.bundle))) {
@@ -1068,7 +1069,7 @@ struct SearchSettingView: View {
                                     if !diag.topSourceTitle.isEmpty {
                                         Text(String(format: String(localized: "首选结果: %@", bundle: HanlinLocalization.bundle), diag.topSourceTitle))
                                             .font(HanlinTypography.caption)
-                                            .foregroundColor(.hanlinHLBluefont)
+                                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                     }
                                 } else if let err = diag.errorMessage {
                                     Text(String(format: String(localized: "失败原因: %@", bundle: HanlinLocalization.bundle), err))
@@ -1228,13 +1229,13 @@ struct KnowledgeSettingView: View {
     @State private var knowledgeSimilarity: Double = 0.5
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "backpack")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置知识功能，以便在聊天对话时翻找知识背包，获取私有知识库内容，提升回答效果。", bundle: HanlinLocalization.bundle))
@@ -1249,7 +1250,7 @@ struct KnowledgeSettingView: View {
                 Toggle(String(localized: "启用主动翻找", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { knowledgeEnable },
                     set: { knowledgeEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "翻找结果数量（范围：5-20）", bundle: HanlinLocalization.bundle))) {
@@ -1339,13 +1340,13 @@ struct MapSettingView: View {
     
     var body: some View {
         
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "map")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置地图功能，以便在与支持工具的模型对话时，更好的获取位置相关的信息并让模型向你展示地图", bundle: HanlinLocalization.bundle))
@@ -1361,7 +1362,7 @@ struct MapSettingView: View {
                 Toggle(String(localized: "启用地图", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { mapEnable },
                     set: { mapEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "地图引擎选择（最多只能开启一个）", bundle: HanlinLocalization.bundle))) {
@@ -1388,7 +1389,7 @@ struct MapSettingView: View {
                                         .foregroundColor(.gray)
                                 } else {
                                     Image(systemName: "key")
-                                        .foregroundColor(.hanlinHLBluefont)
+                                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 }
                             }
                         }
@@ -1405,7 +1406,7 @@ struct MapSettingView: View {
                                 }
                             ))
                             .labelsHidden()
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
                     }
                 }
@@ -1517,7 +1518,7 @@ struct MapSettingView: View {
     @ViewBuilder
     private func editMapKeyView(for key: ToolKeys) -> some View {
         NavigationView {
-            Form {
+            HanlinHostForm {
                 // APPLEMAP 无需配置 API
                 if key.company.uppercased() == "APPLEMAP" {
                     Section {
@@ -1608,13 +1609,13 @@ struct CalendarSettingView: View {
     @State private var calendarEnable: Bool = true
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "calendar")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置日历功能，以便在与支持工具的模型对话时，获取日历日程、提醒事项信息或者让模型写入日历日程、提醒事项", bundle: HanlinLocalization.bundle))
@@ -1629,7 +1630,7 @@ struct CalendarSettingView: View {
                 Toggle(String(localized: "启用日历", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { calendarEnable },
                     set: { calendarEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
@@ -1684,13 +1685,13 @@ struct CodeSettingView: View {
     @State private var CodeEnable: Bool = true
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "apple.terminal")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置代码功能，以便在与支持工具的模型对话时，模型为你运行Python代码，或查看模型为你制作网页内容，并与其交互。", bundle: HanlinLocalization.bundle))
@@ -1705,7 +1706,7 @@ struct CodeSettingView: View {
                 Toggle(String(localized: "启用代码", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { CodeEnable },
                     set: { CodeEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
@@ -1758,13 +1759,13 @@ struct HealthSettingView: View {
     @State private var healthEnable: Bool = true
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "heart")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置健康功能，以便在与支持工具的模型对话时，模型能够获取你的健康信息或帮你记录健康、饮食等信息。", bundle: HanlinLocalization.bundle))
@@ -1779,7 +1780,7 @@ struct HealthSettingView: View {
                 Toggle(String(localized: "启用健康", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { healthEnable },
                     set: { healthEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
@@ -1834,13 +1835,13 @@ struct CanvasSettingView: View {
     @State private var canvasEnable: Bool = true
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "pencil.and.outline")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置画布功能，以便在与支持工具的模型对话时，模型能够使用画布工具，带来更好的长文本、大段落或结构化内容的输出编辑体验。", bundle: HanlinLocalization.bundle))
@@ -1855,7 +1856,7 @@ struct CanvasSettingView: View {
                 Toggle(String(localized: "启用画布", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { canvasEnable },
                     set: { canvasEnable = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "功能列表", bundle: HanlinLocalization.bundle))) {
@@ -1928,13 +1929,13 @@ struct WeatherSettingView: View {
     }
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "cloud.sun")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设置天气功能，以便在与支持工具的模型对话时，获取实时天气信息和未来天气预报", bundle: HanlinLocalization.bundle))
@@ -1950,7 +1951,7 @@ struct WeatherSettingView: View {
                     get: { weatherEnable },
                     set: { weatherEnable = $0 }
                 ))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             
             Section(header: Text(String(localized: "天气服务商选择（最多只能开启一个）", bundle: HanlinLocalization.bundle))) {
@@ -1969,7 +1970,7 @@ struct WeatherSettingView: View {
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "key")
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             }
                         }
                         .buttonStyle(PlainButtonStyle())
@@ -1985,7 +1986,7 @@ struct WeatherSettingView: View {
                                 }
                             ))
                             .labelsHidden()
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
                     }
                 }
@@ -2076,7 +2077,7 @@ struct WeatherSettingView: View {
     @ViewBuilder
     private func editWeatherKeyView(for key: ToolKeys) -> some View {
         NavigationView {
-            Form {
+            HanlinHostForm {
                 Section {
                     VStack(alignment: .center) {
                         Image(hanlinAsset: getCompanyIcon(for: key.company))
@@ -2179,7 +2180,7 @@ private struct ProviderCredentialStorageNotice: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(String(localized: "New and changed keys are saved in Keychain. Update Hanlin and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.footnote)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
             if canMigrate {
                 Button(String(localized: "Move this key to Keychain", bundle: HanlinLocalization.bundle), action: performMigration)
             }

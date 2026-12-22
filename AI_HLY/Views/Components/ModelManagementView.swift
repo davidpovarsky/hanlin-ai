@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by Claude on 2025/1/17.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -121,7 +122,7 @@ struct ModelManagementView: View {
                             .scaleEffect(1.5)
                         Text(String(localized: "正在获取模型列表...", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.headline)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if apiModels.isEmpty {
@@ -129,22 +130,22 @@ struct ModelManagementView: View {
                     VStack(spacing: 20) {
                         Image(systemName: "list.bullet.rectangle")
                             .font(HanlinTypography.fixed(size: 60))
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                         Text(String(localized: "暂无可用模型", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.headline)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                         Button(String(localized: "刷新模型列表", bundle: HanlinLocalization.bundle)) {
                             Task {
                                 await fetchModels()
                             }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.hanlinHLBlue)
+                        .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
+                        .hanlinHostTint(or: .hanlinHLBlue)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     // 模型列表
-                    List {
+                    HanlinHostList {
                         Section(footer: Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))) {
                             Toggle(String(localized: "自动模型能力探测", bundle: HanlinLocalization.bundle), isOn: Binding(
                                 get: { apiKey.autoProbeCapabilities },
@@ -153,7 +154,7 @@ struct ModelManagementView: View {
                                     saveChanges()
                                 }
                             ))
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
 
                         // 已添加的模型（支持折叠）
@@ -168,7 +169,7 @@ struct ModelManagementView: View {
                                         }
                                     } label: {
                                         Image(systemName: isAddedModelsExpanded ? "chevron.up" : "chevron.down")
-                                            .foregroundColor(.secondary)
+                                            .hanlinSecondaryForeground(or: .secondary)
                                             .font(HanlinTypography.caption)
                                     }
                                     .buttonStyle(.plain)
@@ -218,7 +219,7 @@ struct ModelManagementView: View {
                                         }
                                         Text("提供者: \(providerName)", bundle: HanlinLocalization.bundle)
                                             .font(HanlinTypography.caption)
-                                            .foregroundColor(.secondary)
+                                            .hanlinSecondaryForeground(or: .secondary)
                                     }
                                     Spacer()
 
@@ -251,8 +252,8 @@ struct ModelManagementView: View {
                                             }
                                             .font(HanlinTypography.caption)
                                         }
-                                        .buttonStyle(.borderedProminent)
-                                        .tint(.hanlinHLBlue)
+                                        .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
+                                        .hanlinHostTint(or: .hanlinHLBlue)
                                     }
                                 }
                                 .padding(.vertical, 4)
@@ -526,7 +527,7 @@ struct CapabilityProbeSheet: View {
                             if let message = item.message, !message.isEmpty {
                                 Text(message)
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                         Spacer()
@@ -539,8 +540,8 @@ struct CapabilityProbeSheet: View {
             Button(String(localized: "完成", bundle: HanlinLocalization.bundle)) {
                 onClose()
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.hanlinHLBlue)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
+            .hanlinHostTint(or: .hanlinHLBlue)
             .padding(.bottom, 12)
         }
         .presentationDetents([.medium, .large])
@@ -552,7 +553,7 @@ struct CapabilityProbeSheet: View {
         switch status {
         case .pending:
             Image(systemName: "circle")
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
                 .font(HanlinTypography.fixed(size: 16, weight: .semibold))
         case .running:
             ProgressView()

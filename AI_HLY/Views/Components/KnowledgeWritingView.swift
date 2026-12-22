@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 28/3/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import MarkdownUI
 import SwiftData
@@ -114,12 +115,12 @@ struct KnowledgeWritingView: View {
                             }
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
-                            .foregroundColor((knowledgeRecord.isEmbedding || embeddingCompleted) ? .hanlinHLGreen : .hanlinHLBluefont)
+                            .foregroundStyle((knowledgeRecord.isEmbedding || embeddingCompleted) ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBluefont))
                         }
                         .buttonStyle(.plain)
                         .background((knowledgeRecord.isEmbedding || embeddingCompleted)
-                                    ? Color.hanlinHLGreen.opacity(0.1)
-                                    : Color.hanlinHLBluefont.opacity(0.1))
+                                    ? HanlinHostStyle.original(.hanlinHLGreen).opacity(0.1)
+                                    : .accent(or: .hanlinHLBluefont).opacity(0.1))
                         .cornerRadius(20)
                         .disabled(isEmbedding || knowledgeRecord.isEmbedding)
                         .transition(.opacity.combined(with: .move(edge: .top)))
@@ -153,7 +154,7 @@ struct KnowledgeWritingView: View {
             .background(
                 GlassView(style: .systemThinMaterial)
                     .clipShape(RoundedRectangle(cornerRadius: 26))
-                    .shadow(color: .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
             )
             .padding(.horizontal, 12)
             .padding(.bottom, 6)
@@ -224,7 +225,7 @@ struct KnowledgeWritingView: View {
                     }
                 } label: {
                     Text(isEditMode ? String(localized: "保存", bundle: HanlinLocalization.bundle) : String(localized: "编辑", bundle: HanlinLocalization.bundle))
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 }
             }
         }
@@ -293,7 +294,7 @@ struct KnowledgeWritingView: View {
             if isSelected {
                 Text(model.displayName)
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .transition(.opacity.combined(with: .move(edge: .leading)))
                 
                 if model.price > 0 {
@@ -310,7 +311,7 @@ struct KnowledgeWritingView: View {
             }
         }
         .padding(10)
-        .background(isSelected ? Color.hanlinHLBluefont.opacity(0.1) : Color(.systemGray).opacity(0.1))
+        .background(isSelected ? HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1) : .original(.systemGray).opacity(0.1))
         .cornerRadius(20)
         .animation(.spring(response: 0.5, dampingFraction: 0.6), value: isSelected)
     }
@@ -347,7 +348,7 @@ struct KnowledgeWritingView: View {
                 VStack {
                     Text(String(localized: "请输入网页 URL", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     
                     HStack {
@@ -362,7 +363,7 @@ struct KnowledgeWritingView: View {
                                 }
                             }
                             .disabled(isWeb)
-                            .background(Color(.systemBackground))
+                            .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                             .cornerRadius(20)
                             .padding(.bottom, 6)
                         
@@ -379,7 +380,7 @@ struct KnowledgeWritingView: View {
                             Image(systemName: "arrowtriangle.up.circle.fill")
                                 .resizable()
                                 .frame(width: 44, height: 44)
-                                .foregroundColor(isWeb ? .gray : .hanlinHLBluefont)
+                                .foregroundStyle(isWeb ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                         }
                         .padding(.bottom, 6)
                         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -400,7 +401,7 @@ struct KnowledgeWritingView: View {
             if showPhotoSourceOptions {
                 Text(String(localized: "选择OCR的图片来源", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption.bold())
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
                 sourceSelector
@@ -814,16 +815,16 @@ struct KnowledgeWritingView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showCameraPicker)
                     Text(String(localized: "拍摄照片", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -844,16 +845,16 @@ struct KnowledgeWritingView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showImagePicker)
                     Text(String(localized: "相册选择", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)

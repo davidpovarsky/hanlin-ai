@@ -2,6 +2,7 @@ import Foundation
 import HanlinLocalization
 import Observation
 import SwiftData
+import HanlinPlatformContracts
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -139,13 +140,13 @@ struct HanlinCoreAIModelImportView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 Section {
                     Text(HanlinCoreAIModelImportText.string(
                         "Choose a complete exported Core AI model folder, including its model, metadata and tokenizer."
                     ))
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     if !runtimeAvailable {
                         Label(HanlinCoreAIModelImportText.string("Core AI import is unavailable on this device."),
                               systemImage: "exclamationmark.triangle")
@@ -259,7 +260,7 @@ struct HanlinCoreAIModelImportView: View {
                 .accessibilityIdentifier("hanlin-coreai-import-progress")
                 Text(HanlinCoreAIModelImportText.string("Preparing the model. This may take a while."))
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         case .cancelling:
             Section {
@@ -267,7 +268,7 @@ struct HanlinCoreAIModelImportView: View {
                     .accessibilityIdentifier("hanlin-coreai-import-cancelling")
                 Text(HanlinCoreAIModelImportText.string("Waiting for the import to stop."))
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         case .cancelled:
             Section {
@@ -282,7 +283,7 @@ struct HanlinCoreAIModelImportView: View {
                     .accessibilityIdentifier("hanlin-coreai-imported-model-" + model.id.uuidString.lowercased())
                 Text(HanlinCoreAIModelImportText.string("Added to your model library."))
                     .font(HanlinTypography.footnote)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         case .failed(let message):
             Section(HanlinCoreAIModelImportText.string("Import failed")) {

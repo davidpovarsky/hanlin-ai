@@ -1,6 +1,7 @@
 import Foundation
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinPlatformContracts
 import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
@@ -165,7 +166,7 @@ public struct TorahPhotoStudyCaptureView: View {
                 } else if let identificationStatus {
                     VStack(spacing: 8) {
                         Text(identificationStatus)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                             .accessibilityIdentifier("hanlin-torah-identification-status")
                         if !ocrText.isEmpty {
                             Button(String(localized: "Edit transcription", table: "PhotoStudy", bundle: HanlinLocalization.bundle)) {
@@ -227,7 +228,7 @@ public struct TorahPhotoStudyCaptureView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 80, height: 80)
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
 
             Text(String(localized: "Photograph a passage from a book or choose an image from Photos.", table: "PhotoStudy", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.headline)
@@ -239,7 +240,7 @@ public struct TorahPhotoStudyCaptureView: View {
                     Label(String(localized: "Choose photo", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle")
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .background(Color.accentColor.opacity(0.1))
+                        .background(HanlinHostStyle.accent(or: .accentColor).opacity(0.1))
                         .cornerRadius(10)
                 }
             }
@@ -274,7 +275,7 @@ public struct TorahPhotoStudyCaptureView: View {
 
                 Rectangle()
                     .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [6, 3]))
-                    .background(Color.accentColor.opacity(0.15))
+                    .background(HanlinHostStyle.accent(or: .accentColor).opacity(0.15))
                     .frame(
                         width: max(10, drawWidth * cropRect.width),
                         height: max(10, drawHeight * cropRect.height)
@@ -299,7 +300,7 @@ public struct TorahPhotoStudyCaptureView: View {
                         .foregroundColor(.orange)
                 } else {
                     Image(systemName: "questionmark.circle.fill")
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                 }
 
                 Text(title)
@@ -323,7 +324,7 @@ public struct TorahPhotoStudyCaptureView: View {
                let requestID = presentation.requestID {
                 Text(identificationStatus ?? "")
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-torah-identification-status")
                 Menu {
                     ForEach(Array(result.candidates.enumerated()), id: \.offset) { index, candidate in
@@ -343,7 +344,7 @@ public struct TorahPhotoStudyCaptureView: View {
             if !ocrText.isEmpty {
                 Text(ocrText)
                     .font(HanlinTypography.subheadline)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .lineLimit(3)
             }
 
@@ -377,7 +378,7 @@ public struct TorahPhotoStudyCaptureView: View {
             }
         }
         .padding()
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemBackground)))
         .cornerRadius(12)
     }
 
@@ -397,7 +398,7 @@ public struct TorahPhotoStudyCaptureView: View {
                 Label(String(localized: "Identify source", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "sparkle.magnifyingglass")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
             .disabled(selectedImage == nil || isProcessing)
         }
     }

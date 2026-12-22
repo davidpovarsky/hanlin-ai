@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 // The full application keeps its original native tool catalogue. Component
@@ -24,7 +25,7 @@ struct RuntimeToolsSettingsView: View {
                 Label {
                     VStack(alignment: .leading) {
                         Text(entry.title)
-                        Text(entry.summary).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        Text(entry.summary).font(HanlinTypography.caption).hanlinSecondaryForeground()
                         if entry.isSensitive { Text(RuntimeL10n.string("Sensitive capability — review every command")) .font(HanlinTypography.caption2).foregroundStyle(.orange) }
                     }
                 } icon: { Image(systemName: entry.systemImage) }

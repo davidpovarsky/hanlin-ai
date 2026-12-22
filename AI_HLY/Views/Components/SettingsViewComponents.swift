@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 11/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinChatUI
 import SwiftData
@@ -25,14 +26,14 @@ struct UserInfoView: View {
     @State private var showToastError = false
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             // MARK: 信息提示区
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "person")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "设定个性化内容，使得模型在对话时了解你的需求与偏好，更好的进行回复。", bundle: HanlinLocalization.bundle))
@@ -121,12 +122,12 @@ struct FeedBackView: View {
     @State private var outPutFeedBack: Bool = true
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Toggle(String(localized: "文本内容生成反馈", bundle: HanlinLocalization.bundle), isOn: Binding(
                     get: { outPutFeedBack },
                     set: { outPutFeedBack = $0 }))
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
         }
         .navigationTitle(String(localized: "触感反馈", bundle: HanlinLocalization.bundle))
@@ -201,17 +202,17 @@ struct VersionInfoView: View {
                 
                 Text(String(localized: "软件含有AI生成信息，请注意鉴别", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .multilineTextAlignment(.center)
                 
                 Text(String(localized: "本软件对生成结果不负有任何责任", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .multilineTextAlignment(.center)
                 
                 Text(String(localized: "Thank you for using Hanlin", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                     .multilineTextAlignment(.center)
                 
                 Spacer()
@@ -219,11 +220,11 @@ struct VersionInfoView: View {
                 VStack(spacing: 8) {
                     Text(String(localized: "项目创建于2025年2月·新加坡", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.footnote)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     
                     Text(String(localized: "© 2026 Hylic.AI 保留所有权利", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.footnote)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                 }
             }
             .padding()
@@ -259,13 +260,13 @@ struct SelectEmbeddingModelView: View {
     @State private var showError: Bool = false
     
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "compass.drawing")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "向量模型将被用于知识背包文档索引的构建与知识背包查找功能，优秀的向量模型能带来精确、全面的查找效果，提高信息的召回率。", bundle: HanlinLocalization.bundle))
@@ -316,7 +317,7 @@ struct SelectEmbeddingModelView: View {
                                 }
                             ))
                             .labelsHidden()
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
                     }
                     .padding(.vertical, 2)
@@ -393,14 +394,14 @@ struct SelectTTSModelView: View {
     @State private var showError: Bool = false
     
     var body: some View {
-        List {
+        HanlinHostList {
             // 顶部说明区域
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "waveform")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "语音模型将用于合成语音。选择 Siri 模型可使用本地合成，而选择大模型合成将通过 API 请求生成语音，后者需要配置有效的 API Key。", bundle: HanlinLocalization.bundle))
@@ -453,7 +454,7 @@ struct SelectTTSModelView: View {
                                 }
                             ))
                             .labelsHidden()
-                            .tint(.hanlinHLBlue)
+                            .hanlinHostTint(or: .hanlinHLBlue)
                         }
                     }
                     .padding(.vertical, 2)
@@ -587,7 +588,7 @@ struct UpdateNoteCard: View {
 
             Text(note.releaseDate)
                 .font(HanlinTypography.subheadline)
-                .foregroundColor(.secondary)
+                .hanlinSecondaryForeground(or: .secondary)
                 .frame(maxWidth: .infinity, alignment: .leading) // 强制左对齐
 
             Markdown(note.content)
@@ -625,13 +626,13 @@ struct GeneralSettingsView: View {
 
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "gearshape")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
 
                     Text(String(localized: "通用设置包含语言和触感反馈等基础配置项。", bundle: HanlinLocalization.bundle))
@@ -718,14 +719,14 @@ struct SelectOptimizationModelView: View {
     }
     
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(header: Text(String(localized: "文本优化模型", bundle: HanlinLocalization.bundle))) {
                 
                 VStack(alignment: .center) {
                     Image(systemName: "paintbrush.pointed")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "文本优化模型将被广泛用于软件的提示词优化、文章内容优化、联网搜索提问优化、知识背包检索优化、图片生成提示词优化、自动生成群聊标题、自动生成智能体设定、翻译文本等功能上，优秀的文本优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))
@@ -778,7 +779,7 @@ struct SelectOptimizationModelView: View {
                     Image(systemName: "paintbrush")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "视觉优化模型将被广泛用于软件的联网搜索提问优化、知识背包检索优化、图片生成提示词优化、OCR扫描文本、文本及推理模型分析图片等功能上，优秀的视觉优化模型能带来更好的产品体验。", bundle: HanlinLocalization.bundle))

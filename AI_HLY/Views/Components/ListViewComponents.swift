@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 11/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -90,7 +91,7 @@ struct ChatRowView: View {
                     highlightedChatName()
                         // Match the custom pale selection fill even while the
                         // native sidebar supplies its focused selection style.
-                        .foregroundStyle(Color(uiColor: .label))
+                        .foregroundStyle(HanlinHostStyle.foreground(or: Color(uiColor: .label)))
                         .lineLimit(1)
                         .truncationMode(.tail)
                     
@@ -98,7 +99,7 @@ struct ChatRowView: View {
                     
                     Text(formattedDate(record.lastEdited))
                         .font(HanlinTypography.caption2)
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .hanlinSecondaryForeground(or: Color(uiColor: .secondaryLabel))
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                 }
@@ -107,21 +108,21 @@ struct ChatRowView: View {
                 if let snippet = matchedSnippet {
                     Text(snippet)
                         .font(HanlinTypography.caption2)
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .hanlinSecondaryForeground(or: Color(uiColor: .secondaryLabel))
                         .lineLimit(searchText.isEmpty ? 1 : 2)
                         .truncationMode(.tail)
                 } else {
                     if let highlightedDescription = highlightedText(record.infoDescription ?? "", searchText: searchText) {
                         Text(highlightedDescription)
                             .font(HanlinTypography.caption2)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .hanlinSecondaryForeground(or: Color(uiColor: .secondaryLabel))
                             .lineLimit(searchText.isEmpty ? 1 : 2)
                             .truncationMode(.tail)
                             .multilineTextAlignment(.leading)
                     } else {
                         Text(String(localized: "暂无消息", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption2)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .hanlinSecondaryForeground(or: Color(uiColor: .secondaryLabel))
                             .lineLimit(searchText.isEmpty ? 1 : 2)
                             .truncationMode(.tail)
                             .multilineTextAlignment(.leading)
@@ -197,7 +198,7 @@ struct ChatRowView: View {
         guard let name = record.name, !name.isEmpty else {
             return Text("Unknown", bundle: HanlinLocalization.bundle)
                 .font(HanlinTypography.subheadline.weight(.medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .foregroundStyle(HanlinHostStyle.foreground(or: Color(uiColor: .label)))
         }
         
         // 去除搜索词前后空格，并提前处理空搜索
@@ -280,7 +281,7 @@ struct IconAndColorPicker: View {
                         
                         Text(String(localized: "这是一段示例消息内容...", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                             .lineLimit(1)
                     }
                     
@@ -290,7 +291,7 @@ struct IconAndColorPicker: View {
                 .background(
                     RoundedRectangle(cornerRadius: 20)
                         .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .padding(.horizontal)
                 
@@ -320,7 +321,7 @@ struct IconAndColorPicker: View {
                 .background(
                     RoundedRectangle(cornerRadius: 20)
                         .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .padding(.horizontal)
                 
@@ -349,7 +350,7 @@ struct IconAndColorPicker: View {
                 .background(
                     RoundedRectangle(cornerRadius: 20)
                         .fill(.thinMaterial)
-                        .shadow(color: Color.hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .padding(.horizontal)
                 .padding(.bottom)

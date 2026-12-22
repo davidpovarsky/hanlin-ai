@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 import UIKit
@@ -73,6 +74,8 @@ struct HanlinModelHostedView<Content: View>: View {
             .environment(\.layoutDirection, environment.layoutDirection)
             .environment(\.dynamicTypeSize, environment.dynamicTypeSize)
             .environment(\.colorScheme, environment.colorScheme)
+            // A hosting controller starts a new environment; without this the picker loses the host's colours.
+            .hanlinHostColors(environment.hanlinHostColors)
     }
 }
 

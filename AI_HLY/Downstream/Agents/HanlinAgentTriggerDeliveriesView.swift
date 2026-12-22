@@ -61,7 +61,7 @@ private struct HanlinTriggerDeliveriesContent: View {
     private func text(_ key: String) -> String { HanlinTriggerDeliveryText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let profile = center.profile {
                 Section {
                     Text(profile.name).font(.headline)
@@ -99,7 +99,7 @@ private struct HanlinTriggerDeliveriesContent: View {
                         } label: {
                             VStack(alignment: .leading) {
                                 Text(rejection.message).lineLimit(2)
-                                Text(rejection.occurredAt, format: .dateTime).font(.caption).foregroundStyle(.secondary)
+                                Text(rejection.occurredAt, format: .dateTime).font(.caption).hanlinSecondaryForeground()
                             }
                         }
                     }
@@ -139,10 +139,10 @@ private struct HanlinTriggerDeliverySummary: View {
                 Text("·")
                 Text(text(live ? "trigger.delivery.live" : "trigger.delivery.stored"))
                 if delivery.event.isTest { Text("·"); Text(text("trigger.delivery.test")) }
-            }.font(.caption).foregroundStyle(.secondary)
+            }.font(.caption).hanlinSecondaryForeground()
             Text(HanlinTriggerText.event(delivery.event.kind) + " · " + delivery.profile.name)
-                .font(.caption).foregroundStyle(.secondary)
-            Text(delivery.updatedAt, style: .relative).font(.caption).foregroundStyle(.secondary)
+                .font(.caption).hanlinSecondaryForeground()
+            Text(delivery.updatedAt, style: .relative).font(.caption).hanlinSecondaryForeground()
         }
     }
 }
@@ -173,7 +173,7 @@ private struct HanlinTriggerDeliveryDetailView: View {
 
     private func detail(_ delivery: HanlinAgentTriggerDelivery) -> some View {
         let live = center.isLive(delivery)
-        return List {
+        return HanlinHostList {
             Section {
                 HanlinTriggerDeliverySummary(delivery: delivery, live: live)
                 LabeledContent(text("trigger.delivery.triggerRevision"), value: delivery.trigger.revision.formatted())
@@ -181,7 +181,7 @@ private struct HanlinTriggerDeliveryDetailView: View {
                 LabeledContent(text("trigger.delivery.effects"), value: HanlinTriggerDeliveryText.effect(delivery.effectState))
                 LabeledContent(text("trigger.delivery.attempts"), value: delivery.attempts.formatted())
                 LabeledContent(text("trigger.delivery.notBefore")) { Text(delivery.notBefore, format: .dateTime) }
-                if let error = delivery.error { Text(error).foregroundStyle(.secondary).textSelection(.enabled) }
+                if let error = delivery.error { Text(error).hanlinSecondaryForeground().textSelection(.enabled) }
                 if delivery.effectState == .uncertain || delivery.state == .needsReconciliation {
                     Label(text("trigger.delivery.reconcileRequired"), systemImage: "exclamationmark.triangle")
                 }
@@ -280,11 +280,11 @@ private struct HanlinTriggerTestEventView: View {
     private func text(_ key: String) -> String { HanlinTriggerDeliveryText.value(key) }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Label(text("trigger.delivery.test"), systemImage: "testtube.2")
                 Text(text("trigger.delivery.testScope"))
-                Text(text("trigger.delivery.testWaits")).foregroundStyle(.secondary)
+                Text(text("trigger.delivery.testWaits")).hanlinSecondaryForeground()
             }
             Section {
                 TextField(text("trigger.delivery.eventID"), text: $eventID)

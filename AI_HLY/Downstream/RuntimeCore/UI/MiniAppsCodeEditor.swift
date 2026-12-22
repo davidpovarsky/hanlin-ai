@@ -119,12 +119,14 @@ struct MiniAppsCodeTextView: UIViewRepresentable {
         view.textAlignment = .left
         view.semanticContentAttribute = .forceLeftToRight
         view.textContainerInset = UIEdgeInsets(top: 10, left: 8, bottom: 20, right: 8)
-        view.backgroundColor = .secondarySystemGroupedBackground
         return view
     }
 
     func updateUIView(_ view: UITextView, context: Context) {
         context.coordinator.parent = self
+        // UIKit does not read the SwiftUI environment: the host's card colour is set by hand.
+        view.backgroundColor = context.environment.hanlinHostColors.surface.map(UIColor.init)
+            ?? .secondarySystemGroupedBackground
         if view.isEditable != isEnabled { view.isEditable = isEnabled }
         if view.text != text { view.text = text }
         let font = UIFont(name: fontName, size: fontSize) ?? .monospacedSystemFont(ofSize: fontSize, weight: .regular)
@@ -184,14 +186,14 @@ struct MiniAppsCodeDiagnosticsView: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            List(diagnostics) { diagnostic in
+            HanlinHostList { ForEach(diagnostics) { diagnostic in
                 VStack(alignment: .leading, spacing: 5) {
                     Text(diagnostic.message).textSelection(.enabled)
                     Text([diagnostic.file, diagnostic.line.map { String($0) }, diagnostic.code]
                         .compactMap { $0 }.joined(separator: " · "))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).hanlinSecondaryForeground()
                 }
-            }
+            } }
             .navigationTitle(ApplePlaygroundText.value("playground.diagnostics"))
             .toolbar { ToolbarItem(placement: .confirmationAction) {
                 Button(ApplePlaygroundText.value("playground.done")) { dismiss() }

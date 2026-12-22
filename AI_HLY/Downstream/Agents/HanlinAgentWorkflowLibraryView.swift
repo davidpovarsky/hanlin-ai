@@ -25,7 +25,7 @@ struct HanlinAgentWorkflowLibraryView: View {
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 if workflows.isEmpty {
                     ContentUnavailableView(text("No workflows yet"),
@@ -39,13 +39,13 @@ struct HanlinAgentWorkflowLibraryView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(workflow.title).font(.headline).foregroundStyle(.primary)
                             if !workflow.summary.isEmpty {
-                                Text(workflow.summary).font(.subheadline).foregroundStyle(.secondary)
+                                Text(workflow.summary).font(.subheadline).hanlinSecondaryForeground()
                             }
                             HStack {
                                 Text(text("Revision") + " " + workflow.revision.formatted())
                                 Text("·")
                                 Text(HanlinAgentEditorText.exposure(workflow.toolExposure))
-                            }.font(.caption).foregroundStyle(.secondary)
+                            }.font(.caption).hanlinSecondaryForeground()
                         }
                     }
                     .accessibilityIdentifier("hanlin-workflow-edit-" + workflow.id.uuidString)
@@ -152,7 +152,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("Title"), text: $draft.title)
                 TextField(text("Summary"), text: $draft.summary, axis: .vertical)
@@ -189,7 +189,7 @@ private struct HanlinWorkflowDefinitionEditor: View {
             }
             Section {
                 NavigationLink(text("Edit complete workflow JSON")) {
-                    Form {
+                    HanlinHostForm {
                         HanlinWorkflowCodableField(text("Workflow definition"), key: "workflow-definition",
                             value: Binding(get: { draft }, set: { updated in
                                 draft = updated
@@ -255,7 +255,7 @@ struct HanlinWorkflowExpressionHelpView: View {
         ]
     }
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Text(text("Expressions read inputs, variables and completed step outputs through JSON pointers. Values keep their JSON types."))
                 Text(text("Use dependencies before reading another step's output. A loop exposes its item variable and a companion variable ending in Index."))

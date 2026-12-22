@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinChatUI
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 import HanlinHostContracts
@@ -598,7 +599,7 @@ struct ListView: View {
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
         .background {
-            Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
+            Rectangle().fill(HanlinHostStyle.background(or: .hanlinHLSidebarBackground)).ignoresSafeArea(.container)
         }
         .searchable(text: $searchText, prompt: Text("搜索聊天与消息内容", bundle: HanlinLocalization.bundle))
         .onChange(of: searchText) {
@@ -625,7 +626,7 @@ struct ListView: View {
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
         .background {
-            Color.hanlinHLSidebarBackground.ignoresSafeArea(.container)
+            Rectangle().fill(HanlinHostStyle.background(or: .hanlinHLSidebarBackground)).ignoresSafeArea(.container)
         }
         .searchable(text: $searchText, prompt: Text("搜索聊天与消息内容", bundle: HanlinLocalization.bundle))
         .onChange(of: searchText) {

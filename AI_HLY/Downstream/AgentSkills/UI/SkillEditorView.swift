@@ -169,7 +169,7 @@ struct SkillEditorView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 if let error = errorMessage {
                     Section {
                         Text(error)
@@ -193,7 +193,7 @@ struct SkillEditorView: View {
                         }
                     } else {
                         Text(rawID)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                             .accessibilityIdentifier("hanlin-skill-editor-id-value")
                     }
                 }
@@ -227,7 +227,7 @@ struct SkillEditorView: View {
                     if entries.isEmpty {
                         Text(SkillL10n.string("No canonical tools registered."))
                             .font(HanlinTypography.footnote)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     } else {
                         ForEach(entries) { entry in
                             Button {
@@ -240,12 +240,12 @@ struct SkillEditorView: View {
                                             .foregroundColor(.primary)
                                         Text(entry.title)
                                             .font(HanlinTypography.caption2)
-                                            .foregroundColor(.secondary)
+                                            .hanlinSecondaryForeground(or: .secondary)
                                     }
                                     Spacer()
                                     if selectedTools.contains(entry.name) {
                                         Image(systemName: "checkmark")
-                                            .foregroundColor(.accentColor)
+                                            .foregroundStyle(HanlinHostStyle.accent(or: .accentColor))
                                             .bold()
                                     }
                                 }
@@ -257,7 +257,7 @@ struct SkillEditorView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(SkillL10n.string("Tool Aliases (comma-separated)"))
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                         TextField(hanlin: "tool_a, tool_b", text: $preferredToolsText)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)

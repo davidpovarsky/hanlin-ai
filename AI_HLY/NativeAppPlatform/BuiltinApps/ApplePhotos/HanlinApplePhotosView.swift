@@ -3,6 +3,7 @@ import Foundation
 import Photos
 import PhotosUI
 import QuickLook
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 import HanlinScriptDeviceServices
@@ -54,7 +55,7 @@ private struct HanlinApplePhotoDetailView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 PhotosPicker(selection: $pickerSelection, matching: .any(of: [.images, .videos]),
                     photoLibrary: .shared()) {
@@ -89,7 +90,7 @@ private struct HanlinApplePhotoDetailView: View {
                     Label(HanlinApplePhotosText.string("photosNative.unavailable"), systemImage: "exclamationmark.triangle")
                     Text(error).font(.footnote).textSelection(.enabled)
                     Text(HanlinApplePhotosText.string("photosNative.accessExplanation"))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                 }
             }
 
@@ -103,7 +104,7 @@ private struct HanlinApplePhotoDetailView: View {
                     }
                     if preview.metadataStripped {
                         Text(HanlinApplePhotosText.string("photosNative.previewMetadata"))
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).hanlinSecondaryForeground()
                     }
                     HStack {
                         Button { controller.exportPreview(share: false) } label: {
@@ -170,7 +171,7 @@ private struct HanlinApplePhotoDetailView: View {
                     ForEach(controller.resources, id: \.reference.index) { resource in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(resource.reference.filename ?? resource.reference.contentType).font(.headline)
-                            Text(resource.reference.contentType).font(.caption).foregroundStyle(.secondary)
+                            Text(resource.reference.contentType).font(.caption).hanlinSecondaryForeground()
                             if let count = resource.byteCount {
                                 Text(ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)).font(.caption)
                             }

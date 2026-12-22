@@ -3,6 +3,7 @@ import HanlinScriptContracts
 import HanlinScriptExtensions
 import HanlinScriptStore
 import LockedCameraCapture
+import HanlinPlatformContracts
 import SwiftUI
 
 extension View {
@@ -169,7 +170,7 @@ struct HanlinMiniAppCaptureSection: View {
         if HanlinMiniAppSystemEntrypoints.isAvailableForCurrentProduct,
            package.entrypoints.contains(where: { $0.kind == .spotlight }),
            let error = HanlinMiniAppSystemEntrypoints.shared.spotlightError {
-            Section("Spotlight") { Text(error).foregroundStyle(.secondary) }
+            Section("Spotlight") { Text(error).hanlinSecondaryForeground() }
         }
     }
 }
@@ -179,9 +180,9 @@ private struct HanlinMiniAppCaptureDeliveriesView: View {
     @State private var captures = HanlinMiniAppCaptureCoordinator.shared
     @Environment(\.dismiss) private var dismiss
     var body: some View {
-        List {
+        HanlinHostList {
             if let error = captures.error {
-                Section { Text(error).foregroundStyle(.secondary) }
+                Section { Text(error).hanlinSecondaryForeground() }
             }
             if captures.deliveries.isEmpty {
                 ContentUnavailableView("No captured photos", systemImage: "camera")
@@ -192,7 +193,7 @@ private struct HanlinMiniAppCaptureDeliveriesView: View {
                     if let receipt = captures.receipts[delivery.id] {
                         LabeledContent("Delivery", value: receipt.status.rawValue)
                             .accessibilityIdentifier("miniapp-camera-delivery-" + delivery.id.uuidString.lowercased())
-                        if let failure = receipt.failure { Text(failure.rawValue).foregroundStyle(.secondary) }
+                        if let failure = receipt.failure { Text(failure.rawValue).hanlinSecondaryForeground() }
                     }
                     if captures.receipts[delivery.id] == nil || captures.receipts[delivery.id]?.status == .stale {
                         ForEach(HanlinMiniAppSystemEntrypoints.shared.captureRecords) { record in

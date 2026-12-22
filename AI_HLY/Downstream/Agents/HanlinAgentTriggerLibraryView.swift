@@ -24,7 +24,7 @@ struct HanlinAgentTriggerLibraryView: View {
     private func text(_ key: String) -> String { HanlinTriggerText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if agents.contains(where: { $0.id == profile.id && $0.modelContext != nil }) {
                 Section {
                     NavigationLink {
@@ -52,7 +52,7 @@ struct HanlinAgentTriggerLibraryView: View {
                                 Text("·")
                                 Text(text("trigger.revision") + " " + trigger.revision.formatted())
                             }.font(.caption)
-                        }.foregroundStyle(.secondary)
+                        }.hanlinSecondaryForeground()
                     }
                     .accessibilityIdentifier("hanlin-trigger-edit-" + trigger.id.uuidString)
                     .contextMenu {
@@ -159,7 +159,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("trigger.name"), text: $draft.title)
                 Toggle(text("trigger.enabled"), isOn: $draft.enabled)
@@ -181,7 +181,7 @@ private struct HanlinAgentTriggerDefinitionEditor: View {
             Section {
                 NavigationLink(text("trigger.preview")) { HanlinTriggerPreviewView(definition: draft) }
                 NavigationLink(text("trigger.completeJSON")) {
-                    Form {
+                    HanlinHostForm {
                         HanlinWorkflowCodableField(text("trigger.definition"), key: "trigger-definition",
                             value: Binding(get: { draft }, set: { value in
                                 draft = value; generation = UUID()
@@ -406,7 +406,7 @@ private struct HanlinTriggerPreviewView: View {
     }
     private func text(_ key: String) -> String { HanlinTriggerText.value(key) }
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section { Text(text("trigger.previewFooter")) }
             Section {
                 HanlinWorkflowCodableField(text("trigger.previewEvent"), key: "trigger-preview-event",

@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 8/4/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -30,14 +31,14 @@ struct TranslationDicView: View {
     @State private var editingTranslation: TranslationDic? = nil
     
     var body: some View {
-        List {
+        HanlinHostList {
             // MARK: 信息提示区
             Section {
                 VStack(alignment: .center) {
                     Image(systemName: "character.book.closed")
                         .font(HanlinTypography.largeTitle)
                         .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding()
                     
                     Text(String(localized: "自定义翻译词典将使得“即时翻译”的翻译结果变得更加个性化，特别是对于某些私有化的翻译知识而言，在翻译词典中添加搭配能最快速的优化你的翻译结果。", bundle: HanlinLocalization.bundle))
@@ -55,7 +56,7 @@ struct TranslationDicView: View {
                 HStack {
                     Spacer()
                     Image(systemName: "arrow.up.arrow.down")
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .bold()
                     Spacer()
                 }
@@ -68,7 +69,7 @@ struct TranslationDicView: View {
                     HStack {
                         Spacer()
                         Text(String(localized: "保存翻译搭配", bundle: HanlinLocalization.bundle))
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             .bold()
                         Spacer()
                     }
@@ -87,11 +88,11 @@ struct TranslationDicView: View {
                             Text(entry.contentOne ?? "")
                             Image(systemName: "arrow.up.arrow.down")
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                             Text(entry.contentTwo ?? "")
                             Text("更新时间：\(entry.timestamp, formatter: dateFormatter)", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                         }
                         .padding(.vertical, 4)
                         .swipeActions(edge: .leading, allowsFullSwipe: false) {
@@ -215,14 +216,14 @@ struct EditTranslationView: View {
     
     var body: some View {
         NavigationView {
-            Form {
+            HanlinHostForm {
                 Section(header: Text(String(localized: "编辑翻译词汇", bundle: HanlinLocalization.bundle))) {
                     TextField(String(localized: "内容1", bundle: HanlinLocalization.bundle), text: $contentOne)
                     
                     HStack {
                         Spacer()
                         Image(systemName: "arrow.up.arrow.down")
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             .bold()
                         Spacer()
                     }

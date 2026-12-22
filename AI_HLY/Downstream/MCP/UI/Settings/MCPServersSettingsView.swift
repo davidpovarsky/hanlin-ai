@@ -1,11 +1,12 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPServersSettingsView: View {
     @State private var provider = MCPRuntimeProvider.shared
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Toggle(MCPL10n.string("Enable MCP Servers"), isOn: Binding(
                     get: { provider.configuration.isEnabled },
@@ -49,13 +50,13 @@ struct MCPServersSettingsView: View {
                                 Text(server.displayName)
                                 if let remote = server.remoteConfiguration {
                                     Text(remote.endpoint.absoluteString)
-                                        .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                        .font(HanlinTypography.caption).hanlinSecondaryForeground()
                                 } else {
-                                Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption).hanlinSecondaryForeground()
                                 }
                                 Text(statusText(for: server))
                                     .font(HanlinTypography.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .hanlinSecondaryForeground()
                             }
                             Spacer()
                             VStack(alignment: .trailing) {

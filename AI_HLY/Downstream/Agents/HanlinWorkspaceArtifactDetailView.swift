@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinHostContracts
 
@@ -35,7 +36,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
     }
 
     private func detail(_ artifact: HanlinAgentArtifactDescriptor) -> some View {
-        List {
+        HanlinHostList {
             Section {
                 HanlinWorkspaceArtifactSummary(artifact: artifact)
                 LabeledContent(text("workspace.metadataRevision"), value: artifact.metadataRevision.formatted())
@@ -102,7 +103,7 @@ struct HanlinWorkspaceArtifactDetailView: View {
                     LabeledContent(text("workspace.sourceSession"), value: call.session.id.uuidString)
                     LabeledContent(text("workspace.toolCall"), value: call.providerCallID)
                     DisclosureGroup(text("workspace.originalInvocation")) { json(call) }
-                } else { Text(text("workspace.noToolProvenance")).foregroundStyle(.secondary) }
+                } else { Text(text("workspace.noToolProvenance")).hanlinSecondaryForeground() }
                 if let id = artifact.provenance.workflowRunID {
                     LabeledContent(text("workspace.workflowRun"), value: id.uuidString)
                 }
@@ -151,7 +152,7 @@ private struct HanlinWorkspaceArtifactExportView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 HanlinWorkspaceArtifactSummary(artifact: artifact)
                 TextField(text("workspace.fileName"), text: $fileName)
@@ -199,7 +200,7 @@ struct HanlinWorkspaceArtifactReadView: View {
     private func text(_ key: String) -> String { HanlinWorkspaceText.value(key) }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 LabeledContent(text("workspace.byteOffset")) {
                     TextField(text("workspace.byteOffset"), value: $offset, format: .number)
@@ -229,7 +230,7 @@ struct HanlinWorkspaceArtifactReadView: View {
                     LabeledContent(text("workspace.totalBytes"), value: slice.totalBytes.formatted())
                     if base64 { content(slice.data.base64EncodedString()) }
                     else if let value = String(data: slice.data, encoding: .utf8) { content(value) }
-                    else { Text(text("workspace.invalidUTF8")).foregroundStyle(.secondary) }
+                    else { Text(text("workspace.invalidUTF8")).hanlinSecondaryForeground() }
                     if slice.hasMore {
                         Button(text("workspace.nextRange")) { offset = slice.nextOffset; read() }
                     }

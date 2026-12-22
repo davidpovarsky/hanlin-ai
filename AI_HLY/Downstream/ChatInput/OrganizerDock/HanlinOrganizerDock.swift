@@ -10,6 +10,7 @@ import HanlinLocalization
 //  and classic toolbar) inside a single `ZStack(alignment: .bottom)`.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -25,12 +26,13 @@ struct HanlinOrganizerDock<GeneralContent: View, ToolsContent: View, ComposerCon
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.hanlinHostColors) private var hostColors
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        temporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
     }
 
     private var shadowColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBlue
+        temporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBlue)
     }
 
     var body: some View {

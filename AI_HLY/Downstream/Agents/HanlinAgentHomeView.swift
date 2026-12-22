@@ -67,10 +67,10 @@ struct HanlinAgentHomeView: View {
                 Image(systemName: profile.icon.isEmpty ? "person.crop.circle" : profile.icon)
             }
             .accessibilityAddTraits(.isHeader)
-            if !profile.summary.isEmpty { Text(profile.summary).foregroundStyle(.secondary) }
+            if !profile.summary.isEmpty { Text(profile.summary).hanlinSecondaryForeground() }
             if mode == .preview {
                 Label(previewNotice, systemImage: "info.circle")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).hanlinSecondaryForeground()
                     .accessibilityIdentifier("hanlin-agent-home-preview-notice")
             }
             if let openUI {
@@ -126,7 +126,7 @@ struct HanlinAgentHomeView: View {
             }
             if let error {
                 Label(error, systemImage: "exclamationmark.circle")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).hanlinSecondaryForeground()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

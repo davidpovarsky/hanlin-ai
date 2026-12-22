@@ -17,7 +17,7 @@ struct HanlinWorkflowStepsEditor: View {
     private func text(_ key: String) -> String { HanlinAgentEditorText.string(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 ForEach($steps) { $step in
                     NavigationLink {
@@ -28,10 +28,10 @@ struct HanlinWorkflowStepsEditor: View {
                         Label {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(step.title.isEmpty ? HanlinWorkflowEditing.title(step.kind) : step.title)
-                                Text(step.id).font(.caption.monospaced()).foregroundStyle(.secondary)
+                                Text(step.id).font(.caption.monospaced()).hanlinSecondaryForeground()
                                 if !step.dependencies.isEmpty {
                                     Text(text("After") + ": " + step.dependencies.joined(separator: ", "))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).hanlinSecondaryForeground()
                                 }
                             }
                         } icon: { Image(systemName: HanlinWorkflowEditing.symbol(step.kind)) }
@@ -81,7 +81,7 @@ private struct HanlinWorkflowStepEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("Title"), text: $step.title)
                 LabeledContent(text("Step type"), value: HanlinWorkflowEditing.title(step.kind))
@@ -143,7 +143,7 @@ private struct HanlinWorkflowStepEditor: View {
             if let reference = step.reference {
                 LabeledContent(text("Capability"),
                     value: capabilities.first { $0.reference.id == reference.id }?.title ?? reference.capabilityID)
-                Text(reference.sourceID).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                Text(reference.sourceID).font(.caption).hanlinSecondaryForeground().textSelection(.enabled)
             }
             Button(text("Choose capability")) { selectingCapability = true }
             TextField(text("Action ID"), text: Binding(
@@ -197,7 +197,7 @@ private struct HanlinWorkflowStepEditor: View {
             TextField(text("Item variable"), text: variable).textInputAutocapitalization(.never).autocorrectionDisabled()
             HanlinWorkflowCodableField(text("Items expression"), key: path + "/value", value: value, validity: validity)
             Text(text("The items expression must produce an array. Repeated steps can read the item variable and its Index companion."))
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).hanlinSecondaryForeground()
         case .workflow:
             Picker(text("Reusable workflow"), selection: $step.workflowID) {
                 Text(text("Choose workflow")).tag(nil as UUID?)
@@ -209,14 +209,14 @@ private struct HanlinWorkflowStepEditor: View {
         case .waitForInput:
             TextField(text("Input variable"), text: variable).textInputAutocapitalization(.never).autocorrectionDisabled()
             Text(text("The run waits until this variable is supplied through live intervention, then resumes from its saved checkpoint."))
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).hanlinSecondaryForeground()
         }
     }
 
     private var dependencies: some View {
         Section {
             let ids = Set(siblings.map(\.id)).union(step.dependencies).subtracting([step.id]).sorted()
-            if ids.isEmpty { Text(text("No other steps in this group")).foregroundStyle(.secondary) }
+            if ids.isEmpty { Text(text("No other steps in this group")).hanlinSecondaryForeground() }
             ForEach(ids, id: \.self) { id in
                 Toggle(isOn: Binding(
                     get: { step.dependencies.contains(id) },
@@ -226,7 +226,7 @@ private struct HanlinWorkflowStepEditor: View {
                     })) {
                         VStack(alignment: .leading) {
                             Text(siblings.first { $0.id == id }.map { $0.title.isEmpty ? $0.id : $0.title } ?? id)
-                            Text(id).font(.caption.monospaced()).foregroundStyle(.secondary)
+                            Text(id).font(.caption.monospaced()).hanlinSecondaryForeground()
                             if !siblings.contains(where: { $0.id == id }) {
                                 Text(text("Missing dependency")).font(.caption).foregroundStyle(.red)
                             }
@@ -267,17 +267,17 @@ struct HanlinAppleOperationPicker: View {
     }
 
     var body: some View {
-        List(operations, id: \.operationID) { operation in
+        HanlinHostList { ForEach(operations, id: \.operationID) { operation in
             Button {
                 select(operation); dismiss()
             } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(HanlinAppleOperationText.title(operation)).foregroundStyle(.primary)
-                    Text(operation.operationID).font(.caption.monospaced()).foregroundStyle(.secondary)
-                    Text(operation.frameworks.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+                    Text(operation.operationID).font(.caption.monospaced()).hanlinSecondaryForeground()
+                    Text(operation.frameworks.joined(separator: ", ")).font(.caption).hanlinSecondaryForeground()
                 }
             }
-        }
+        } }
         .searchable(text: $query, prompt: HanlinAgentEditorText.string("Search Apple APIs"))
         .navigationTitle(HanlinAgentEditorText.string("Choose Apple operation"))
         .navigationBarTitleDisplayMode(.inline)

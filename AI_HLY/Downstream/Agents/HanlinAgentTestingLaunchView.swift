@@ -6,6 +6,7 @@ import HanlinHostContracts
 import HanlinLocalization
 import Observation
 import SwiftData
+import HanlinPlatformContracts
 import SwiftUI
 
 enum HanlinAgentTestingAppText {
@@ -277,7 +278,7 @@ private struct HanlinAgentTestingEnvironmentView: View {
     let snapshot: HanlinAgentTestingAppSnapshot
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(HanlinAgentTestingAppText.string("Captured versions")) {
                 LabeledContent(HanlinAgentTestingAppText.string("Current draft"),
                                value: snapshot.profile.name)

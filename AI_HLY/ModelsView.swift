@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 12/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -86,7 +87,7 @@ struct ModelsView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                List {
+                HanlinHostList {
                     modelsListSection
                 }
             }
@@ -494,7 +495,7 @@ struct ModelRowView: View {
                     Text(String(localized: "CoreAI is unavailable on this device.",
                                 table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -513,7 +514,7 @@ struct ModelRowView: View {
                 }
             ))
             .labelsHidden()
-            .tint(.hanlinHLBlue)
+            .hanlinHostTint(or: .hanlinHLBlue)
         }
         .padding(5)
         .accessibilityIdentifier("hanlin-model-row-\(model.id.uuidString.lowercased())")

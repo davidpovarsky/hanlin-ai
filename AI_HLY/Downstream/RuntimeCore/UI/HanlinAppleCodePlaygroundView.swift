@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 import UniformTypeIdentifiers
 import HanlinScriptDeviceServices
@@ -34,16 +35,16 @@ struct HanlinAppleCodePlaygroundView: View {
                 .pickerStyle(.menu)
                 if let operation = session.descriptor {
                     Text(operation.operationID).font(.caption.monospaced()).textSelection(.enabled)
-                    Text(ApplePlaygroundText.localized(operation.summary)).font(.caption).foregroundStyle(.secondary)
+                    Text(ApplePlaygroundText.localized(operation.summary)).font(.caption).hanlinSecondaryForeground()
                 }
                 if let snapshot = session.runtimeSnapshot {
                     Text(session.consumer.title + " · " + RuntimeL10n.string(snapshot.state.localizationKey))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).hanlinSecondaryForeground()
                 }
                 if session.consumer == .native {
-                    Text(text("playground.parametersHelp")).font(.caption).foregroundStyle(.secondary)
+                    Text(text("playground.parametersHelp")).font(.caption).hanlinSecondaryForeground()
                 } else if session.consumer.runtime == nil {
-                    Text(text("playground.miniAppSourceHelp")).font(.caption).foregroundStyle(.secondary)
+                    Text(text("playground.miniAppSourceHelp")).font(.caption).hanlinSecondaryForeground()
                 }
                 if session.conflict {
                     VStack(alignment: .leading, spacing: 8) {
@@ -75,7 +76,7 @@ struct HanlinAppleCodePlaygroundView: View {
                 if let inspection = session.currentInspection, !inspection.diagnostics.isEmpty {
                     Button(text("playground.diagnostics") + " (\(inspection.diagnostics.count))") { showsDiagnostics = true }
                 } else if let error = session.inspectionError {
-                    Text(error).lineLimit(2).foregroundStyle(.secondary)
+                    Text(error).lineLimit(2).hanlinSecondaryForeground()
                 }
                 Spacer()
                 if session.isDirty {
@@ -83,7 +84,7 @@ struct HanlinAppleCodePlaygroundView: View {
                         .accessibilityLabel(text("playground.unsaved"))
                 }
                 Text(session.document?.path ?? session.consumer.fileName)
-                    .lineLimit(1).truncationMode(.middle).foregroundStyle(.secondary)
+                    .lineLimit(1).truncationMode(.middle).hanlinSecondaryForeground()
             }
             .font(.caption).padding(8)
         }
@@ -173,7 +174,7 @@ private struct ApplePlaygroundRunsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 if session.runs.isEmpty {
                     ContentUnavailableView(text("playground.noRuns"), systemImage: "play.circle")
                 }
@@ -207,7 +208,7 @@ private struct ApplePlaygroundRunsView: View {
                                 ApplePlaygroundCodeDisclosure(title: "stderr", code: result.stderr)
                             }
                             if result.outputWasTruncated {
-                                Text(text("playground.outputPreview")).font(.footnote).foregroundStyle(.secondary)
+                                Text(text("playground.outputPreview")).font(.footnote).hanlinSecondaryForeground()
                             }
                             if let files = result.outputFiles {
                                 ForEach(files.keys.sorted(), id: \.self) { key in

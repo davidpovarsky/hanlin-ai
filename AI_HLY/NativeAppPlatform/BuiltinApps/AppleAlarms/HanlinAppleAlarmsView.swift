@@ -1,6 +1,7 @@
 #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
 import Foundation
 import HanlinScriptDeviceServices
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 
@@ -70,14 +71,14 @@ struct HanlinAppleAlarmsView: View {
         } actions: {
             if controller.authorizationStatus == "notDetermined" {
                 Button(text("Allow alarms")) { Task { await controller.requestAuthorization() } }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
                     .disabled(controller.requestingAuthorization)
                     .accessibilityIdentifier("hanlin-alarms-authorize")
             } else {
                 Button(text("Open Settings")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.borderedProminent).hanlinHostProminentLabel()
                 .accessibilityIdentifier("hanlin-alarms-settings")
             }
             if controller.requestingAuthorization { ProgressView() }
@@ -85,7 +86,7 @@ struct HanlinAppleAlarmsView: View {
     }
 
     private var alarmsList: some View {
-        List {
+        HanlinHostList {
             if controller.isLoading && !controller.hasLoaded {
                 ProgressView(text("Loading alarms"))
             }
@@ -145,10 +146,10 @@ private struct HanlinAppleAlarmRow: View {
                 .foregroundStyle(.tint).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
-                Text(HanlinAppleAlarmDisplay.state(alarm.state)).font(.subheadline).foregroundStyle(.secondary)
+                Text(HanlinAppleAlarmDisplay.state(alarm.state)).font(.subheadline).hanlinSecondaryForeground()
                 if let schedule = alarm.schedule, schedule.kind == .relative {
                     Text(HanlinAppleAlarmDisplay.weekdays(schedule.weekdays ?? [], locale: locale))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).hanlinSecondaryForeground()
                 }
             }
             if isUpdating { Spacer(); ProgressView() }
@@ -187,7 +188,7 @@ private struct HanlinAppleAlarmDetailView: View {
     }
 
     private func details(_ alarm: HanlinAppleAlarmValue) -> some View {
-        Form {
+        HanlinHostForm {
             Section {
                 LabeledContent(text("Status"), value: HanlinAppleAlarmDisplay.state(alarm.state))
                 if controller.busyIDs.contains(alarm.id) { ProgressView(text("Updating alarm")) }
@@ -234,7 +235,7 @@ private struct HanlinAppleAlarmDetailView: View {
             if controller.notices[alarm.id] != nil || controller.actionErrors[alarm.id] != nil || controller.loadError != nil {
                 Section {
                     if let notice = controller.notices[alarm.id] {
-                        Text(notice).foregroundStyle(.secondary)
+                        Text(notice).hanlinSecondaryForeground()
                             .accessibilityIdentifier("hanlin-alarm-operation-receipt")
                     }
                     if let error = controller.actionErrors[alarm.id] ?? controller.loadError {

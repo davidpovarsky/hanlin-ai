@@ -57,7 +57,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                 .padding(.vertical, 18)
             }
             .accessibilityIdentifier("hanlin-apps-catalog")
-            .background(Color(uiColor: .systemGroupedBackground))
+            .background(HanlinHostStyle.background(or: Color(uiColor: .systemGroupedBackground)))
             .navigationTitle(String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle))
             .searchable(text: $searchText, prompt: Text("hanlin.apps.search", bundle: HanlinLocalization.bundle))
             .toolbar {
@@ -224,7 +224,7 @@ private struct MiniAppDescriptorDetailView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section(hanlin: "Mini App") {
                     LabeledContent(hanlin: "Name", value: item.descriptor.name.preferredValue(forLocale: Locale.current.identifier))
                     LabeledContent(hanlin: "ID", value: item.id.rawValue)

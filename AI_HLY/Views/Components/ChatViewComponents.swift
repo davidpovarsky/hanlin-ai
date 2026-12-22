@@ -59,6 +59,7 @@ struct ChatBubbleView: View {
     @Environment(\.layoutDirection) private var previewLayoutDirection
     @Environment(\.colorScheme) private var previewColorScheme
     @Environment(\.dynamicTypeSize) private var previewDynamicTypeSize
+    @Environment(\.hanlinHostColors) private var previewHostColors
     #if HANLIN_A2UI_POC
     @Environment(\.hanlinA2UIResultProjectionSource) private var a2uiProjectionSource
     @Environment(\.hanlinA2UIAppPresentation) private var a2uiAppPresentation
@@ -405,19 +406,19 @@ struct ChatBubbleView: View {
                     Image(systemName: "network")
                         .font(HanlinTypography.fixed(size: size_24, weight: .medium))
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBlue)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue))
                         .clipShape(Circle())
                 } else {
                     Image(hanlinAsset: getCompanyIcon(for: searchEngine ?? "Unknown"))
                         .resizable()
                         .scaledToFit()
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                 }
                 
                 Text(getCompanyName(for: searchEngine ?? "UNKNOWN"))
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
                 
             }
             
@@ -434,7 +435,7 @@ struct ChatBubbleView: View {
                         Image(systemName: "book")
                             .font(HanlinTypography.fixed(size: size_14))
                             .frame(width: size_24, height: size_24)
-                            .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                            .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                             .clipShape(Circle())
                     }
                     .buttonStyle(PlainButtonStyle())
@@ -453,7 +454,7 @@ struct ChatBubbleView: View {
                 .padding(10)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
-                        .stroke(Color.hanlinHLBluefont.opacity(0.3), lineWidth: 1)
+                        .stroke(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.3), lineWidth: 1)
                 )
                 .foregroundColor(.primary)
                 .cornerRadius(20)
@@ -536,7 +537,7 @@ struct ChatBubbleView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                 } else {
                     Image(systemName: modelIcon)
                         .resizable()
@@ -555,7 +556,7 @@ struct ChatBubbleView: View {
                 }
                 Text(HanlinModelDisplayName.clean(model))
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             }
             .padding(.top, 6)
             .chatMessagePreviewSource { source, point in
@@ -719,7 +720,7 @@ struct ChatBubbleView: View {
                     
                     Text("点击右下角“画布”按钮以查看和编辑内容", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.caption2)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                 }
                 
                 Spacer(minLength: 0)
@@ -728,9 +729,9 @@ struct ChatBubbleView: View {
             .background(
                 BlurView(style: .systemUltraThinMaterial)
                     .clipShape(Capsule())
-                    .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
             )
-            .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+            .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -767,15 +768,15 @@ struct ChatBubbleView: View {
                                 HStack {
                                     Image(systemName: codeIsCopied ? "checkmark.circle" : "square.on.square")
                                         .font(HanlinTypography.caption)
-                                        .foregroundColor(codeIsCopied ? .hanlinHLGreen : (temporaryRecord ? .primary : .hanlinHLBluefont))
+                                        .foregroundStyle(codeIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : (temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont)))
                                     Text(codeIsCopied ? "已复制" : "全部复制")
                                         .font(HanlinTypography.caption)
-                                        .foregroundColor(codeIsCopied ? .hanlinHLGreen : (temporaryRecord ? .primary : .hanlinHLBluefont))
+                                        .foregroundStyle(codeIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : (temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont)))
                                 }
                                 .padding(5)
                                 .background(BlurView(style: .systemUltraThinMaterial))
                                 .clipShape(Capsule())
-                                .shadow(color: codeIsCopied ? .hanlinHLGreen : (temporaryRecord ? .primary : .hanlinHLBlue), radius: 1)
+                                .hanlinHostShadow(codeIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : (temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBlue)), radius: 1)
                             }
                             .hanlinFeedback(.success, trigger: triggerPythonCopyFeedback)
                         }
@@ -789,11 +790,11 @@ struct ChatBubbleView: View {
                             } label: {
                                 Image(systemName: "xmark")
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                    .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                     .padding(5)
                                     .background(BlurView(style: .systemUltraThinMaterial))
                                     .clipShape(Circle())
-                                    .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                    .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                             }
                             .hanlinFeedback(.impact, trigger: isFeedBack)
                         }
@@ -816,7 +817,7 @@ struct ChatBubbleView: View {
                         } icon: {
                             Image(systemName: "text.document")
                         }
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         Spacer()
                         
                         Button(action: {
@@ -829,10 +830,10 @@ struct ChatBubbleView: View {
                         }) {
                             Image(systemName: codeIsCopied ? "checkmark" : "square.on.square")
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.white)
+                                .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                         }
                         .padding(6)
-                        .background(temporaryRecord ? Color.primary : Color.hanlinHLBlue)
+                        .background(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue))
                         .clipShape(Capsule())
                         .hanlinFeedback(.success, trigger: triggerPythonCopyFeedback)
                         
@@ -863,8 +864,8 @@ struct ChatBubbleView: View {
                                 }
                                 .font(HanlinTypography.caption)
                                 .padding(6)
-                                .background(temporaryRecord ? Color.primary : Color.hanlinHLBlue)
-                                .foregroundColor(.white)
+                                .background(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue))
+                                .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                                 .clipShape(Capsule())
                             }
                         }
@@ -885,7 +886,7 @@ struct ChatBubbleView: View {
                 .background(
                     BlurView(style: .systemThinMaterial)
                         .cornerRadius(20)
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .frame(maxWidth: effectiveContainerWidth * 0.95, alignment: .leading)
             }
@@ -909,7 +910,7 @@ struct ChatBubbleView: View {
                 .background(
                     BlurView(style: .systemThinMaterial)
                         .cornerRadius(20)
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .frame(maxWidth: effectiveContainerWidth * 0.95, alignment: .leading)
                 .accessibilityElement(children: .contain)
@@ -922,11 +923,11 @@ struct ChatBubbleView: View {
                 }) {
                     Image(systemName: "chevron.left.slash.chevron.right")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         .padding(8)
                         .background(BlurView(style: .systemUltraThinMaterial))
                         .clipShape(Circle())
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 }
                 .hanlinFeedback(.impact, trigger: showFrontCodeSheet)
                 
@@ -937,11 +938,11 @@ struct ChatBubbleView: View {
                 }) {
                     Image(systemName: "arrow.down.backward.and.arrow.up.forward")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         .padding(8)
                         .background(BlurView(style: .systemUltraThinMaterial))
                         .clipShape(Circle())
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 }
                 .hanlinFeedback(.impact, trigger: isFeedBack)
             }
@@ -979,15 +980,15 @@ struct ChatBubbleView: View {
                             HStack {
                                 Image(systemName: htmlIsCopied ? "checkmark.circle" : "square.on.square")
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBluefont)
+                                    .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                                 Text(htmlIsCopied ? "已复制" : "全部复制")
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBluefont)
+                                    .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                             }
                             .padding(5)
                             .background(BlurView(style: .systemUltraThinMaterial))
                             .clipShape(Capsule())
-                            .shadow(color: htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                         }
                         .hanlinFeedback(.success, trigger: triggerCopyFeedback)
                     }
@@ -1000,11 +1001,11 @@ struct ChatBubbleView: View {
                         } label: {
                             Image(systemName: "xmark")
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                 .padding(5)
                                 .background(BlurView(style: .systemUltraThinMaterial))
                                 .clipShape(Circle())
-                                .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                         }
                         .hanlinFeedback(.impact, trigger: isFeedBack)
                     }
@@ -1042,15 +1043,15 @@ struct ChatBubbleView: View {
                                 HStack {
                                     Image(systemName: htmlIsCopied ? "checkmark.circle" : "square.on.square")
                                         .font(HanlinTypography.caption)
-                                        .foregroundColor(htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                                     Text(htmlIsCopied ? "已复制" : "复制代码")
                                         .font(HanlinTypography.caption)
-                                        .foregroundColor(htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                                 }
                                 .padding(5)
                                 .background(BlurView(style: .systemUltraThinMaterial))
                                 .clipShape(Capsule())
-                                .shadow(color: htmlIsCopied ? .hanlinHLGreen : temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                .hanlinHostShadow(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                             }
                             .hanlinFeedback(.success, trigger: triggerCopyFeedback)
                         }
@@ -1063,11 +1064,11 @@ struct ChatBubbleView: View {
                             } label: {
                                 Image(systemName: "arrow.up.right.and.arrow.down.left")
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                    .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                     .padding(5)
                                     .background(BlurView(style: .systemUltraThinMaterial))
                                     .clipShape(Circle())
-                                    .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                    .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                             }
                             .hanlinFeedback(.impact, trigger: isFeedBack)
                         }
@@ -1090,7 +1091,7 @@ struct ChatBubbleView: View {
                         
                         HStack(spacing: 6) {
                             Image(systemName: "bubbles.and.sparkles")
-                                .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                             Text("营养卡片", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.headline.bold())
                             Spacer()
@@ -1123,7 +1124,7 @@ struct ChatBubbleView: View {
                         HStack {
                             Text(formatDate(item.date))
                                 .font(HanlinTypography.caption)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                             
                             Spacer()
                             
@@ -1171,8 +1172,8 @@ struct ChatBubbleView: View {
                                     }
                                     .font(HanlinTypography.caption)
                                     .padding(6)
-                                    .background(temporaryRecord ? Color.primary : Color.hanlinHLBlue)
-                                    .foregroundColor(.white)
+                                    .background(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue))
+                                    .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                                     .clipShape(Capsule())
                                 }
                             }
@@ -1184,7 +1185,7 @@ struct ChatBubbleView: View {
                     .background(
                         BlurView(style: .systemThinMaterial)
                             .cornerRadius(20)
-                            .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                     )
                 }
             }
@@ -1231,7 +1232,7 @@ struct ChatBubbleView: View {
                             // 根据事件类型显示不同的系统图标
                             Image(systemName: event.type.lowercased() == "calendar" ? "calendar" : "list.bullet")
                                 .font(HanlinTypography.title)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 .padding(3)
                             Spacer()
                         }
@@ -1283,7 +1284,7 @@ struct ChatBubbleView: View {
                     .background(
                         BlurView(style: .systemThinMaterial)
                             .cornerRadius(20)
-                            .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                     )
                 }
             }
@@ -1318,7 +1319,7 @@ struct ChatBubbleView: View {
             .background(
                 BlurView(style: .systemThinMaterial)
                     .cornerRadius(20)
-                    .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
             )
             .frame(maxWidth: effectiveContainerWidth * 0.95, alignment: .leading)
             
@@ -1350,13 +1351,13 @@ struct ChatBubbleView: View {
                     }) {
                         Image(systemName: "point.bottomleft.forward.to.point.topright.filled.scurvepath")
                             .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                            .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                            .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                             .padding(8)
                     }
                     .background(
                         BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Circle())
-                            .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                            .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                     )
                     .hanlinFeedback(.impact, trigger: isFeedBack)
                 }
@@ -1367,13 +1368,13 @@ struct ChatBubbleView: View {
                 }) {
                     Image(systemName: imageStyle ? "map.fill" : "map")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         .padding(8)
                 }
                 .background(
                     BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .hanlinFeedback(.impact, trigger: isFeedBack)
                 
@@ -1383,13 +1384,13 @@ struct ChatBubbleView: View {
                 }) {
                     Image(systemName: "arrow.down.backward.and.arrow.up.forward")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                        .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         .padding(8)
                 }
                 .background(
                     BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                 )
                 .hanlinFeedback(.impact, trigger: isFeedBack)
             }
@@ -1435,13 +1436,13 @@ struct ChatBubbleView: View {
                             }) {
                                 Image(systemName: "point.bottomleft.forward.to.point.topright.filled.scurvepath")
                                     .font(HanlinTypography.fixed(size: size_24, weight: .medium))
-                                    .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                    .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                     .padding(size_14)
                             }
                             .background(
                                 BlurView(style: .systemUltraThinMaterial)
                                     .clipShape(Circle())
-                                    .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                    .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                             )
                             .hanlinFeedback(.impact, trigger: isFeedBack)
                         }
@@ -1452,13 +1453,13 @@ struct ChatBubbleView: View {
                         }) {
                             Image(systemName: imageStyle ? "map.fill" : "map")
                                 .font(HanlinTypography.fixed(size: size_24, weight: .medium))
-                                .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                 .padding(size_14)
                         }
                         .background(
                             BlurView(style: .systemUltraThinMaterial)
                                 .clipShape(Circle())
-                                .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                         )
                         .hanlinFeedback(.impact, trigger: isFeedBack)
                         
@@ -1468,12 +1469,12 @@ struct ChatBubbleView: View {
                         }) {
                             Image(systemName: "arrow.up.right.and.arrow.down.left")
                                 .font(HanlinTypography.fixed(size: size_24, weight: .medium))
-                                .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                                .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                 .padding(size_14)
                                 .background(
                                     BlurView(style: .systemUltraThinMaterial)
                                         .clipShape(Circle())
-                                        .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                        .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                                 )
                         }
                         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -1545,14 +1546,14 @@ struct ChatBubbleView: View {
             citations: HanlinMessageCitations(messageID: id, evidence: agentRun?.evidenceItems ?? [],
                 transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding),
             style: .init(locale: previewLocale, layoutDirection: previewLayoutDirection,
-                colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize), actions: messagePreviewActions)
+                colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize, hostColors: previewHostColors), actions: messagePreviewActions)
     }
 
     private func presentTranslatedMessagePreview(from source: UIView, at point: CGPoint) {
         ChatMessagePreviewPresenter.present(from: source, at: point,
             preferredWidth: effectiveContainerWidth - 32, text: translatedText, citations: nil,
             style: .init(locale: previewLocale, layoutDirection: previewLayoutDirection,
-                colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize), actions: [
+                colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize, hostColors: previewHostColors), actions: [
                 .init(id: "copy", title: String(localized: "复制内容", bundle: HanlinLocalization.bundle), symbol: "square.on.square") {
                     UIPasteboard.general.string = translatedText
                 },
@@ -1953,7 +1954,7 @@ struct ChatBubbleView: View {
     private func informationMessageView() -> some View {
         Text(text)
             .font(HanlinTypography.caption)
-            .foregroundColor(.secondary)
+            .hanlinSecondaryForeground(or: .secondary)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("hanlin-info-bubble")
@@ -2036,11 +2037,11 @@ struct ChatBubbleView: View {
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: 16, height: 16)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 
                                 Text(item.name)
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                     .lineLimit(1)
                                     .truncationMode(.tail)
                             }
@@ -2058,7 +2059,7 @@ struct ChatBubbleView: View {
             }
         }
         .padding(6)
-        .background(temporaryRecord ? .primary.opacity(0.8) : Color.hanlinHLBlue.opacity(0.8))
+        .background(temporaryRecord ? HanlinHostStyle.original(.primary).opacity(0.8) : .accent(or: .hanlinHLBlue).opacity(0.8))
         .clipShape(CustomCorners(topLeft: 20, topRight: 20, bottomLeft: 20, bottomRight: 5))
     }
     
@@ -2099,7 +2100,7 @@ struct CodeBlockRow: View {
             HStack {
                 Label(hanlin: "程序运行结果", systemImage: "apple.terminal")
                     .font(HanlinTypography.subheadline)
-                    .foregroundColor(temporaryRecord ? .primary : .hanlinHLBluefont)
+                    .foregroundStyle(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                 Spacer()
                 Button(action: {
                     isFeedBack.toggle()
@@ -2111,8 +2112,8 @@ struct CodeBlockRow: View {
                     }
                     .font(HanlinTypography.caption)
                     .padding(6)
-                    .background(temporaryRecord ? Color.primary : Color.hanlinHLBlue)
-                    .foregroundColor(.white)
+                    .background(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue))
+                    .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                     .clipShape(Capsule())
                 }
                 .accessibilityIdentifier("hanlin-code-view-source")
@@ -2134,7 +2135,7 @@ struct CodeBlockRow: View {
         .background(
             BlurView(style: .systemThinMaterial)
                 .cornerRadius(20)
-                .shadow(color: temporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
         )
         .frame(maxWidth: effectiveWidth * 0.95, alignment: .leading)
         .accessibilityElement(children: .contain)
@@ -2210,7 +2211,7 @@ struct MapMessageBubble: View {
                         CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude)
                     }
                     MapPolyline(coordinates: polylineCoordinates)
-                        .stroke(Color.hanlinHLBluefont, lineWidth: 5)
+                        .stroke(HanlinHostStyle.accent(or: .hanlinHLBluefont), lineWidth: 5)
                 }
             }
             
@@ -2230,7 +2231,7 @@ struct MapMessageBubble: View {
                 }()
                 
                 Marker(item: mapItem)
-                    .tint(temporaryRecord ? .primary : Color.hanlinHLBluefont)
+                    .tint(temporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                     .tag(MapSelection(mapItem))
             }
             .mapItemDetailSelectionAccessory(.callout)
@@ -2445,7 +2446,7 @@ struct FrontCodeSelectionTextView: UIViewRepresentable {
         let textView = UITextView()
         textView.isEditable = false
         textView.isSelectable = true
-        textView.backgroundColor = .systemBackground
+        textView.backgroundColor = context.environment.hanlinHostColors.background.map(UIColor.init) ?? .systemBackground
         textView.textColor = .label
         textView.alwaysBounceVertical = true
         textView.textContainerInset = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
@@ -2586,7 +2587,7 @@ struct PythonCodeSelectionTextView: UIViewRepresentable {
         let textView = UITextView()
         textView.isEditable = false
         textView.isSelectable = true
-        textView.backgroundColor = .systemBackground
+        textView.backgroundColor = context.environment.hanlinHostColors.background.map(UIColor.init) ?? .systemBackground
         textView.textColor = .label
         textView.alwaysBounceVertical = true
         textView.textContainerInset = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
@@ -3011,7 +3012,7 @@ struct AICanvasView: View {
                         }
                         .padding(.horizontal, 15)
                         .padding(.bottom, buttonSize + 24)
-                        .background(Color(.systemGray6))
+                        .background(HanlinHostStyle.background(or: Color(uiColor: .systemGray6)))
                     }
                 }
             }
@@ -3056,11 +3057,11 @@ struct AICanvasView: View {
         } label: {
             Image(systemName: canvas.type == "text" ? "text.alignleft" : canvas.type == "python" ? "apple.terminal" : canvas.type == "html" ? "text.and.command.macwindow" : "pencil.and.outline")
                 .font(HanlinTypography.caption)
-                .foregroundColor(.hanlinHLBluefont)
+                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 .padding(5)
                 .background(BlurView(style: .systemUltraThinMaterial))
                 .clipShape(Circle())
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         }
         .hanlinFeedback(.impact, trigger: isImpact)
     }
@@ -3163,7 +3164,7 @@ struct AICanvasView: View {
                              : model.presentationName)
                         .font(HanlinTypography.fixed(size: size_10, weight: .medium))
                     }
-                    .foregroundColor((isEditingCanvas || !model.supportsTextGen) ? Color.gray : Color.hanlinHLBluefont)
+                    .foregroundStyle((isEditingCanvas || !model.supportsTextGen) ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                     .frame(height: buttonSize)
                     .clipShape(Capsule())
                 }
@@ -3173,7 +3174,7 @@ struct AICanvasView: View {
             .padding(.horizontal, 8)
             .background(BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Capsule())
-                            .shadow(color: .hanlinHLBlue, radius: 1))
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1))
             .transition(.opacity.combined(with: .move(edge: .leading)))
             .animation(.spring(response: 0.5, dampingFraction: 0.7),
                        value: selectedText)
@@ -3187,12 +3188,12 @@ struct AICanvasView: View {
         Button(action: copyContent) {
             Image(systemName: isCopy ? "checkmark" : "square.on.square")
                 .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                .foregroundColor(isCopy ? .hanlinHLGreen : .hanlinHLBluefont)
+                .foregroundStyle(isCopy ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBluefont))
                 .frame(width: buttonSize, height: buttonSize)
         }
         .background(BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: isCopy ? .hanlinHLGreen : .hanlinHLBlue, radius: 1))
+                        .hanlinHostShadow(isCopy ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBlue), radius: 1))
         .hanlinFeedback(.success, trigger: isSuccess)
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isCopy)
         
@@ -3200,12 +3201,12 @@ struct AICanvasView: View {
         Button(action: saveKnowledge) {
             Image(systemName: canvas.saved ? "checkmark" : "backpack")
                 .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                .foregroundColor(canvas.saved ? .hanlinHLGreen : .hanlinHLBluefont)
+                .foregroundStyle(canvas.saved ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBluefont))
                 .frame(width: buttonSize, height: buttonSize)
         }
         .background(BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: canvas.saved ? .hanlinHLGreen : .hanlinHLBlue, radius: 1))
+                        .hanlinHostShadow(canvas.saved ? HanlinHostStyle.original(.hanlinHLGreen) : .accent(or: .hanlinHLBlue), radius: 1))
         .hanlinFeedback(.success, trigger: canvas.saved)
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: canvas.saved)
         
@@ -3214,13 +3215,13 @@ struct AICanvasView: View {
             Button { undo() } label: {
                 Image(systemName: "arrowshape.turn.up.backward")
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .frame(width: buttonSize, height: buttonSize)
             }
             .disabled(!canUndo)
             .background(BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Circle())
-                            .shadow(color: canUndo ? .hanlinHLBlue : .gray, radius: 1))
+                            .hanlinHostShadow(canUndo ? HanlinHostStyle.accent(or: .hanlinHLBlue) : .original(.gray), radius: 1))
             .transition(.opacity.combined(with: .move(edge: .leading)))
             .animation(.spring(response: 0.5, dampingFraction: 0.7), value: canUndo)
             .hanlinFeedback(.impact, trigger: isImpact)
@@ -3229,13 +3230,13 @@ struct AICanvasView: View {
             Button { redo() } label: {
                 Image(systemName: "arrowshape.turn.up.right")
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .frame(width: buttonSize, height: buttonSize)
             }
             .disabled(!canRedo)
             .background(BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Circle())
-                            .shadow(color: canRedo ? .hanlinHLBlue : .gray, radius: 1))
+                            .hanlinHostShadow(canRedo ? HanlinHostStyle.accent(or: .hanlinHLBlue) : .original(.gray), radius: 1))
             .transition(.opacity.combined(with: .move(edge: .leading)))
             .animation(.spring(response: 0.5, dampingFraction: 0.7), value: canRedo)
             .hanlinFeedback(.impact, trigger: isImpact)
@@ -3318,11 +3319,11 @@ struct AICanvasView: View {
             }
         }
         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-        .foregroundColor(isExecutingPython ? .gray : .hanlinHLBluefont)
+        .foregroundStyle(isExecutingPython ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
         .frame(width: buttonSize, height: buttonSize)
         .background(BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: .hanlinHLBlue, radius: 1))
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1))
         .transition(.opacity.combined(with: .move(edge: .leading)))
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isExecutingPython)
         .hanlinFeedback(.impact, trigger: isImpact)
@@ -3348,12 +3349,12 @@ struct AICanvasView: View {
         Button { showWebView = true } label: {
             Image(systemName: "text.and.command.macwindow")
                 .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                .foregroundColor(.hanlinHLBluefont)
+                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 .frame(width: buttonSize, height: buttonSize)
         }
         .background(BlurView(style: .systemUltraThinMaterial)
                         .clipShape(Circle())
-                        .shadow(color: .hanlinHLBlue, radius: 1))
+                        .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1))
         .transition(.opacity.combined(with: .move(edge: .leading)))
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showWebView)
         .hanlinFeedback(.impact, trigger: isImpact)
@@ -3378,11 +3379,11 @@ struct AICanvasView: View {
             HStack(spacing: 6) {
                 Image(systemName: "book")
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 if let sel = readingLevels.first(where: { $0.value == selectedReadingLevel }) {
                     Text(sel.label)
                         .font(HanlinTypography.fixed(size: size_16))
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .lineLimit(1)
                         .fixedSize()
                         .layoutPriority(1)
@@ -3393,7 +3394,7 @@ struct AICanvasView: View {
                    height: buttonSize)
             .background(BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Capsule())
-                            .shadow(color: .hanlinHLBlue, radius: 1))
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1))
             .hanlinFeedback(.impact, trigger: isImpact)
         }
     }
@@ -3417,11 +3418,11 @@ struct AICanvasView: View {
             HStack(spacing: 6) {
                 Image(systemName: "arrow.up.and.down.text.horizontal")
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 if let sel = lengthOptions.first(where: { $0.value == selectedLengthOption }) {
                     Text(sel.label)
                         .font(HanlinTypography.fixed(size: size_16))
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .lineLimit(1)
                         .fixedSize()
                         .layoutPriority(1)
@@ -3432,7 +3433,7 @@ struct AICanvasView: View {
                    height: buttonSize)
             .background(BlurView(style: .systemUltraThinMaterial)
                             .clipShape(Capsule())
-                            .shadow(color: .hanlinHLBlue, radius: 1))
+                            .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1))
             .hanlinFeedback(.impact, trigger: isImpact)
         }
     }
@@ -3450,12 +3451,12 @@ struct AICanvasView: View {
                          : model.presentationName)
                         .font(HanlinTypography.fixed(size: size_10, weight: .medium))
                 }
-                .foregroundColor(.white)
+                .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                 .frame(height: buttonSize)
                 .padding(.horizontal, 8)
-                .background((isEditingCanvas || !model.supportsTextGen) ? Color.gray : Color.hanlinHLBlue)
+                .background((isEditingCanvas || !model.supportsTextGen) ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBlue))
                 .clipShape(Capsule())
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
             }
             .disabled(isEditingCanvas || !model.supportsTextGen)
             .opacity(isEditingCanvas ? 0.4 : 1.0)
@@ -3735,6 +3736,7 @@ struct AICanvasView: View {
 
 // MARK: - 支持流式高亮、代码渲染和选区变色的 UITextView 包装
 struct CanvasTextView: UIViewRepresentable {
+    @Environment(\.hanlinHostColors) var hostColors
     @Binding var text: String
     @Binding var highlightRange: NSRange?
     var isEditable: Bool
@@ -3782,7 +3784,7 @@ struct CanvasTextView: UIViewRepresentable {
                 let safeLen = min(nsRange.length, textLen - nsRange.location)
                 let safeRange = NSRange(location: nsRange.location, length: safeLen)
                 tv.textStorage.addAttribute(.foregroundColor,
-                                            value: UIColor.hanlinHLBluefont,
+                                            value: parent.hostColors.accent.map(UIColor.init) ?? .hanlinHLBluefont,
                                             range: safeRange)
                 previousSelection = safeRange
             } else {
@@ -3916,7 +3918,7 @@ struct CanvasTextView: UIViewRepresentable {
         let rects = tv.selectionRects(for: tr).map(\.rect)
         for r in rects {
             let sub = UIView(frame: r)
-            sub.backgroundColor = UIColor.systemBackground
+            sub.backgroundColor = hostColors.background.map(UIColor.init) ?? .systemBackground
             sub.alpha = 0.6
             tv.addSubview(sub)
             UIView.animate(withDuration: 0.6, animations: {
@@ -3972,7 +3974,7 @@ struct BottomSheetView: View {
             buttonActions()
         }
         .padding(12)
-        .background(Color(.systemGray6))
+        .background(HanlinHostStyle.background(or: Color(uiColor: .systemGray6)))
         .onAppear {
             isTextFocused = true
             estimatedTokens = estimateTokens(for: message)
@@ -4013,7 +4015,7 @@ struct BottomSheetView: View {
             if showPhotoSourceOptions {
                 Text("选择OCR的图片来源", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption.bold())
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
                 sourceSelector
@@ -4028,7 +4030,7 @@ struct BottomSheetView: View {
         .background(
             BlurView(style: .systemThinMaterial) // 毛玻璃背景
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
         .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: showPhotoSourceOptions)
         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -4275,16 +4277,16 @@ struct BottomSheetView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showCameraPicker)
                     Text("拍摄照片", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -4305,16 +4307,16 @@ struct BottomSheetView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30, height: 30)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .symbolEffect(.bounce, value: showImagePicker)
                     Text("相册选择", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.caption.bold())
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(.top, 3)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity)
-                .background(Color.hanlinHLBlue.opacity(0.1))
+                .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1))
                 .cornerRadius(size_20)
             }
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -4368,13 +4370,13 @@ struct TemperaturePicker: View {
             .gaugeStyle(.accessoryCircularCapacity)
             .scaleEffect(1.2)
             .padding(.vertical, 8)
-            .tint(.hanlinHLBluefont)
+            .hanlinHostTint(or: .hanlinHLBluefont)
 
             Stepper {
                 HStack {
                     Text("当前：", bundle: HanlinLocalization.bundle)
                     if values[selectedIndex] == -999 {
-                        Text("不设置", bundle: HanlinLocalization.bundle).foregroundColor(.secondary)
+                        Text("不设置", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground(or: .secondary)
                     } else {
                         Text(String(format: "%.2f", values[selectedIndex]))
                     }
@@ -4395,7 +4397,7 @@ struct TemperaturePicker: View {
         .background(
             BlurView(style: .systemUltraThinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
     }
 }
@@ -4436,13 +4438,13 @@ struct TopPPicker: View {
             .gaugeStyle(.accessoryCircularCapacity)
             .scaleEffect(1.2)
             .padding(.vertical, 8)
-            .tint(.hanlinHLBluefont)
+            .hanlinHostTint(or: .hanlinHLBluefont)
 
             Stepper {
                 HStack {
                     Text("当前：", bundle: HanlinLocalization.bundle)
                     if values[selectedIndex] == -999 {
-                        Text("不设置", bundle: HanlinLocalization.bundle).foregroundColor(.secondary)
+                        Text("不设置", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground(or: .secondary)
                     } else {
                         Text(String(format: "%.2f", values[selectedIndex]))
                     }
@@ -4463,7 +4465,7 @@ struct TopPPicker: View {
         .background(
             BlurView(style: .systemUltraThinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
     }
 }
@@ -4501,13 +4503,13 @@ struct MaxTokensPicker: View {
             .gaugeStyle(.accessoryCircularCapacity)
             .scaleEffect(1.2)
             .padding(.vertical, 8)
-            .tint(.hanlinHLBluefont)
+            .hanlinHostTint(or: .hanlinHLBluefont)
 
             Stepper {
                 HStack {
                     Text("当前：", bundle: HanlinLocalization.bundle)
                     if values[selectedIndex] == -999 {
-                        Text("不设置", bundle: HanlinLocalization.bundle).foregroundColor(.secondary)
+                        Text("不设置", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground(or: .secondary)
                     } else {
                         Text("\(values[selectedIndex])", bundle: HanlinLocalization.bundle)
                     }
@@ -4528,7 +4530,7 @@ struct MaxTokensPicker: View {
         .background(
             BlurView(style: .systemUltraThinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
     }
 }
@@ -4572,7 +4574,7 @@ struct MaxMessagesNumPicker: View {
             .gaugeStyle(.accessoryCircularCapacity)
             .scaleEffect(1.2)
             .padding(.vertical, 8)
-            .tint(.hanlinHLBluefont)
+            .hanlinHostTint(or: .hanlinHLBluefont)
 
             // 用 Stepper 进行离散选择
             Stepper {
@@ -4580,7 +4582,7 @@ struct MaxMessagesNumPicker: View {
                     Text("当前：", bundle: HanlinLocalization.bundle)
                     if values[selectedIndex] == -999 {
                         Text("不设置", bundle: HanlinLocalization.bundle)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     } else {
                         Text("\(values[selectedIndex])", bundle: HanlinLocalization.bundle)
                     }
@@ -4603,7 +4605,7 @@ struct MaxMessagesNumPicker: View {
         .background(
             BlurView(style: .systemUltraThinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: 26))
-                .shadow(color: .hanlinHLBlue, radius: 1)
+                .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
         )
     }
 }
@@ -4625,7 +4627,7 @@ struct SystemMessageSettingsView: View {
     
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 // 系统提示词设置
                 Section(header: Text("选择系统提示词", bundle: HanlinLocalization.bundle)) {
                     Picker(hanlin: "提示词设置", selection: $useSystemMessage) {
@@ -4657,7 +4659,7 @@ struct SystemMessageSettingsView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 25, height: 25)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             }
                             .buttonStyle(.plain)
                             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -4670,7 +4672,7 @@ struct SystemMessageSettingsView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 25, height: 25)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                     .symbolEffect(.bounce, value: inputExpanded)
                             }
                             .buttonStyle(.plain)
@@ -4766,7 +4768,7 @@ struct AudioMessageView: View {
                 Button(action: togglePlayPause) {
                     Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                         .font(HanlinTypography.caption)
-                        .foregroundColor(isPlaying ? .hanlinHLRed : .hanlinHLBluefont)
+                        .foregroundStyle(isPlaying ? HanlinHostStyle.original(.hanlinHLRed) : .accent(or: .hanlinHLBluefont))
                 }
                 .buttonStyle(PlainButtonStyle())
                 .transition(.opacity)
@@ -4797,7 +4799,7 @@ struct AudioMessageView: View {
                     Text(String(format: "%.1fx", playbackRate))
                         .font(HanlinTypography.caption)
                         .monospacedDigit()
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 }
                 .buttonStyle(PlainButtonStyle())
                 .transition(.opacity)
@@ -4806,7 +4808,7 @@ struct AudioMessageView: View {
                 
                 Text("语音由\(asset.modelName)生成", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption2)
-                    .foregroundColor(isPlaying ? .hanlinHLBluefont : .gray)
+                    .foregroundStyle(isPlaying ? HanlinHostStyle.accent(or: .hanlinHLBluefont) : .original(.gray))
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .transition(.opacity)
@@ -4937,7 +4939,7 @@ struct AudioMessageView: View {
 
         // 样式
         let barSpacing: CGFloat = 2
-        let playedColor: Color = .hanlinHLBluefont
+        let playedColor = HanlinHostStyle.accent(or: .hanlinHLBluefont)
         let unplayedColor: Color = Color.gray.opacity(0.3)
 
         var body: some View {

@@ -1,5 +1,6 @@
 import HanlinHostContracts
 import SwiftData
+import HanlinPlatformContracts
 import SwiftUI
 
 struct HanlinAgentCreationSection: View {
@@ -28,7 +29,7 @@ struct HanlinAgentCreationSection: View {
                 Button(HanlinAgentEditorText.string("Generate draft")) { request = UUID() }
                     .disabled(model == nil || goal.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-            if let errorMessage { Text(errorMessage).foregroundStyle(.secondary) }
+            if let errorMessage { Text(errorMessage).hanlinSecondaryForeground() }
             if let result {
                 LabeledContent(result.proposal.profile.name, value: result.proposal.profile.model.modelID)
                 if !result.proposal.explanation.isEmpty { Text(result.proposal.explanation) }

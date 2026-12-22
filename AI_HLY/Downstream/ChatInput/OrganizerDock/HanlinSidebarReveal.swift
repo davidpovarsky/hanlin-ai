@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 
@@ -45,7 +46,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     sidebar
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground))
+                        .background(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemGroupedBackground)))
                         .accessibilityElement(children: .contain)
                         .contentShape(Rectangle())
                         .scaleEffect(reduceMotion ? 1 : 0.86 + 0.14 * progress,
@@ -75,7 +76,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                     }
                 }
                 .frame(width: width, height: geometry.size.height)
-                .background(Color(uiColor: .systemBackground))
+                .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
                 // Native navigation controls behind the retained workspace must
                 // share its explicit front-to-back interaction boundary.
                 .accessibilityElement(children: .contain)

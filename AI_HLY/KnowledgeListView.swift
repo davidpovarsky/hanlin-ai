@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 28/3/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 
@@ -89,7 +90,7 @@ struct KnowledgeListView: View {
     
     @ViewBuilder
     private var content: some View {
-        List {
+        HanlinHostList(rows: .screen) {
             knowledgeRecordsSection
         }
         .listStyle(.plain)
@@ -239,7 +240,7 @@ struct KnowledgeListView: View {
             } label: {
                 Label(record.isPinned ? String(localized: "取消置顶", bundle: HanlinLocalization.bundle) : String(localized: "置顶知识", bundle: HanlinLocalization.bundle), systemImage: record.isPinned ? "pin.slash" : "pin")
             }
-            .tint(.hanlinHLBlue)
+            .hanlinHostTint(or: .hanlinHLBlue)
             
             Button {
                 editingRecord = record

@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -15,13 +16,13 @@ struct NativeAssistantToolGroupSettingsView: View {
     var body: some View {
         Group {
             if let group {
-                Form {
+                HanlinHostForm {
                     Section {
                         VStack(alignment: .center, spacing: 10) {
                             Image(systemName: group.systemImage)
                                 .font(HanlinTypography.largeTitle)
                                 .fontWeight(.bold)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 .padding(.top)
 
                             Text(group.title)
@@ -29,7 +30,7 @@ struct NativeAssistantToolGroupSettingsView: View {
 
                             Text(group.summary)
                                 .font(HanlinTypography.footnote)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .multilineTextAlignment(.center)
                                 .padding(.bottom)
                         }
@@ -56,7 +57,7 @@ struct NativeAssistantToolGroupSettingsView: View {
                                     Text(entry.title)
                                     Text(entry.summary)
                                         .font(HanlinTypography.caption)
-                                        .foregroundStyle(.secondary)
+                                        .hanlinSecondaryForeground()
                                     if entry.isSensitive {
                                         Label(String(localized: "Sensitive", bundle: HanlinLocalization.bundle), systemImage: "hand.raised.fill")
                                             .font(HanlinTypography.caption2)

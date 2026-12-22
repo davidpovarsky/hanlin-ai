@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct NativeToolErrorCard: View {
@@ -18,7 +19,7 @@ struct NativeToolErrorCard: View {
             if let body = block.body, !body.isEmpty {
                 Text(body)
                     .font(HanlinTypography.subheadline)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .lineLimit(3)
                     .textSelection(.enabled)
             }

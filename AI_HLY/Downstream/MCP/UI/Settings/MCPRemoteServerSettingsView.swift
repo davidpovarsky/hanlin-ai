@@ -1,5 +1,6 @@
 import AuthenticationServices
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Uses the original provider and registry. Registering a URL supplies no account
@@ -28,7 +29,7 @@ struct MCPRemoteServerSettingsView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(MCPL10n.string("Remote HTTPS MCP server")) {
                 TextField(MCPL10n.string("Display name"), text: $displayName)
                     .accessibilityIdentifier("hanlin-mcp-remote-name")
@@ -41,7 +42,7 @@ struct MCPRemoteServerSettingsView: View {
                 Toggle(MCPL10n.string("Enabled for new chats"), isOn: $enabledForNewChats)
                 Toggle(MCPL10n.string("Reconnect when the app becomes active"), isOn: $autoStart)
                 Text(MCPL10n.string("Enter the complete HTTPS MCP resource address supplied by your service."))
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).hanlinSecondaryForeground()
             }
             .disabled(isBusy)
 
@@ -54,7 +55,7 @@ struct MCPRemoteServerSettingsView: View {
                     }
                     if hasUnsavedChanges {
                         Text(MCPL10n.string("Save your changes before connecting."))
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).hanlinSecondaryForeground()
                     }
                     Button(MCPL10n.string("Sign in and connect")) {
                         perform {
@@ -81,7 +82,7 @@ struct MCPRemoteServerSettingsView: View {
                 }
                 Section {
                     Text(MCPL10n.string("Connections may stop when iPadOS suspends the app. Reconnect when the app is active."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).hanlinSecondaryForeground()
                     Button(MCPL10n.string("Remove server"), role: .destructive) {
                         perform {
                             try await provider.uninstallReporting(server)

@@ -300,16 +300,16 @@ struct HanlinMiniAppTransferView: View {
     @State private var confirmsRollback = false
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 if mode == .send {
                     Text("Copy your installed mini apps and their saved data to Hanlin MiniApps.", bundle: HanlinLocalization.bundle)
                     Text("Your original mini apps and AI conversations remain available in Hanlin.", bundle: HanlinLocalization.bundle)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 } else {
                     Text("Prepare a copy in Hanlin, then import it here.", bundle: HanlinLocalization.bundle)
                     Text("Existing data is kept. Conflicting data must be resolved before a copy can be imported.", bundle: HanlinLocalization.bundle)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
             }
             if let receipt {

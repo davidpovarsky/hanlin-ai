@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct NativeToolSearchResultCard: View {
@@ -28,13 +29,13 @@ struct NativeToolSearchResultCard: View {
                         if let subtitle = item.subtitle, !subtitle.isEmpty {
                             Text(subtitle)
                                 .font(HanlinTypography.caption)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .lineLimit(1)
                         }
                         if let body = item.body, !body.isEmpty {
                             Text(body)
                                 .font(HanlinTypography.subheadline)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .lineLimit(3)
                                 .textSelection(.enabled)
                         }

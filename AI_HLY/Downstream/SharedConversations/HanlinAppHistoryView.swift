@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinChatUI
 import HanlinHostContracts
@@ -40,6 +41,7 @@ private struct HanlinAppHistoryContent: View {
     let application: HanlinSharedHistoryApplication
     let onSelect: (HanlinSharedConversationSummary) -> Void
     @Environment(\.hanlinHostSurface) private var surface
+    @Environment(\.hanlinHostColors) private var hostColors
     @Environment(\.scenePhase) private var scenePhase
     @State private var query = ""
     @State private var sort: HanlinSharedConversationSort = .recent
@@ -72,12 +74,12 @@ private struct HanlinAppHistoryContent: View {
                 Label(surface.title ?? application.title,
                       systemImage: surface.systemImageName ?? application.systemImageName)
                     .font(surface.font(for: .headline) ?? .headline)
-                    .foregroundStyle(surface.foreground ?? .primary)
+                    .foregroundStyle(surface.foreground ?? hostColors.foreground ?? .primary)
                 if model.hasLoaded {
                     Text(String(format: HanlinSharedHistoryText.value("shown_count", "%lld conversations shown"),
                                 locale: .current, Int64(model.rows.count)))
                         .font(surface.font(for: .metadata) ?? .caption)
-                        .foregroundStyle(surface.secondaryForeground ?? .secondary)
+                        .foregroundStyle(surface.secondaryForeground ?? hostColors.secondaryForeground ?? .secondary)
                         .accessibilityIdentifier("hanlin-app-history-count")
                 }
             }
@@ -123,10 +125,10 @@ private struct HanlinAppHistoryContent: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background(surface.background ?? Color(uiColor: .systemBackground))
-        .foregroundStyle(surface.foreground ?? .primary)
+        .background(surface.background ?? hostColors.background ?? Color(uiColor: .systemBackground))
+        .foregroundStyle(surface.foreground ?? hostColors.foreground ?? .primary)
         .font(surface.font(for: .body) ?? .body)
-        .tint(surface.accent)
+        .tint(surface.accent ?? hostColors.accent)
         .navigationTitle(surface.title ?? application.title)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query,
@@ -174,9 +176,9 @@ private struct HanlinAppHistoryContent: View {
     private var rowBackground: some View {
         if let material = surface.material {
             Rectangle().fill(material)
-                .background(surface.surface ?? Color.clear)
+                .background(surface.surface ?? hostColors.surface ?? Color.clear)
         } else {
-            surface.surface ?? Color.clear
+            surface.surface ?? hostColors.surface ?? Color.clear
         }
     }
 
@@ -227,6 +229,7 @@ private struct HanlinSharedHistoryRow: View {
     let summary: HanlinSharedConversationSummary
     let applicationTitle: String
     @Environment(\.hanlinHostSurface) private var surface
+    @Environment(\.hanlinHostColors) private var hostColors
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
@@ -234,7 +237,7 @@ private struct HanlinSharedHistoryRow: View {
                  ? HanlinSharedHistoryText.value("untitled", "Untitled conversation")
                  : summary.title)
                 .font(surface.font(for: .headline) ?? .headline)
-                .foregroundStyle(surface.foreground ?? .primary)
+                .foregroundStyle(surface.foreground ?? hostColors.foreground ?? .primary)
                 .lineLimit(2)
             HStack {
                 Text(applicationTitle)
@@ -243,7 +246,7 @@ private struct HanlinSharedHistoryRow: View {
                 Text(summary.updatedAt, style: .date)
             }
             .font(surface.font(for: .metadata) ?? .caption)
-            .foregroundStyle(surface.secondaryForeground ?? .secondary)
+            .foregroundStyle(surface.secondaryForeground ?? hostColors.secondaryForeground ?? .secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 6)

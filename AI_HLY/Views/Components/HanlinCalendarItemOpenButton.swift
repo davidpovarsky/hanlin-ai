@@ -2,6 +2,7 @@ import EventKit
 import EventKitUI
 import HanlinLocalization
 import HanlinScriptDeviceServices
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Opens the saved record, never a title-based substitute or a generic Calendar
@@ -58,7 +59,7 @@ private struct HanlinSavedCalendarItemSheet: View {
                 case .event(let event):
                     EventDetails(event: event)
                 case .reminder(let reminder):
-                    Form {
+                    HanlinHostForm {
                         Section {
                             LabeledContent {
                                 Text(reminder.title)

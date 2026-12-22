@@ -1,4 +1,5 @@
 import Foundation
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Browses source files already retained in the original RuntimeCore workspaces.
@@ -58,7 +59,7 @@ struct ApplePlaygroundSavedSourcesView: View {
     private func text(_ key: String) -> String { ApplePlaygroundText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if isLoading { ProgressView() }
             if let error { Text(error).foregroundStyle(.orange).textSelection(.enabled) }
             if files.isEmpty && !isLoading {
@@ -70,8 +71,8 @@ struct ApplePlaygroundSavedSourcesView: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Label(file.relativePath, systemImage: "doc.text")
-                        if let date = file.modifiedAt { Text(date.formatted()).font(.caption).foregroundStyle(.secondary) }
-                        Text(file.workspaceName).font(.caption2).lineLimit(1).foregroundStyle(.secondary)
+                        if let date = file.modifiedAt { Text(date.formatted()).font(.caption).hanlinSecondaryForeground() }
+                        Text(file.workspaceName).font(.caption2).lineLimit(1).hanlinSecondaryForeground()
                     }
                 }
             }
@@ -108,7 +109,7 @@ private struct ApplePlaygroundSavedSourceView: View {
     private func text(_ key: String) -> String { ApplePlaygroundText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let error { Text(error).foregroundStyle(.orange).textSelection(.enabled) }
             if let source {
                 if let consumer = file.consumer {
@@ -116,7 +117,7 @@ private struct ApplePlaygroundSavedSourceView: View {
                         HanlinAppleCodePlaygroundView(descriptor: nil, scope: scope,
                             consumer: consumer, importedSource: source)
                     } label: { Label(text("playground.editCopy"), systemImage: "square.and.pencil") }
-                } else { Text(text("playground.savedParametersHelp")).font(.footnote).foregroundStyle(.secondary) }
+                } else { Text(text("playground.savedParametersHelp")).font(.footnote).hanlinSecondaryForeground() }
                 ShareLink(item: file.url) { Label(text("playground.exportSource"), systemImage: "square.and.arrow.up") }
                 Text(source).font(.caption.monospaced()).textSelection(.enabled)
                     .environment(\.layoutDirection, .leftToRight)

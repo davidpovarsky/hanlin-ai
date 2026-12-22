@@ -40,12 +40,12 @@ private struct HanlinTeamRunsContent: View {
     private var started: [UUID] { center.startedDefinitions.keys.sorted { $0.uuidString < $1.uuidString } }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let profile = center.profile {
                 Section {
                     Text(profile.name).font(.headline)
                     LabeledContent(text("profileRevision"), value: profile.revision.formatted())
-                    if profile.teams.isEmpty { Text(text("empty")).foregroundStyle(.secondary) }
+                    if profile.teams.isEmpty { Text(text("empty")).hanlinSecondaryForeground() }
                     ForEach(profile.teams) { definition in
                         NavigationLink {
                             HanlinTeamStartView(center: center, profile: profile, definition: definition)
@@ -53,7 +53,7 @@ private struct HanlinTeamRunsContent: View {
                             Label {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(definition.title)
-                                    Text(text("revision") + " " + definition.revision.formatted()).font(.caption).foregroundStyle(.secondary)
+                                    Text(text("revision") + " " + definition.revision.formatted()).font(.caption).hanlinSecondaryForeground()
                                 }
                             } icon: { Image(systemName: "play.circle") }
                         }.accessibilityIdentifier("hanlin-team-run-" + definition.id.uuidString)
@@ -73,7 +73,7 @@ private struct HanlinTeamRunsContent: View {
                                     HStack {
                                         if controller.isRunning { ProgressView().controlSize(.small) }
                                         Text(HanlinTeamRunLabels.state(controller.state))
-                                    }.font(.caption).foregroundStyle(.secondary)
+                                    }.font(.caption).hanlinSecondaryForeground()
                                 }
                             }
                         }
@@ -91,7 +91,7 @@ private struct HanlinTeamRunsContent: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(entry.definition.title).font(.headline)
                             Text(text("revision") + " " + entry.definition.revision.formatted()).font(.caption)
-                            if let date = entry.updatedAt { Text(date, style: .relative).font(.caption).foregroundStyle(.secondary) }
+                            if let date = entry.updatedAt { Text(date, style: .relative).font(.caption).hanlinSecondaryForeground() }
                         }
                     }.accessibilityIdentifier("hanlin-team-history-" + entry.invocationID.uuidString)
                 }
@@ -99,7 +99,7 @@ private struct HanlinTeamRunsContent: View {
             footer: { Text(text("historyFooter")) }
             if !center.warnings.isEmpty {
                 Section(text("historyWarnings")) {
-                    ForEach(Array(center.warnings.enumerated()), id: \.offset) { Text($0.element).foregroundStyle(.secondary).textSelection(.enabled) }
+                    ForEach(Array(center.warnings.enumerated()), id: \.offset) { Text($0.element).hanlinSecondaryForeground().textSelection(.enabled) }
                 }
             }
         }
@@ -124,7 +124,7 @@ private struct HanlinTeamStartView: View {
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Text(definition.title).font(.headline)
                 Text(definition.goal)
@@ -149,7 +149,7 @@ private struct HanlinTeamStartView: View {
                                     .tag(Optional(candidate.agentID)).disabled(profile == nil)
                             }
                         }
-                        Text(text("routingMode." + routing.mode.rawValue)).font(.caption).foregroundStyle(.secondary)
+                        Text(text("routingMode." + routing.mode.rawValue)).font(.caption).hanlinSecondaryForeground()
                     } else {
                         LabeledContent(member.title, value: member.dynamicProfile?.name
                             ?? center.candidates.first(where: { $0.id == member.agent?.agentID })?.name ?? text("unavailable"))
@@ -182,7 +182,7 @@ private struct HanlinTeamRecordedRunView: View {
     private var entry: HanlinTeamRunHistory? { center.history.first { $0.id == initial.id } }
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
     var body: some View {
-        List {
+        HanlinHostList {
             if let entry {
                 Section {
                     Text(entry.definition.goal)
@@ -195,11 +195,11 @@ private struct HanlinTeamRecordedRunView: View {
                 ForEach(entry.definition.members) { definition in
                     Section(definition.title) {
                         let receipts = entry.members.filter { $0.memberID == definition.id }
-                        if receipts.isEmpty { Text(text("noMemberReceipt")).foregroundStyle(.secondary) }
+                        if receipts.isEmpty { Text(text("noMemberReceipt")).hanlinSecondaryForeground() }
                         ForEach(receipts) { member in
                             VStack(alignment: .leading, spacing: 7) {
                                 if let profile = member.profile { Text(profile.name).font(.headline) }
-                                Text(text("outcome." + member.outcome)).foregroundStyle(.secondary)
+                                Text(text("outcome." + member.outcome)).hanlinSecondaryForeground()
                                 Text(member.id.uuidString).font(.caption.monospaced()).textSelection(.enabled)
                                 if !member.output.isEmpty {
                                     DisclosureGroup(text("recordedOutput")) { Text(member.output).textSelection(.enabled) }
@@ -230,7 +230,7 @@ private struct HanlinTeamConversationActivity: View {
     }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let controller {
                 Section {
                     Text(HanlinTeamRunLabels.state(controller.state))

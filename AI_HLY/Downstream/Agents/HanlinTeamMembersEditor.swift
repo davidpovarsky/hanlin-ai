@@ -13,7 +13,7 @@ struct HanlinTeamMembersEditor: View {
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 ForEach($definition.members) { $member in
                     NavigationLink {
@@ -23,7 +23,7 @@ struct HanlinTeamMembersEditor: View {
                         Label {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(member.title)
-                                Text(HanlinTeamMemberKind(member).title).font(.caption).foregroundStyle(.secondary)
+                                Text(HanlinTeamMemberKind(member).title).font(.caption).hanlinSecondaryForeground()
                             }
                         } icon: { Image(systemName: HanlinTeamMemberKind(member).symbol) }
                     }
@@ -65,7 +65,7 @@ private struct HanlinTeamMemberEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("memberTitle"), text: $member.title)
                 HanlinAgentLineListField(title: text("roles"), values: $member.roles)
@@ -175,7 +175,7 @@ private struct HanlinTeamAgentReferenceFields: View {
         if let revision = reference.revision {
             LabeledContent(text("revision"), value: revision.formatted())
             if saved?.revision != revision {
-                Label(text("pinnedRevisionUnavailable"), systemImage: "exclamationmark.circle").foregroundStyle(.secondary)
+                Label(text("pinnedRevisionUnavailable"), systemImage: "exclamationmark.circle").hanlinSecondaryForeground()
                 if let saved {
                     Button(text("useCurrentRevision") + " " + saved.revision.formatted()) { reference.revision = saved.revision }
                 }
@@ -196,7 +196,7 @@ private struct HanlinTeamRoutingEditor: View {
     private func name(_ id: UUID) -> String { models.first { $0.id == id }?.presentationName ?? id.uuidString }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Picker(text("routingMode"), selection: $routing.mode) {
                     ForEach(HanlinAgentRoutingConfiguration.Mode.allCases, id: \.self) {
@@ -225,7 +225,7 @@ private struct HanlinTeamRoutingEditor: View {
                 ForEach(routing.requiredCapabilities, id: \.selectionKey) { attachment in
                     VStack(alignment: .leading, spacing: 3) {
                         Text(attachment.title)
-                        if let action = attachment.actionID { Text(action).font(.caption).foregroundStyle(.secondary) }
+                        if let action = attachment.actionID { Text(action).font(.caption).hanlinSecondaryForeground() }
                     }
                 }
                 .onDelete { routing.requiredCapabilities.remove(atOffsets: $0) }

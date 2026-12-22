@@ -1,5 +1,6 @@
 import HanlinLocalization
 import SwiftData
+import HanlinPlatformContracts
 import SwiftUI
 
 struct ChatSavedExcerptsView: View {
@@ -17,14 +18,14 @@ struct ChatSavedExcerptsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 ForEach(filtered) { excerpt in
                     NavigationLink {
                         savedDetail(excerpt)
                     } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(excerpt.quote).lineLimit(4).accessibilityIdentifier("hanlin-saved-excerpt-text")
-                            Text(excerpt.sourceTitle).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            Text(excerpt.sourceTitle).font(HanlinTypography.caption).hanlinSecondaryForeground()
                             Text(excerpt.createdAt, style: .date).font(HanlinTypography.caption2).foregroundStyle(.tertiary)
                         }
                     }
@@ -76,7 +77,7 @@ struct ChatSavedExcerptsView: View {
                     if ChatSavedExcerpt.digest(message.text ?? "") != excerpt.sourceDigest,
                        ChatSavedExcerpt.digest(message.translatedText ?? "") != excerpt.sourceDigest {
                         Text("The source message has changed. Your saved text is kept.", bundle: HanlinLocalization.bundle)
-                            .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            .font(HanlinTypography.caption).hanlinSecondaryForeground()
                     }
                     Button {
                         openSource(chat, destination)
@@ -87,7 +88,7 @@ struct ChatSavedExcerptsView: View {
                     .accessibilityIdentifier("hanlin-saved-open-source")
                 } else {
                     Label(hanlin: "The original message is no longer available. Your saved text is kept.", systemImage: "bubble.left.and.exclamationmark.bubble.right")
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
             }.padding()
         }

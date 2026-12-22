@@ -104,8 +104,9 @@ struct HanlinComposerGeneralActionsView: View {
         return coordinator.responsiveSize(target: target)
     }
 
+    @Environment(\.hanlinHostColors) private var hostColors
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        temporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
     }
 
     var body: some View {
@@ -231,7 +232,7 @@ struct HanlinComposerGeneralActionsView: View {
             }
             Text(String(localized: "Add Content", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
             HStack(spacing: 9) {
                 if !capability.isLocal {
                     attachmentTile(title: String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera.fill",
@@ -253,7 +254,7 @@ struct HanlinComposerGeneralActionsView: View {
             #endif
             Text(String(localized: "hanlin.morph.agentCapabilitiesTitle", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
             capabilityTiles
             Button {
                 coordinator.pushGeneralSubroute(.prompts, reduceMotion: true)
@@ -277,7 +278,7 @@ struct HanlinComposerGeneralActionsView: View {
             }
             .font(HanlinTypography.caption)
             .buttonStyle(.plain)
-            .foregroundStyle(HanlinMorphStyle.azure)
+            .foregroundStyle(HanlinHostStyle.accent(or: HanlinMorphStyle.azure))
             .disabled(isResponding)
             .accessibilityIdentifier("hanlin-general-share-inbox")
         }
@@ -399,7 +400,7 @@ struct HanlinComposerGeneralActionsView: View {
                 if !capability.supportsMultimodal && !capability.isLocal {
                     Text(String(localized: "Tip: The current model is not a native vision model; attached images will use visual assistance descriptions.", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption2)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .padding(.horizontal, 4)
                 }
 
@@ -513,7 +514,7 @@ struct HanlinComposerGeneralActionsView: View {
             HStack {
                 Text(String(localized: "Saved Prompts", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                 Spacer()
                 Button {
                     coordinator.pushGeneralSubroute(.prompts, reduceMotion: reduceMotion)
@@ -546,7 +547,7 @@ struct HanlinComposerGeneralActionsView: View {
                                 .foregroundStyle(.primary)
                             Text(String(localized: "Create or manage templates in Prompt Library", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                         Spacer()
                     }
@@ -576,7 +577,7 @@ struct HanlinComposerGeneralActionsView: View {
                                     }
                                     Text(item.content ?? "")
                                         .font(HanlinTypography.caption2)
-                                        .foregroundStyle(.secondary)
+                                        .hanlinSecondaryForeground()
                                         .lineLimit(2)
                                         .multilineTextAlignment(.leading)
                                 }
@@ -660,21 +661,21 @@ struct HanlinComposerGeneralActionsView: View {
                     .minimumScaleFactor(0.8)
                 Text(subtitle)
                     .font(HanlinTypography.caption2)
-                    .foregroundStyle(.white.opacity(0.88))
+                    .foregroundStyle(HanlinHostStyle.accentForeground(or: .white.opacity(0.88)))
                     .lineLimit(1)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
             .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.cardMinimumHeight, alignment: .leading)
             .padding(.horizontal, HanlinMorphStyle.cardHorizontalInset)
             .padding(.vertical, HanlinMorphStyle.cardVerticalInset)
         }
         .buttonStyle(.plain)
-        .background(HanlinMorphStyle.blue, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
-        .glassEffect(.regular.tint(HanlinMorphStyle.blue.opacity(0.55)).interactive(),
+        .background(HanlinHostStyle.accent(or: HanlinMorphStyle.blue), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
+        .glassEffect(.regular.tint((hostColors.accent ?? HanlinMorphStyle.blue).opacity(0.55)).interactive(),
                      in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous)
-                .strokeBorder(HanlinMorphStyle.azure.opacity(0.58), lineWidth: 1)
+                .strokeBorder(HanlinHostStyle.accent(or: HanlinMorphStyle.azure).opacity(0.58), lineWidth: 1)
                 .allowsHitTesting(false)
         }
         // The shell's three IDs alone own opening/closing. Tile IDs must not
@@ -861,7 +862,7 @@ struct HanlinComposerGeneralActionsView: View {
                                         if let content = item.content, !content.isEmpty {
                                             Text(content)
                                                 .font(HanlinTypography.caption)
-                                                .foregroundStyle(.secondary)
+                                                .hanlinSecondaryForeground()
                                                 .lineLimit(2)
                                         }
                                     }
@@ -997,7 +998,7 @@ struct HanlinComposerGeneralActionsView: View {
             VStack(alignment: .leading, spacing: HanlinControlMetrics.sectionSpacing) {
                 Text(String(localized: "Select Aspect Ratio", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
 
                 ForEach([
                     ("square", String(localized: "Square (1:1)", bundle: HanlinLocalization.bundle), "square"),
@@ -1062,7 +1063,7 @@ struct HanlinComposerGeneralActionsView: View {
             VStack(spacing: 7) {
                 Image(systemName: systemImage)
                     .font(HanlinTypography.title3)
-                    .foregroundStyle(disabled ? Color.secondary : HanlinMorphStyle.azure)
+                    .foregroundStyle(disabled ? HanlinHostStyle.original(.secondary) : .accent(or: HanlinMorphStyle.azure))
                 Text(title)
                     .font(HanlinTypography.subheadline.weight(.medium))
                     .foregroundStyle(disabled ? .secondary : .primary)
@@ -1099,7 +1100,7 @@ struct HanlinComposerGeneralActionsView: View {
                         .foregroundStyle(.primary)
                     Text(subtitle)
                         .font(HanlinTypography.caption2)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(1)
                 }
             }
@@ -1131,7 +1132,7 @@ struct HanlinComposerGeneralActionsView: View {
                     .foregroundStyle(.primary)
                 Text(subtitle)
                     .font(HanlinTypography.caption2)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .lineLimit(1)
             }
 
@@ -1140,7 +1141,7 @@ struct HanlinComposerGeneralActionsView: View {
             if showsChevron {
                 Image(systemName: "chevron.forward")
                     .font(HanlinTypography.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .padding(.horizontal, 8)
@@ -1340,8 +1341,9 @@ struct HanlinComposerToolsRootView: View {
         return coordinator.responsiveSize(target: target)
     }
 
+    @Environment(\.hanlinHostColors) private var hostColors
     private var accentColor: Color {
-        temporaryRecord ? .primary : .hanlinHLBluefont
+        temporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
     }
 
     var body: some View {
@@ -1469,7 +1471,7 @@ struct HanlinComposerToolsRootView: View {
                                     .font(HanlinTypography.footnote.weight(.medium))
                                 Text(String(localized: "When enabled, the model can call built-in tools, skills, and MCP servers as needed", bundle: HanlinLocalization.bundle))
                                     .font(HanlinTypography.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .hanlinSecondaryForeground()
                                     .lineLimit(1)
                             }
                         }
@@ -1485,7 +1487,7 @@ struct HanlinComposerToolsRootView: View {
                             .foregroundStyle(.orange)
                         Text(String(format: String(localized: "The current model \"%@\" does not support tool calling. You can still browse and manage skills and MCP.", bundle: HanlinLocalization.bundle), capability.displayName))
                             .font(HanlinTypography.caption2)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                             .lineLimit(2)
                     }
                     .padding(6)
@@ -1597,7 +1599,7 @@ struct HanlinComposerToolsRootView: View {
                                             .font(HanlinTypography.subheadline.weight(.semibold))
                                         Text(String(format: String(localized: "%lld capabilities", bundle: HanlinLocalization.bundle), group.toolEntries.count))
                                             .font(HanlinTypography.caption2)
-                                            .foregroundStyle(.secondary)
+                                            .hanlinSecondaryForeground()
                                     }
                                 }
                             }
@@ -1616,7 +1618,7 @@ struct HanlinComposerToolsRootView: View {
                                                 .font(HanlinTypography.caption.weight(.medium))
                                             Text(entry.name)
                                                 .font(HanlinTypography.caption2.monospaced())
-                                                .foregroundStyle(.secondary)
+                                                .hanlinSecondaryForeground()
                                         }
                                     }
                                     .tint(accentColor)
@@ -1679,11 +1681,11 @@ struct HanlinComposerToolsRootView: View {
                                         .font(HanlinTypography.subheadline.weight(.medium))
                                     Text(skill.id.rawValue)
                                         .font(HanlinTypography.caption2.monospaced())
-                                        .foregroundStyle(.secondary)
+                                        .hanlinSecondaryForeground()
                                 }
                                 Text(skill.summary.preferredValue())
                                     .font(HanlinTypography.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .hanlinSecondaryForeground()
                                     .lineLimit(2)
                             }
                         }
@@ -1701,7 +1703,7 @@ struct HanlinComposerToolsRootView: View {
                             Spacer()
                             Image(systemName: "chevron.forward")
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                         .padding(10)
                         .background(accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius, style: .continuous))
@@ -1750,7 +1752,7 @@ struct HanlinComposerToolsRootView: View {
                                 .font(HanlinTypography.subheadline.weight(.medium))
                             Text(mcpProvider.configuration.isEnabled ? String(localized: "Enabled", bundle: HanlinLocalization.bundle) : String(localized: "Disabled", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                     }
                     .tint(.hanlinHLTeal)
@@ -1769,13 +1771,13 @@ struct HanlinComposerToolsRootView: View {
                         VStack(spacing: 6) {
                             Image(systemName: "server.rack")
                                 .font(HanlinTypography.title3)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                             Text(String(localized: "No MCP servers installed (server_installed: false)", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.caption.weight(.medium))
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                             Text(String(localized: "You can ask the assistant to install servers via chat, or configure them in Settings below.", bundle: HanlinLocalization.bundle))
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                                 .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity)
@@ -1813,7 +1815,7 @@ struct HanlinComposerToolsRootView: View {
                                             .font(HanlinTypography.subheadline.weight(.semibold))
                                         Text("\(server.packageName) @ \(server.resolvedVersion)", bundle: HanlinLocalization.bundle)
                                             .font(HanlinTypography.caption2.monospaced())
-                                            .foregroundStyle(.secondary)
+                                            .hanlinSecondaryForeground()
                                     }
                                 }
                                 .tint(.hanlinHLTeal)
@@ -1861,7 +1863,7 @@ struct HanlinComposerToolsRootView: View {
                             Spacer()
                             Image(systemName: "chevron.forward")
                                 .font(HanlinTypography.caption2)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                         .padding(10)
                         .background(accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: HanlinControlMetrics.rowCornerRadius, style: .continuous))
@@ -1961,7 +1963,7 @@ struct HanlinComposerToolsRootView: View {
                     .lineLimit(1)
                 Text(subtitle)
                     .font(HanlinTypography.caption2)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .lineLimit(1)
             }
 

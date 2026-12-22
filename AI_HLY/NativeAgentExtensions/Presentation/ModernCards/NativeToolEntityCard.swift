@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct NativeToolEntityCard: View {
@@ -32,7 +33,7 @@ struct NativeToolEntityCard: View {
                 ForEach(block.keyValues.prefix(4)) { pair in
                     LabeledContent(pair.key) {
                         Text(pair.value)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                             .multilineTextAlignment(.leading)
                             .lineLimit(2)
                     }
@@ -41,7 +42,7 @@ struct NativeToolEntityCard: View {
                 if let footnote = block.footnote, !footnote.isEmpty {
                     Text(footnote)
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(2)
                 }
             }

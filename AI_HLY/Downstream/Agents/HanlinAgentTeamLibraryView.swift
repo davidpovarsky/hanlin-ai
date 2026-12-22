@@ -22,7 +22,7 @@ struct HanlinAgentTeamLibraryView: View {
     private func text(_ key: String) -> String { HanlinTeamText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 if profile.teams.isEmpty {
                     ContentUnavailableView(text("empty"), systemImage: "person.3",
@@ -32,14 +32,14 @@ struct HanlinAgentTeamLibraryView: View {
                     Button { editing = .init(draft: team, original: team) } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(team.title).font(.headline).foregroundStyle(.primary)
-                            Text(team.goal).font(.subheadline).foregroundStyle(.secondary).lineLimit(3)
+                            Text(team.goal).font(.subheadline).hanlinSecondaryForeground().lineLimit(3)
                             HStack {
                                 Text(text("revision") + " " + team.revision.formatted())
                                 Text("·")
                                 Text(text("scheduling." + team.scheduling.rawValue))
                                 Text("·")
                                 Text(team.members.count.formatted() + " " + text("members"))
-                            }.font(.caption).foregroundStyle(.secondary)
+                            }.font(.caption).hanlinSecondaryForeground()
                         }
                     }
                     .accessibilityIdentifier("hanlin-team-edit-" + team.id.uuidString)
@@ -127,7 +127,7 @@ private struct HanlinTeamDefinitionEditor: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("title"), text: $draft.title)
                 TextField(text("goal"), text: $draft.goal, axis: .vertical)
@@ -143,7 +143,7 @@ private struct HanlinTeamDefinitionEditor: View {
                         capabilities: capabilities, models: models, validity: validity)
                 } label: { LabeledContent(text("members"), value: draft.members.count.formatted()) }
                 if draft.members.contains(where: { $0.dynamicProfile != nil }), !owner.runtime.allowsDynamicChildren {
-                    Label(text("dynamicDisabled"), systemImage: "exclamationmark.circle").foregroundStyle(.secondary)
+                    Label(text("dynamicDisabled"), systemImage: "exclamationmark.circle").hanlinSecondaryForeground()
                 }
             }
             Section(text("inputSchema")) {

@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -59,7 +60,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 TextField(text("workspace.artifactTitle"), text: $title)
                 if !mode.isMetadata {
@@ -87,9 +88,9 @@ struct HanlinWorkspaceArtifactEditorView: View {
                             Label(imported.name, systemImage: "doc")
                             if let byteCount = imported.byteCount {
                                 Text(ByteCountFormatter.string(fromByteCount: Int64(byteCount), countStyle: .file))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).hanlinSecondaryForeground()
                             }
-                            Text(text("workspace.importOnSave")).font(.caption).foregroundStyle(.secondary)
+                            Text(text("workspace.importOnSave")).font(.caption).hanlinSecondaryForeground()
                         }
                         if importID != nil {
                             HStack {

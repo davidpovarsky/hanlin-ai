@@ -6,6 +6,7 @@ import HanlinLocalization
 //  Created by 哆啦好多梦 on 22/3/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 @preconcurrency import Speech
@@ -43,7 +44,7 @@ struct VoiceInputView: View {
                 ScrollView(.horizontal) {
                     Text(speechRecognizer.recognizedText)
                         .lineLimit(1)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .padding(12)
                 }
                 .defaultScrollAnchor(.trailing)
@@ -98,29 +99,29 @@ struct VoiceInputView: View {
                         .foregroundColor(.orange)
                     Text(reason)
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     Spacer()
                     Button(action: openSettings) {
                         Text(String(localized: "打开“设置”", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
                             .fontWeight(.medium)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     }
                 }
                 .padding(.horizontal)
             } else if case .restricted = speechRecognizer.permissionStatus {
                 HStack(spacing: 8) {
                     Image(systemName: "lock.shield.fill")
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     Text(String(localized: "语音识别已被系统限制使用", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     Spacer()
                     Button(action: openSettings) {
                         Text(String(localized: "打开“设置”", bundle: HanlinLocalization.bundle))
                             .font(HanlinTypography.caption)
                             .fontWeight(.medium)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     }
                 }
                 .padding(.horizontal)
@@ -156,7 +157,7 @@ struct VoiceInputView: View {
                     .scaledToFit()
                     .frame(width: 40, height: 40)
                     .font(HanlinTypography.fixed(size: 40))
-                    .foregroundColor(speechRecognizer.isRecording ? .hanlinHLRed : isOptimizing ? .gray : .hanlinHLBluefont)
+                    .foregroundStyle(speechRecognizer.isRecording ? HanlinHostStyle.original(.hanlinHLRed) : isOptimizing ? .original(.gray) : .accent(or: .hanlinHLBluefont))
                     .padding(12)
                 }
                 .disabled(isOptimizing)
@@ -190,7 +191,7 @@ struct VoiceInputView: View {
                             ProgressView()
                                 .frame(width: 40, height: 40)
                                 .font(HanlinTypography.fixed(size: 40))
-                                .background(Capsule().fill(Color(.hanlinHLBluefont).opacity(0.1)))
+                                .background(Capsule().fill(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1)))
                                 .padding(.vertical, 12)
                         } else if optimized {
                             Image(systemName: "arrow.uturn.backward.circle")
@@ -198,7 +199,7 @@ struct VoiceInputView: View {
                                 .scaledToFit()
                                 .frame(width: 40, height: 40)
                                 .font(HanlinTypography.fixed(size: 40))
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 .padding(.vertical, 12)
                         } else {
                             Image(systemName: "hammer.circle")
@@ -206,7 +207,7 @@ struct VoiceInputView: View {
                                 .scaledToFit()
                                 .frame(width: 40, height: 40)
                                 .font(HanlinTypography.fixed(size: 40))
-                                .foregroundColor(speechRecognizer.isRecording ? .gray : .hanlinHLBluefont)
+                                .foregroundStyle(speechRecognizer.isRecording ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                                 .padding(.vertical, 12)
                         }
                     }
@@ -237,7 +238,7 @@ struct VoiceInputView: View {
                         .scaledToFit()
                         .frame(width: 40, height: 40)
                         .font(HanlinTypography.fixed(size: 40))
-                        .foregroundColor(speechRecognizer.isRecording ? .gray : .hanlinHLBluefont)
+                        .foregroundStyle(speechRecognizer.isRecording ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                         .padding(12)
                 }
                 .disabled(isOptimizing || speechRecognizer.isRecording)
@@ -246,7 +247,7 @@ struct VoiceInputView: View {
             .background(
                 BlurView(style: .systemUltraThinMaterial)
                     .clipShape(RoundedRectangle(cornerRadius: 32))
-                    .shadow(color: .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(.accent(or: .hanlinHLBlue), radius: 1)
             )
             .padding(.horizontal)
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -254,7 +255,7 @@ struct VoiceInputView: View {
             Spacer()
         }
         .padding(12)
-        .background(Color(.systemGray6))
+        .background(HanlinHostStyle.background(or: Color(uiColor: .systemGray6)))
         .onAppear {
             speechRecognizer.viewDidAppear()
         }
@@ -329,7 +330,7 @@ struct WaveformBarsView: View {
                     let normalized = max(0.1, min(amplitude * 35, 1.0))
 
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(Color.hanlinHLBluefont)
+                        .fill(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .frame(
                             width: barWidth,
                             height: min(CGFloat(normalized) * geometry.size.height, 40)

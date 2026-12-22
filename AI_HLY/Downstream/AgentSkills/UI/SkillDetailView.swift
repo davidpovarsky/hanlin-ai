@@ -32,7 +32,7 @@ struct SkillDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        List {
+        HanlinHostList {
             headerSection
             statusSection
             SkillExecutionPlanSection(skillID: skillID, resources: resources)
@@ -118,7 +118,7 @@ struct SkillDetailView: View {
                 HStack(alignment: .center, spacing: 12) {
                     Image(systemName: iconName)
                         .font(HanlinTypography.fixed(size: 32))
-                        .foregroundColor(.accentColor)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .accentColor))
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(descriptor?.title.preferredValue() ?? skillID.rawValue)
@@ -126,7 +126,7 @@ struct SkillDetailView: View {
                             .accessibilityIdentifier("hanlin-skill-detail-title")
                         Text(skillID.rawValue)
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                     }
 
                     Spacer()
@@ -171,7 +171,7 @@ struct SkillDetailView: View {
             if instructionsText.isEmpty {
                 Text("No instructions provided.", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             } else {
                 Text(instructionsText)
                     .font(HanlinTypography.footnote.monospaced())
@@ -187,13 +187,13 @@ struct SkillDetailView: View {
             if tools.isEmpty {
                 Text("None specified.", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             } else {
                 ForEach(tools, id: \.self) { tool in
                     HStack {
                         Image(systemName: "wrench.and.screwdriver")
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                         Text(tool)
                             .font(HanlinTypography.subheadline.monospaced())
                     }
@@ -242,7 +242,7 @@ struct SkillDetailView: View {
             if resources.isEmpty {
                 Text(SkillL10n.string("No resources"))
                     .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
+                    .hanlinSecondaryForeground(or: .secondary)
             } else {
                 ForEach(resources) { res in
                     HStack {
@@ -251,7 +251,7 @@ struct SkillDetailView: View {
                                 .font(HanlinTypography.subheadline.monospaced())
                             Text(ByteCountFormatter.string(fromByteCount: res.byteCount, countStyle: .file))
                                 .font(HanlinTypography.caption2)
-                                .foregroundColor(.secondary)
+                                .hanlinSecondaryForeground(or: .secondary)
                         }
 
                         Spacer()
@@ -316,7 +316,7 @@ struct SkillDetailView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("SHA-256", bundle: HanlinLocalization.bundle)
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
+                            .hanlinSecondaryForeground(or: .secondary)
                         Text(sha)
                             .font(HanlinTypography.caption2.monospaced())
                             .foregroundColor(.primary)
@@ -447,7 +447,7 @@ struct SkillDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                         .padding()
                 }
             }
@@ -465,7 +465,7 @@ struct SkillDetailView: View {
 
     private var addResourceSheet: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 if let err = addResourceError {
                     Section {
                         Text(err)
@@ -510,7 +510,7 @@ struct SkillDetailView: View {
 
     private func binaryMetadataSheet(_ res: SkillResourceFile) -> some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section(header: Text("Binary Resource Info", bundle: HanlinLocalization.bundle)) {
                     LabeledContent(hanlin: "Relative Path", value: res.relativePath)
                     LabeledContent(hanlin: "File Size", value: ByteCountFormatter.string(fromByteCount: res.byteCount, countStyle: .file))
@@ -532,7 +532,7 @@ struct SkillDetailView: View {
 
     private func editResourceSheet(_ res: SkillResourceFile) -> some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 if let err = editResourceError {
                     Section {
                         Text(err)

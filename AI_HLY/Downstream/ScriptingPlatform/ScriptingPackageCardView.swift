@@ -1,4 +1,5 @@
 import HanlinScriptStore
+import HanlinPlatformContracts
 import SwiftUI
 
 struct ScriptingPackageCardView: View {
@@ -15,11 +16,11 @@ struct ScriptingPackageCardView: View {
                 .lineLimit(2)
             Text(package.manifest?.description ?? "Scripting package")
                 .font(HanlinTypography.subheadline)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .lineLimit(2)
             Label(package.enabled ? "Enabled" : "Disabled", systemImage: package.enabled ? "checkmark.circle" : "pause.circle")
                 .font(HanlinTypography.caption)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
         }
         .frame(maxWidth: .infinity, minHeight: 180, alignment: .topLeading)
         .padding(18)

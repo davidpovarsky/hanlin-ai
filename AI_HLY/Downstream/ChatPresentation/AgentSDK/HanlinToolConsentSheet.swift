@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 /// The user reviews the same immutable request the original Host will validate again.
@@ -9,13 +10,13 @@ struct HanlinToolConsentSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 Section {
                     LabeledContent(hanlin: "Tool", value: request.tool)
                     Text(request.remembersDecision
                         ? String(localized: "This permission will also apply in your other conversations.", bundle: HanlinLocalization.bundle)
                         : String(localized: "This operation uses Hanlin’s access. Review its request before allowing it once.", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                        .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
                 Section(hanlin: "Request") {
                     Text(String(decoding: request.originalArgumentsJSON ?? Data(), as: UTF8.self))

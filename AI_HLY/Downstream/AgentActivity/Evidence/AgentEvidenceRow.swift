@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 
@@ -11,7 +12,7 @@ struct AgentEvidenceRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: iconName)
                 .font(HanlinTypography.fixed(size: 17, weight: .medium))
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .frame(width: 28, height: 28)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -22,13 +23,13 @@ struct AgentEvidenceRow: View {
                 if let metadataText {
                     Text(metadataText)
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .textSelection(.enabled)
                 }
                 if let snippet = item.snippet, !snippet.isEmpty {
                     Text(snippet)
                         .font(HanlinTypography.footnote)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .lineLimit(3)
                         .textSelection(.enabled)
                 }

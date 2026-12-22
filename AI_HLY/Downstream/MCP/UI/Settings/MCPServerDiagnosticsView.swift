@@ -1,10 +1,11 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPDiagnosticsView: View {
     @State private var provider = MCPRuntimeProvider.shared
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(MCPL10n.string("Node host status")) {
                 MCPRuntimeStatusView(snapshot: provider.runtimeSnapshot)
                 NavigationLink(MCPL10n.string("View runtime logs")) {
@@ -53,7 +54,7 @@ struct MCPServerDiagnosticsView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section(MCPL10n.string("Runtime phase")) {
                 LabeledContent(MCPL10n.string("Runtime phase"), value: phaseTitle)
                 LabeledContent(MCPL10n.string("Generation"), value: "\(status.generation)")
@@ -132,7 +133,7 @@ struct MCPServerDiagnosticsView: View {
                     }
                 Text(MCPL10n.string("Preloading shortens the first-use wait. It is not required to use the server in a chat."))
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
             }
         }
         .navigationTitle(server.displayName)
@@ -153,7 +154,7 @@ struct MCPServerDiagnosticsView: View {
     @ViewBuilder
     private func diagnosticPath(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(HanlinTypography.caption).foregroundStyle(.secondary)
+            Text(title).font(HanlinTypography.caption).hanlinSecondaryForeground()
             Text(value).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)
         }
     }

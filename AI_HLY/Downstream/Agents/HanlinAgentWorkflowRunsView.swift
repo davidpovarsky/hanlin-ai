@@ -59,13 +59,13 @@ private struct HanlinWorkflowRunsContent: View {
     private func text(_ key: String) -> String { HanlinWorkflowRunText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let profile = center.profile {
                 Section {
                     Text(profile.name).font(.headline)
                     LabeledContent(text("workflow.run.profileRevision"), value: profile.revision.formatted())
                     if profile.workflows.isEmpty {
-                        Text(text("workflow.run.noDefinitions")).foregroundStyle(.secondary)
+                        Text(text("workflow.run.noDefinitions")).hanlinSecondaryForeground()
                     }
                     ForEach(profile.workflows) { definition in
                         NavigationLink {
@@ -75,7 +75,7 @@ private struct HanlinWorkflowRunsContent: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(definition.title)
                                     Text(text("workflow.run.revision") + " " + definition.revision.formatted())
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).hanlinSecondaryForeground()
                                 }
                             } icon: { Image(systemName: "play.circle") }
                         }
@@ -117,7 +117,7 @@ private struct HanlinWorkflowRunsContent: View {
             if !center.historyWarnings.isEmpty {
                 Section(text("workflow.run.historyWarnings")) {
                     ForEach(Array(center.historyWarnings.enumerated()), id: \.offset) { item in
-                        Text(item.element).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(item.element).font(.callout).hanlinSecondaryForeground().textSelection(.enabled)
                     }
                 }
             }
@@ -149,14 +149,14 @@ private struct HanlinWorkflowRunSummary: View {
                 Text(HanlinWorkflowRunText.state(entry.run.state))
                 Text("·")
                 Text(text(live ? "workflow.run.liveOwner" : "workflow.run.storedReceipt"))
-            }.font(.caption).foregroundStyle(.secondary)
+            }.font(.caption).hanlinSecondaryForeground()
             if !entry.conversationTitle.isEmpty {
-                Text(entry.conversationTitle).font(.caption).foregroundStyle(.secondary)
+                Text(entry.conversationTitle).font(.caption).hanlinSecondaryForeground()
             }
             HStack {
                 Text(entry.run.updatedAt, style: .relative)
                 if entry.temporary { Text("·"); Text(text("workflow.run.temporary")) }
-            }.font(.caption).foregroundStyle(.secondary)
+            }.font(.caption).hanlinSecondaryForeground()
         }
     }
 }
@@ -173,7 +173,7 @@ private struct HanlinWorkflowStartView: View {
     private func text(_ key: String) -> String { HanlinWorkflowRunText.value(key) }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 Text(definition.title).font(.headline)
                 if !definition.summary.isEmpty { Text(definition.summary) }
@@ -275,7 +275,7 @@ private struct HanlinWorkflowRunDetailView: View {
     }
 
     private func detail(_ entry: HanlinWorkflowRunEntry) -> some View {
-        List {
+        HanlinHostList {
             Section {
                 HanlinWorkflowRunSummary(entry: entry, live: center.hasLiveOwner(entry), executing: center.isExecuting(entry))
                 LabeledContent(text("workflow.run.profileRevision"), value: entry.run.profile.revision.formatted())
@@ -311,7 +311,7 @@ private struct HanlinWorkflowRunDetailView: View {
                     }
                     if center.cancellationRequests.contains(entry.id) {
                         Label(text("workflow.run.cancellationRequested"), systemImage: "clock")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).hanlinSecondaryForeground()
                     }
                 }
             } footer: { Text(text("workflow.run.controlFooter")) }
@@ -378,7 +378,7 @@ private struct HanlinWorkflowRunDetailView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(checkpoint.path).font(.system(.body, design: .monospaced))
                     .environment(\.layoutDirection, .leftToRight)
-                Text(HanlinWorkflowRunText.checkpoint(checkpoint.state)).font(.caption).foregroundStyle(.secondary)
+                Text(HanlinWorkflowRunText.checkpoint(checkpoint.state)).font(.caption).hanlinSecondaryForeground()
             }
         }
     }
@@ -416,7 +416,7 @@ private struct HanlinWorkflowInterventionView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 HanlinWorkflowCodableField(text("workflow.run.variablePatch"), key: "workflow-run-patch", value: $patch) { key, valid in
                     if valid { invalid.remove(key) } else { invalid.insert(key) }

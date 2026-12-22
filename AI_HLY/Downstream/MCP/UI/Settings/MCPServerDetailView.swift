@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPServerDetailView: View {
@@ -15,7 +16,7 @@ struct MCPServerDetailView: View {
     }
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             if requiresRepair {
                 Section(MCPL10n.string("Installation repair")) {
                     Text(MCPL10n.string(

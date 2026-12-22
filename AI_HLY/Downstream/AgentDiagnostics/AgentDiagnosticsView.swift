@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 import UIKit
 
@@ -14,7 +15,7 @@ struct AgentDiagnosticsView: View {
     private static let interruptedSessionThreshold: TimeInterval = 10 * 60
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(String(localized: "Detailed Agent Logs", bundle: HanlinLocalization.bundle)) {
                 Picker(String(localized: "Recording level", bundle: HanlinLocalization.bundle), selection: $levelRaw) {
                     Text(String(localized: "Off", bundle: HanlinLocalization.bundle)).tag(AgentDiagnosticsLevel.off.rawValue)
@@ -23,7 +24,7 @@ struct AgentDiagnosticsView: View {
                 }
                 Text(String(localized: "Complete chat diagnostics are saved automatically on this device, including after upgrading. Readable logs include conversation text, prompts and tool content with credentials redacted. Exact source bytes are encrypted with a device-only key. Nothing is uploaded automatically. You can reduce or turn off recording here.", bundle: HanlinLocalization.bundle))
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
 
                 Picker(String(localized: "Keep sessions", bundle: HanlinLocalization.bundle), selection: Binding(get: { retention }, set: { value in
                     if value > 0 { proposedRetention = value } else { retention = 0 }
@@ -35,7 +36,7 @@ struct AgentDiagnosticsView: View {
                     Text(String(localized: "No automatic deletion", bundle: HanlinLocalization.bundle)).tag(0)
                 }
                 Text(String(localized: "Sessions are kept until you delete them. Choosing a session limit automatically deletes older sessions and all their companion files when a new session starts.", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
 
             Section(String(localized: "Log folder", bundle: HanlinLocalization.bundle)) {
@@ -60,7 +61,7 @@ struct AgentDiagnosticsView: View {
             Section(String(localized: "Sessions", bundle: HanlinLocalization.bundle)) {
                 if sessions.isEmpty {
                     Text(String(localized: "No detailed agent logs", bundle: HanlinLocalization.bundle))
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
                 ForEach(sessions) { file in
                     NavigationLink {
@@ -70,7 +71,7 @@ struct AgentDiagnosticsView: View {
                             Text(file.session.modelID)
                             Text("\(file.session.startedAt.formatted()) · \(file.session.rounds.count) rounds · \(file.session.status)", bundle: HanlinLocalization.bundle)
                                 .font(HanlinTypography.caption)
-                                .foregroundStyle(.secondary)
+                                .hanlinSecondaryForeground()
                         }
                     }
                     .accessibilityIdentifier("hanlin-diagnostics-session-\(file.session.runID.uuidString)")
@@ -157,7 +158,7 @@ private struct AgentDiagnosticsSessionView: View {
     @State private var rawReview: AgentDiagnosticsRawReview?
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(String(localized: "Overview", bundle: HanlinLocalization.bundle)) {
                 LabeledContent(String(localized: "Provider", bundle: HanlinLocalization.bundle), value: file.session.providerID)
                 LabeledContent(String(localized: "Model", bundle: HanlinLocalization.bundle), value: file.session.modelID)
@@ -169,7 +170,7 @@ private struct AgentDiagnosticsSessionView: View {
             Section(String(localized: "Prompt cache", bundle: HanlinLocalization.bundle)) {
                 cacheUsageRows(file.session.promptCacheSummary)
                 Text(String(localized: "Cache tokens are provider-reported input tokens. Missing data is unavailable, not zero. These counts are not a price or a cost estimate.", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
             Section(String(localized: "Model rounds", bundle: HanlinLocalization.bundle)) {
                 ForEach(file.session.rounds.sorted(by: { $0.index < $1.index })) { round in
@@ -194,7 +195,7 @@ private struct AgentDiagnosticsSessionView: View {
                     ForEach(["OpenAI", "Anthropic", "Gemini"], id: \.self) { Text($0).tag($0) }
                 }
                 Text(String(localized: "Choose the format actually used by the recorded provider. This response-only replay does not recreate the original request or timing.", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    .font(HanlinTypography.caption).hanlinSecondaryForeground()
                 Button { showsRawConfirmation = true } label: {
                     Label(String(localized: "Review encrypted capture", bundle: HanlinLocalization.bundle), systemImage: "lock.doc")
                 }
@@ -262,13 +263,13 @@ private struct AgentDiagnosticsSessionView: View {
             preparedExport = nil
         }) { export in
             NavigationStack {
-                List {
+                HanlinHostList {
                     Section(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)) {
                         Text(export.preview).font(HanlinTypography.caption).textSelection(.enabled)
                     }
                     Section(String(localized: "Conversation preview", bundle: HanlinLocalization.bundle)) {
                         Text(String(localized: "Preview shows up to 65,536 characters from the readable log. The archive may contain additional conversation content.", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            .font(HanlinTypography.caption).hanlinSecondaryForeground()
                         Text(export.conversationPreview).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)
                     }
                     Section(String(localized: "Files", bundle: HanlinLocalization.bundle)) {
@@ -287,10 +288,10 @@ private struct AgentDiagnosticsSessionView: View {
         }
         .sheet(item: $rawReview) { review in
             NavigationStack {
-                List {
+                HanlinHostList {
                     Section(String(localized: "Review before sharing", bundle: HanlinLocalization.bundle)) {
                         Text(String(localized: "Preview shows up to 65,536 characters. Sharing includes the full redacted report, not the encrypted source or device key.", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption).foregroundStyle(.secondary)
+                            .font(HanlinTypography.caption).hanlinSecondaryForeground()
                         Text(String(review.text.prefix(65_536))).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)
                             .accessibilityIdentifier("hanlin-diagnostics-local-review-text")
                     }
@@ -329,7 +330,7 @@ private struct AgentDiagnosticsSessionView: View {
 
     private func diagnosticsBlock(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(HanlinTypography.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(title).font(HanlinTypography.caption.weight(.semibold)).hanlinSecondaryForeground()
             Text(value).font(HanlinTypography.caption.monospaced()).textSelection(.enabled)
         }
     }

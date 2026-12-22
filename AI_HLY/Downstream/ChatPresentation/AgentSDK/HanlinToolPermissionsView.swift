@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -7,7 +8,7 @@ struct HanlinToolPermissionsView: View {
     @State private var saveFailed = false
 
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 if grants.isEmpty {
                     ContentUnavailableView(
@@ -23,7 +24,7 @@ struct HanlinToolPermissionsView: View {
                                 Text(grant.toolTitle)
                                 Text(grant.createdAt, style: .date)
                                     .font(HanlinTypography.caption)
-                                    .foregroundStyle(.secondary)
+                                    .hanlinSecondaryForeground()
                             }
                             Spacer()
                             Button(role: .destructive) {

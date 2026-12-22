@@ -13,6 +13,7 @@ import HanlinLocalization
 
 import HanlinChatUI
 import HanlinHostContracts
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 import UIKit
@@ -463,7 +464,7 @@ struct HanlinCompactChatWorkspace: View {
 
             Text(String(localized: "Type below to start a new chat immediately, or open the organizer dock for attachments, modes, tools, skills, and MCP.", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.subheadline)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.top, 4)

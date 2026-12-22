@@ -246,19 +246,20 @@ struct HanlinFollowLatestButton: View {
     private var visualLabel: some View {
         Image(systemName: "arrow.down")
             .font(HanlinTypography.fixed(size: fontSize, weight: .medium))
-            .foregroundColor(isTemporaryRecord ? .primary : .hanlinHLBluefont)
+            .foregroundStyle(isTemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
             .frame(width: 36, height: 36)
             .clipShape(Circle())
             .background(
                 GlassView(style: .systemUltraThinMaterial)
                     .clipShape(Circle())
-                    .shadow(color: isTemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(isTemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
             )
             .contentShape(Circle())
     }
 }
 
 struct ChatViewBottom: View {
+    @Environment(\.hanlinHostColors) private var hostColors
     var chatRecord: ChatRecords
     let modelTemp: [AllModels]
     let TemporaryRecord: Bool
@@ -433,14 +434,14 @@ struct ChatViewBottom: View {
                                     .lineLimit(1)
                                     .truncationMode(.tail)
                             }
-                            .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                            .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                             .frame(height: buttonHeight)
                             .padding(.horizontal, 10)
                             .clipShape(Capsule())
                             .background(
                                 GlassView(style: .systemUltraThinMaterial)
                                     .clipShape(Capsule())
-                                    .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                                    .hanlinHostShadow(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
                             )
                         }
                         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -737,7 +738,7 @@ struct ChatViewBottom: View {
                     Image(systemName: "checkmark.circle.fill")
                         .resizable()
                         .frame(width: size_40, height: size_40)
-                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                        .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                         .cornerRadius(20)
                 }
             }
@@ -745,7 +746,7 @@ struct ChatViewBottom: View {
             .background(
                 GlassView(style: .systemUltraThinMaterial) // 毛玻璃背景
                     .clipShape(RoundedRectangle(cornerRadius: 26))
-                    .shadow(color: TemporaryRecord ? .primary : .hanlinHLBlue, radius: 1)
+                    .hanlinHostShadow(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBlue), radius: 1)
             )
             .offset(y: isMultiSelectMode ? 0 : 60) // **初次进入时滑入**
             .opacity(isMultiSelectMode ? 1 : 0)    // **初次进入时淡入**
@@ -1274,12 +1275,12 @@ struct ChatViewBottom: View {
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: 30, height: 30)
-                                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                         .symbolEffect(.bounce, value: showImagePicker)
                                 }
                                 .padding(12)
                                 .frame(width: size_80, height: size_80)
-                                .background(TemporaryRecord ? Color.primary.opacity(0.1) : Color.hanlinHLBlue.opacity(0.1))
+                                .background(TemporaryRecord ? HanlinHostStyle.original(.primary).opacity(0.1) : .accent(or: .hanlinHLBlue).opacity(0.1))
                                 .cornerRadius(size_20)
                             }
                             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -1310,11 +1311,11 @@ struct ChatViewBottom: View {
                         ForEach(selectedDocumentURLs, id: \.self) { document in
                             HStack {
                                 Image(systemName: "doc.text")
-                                    .foregroundColor(TemporaryRecord ? .primary : Color(.hanlinHLBluefont))
+                                    .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                     .font(HanlinTypography.footnote)
                                 Text(document.lastPathComponent)
                                     .font(HanlinTypography.footnote)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                                     .lineLimit(1)
                                     .truncationMode(.middle)
                                 Button(action: {
@@ -1356,7 +1357,7 @@ struct ChatViewBottom: View {
                             ForEach(selectedURLs, id: \.self) { url in
                                 HStack {
                                     Image(systemName: "link")
-                                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                         .font(HanlinTypography.footnote)
                                     Text(url)
                                         .font(HanlinTypography.footnote)
@@ -1406,10 +1407,10 @@ struct ChatViewBottom: View {
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: 20, height: 20)
-                                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                     Text(item.name ?? "未命名提示词")
                                         .font(HanlinTypography.body)
-                                        .foregroundColor(TemporaryRecord ? .primary : .hanlinHLBluefont)
+                                        .foregroundStyle(TemporaryRecord ? HanlinHostStyle.original(.primary) : .accent(or: .hanlinHLBluefont))
                                         .lineLimit(1)
                                         .truncationMode(.tail)
                                     Button(action: {
@@ -1431,7 +1432,7 @@ struct ChatViewBottom: View {
                                     .hanlinFeedback(.impact, trigger: isFeedBack)
                                 }
                                 .padding(12)
-                                .background(TemporaryRecord ? Color.primary.opacity(0.1) : Color.hanlinHLBlue.opacity(0.1))
+                                .background(TemporaryRecord ? HanlinHostStyle.original(.primary).opacity(0.1) : .accent(or: .hanlinHLBlue).opacity(0.1))
                                 .cornerRadius(20)
                             }
                         }
@@ -1606,7 +1607,7 @@ struct ChatViewBottom: View {
         } label: {
             Image(systemName: inputExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
                 .font(HanlinTypography.subheadline)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
                 .contentShape(Rectangle())
         }
@@ -1617,7 +1618,7 @@ struct ChatViewBottom: View {
     }
 
     private var composerToolsControl: some View {
-        let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
+        let accent: Color = TemporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
         let isToolsOpen = popupCoordinator.dockState.mode == .tools
         let isToolsActive = ifToolUse && currentModelSnapshot.supportsToolUse
         let toolsActiveBadgeCount = HanlinComposerActionBridge.activeToolsShortcutCount(
@@ -1638,7 +1639,7 @@ struct ChatViewBottom: View {
                     .frame(width: composerActionSize, height: composerActionSize)
                     .background(
                         (isToolsOpen || isToolsActive)
-                        ? (isToolsActive ? Color.hanlinHLBrown : (TemporaryRecord ? Color.primary : Color.hanlinHLBlue)).opacity(0.14)
+                        ? (isToolsActive ? Color.hanlinHLBrown : (TemporaryRecord ? Color.primary : (hostColors.accent ?? .hanlinHLBlue))).opacity(0.14)
                         : Color.secondary.opacity(0.08),
                         in: Circle()
                     )
@@ -1669,7 +1670,7 @@ struct ChatViewBottom: View {
     }
 
     private var composerModelControl: some View {
-        let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
+        let accent: Color = TemporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)
         let isModelOpen = popupCoordinator.isModelPresented
         return HanlinModelZoomPopover(
             isPresented: popupCoordinator.binding(for: .model),
@@ -1713,7 +1714,7 @@ struct ChatViewBottom: View {
         }) {
             Image(systemName: "microphone")
                 .font(HanlinTypography.fixed(size: 16, weight: .medium))
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
                 .contentShape(Rectangle())
         }
@@ -1811,10 +1812,10 @@ struct ChatViewBottom: View {
             } else {
                 Image(systemName: "cpu")
                     .font(HanlinTypography.fixed(size: 12, weight: .semibold))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                 Text(modelTemp.isEmpty ? "加载模型..." : "选择模型")
                     .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .minimumScaleFactor(0.8)
@@ -1827,7 +1828,7 @@ struct ChatViewBottom: View {
         .padding(.vertical, 5)
         .frame(minHeight: 28)
         .background(
-            (TemporaryRecord ? Color.primary : Color.hanlinHLBlue).opacity(isOpen ? 0.2 : 0.11),
+            (TemporaryRecord ? Color.primary : (hostColors.accent ?? .hanlinHLBlue)).opacity(isOpen ? 0.2 : 0.11),
             in: Capsule()
         )
         .overlay(
@@ -1844,12 +1845,12 @@ struct ChatViewBottom: View {
     }
 
     private var sendButtonColor: Color {
-        TemporaryRecord ? .primary : HanlinMorphStyle.azure
+        TemporaryRecord ? .primary : (hostColors.accent ?? HanlinMorphStyle.azure)
     }
 
     private var observeButtonColor: Color {
         if respondIndex == 2 { return .hanlinHLRed }
-        return canObserveCurrentChat ? (TemporaryRecord ? .primary : .hanlinHLBluefont) : .gray
+        return canObserveCurrentChat ? (TemporaryRecord ? .primary : (hostColors.accent ?? .hanlinHLBluefont)) : .gray
     }
 
     private func checkSearchAvailability() -> Bool {

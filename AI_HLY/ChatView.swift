@@ -493,9 +493,9 @@ struct ChatView: View {
             HanlinResearchShell(showsSources: $showsResearchSources) {
                 canonicalChatWorkspace
             } sources: {
-                List(researchSources, id: \.link) { source in
+                HanlinHostList { ForEach(researchSources, id: \.link) { source in
                     if let url = URL(string: source.link) { Link(source.title, destination: url) }
-                }
+                } }
                 .navigationTitle(Text("Sources", bundle: HanlinLocalization.bundle))
                 .modifier(ChatLinkPresentation())
             }
@@ -778,7 +778,7 @@ struct ChatView: View {
         .safeAreaInset(edge: .top) {
             if a2uiHistoryUnavailable {
                 Label(hanlin: "Some rich content could not be restored.", systemImage: "exclamationmark.bubble")
-                    .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                    .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                     .frame(maxWidth: .infinity, alignment: .leading).padding(8)
                     .accessibilityIdentifier("hanlin-a2ui-history-unavailable")
             }
@@ -802,7 +802,7 @@ struct ChatView: View {
     private var lifecycleWorkspace: some View {
         agentConnectedWorkspace
         .toolbar((horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible, for: .tabBar)
-        .background(Color(.systemBackground))
+        .background(HanlinHostStyle.background(or: Color(uiColor: .systemBackground)))
         .alert(String(localized: "Attached capability", table: "ComposerCapabilityErrors", bundle: HanlinLocalization.bundle), isPresented: $showsCapabilitySendError) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: { Text(capabilitySendError) }

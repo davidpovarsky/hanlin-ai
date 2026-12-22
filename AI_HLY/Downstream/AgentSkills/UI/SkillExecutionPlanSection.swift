@@ -98,7 +98,7 @@ struct SkillExecutionPlanSection: View {
                     Label(requirement.key.name, systemImage: "exclamationmark.circle")
                 }
                 ForEach(Array(plan.issues.enumerated()), id: \.offset) { _, issue in
-                    Text(issue.code.rawValue).font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                    Text(issue.code.rawValue).font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
             }
             if let originalPolicy {
@@ -109,7 +109,7 @@ struct SkillExecutionPlanSection: View {
                     .accessibilityIdentifier("hanlin-skill-openclaw-policy")
                 if !originalPolicy.invocation.userInvocable { Text(SkillL10n.string("This Skill does not allow manual invocation.")).font(HanlinTypography.footnote) }
                 if originalPolicy.invocation.disableModelInvocation { Text(SkillL10n.string("This Skill is hidden from automatic model invocation.")).font(HanlinTypography.footnote) }
-                ForEach(originalPolicy.unobserved, id: \.self) { Text($0).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+                ForEach(originalPolicy.unobserved, id: \.self) { Text($0).font(HanlinTypography.caption).hanlinSecondaryForeground() }
                 if !originalPolicy.installHints.isEmpty {
                     Text(SkillL10n.string("Suggested installation")).font(HanlinTypography.headline)
                     ForEach(Array(originalPolicy.installHints.enumerated()), id: \.offset) { _, hint in
@@ -119,14 +119,14 @@ struct SkillExecutionPlanSection: View {
                             .accessibilityIdentifier("hanlin-skill-openclaw-install-hint")
                     }
                     Text(SkillL10n.string("Installer suggestions do not install anything automatically. Use a package manager available for the selected runtime."))
-                        .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                        .font(HanlinTypography.footnote).hanlinSecondaryForeground()
                 }
             }
             ForEach(Array(findings.prefix(64).enumerated()), id: \.offset) { _, finding in
                 VStack(alignment: .leading) {
                     Text("\(finding.source.file):\(finding.source.line):\(finding.source.utf8Column)", bundle: HanlinLocalization.bundle)
                     Text(finding.value ?? finding.reason).textSelection(.enabled)
-                    Text("\(finding.confidence.rawValue) · \(finding.reason)", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary)
+                    Text("\(finding.confidence.rawValue) · \(finding.reason)", bundle: HanlinLocalization.bundle).hanlinSecondaryForeground()
                 }.font(HanlinTypography.caption)
             }
             LabeledContent(SkillL10n.string("Last tested"), value: lastTest)
@@ -159,7 +159,7 @@ struct SkillExecutionPlanSection: View {
                     .accessibilityIdentifier("hanlin-skill-execution-output")
             }
             Text("Compatibility is evaluated without running imported code. Run executes code with this app’s access after your approval.", bundle: HanlinLocalization.bundle)
-                .font(HanlinTypography.footnote).foregroundStyle(.secondary)
+                .font(HanlinTypography.footnote).hanlinSecondaryForeground()
         }
         .task(id: selectionID) {
             guard !Task.isCancelled else { return }

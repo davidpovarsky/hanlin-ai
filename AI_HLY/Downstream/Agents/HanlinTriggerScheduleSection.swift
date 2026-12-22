@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import HanlinHostContracts
 
@@ -79,7 +80,7 @@ private struct HanlinTriggerCalendarComponentsView: View {
             validity: validity)
     }
     var body: some View {
-        Form {
+        HanlinHostForm {
             Section {
                 field("year", path: \.year)
                 field("month", path: \.month)
@@ -111,7 +112,7 @@ private struct HanlinTriggerTimeZonePicker: View {
         }
     }
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Button {
                     identifier = TimeZone.current.identifier; dismiss()
@@ -125,7 +126,7 @@ private struct HanlinTriggerTimeZonePicker: View {
                         VStack(alignment: .leading) {
                             Text(item).foregroundStyle(.primary)
                             if let name = TimeZone(identifier: item)?.localizedName(for: .standard, locale: .current) {
-                                Text(name).font(.caption).foregroundStyle(.secondary)
+                                Text(name).font(.caption).hanlinSecondaryForeground()
                             }
                         }
                         Spacer()

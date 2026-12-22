@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 struct MCPServerToolsView: View {
@@ -8,7 +9,7 @@ struct MCPServerToolsView: View {
     let server: MCPServerDescriptor
 
     var body: some View {
-        List {
+        HanlinHostList {
             if loading {
                 ProgressView()
             } else if tools.isEmpty {
@@ -23,7 +24,7 @@ struct MCPServerToolsView: View {
                             .font(HanlinTypography.headline)
                         Text(tool.exposedName)
                             .font(HanlinTypography.caption.monospaced())
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                         if let summary = tool.summary, !summary.isEmpty {
                             Text(summary).font(HanlinTypography.callout)
                         }

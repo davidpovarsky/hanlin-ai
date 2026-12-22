@@ -10,6 +10,7 @@ import HanlinLocalization
 //  across native matched zoom transitions and cancelled interactive back gestures.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 import HanlinHostContracts
@@ -95,7 +96,8 @@ struct HanlinCompactConversationLibrary: View {
         }
         .listStyle(.sidebar)
         .background {
-            Color(uiColor: .secondarySystemGroupedBackground).ignoresSafeArea(.container)
+            Rectangle().fill(HanlinHostStyle.surface(or: Color(uiColor: .secondarySystemGroupedBackground)))
+                .ignoresSafeArea(.container)
         }
         .navigationTitle(String(localized: "All Conversations", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)

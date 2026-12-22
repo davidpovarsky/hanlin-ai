@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 
 /// Honest absence of a canonical runtime report, not a compatibility assessment.
@@ -14,7 +15,7 @@ struct SkillCompatibilityUnknownSection: View {
                 .accessibilityIdentifier("hanlin-skill-\(identifierScope)-compatibility-last-tested")
             Text(SkillL10n.string("Installing or enabling a skill does not verify that its actions can run."))
                 .font(HanlinTypography.footnote)
-                .foregroundStyle(.secondary)
+                .hanlinSecondaryForeground()
         }
     }
 }

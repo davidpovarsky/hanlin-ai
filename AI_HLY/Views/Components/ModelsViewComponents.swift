@@ -8,6 +8,7 @@ import HanlinHostContracts
 //  Created by 哆啦好多梦 on 12/2/25.
 //
 
+import HanlinPlatformContracts
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
@@ -49,7 +50,7 @@ struct AddOnlineModelView: View {
     
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 Section(header: Text(String(localized: "基本信息", bundle: HanlinLocalization.bundle))) {
                     TextField(String(localized: "系统名称（用于API请求，参考官方API）", bundle: HanlinLocalization.bundle), text: $name)
                     TextField(String(localized: "显示名称（自定义）", bundle: HanlinLocalization.bundle), text: $displayName)
@@ -59,7 +60,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
 
                         Picker(String(localized: "模型厂商", bundle: HanlinLocalization.bundle), selection: $selectedCompany) {
                             ForEach(apiKeys, id: \.company) { apiKey in
@@ -77,7 +78,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Picker(String(localized: "价格", bundle: HanlinLocalization.bundle), selection: $price) {
                             Text(String(localized: "免费", bundle: HanlinLocalization.bundle)).tag(Int16(0))
                             Text(String(localized: "廉价 (≤0.001/千tokens)", bundle: HanlinLocalization.bundle)).tag(Int16(1))
@@ -94,7 +95,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "默认隐藏模型", bundle: HanlinLocalization.bundle), isOn: $isHidden)
                     }
                     
@@ -117,7 +118,7 @@ struct AddOnlineModelView: View {
                             } else {
                                 Image(systemName: "chevron.right")
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                     }
@@ -125,14 +126,14 @@ struct AddOnlineModelView: View {
                     
                     Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
+                        .hanlinSecondaryForeground(or: .secondary)
                     
                     HStack(spacing: 10) {
                         Image(systemName: "character")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "支持文本生成", bundle: HanlinLocalization.bundle), isOn: $supportsTextGen)
                     }
                     HStack(spacing: 10) {
@@ -140,7 +141,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "支持视觉理解", bundle: HanlinLocalization.bundle), isOn: $supportsMultimodal)
                     }
                     HStack(spacing: 10) {
@@ -148,7 +149,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "支持深度思考", bundle: HanlinLocalization.bundle), isOn: $supportsReasoning)
                     }
                     HStack(spacing: 10) {
@@ -156,7 +157,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "思考模式可控", bundle: HanlinLocalization.bundle), isOn: $supportsReasoningChange)
                     }
                     HStack(spacing: 10) {
@@ -164,7 +165,7 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "支持工具使用", bundle: HanlinLocalization.bundle), isOn: $supportsToolUse)
                     }
                     HStack(spacing: 10) {
@@ -172,11 +173,11 @@ struct AddOnlineModelView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         Toggle(String(localized: "图像生成模型", bundle: HanlinLocalization.bundle), isOn: $supportsImageGen)
                     }
                 }
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
             }
             .navigationTitle(String(localized: "添加在线模型", bundle: HanlinLocalization.bundle))
             .toolbar {
@@ -411,13 +412,13 @@ struct LocalModelDownloadView: View {
     
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section {
                     VStack(alignment: .center) {
                         Image(systemName: "externaldrive")
                             .font(HanlinTypography.largeTitle)
                             .fontWeight(.bold)
-                            .foregroundColor(.hanlinHLBluefont)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             .padding()
                         
                         Text(String(localized: "本地模型还属于测试阶段，暂不支持视觉功能等，输出也可能存在问题，将在后期修复优化。如果下载后需要删除，可以直接在模型列表进行删除，本地文件会随之一起删除。模型文件来自于魔塔社区或HuggingFace，本软件对模型输出结果不负有任何责任。请结合自己的设备性能合理下载，若超出设备承受能力，可能会出现闪退、卡死等现象。", bundle: HanlinLocalization.bundle))
@@ -616,27 +617,27 @@ struct RenameModelView: View {
                 
                 TextField(String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $newModelName)
                     .padding()
-                    .background(Color(.systemGray6))
+                    .background(HanlinHostStyle.background(or: Color(uiColor: .systemGray6)))
                     .cornerRadius(10)
                     .padding(.horizontal)
                 
                 HStack(spacing: 20) {
                     Button(action: onCancel) {
                         Text(String(localized: "取消", bundle: HanlinLocalization.bundle))
-                            .foregroundColor(.hanlinHLBlue)
+                            .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBlue))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
-                            .background(Color.hanlinHLBlue.opacity(0.2))
+                            .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.2))
                             .cornerRadius(20)
                     }
                     .buttonStyle(.plain)
                     
                     Button(action: onConfirm) {
                         Text(String(localized: "确定", bundle: HanlinLocalization.bundle))
-                            .foregroundColor(.white)
+                            .foregroundStyle(HanlinHostStyle.accentForeground(or: .white))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
-                            .background(Color.hanlinHLBlue)
+                            .background(HanlinHostStyle.accent(or: .hanlinHLBlue))
                             .cornerRadius(20)
                     }
                     .buttonStyle(.plain)
@@ -667,7 +668,7 @@ struct DownloadButtonView: View {
             if let pro = progress {
                 Text("\(Int(pro))%", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.caption)
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
             }
             
             if isDownloaded {
@@ -688,7 +689,7 @@ struct DownloadButtonView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 30, height: 30)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                             
                             Circle()
                                 .stroke(Color(.systemGray5), lineWidth: 4)
@@ -696,7 +697,7 @@ struct DownloadButtonView: View {
                             
                             Circle()
                                 .trim(from: 0, to: CGFloat(progress / 100))
-                                .stroke(Color.hanlinHLBluefont, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                                .stroke(HanlinHostStyle.accent(or: .hanlinHLBluefont), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
                                 .frame(width: 27, height: 27)
                         } else {
@@ -704,7 +705,7 @@ struct DownloadButtonView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 31, height: 31)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         }
                     }
                 }
@@ -796,7 +797,7 @@ struct AddAgentView: View {
     
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 let available = authoringRecords.filter { record in
                     record.id != draftHandle?.id && HanlinNewAgentDrafts.openDraftName(record) != nil
                 }
@@ -879,10 +880,10 @@ struct AddAgentView: View {
                                 
                                 ProgressView() // 显示加载指示器
                                     .frame(width: 25, height: 25)
-                                    .background(Capsule().fill(Color(.hanlinHLBluefont).opacity(0.1)))
+                                    .background(Capsule().fill(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1)))
                                 Text(String(localized: "正在填写", bundle: HanlinLocalization.bundle))
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 
                             } else if autoFilled {
                                 
@@ -890,11 +891,11 @@ struct AddAgentView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 25, height: 25)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 
                                 Text(String(localized: "撤销填写", bundle: HanlinLocalization.bundle))
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(.hanlinHLBluefont)
+                                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 
                             } else {
                                 
@@ -902,11 +903,11 @@ struct AddAgentView: View {
                                     .resizable()
                                     .scaledToFill()
                                     .frame(width: 25, height: 25)
-                                    .foregroundColor(displayName.isEmpty ? .gray : .hanlinHLBluefont)
+                                    .foregroundStyle(displayName.isEmpty ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                                 
                                 Text(String(localized: "自动填写", bundle: HanlinLocalization.bundle))
                                     .font(HanlinTypography.caption)
-                                    .foregroundColor(displayName.isEmpty ? .gray : .hanlinHLBluefont)
+                                    .foregroundStyle(displayName.isEmpty ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                                 
                             }
                         }
@@ -928,7 +929,7 @@ struct AddAgentView: View {
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 25, height: 25)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         }
                         .buttonStyle(.plain)
                         .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -941,7 +942,7 @@ struct AddAgentView: View {
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 25, height: 25)
-                                .foregroundColor(.hanlinHLBluefont)
+                                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                                 .symbolEffect(.bounce, value: inputExpanded)
                         }
                         .buttonStyle(.plain)
@@ -961,7 +962,7 @@ struct AddAgentView: View {
                     if let model = selectedModel {
                         BaseModelCardView(model: model)
                     } else if unavailableModelID != nil {
-                        Text(HanlinAgentEditorText.string("The saved base model is unavailable.")).foregroundStyle(.secondary)
+                        Text(HanlinAgentEditorText.string("The saved base model is unavailable.")).hanlinSecondaryForeground()
                     }
                 }
                 
@@ -986,7 +987,7 @@ struct AddAgentView: View {
                 Section(header: Text(String(localized: "显示设置", bundle: HanlinLocalization.bundle))) {
                     Toggle(String(localized: "默认隐藏智能体", bundle: HanlinLocalization.bundle), isOn: $isHidden)
                 }
-                .tint(.hanlinHLBlue)
+                .hanlinHostTint(or: .hanlinHLBlue)
                 if draftHandle != nil {
                     Button(HanlinAgentEditorText.string("Discard draft"), role: .destructive) { discardDraft() }
                         .accessibilityIdentifier("hanlin-agent-add-discard-draft")
@@ -1325,7 +1326,7 @@ struct EditModelSheetView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 // 名称编辑
                 Section(header: Text(model.identity == "agent" ? String(localized: "编辑智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型名称", bundle: HanlinLocalization.bundle))) {
                     TextField(model.identity == "agent" ? String(localized: "智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $editedDisplayName)
@@ -1341,7 +1342,7 @@ struct EditModelSheetView: View {
                         Toggle(String(localized: "支持工具使用", bundle: HanlinLocalization.bundle), isOn: $editedSupportsToolUse).iconLabel("hammer")
                         Toggle(String(localized: "图像生成模型", bundle: HanlinLocalization.bundle), isOn: $editedSupportsImageGen).iconLabel("camera.aperture")
                     }
-                    .tint(.hanlinHLBlue)
+                    .hanlinHostTint(or: .hanlinHLBlue)
                 }
                 
                 if showsPromptCacheSettings {
@@ -1676,10 +1677,10 @@ struct EditModelSheetView: View {
                     
                     ProgressView() // 显示加载指示器
                         .frame(width: 25, height: 25)
-                        .background(Capsule().fill(Color(.hanlinHLBluefont).opacity(0.1)))
+                        .background(Capsule().fill(HanlinHostStyle.accent(or: .hanlinHLBluefont).opacity(0.1)))
                     Text(String(localized: "正在填写", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     
                 } else if autoFilled {
                     
@@ -1687,11 +1688,11 @@ struct EditModelSheetView: View {
                         .resizable()
                         .scaledToFill()
                         .frame(width: 25, height: 25)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     
                     Text(String(localized: "撤销填写", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundColor(.hanlinHLBluefont)
+                        .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     
                 } else {
                     
@@ -1699,11 +1700,11 @@ struct EditModelSheetView: View {
                         .resizable()
                         .scaledToFill()
                         .frame(width: 25, height: 25)
-                        .foregroundColor(editedDisplayName.isEmpty ? .gray : .hanlinHLBluefont)
+                        .foregroundStyle(editedDisplayName.isEmpty ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                     
                     Text(String(localized: "自动填写", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundColor(editedDisplayName.isEmpty ? .gray : .hanlinHLBluefont)
+                        .foregroundStyle(editedDisplayName.isEmpty ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
                     
                 }
             }
@@ -1725,7 +1726,7 @@ struct EditModelSheetView: View {
                     .resizable()
                     .scaledToFill()
                     .frame(width: 25, height: 25)
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
             }
             .buttonStyle(.plain)
             .hanlinFeedback(.impact, trigger: isFeedBack)
@@ -1738,7 +1739,7 @@ struct EditModelSheetView: View {
                     .resizable()
                     .scaledToFill()
                     .frame(width: 25, height: 25)
-                    .foregroundColor(.hanlinHLBluefont)
+                    .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                     .symbolEffect(.bounce, value: inputExpanded)
             }
             .buttonStyle(.plain)
@@ -1755,7 +1756,7 @@ private extension View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 20, height: 20)
-                .foregroundColor(.hanlinHLBluefont)
+                .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
             self
         }
     }
@@ -1831,7 +1832,7 @@ struct BaseModelCardView: View {
                     Text(String(localized: "CoreAI is unavailable on this device.",
                                 table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

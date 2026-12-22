@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinPlatformContracts
 import SwiftUI
 
 struct NativeAppDetailView: View {
@@ -7,7 +8,7 @@ struct NativeAppDetailView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            HanlinHostList {
                 Section {
                     HStack(spacing: 16) {
                         ZStack {
@@ -28,11 +29,11 @@ struct NativeAppDetailView: View {
 
                         VStack(alignment: .leading, spacing: 4) {
                             Text(module.manifest.title).font(HanlinTypography.title3.weight(.semibold))
-                            Text(module.manifest.subtitle).foregroundStyle(.secondary)
+                            Text(module.manifest.subtitle).hanlinSecondaryForeground()
                         }
                     }
                     Text(module.manifest.description)
-                        .foregroundStyle(.secondary)
+                        .hanlinSecondaryForeground()
                 }
 
                 Section(hanlin: "Entry Points") {
@@ -50,10 +51,10 @@ struct NativeAppDetailView: View {
                                     Text(request.capability.title)
                                     Spacer()
                                     Text(context.capabilityRegistry.userFacingStatus(for: request))
-                                        .foregroundStyle(.secondary)
+                                        .hanlinSecondaryForeground()
                                 }
                                 if let domain = request.domain {
-                                    Text(domain).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                                    Text(domain).font(HanlinTypography.caption).hanlinSecondaryForeground()
                                 }
                                 Text(request.reason).font(HanlinTypography.caption).foregroundStyle(.tertiary)
                             }
@@ -65,14 +66,14 @@ struct NativeAppDetailView: View {
                     let tools = module.assistantTools(context: context)
                     if tools.isEmpty {
                         Text("No Assistant entry points", bundle: HanlinLocalization.bundle)
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     } else {
                         ForEach(Array(tools.enumerated()), id: \.offset) { _, tool in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(tool.catalogEntry.title)
                                 Text(tool.name)
                                     .font(HanlinTypography.caption.monospaced())
-                                    .foregroundStyle(.secondary)
+                                    .hanlinSecondaryForeground()
                             }
                         }
                     }

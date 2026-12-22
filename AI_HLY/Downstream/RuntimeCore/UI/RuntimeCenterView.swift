@@ -1,4 +1,5 @@
 import Observation
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -90,7 +91,7 @@ struct RuntimeCenterView<ToolSettings: View>: View {
     ]
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let message = model.lastMessage {
                 Section {
                     Text(message)
@@ -170,7 +171,7 @@ struct RuntimePackagesView<ToolSettings: View>: View {
     }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section(RuntimeL10n.string("Installed packages")) {
                 NavigationLink(RuntimeL10n.string("Node.js packages")) { NodePackagesView() }
                 NavigationLink(RuntimeL10n.string("Python packages")) { PythonPackagesView() }
@@ -237,7 +238,7 @@ private struct RuntimeCard<Destination: View>: View {
                     .accessibilityIdentifier("hanlin-runtime-state-\(kind.rawValue)")
             }
             if snapshot.state == .stopped {
-                Text(RuntimeL10n.string("Starts on demand")).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                Text(RuntimeL10n.string("Starts on demand")).font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
             if let version = snapshot.version { LabeledContent(RuntimeL10n.string("Version"), value: version) }
             if let source = snapshot.source { LabeledContent(RuntimeL10n.string("Source"), value: source) }
@@ -245,7 +246,7 @@ private struct RuntimeCard<Destination: View>: View {
             if let recoveryMessage {
                 Text(RuntimeL10n.string(recoveryMessage))
                     .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                    .hanlinSecondaryForeground()
                 DisclosureGroup(RuntimeL10n.string("Technical details")) {
                     runtimeDiagnostic
                 }
@@ -278,7 +279,7 @@ private struct ExternalRuntimeRow: View {
         Label {
             VStack(alignment: .leading) {
                 Text(title)
-                Text(detail).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                Text(detail).font(HanlinTypography.caption).hanlinSecondaryForeground()
             }
         } icon: { Image(systemName: image) }
     }

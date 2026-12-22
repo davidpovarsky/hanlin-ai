@@ -1,4 +1,5 @@
 import Observation
+import HanlinPlatformContracts
 import SwiftUI
 
 @MainActor
@@ -58,21 +59,21 @@ struct RuntimeEnvironmentView: View {
     @State private var draft: RuntimeEnvironmentDraft?
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let message = model.message { Section { Text(message).font(HanlinTypography.caption).foregroundStyle(.red) } }
             ForEach(RuntimeEditableScope.allCases) { scope in
                 let entries = model.items.filter { $0.scope == scope.value }
                 Section(RuntimeL10n.string(scope.title)) {
-                    if entries.isEmpty { Text(RuntimeL10n.string("No variables in this scope")).foregroundStyle(.secondary) }
+                    if entries.isEmpty { Text(RuntimeL10n.string("No variables in this scope")).hanlinSecondaryForeground() }
                     ForEach(entries) { item in
                         Toggle(isOn: Binding(get: { item.isEnabled }, set: { model.setEnabled($0, item: item) })) {
                             VStack(alignment: .leading) {
                                 HStack {
                                     Text(item.name).font(HanlinTypography.body.monospaced())
-                                    if item.isSecret { Image(systemName: "lock.fill").foregroundStyle(.secondary) }
+                                    if item.isSecret { Image(systemName: "lock.fill").hanlinSecondaryForeground() }
                                 }
                                 Text(item.isSecret ? RuntimeL10n.string("Saved in Keychain · value hidden") : (item.value ?? ""))
-                                    .font(HanlinTypography.caption).foregroundStyle(.secondary).lineLimit(1)
+                                    .font(HanlinTypography.caption).hanlinSecondaryForeground().lineLimit(1)
                             }
                         }
                         .contentShape(Rectangle())
@@ -81,7 +82,7 @@ struct RuntimeEnvironmentView: View {
                     }
                 }
             }
-            Section { Text(RuntimeL10n.string("Runtime-managed names such as HOME, PATH, TMPDIR, NODE_PATH, npm cache paths, PYTHONHOME and PYTHONPATH cannot be overridden.")) .font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            Section { Text(RuntimeL10n.string("Runtime-managed names such as HOME, PATH, TMPDIR, NODE_PATH, npm cache paths, PYTHONHOME and PYTHONPATH cannot be overridden.")) .font(HanlinTypography.caption).hanlinSecondaryForeground() }
         }
         .navigationTitle(RuntimeL10n.string("Environment"))
         .toolbar { Button(RuntimeL10n.string("Add"), systemImage: "plus") { draft = RuntimeEnvironmentDraft() } }
@@ -97,7 +98,7 @@ private struct RuntimeEnvironmentEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            HanlinHostForm {
                 TextField(RuntimeL10n.string("Name"), text: $draft.name).textInputAutocapitalization(.characters).autocorrectionDisabled()
                 if draft.isSecret { SecureField(draft.id == nil ? RuntimeL10n.string("Secret value") : RuntimeL10n.string("New value (leave blank to keep saved secret)"), text: $draft.value) }
                 else { TextField(RuntimeL10n.string("Value"), text: $draft.value) }
@@ -106,7 +107,7 @@ private struct RuntimeEnvironmentEditor: View {
                 }
                 Toggle(RuntimeL10n.string("Enabled"), isOn: $draft.isEnabled)
                 Toggle(RuntimeL10n.string("Treat as secret"), isOn: $draft.isSecret)
-                if draft.isSecret { Text(RuntimeL10n.string("Secrets are saved in Keychain and are never displayed again, logged, or included in diagnostics.")) .font(HanlinTypography.caption).foregroundStyle(.secondary) }
+                if draft.isSecret { Text(RuntimeL10n.string("Secrets are saved in Keychain and are never displayed again, logged, or included in diagnostics.")) .font(HanlinTypography.caption).hanlinSecondaryForeground() }
             }
             .navigationTitle(draft.id == nil ? RuntimeL10n.string("Add Variable") : RuntimeL10n.string("Edit Variable"))
             .toolbar {

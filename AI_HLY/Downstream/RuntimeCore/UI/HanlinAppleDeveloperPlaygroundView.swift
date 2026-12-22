@@ -1,3 +1,4 @@
+import HanlinPlatformContracts
 import SwiftUI
 import UniformTypeIdentifiers
 import HanlinHostContracts
@@ -18,7 +19,7 @@ struct HanlinAppleDeveloperPlaygroundView: View {
     private func text(_ key: String) -> String { ApplePlaygroundText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             if let scope = catalog.scope, let name = scope.profileName {
                 Section {
                     LabeledContent(text("playground.profile"), value: name)
@@ -27,7 +28,7 @@ struct HanlinAppleDeveloperPlaygroundView: View {
                     }
                     if !scope.freeAPI {
                         Label(text("playground.profileAPIDisabled"), systemImage: "lock")
-                            .foregroundStyle(.secondary)
+                            .hanlinSecondaryForeground()
                     }
                 } footer: { Text(text("playground.profileScopeExplanation")) }
             }
@@ -66,8 +67,8 @@ struct HanlinAppleDeveloperPlaygroundView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(ApplePlaygroundText.localized(operation.title)).font(.headline)
-                                Text(operation.operationID).font(.caption.monospaced()).foregroundStyle(.secondary)
-                                Text(operation.frameworks.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+                                Text(operation.operationID).font(.caption.monospaced()).hanlinSecondaryForeground()
+                                Text(operation.frameworks.joined(separator: " · ")).font(.caption).hanlinSecondaryForeground()
                             }
                         }
                         .accessibilityIdentifier("hanlin-apple-catalog-" + operation.operationID)
@@ -142,7 +143,7 @@ private struct HanlinAppleCapabilityDetailView: View {
     private func text(_ key: String) -> String { ApplePlaygroundText.value(key) }
 
     var body: some View {
-        List {
+        HanlinHostList {
             Section {
                 Text(ApplePlaygroundText.localized(descriptor.summary)).textSelection(.enabled)
                 Text(descriptor.operationID).font(.body.monospaced()).textSelection(.enabled)
@@ -192,7 +193,7 @@ private struct HanlinAppleCapabilityDetailView: View {
                 ForEach(descriptor.errorSemantics, id: \.self) { Text($0).font(.footnote).textSelection(.enabled) }
             }
             Section(text("playground.examples")) {
-                if descriptor.examples.isEmpty { Text(text("playground.noNativeExample")).foregroundStyle(.secondary) }
+                if descriptor.examples.isEmpty { Text(text("playground.noNativeExample")).hanlinSecondaryForeground() }
                 ForEach(Array(descriptor.examples.enumerated()), id: \.offset) { _, example in
                     ApplePlaygroundCodeDisclosure(title: example.consumer + " · " + example.language, code: example.code)
                     LabeledContent(text("playground.exampleVerification"), value: example.verification)

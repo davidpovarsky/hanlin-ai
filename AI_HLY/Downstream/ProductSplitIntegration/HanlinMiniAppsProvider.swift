@@ -166,7 +166,7 @@ private struct HanlinMiniAppsPackageManagement: View {
     @State private var importing = false
 
     var body: some View {
-        List {
+        HanlinHostList {
             ForEach(platform.installedPackages, id: \.record.installedPackageID) { package in
                 NavigationLink {
                     ScriptingInstalledPackageDetailView(
