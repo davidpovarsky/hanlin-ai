@@ -16367,6 +16367,54 @@
         }
       }
     },
+    "%@ cannot access shared storage. This action is unavailable in this installation.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cannot access shared storage. This action is unavailable in this installation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האחסון המשותף אינו נגיש עבור %@. הפעולה אינה זמינה בהתקנה זו."
+          }
+        }
+      }
+    },
+    "Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. %@ copies it into private staging and performs Import Preview without executing package code.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. %@ copies it into private staging and performs Import Preview without executing package code."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו חבילה מסוג ‎.scripting,‏ ‎.hanlinNativeScript,‏ ‎.hanlinExpo או ‎.zip. החבילה תועתק לאזור פרטי של %@ ותוצג תצוגה מקדימה של הייבוא, בלי להריץ את הקוד שלה."
+          }
+        }
+      }
+    },
+    "New and changed keys are saved in Keychain. Update %@ and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New and changed keys are saved in Keychain. Update %@ and enable iCloud Keychain on your other devices to use them there. Synchronization can take time."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתחות חדשים ומפתחות ששונו נשמרים במחזיק המפתחות. כדי להשתמש בהם במכשירים האחרים, יש לעדכן בהם את %@ ולהפעיל את מחזיק המפתחות של iCloud. הסנכרון עשוי להימשך זמן מה."
+          }
+        }
+      }
+    },
     "Use %@'s automatic caching policy for this provider.": {
       "extractionState": "manual",
       "localizations": {

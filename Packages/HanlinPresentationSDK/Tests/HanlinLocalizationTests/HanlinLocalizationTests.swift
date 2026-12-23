@@ -39,6 +39,39 @@ struct HanlinLocalizationTests {
     #endif
 }
 
+#if canImport(Darwin)
+/// `.serialized`: the names are one process-wide setting.
+@Suite("Names the host gives", .serialized)
+struct HanlinHostNamesTests {
+    @Test func aHostThatSetsNothingKeepsHanlin() {
+        #expect(HanlinHostNames() == HanlinHostNames(assistant: "Hanlin", application: "Hanlin"))
+    }
+
+    /// Fails when a sentence that takes the name is given it as a literal again,
+    /// or when a translation loses the place of the name.
+    @Test(arguments: ["en", "he", "zh-Hans"])
+    func sentencesTakeTheNameInEveryLanguage(locale: String) throws {
+        let url = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
+        let language = try #require(Bundle(url: url))
+        let sentences = [
+            ("Localizable", "Use %@'s automatic caching policy for this provider."),
+            ("Localizable", "Use the provider's defaults without %@'s cache hints."),
+            ("MCPLocalizable", "This package contains executable JavaScript and will run inside %@'s application sandbox. Install only packages you trust."),
+            ("AlarmNativeTools", "Allow alarms for %@ in Settings to control this alarm."),
+            ("AlarmNativeTools", "Manage your %@ alarms"),
+            ("AlarmNativeTools", "View and control alarms and timers created by %@."),
+            ("AlarmNativeTools", "%@ needs permission to show and control its alarms."),
+            ("AlarmNativeTools", "Your %@ alarms and timers appear here.")
+        ]
+        for (table, key) in sentences {
+            let sentence = language.localizedString(forKey: key, value: "missing", table: table)
+            #expect(sentence.components(separatedBy: "%@").count == 2, "\(locale): \(key)")
+            #expect(!sentence.contains("Hanlin"), "\(locale): \(key)")
+        }
+    }
+}
+#endif
+
 #if canImport(SwiftUI)
 import SwiftUI
 
