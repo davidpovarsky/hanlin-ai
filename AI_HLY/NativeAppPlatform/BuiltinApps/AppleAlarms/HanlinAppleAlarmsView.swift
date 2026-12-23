@@ -1,5 +1,6 @@
 #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
 import Foundation
+import HanlinLocalization
 import HanlinScriptDeviceServices
 import SwiftUI
 import UIKit
@@ -62,8 +63,8 @@ struct HanlinAppleAlarmsView: View {
             Label(text("Allow alarms"), systemImage: "alarm")
         } description: {
             Text(controller.authorizationStatus == "denied"
-                ? text("Allow alarms for Hanlin in Settings to control this alarm.")
-                : text("Hanlin needs permission to show and control its alarms."))
+                ? HanlinAppleAlarmText.naming("Allow alarms for %@ in Settings to control this alarm.")
+                : HanlinAppleAlarmText.naming("%@ needs permission to show and control its alarms."))
             if let error = controller.loadError {
                 Text(error).foregroundStyle(.red)
             }
@@ -99,7 +100,7 @@ struct HanlinAppleAlarmsView: View {
                 ContentUnavailableView {
                     Label(text("No alarms"), systemImage: "alarm")
                 } description: {
-                    Text(text("Your Hanlin alarms and timers appear here."))
+                    Text(HanlinAppleAlarmText.naming("Your %@ alarms and timers appear here."))
                 }
             }
             ForEach(controller.alarms, id: \.id) { alarm in

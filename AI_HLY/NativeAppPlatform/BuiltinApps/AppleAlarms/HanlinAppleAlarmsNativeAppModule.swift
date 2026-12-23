@@ -1,5 +1,6 @@
 #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
 import Foundation
+import HanlinLocalization
 import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SwiftUI
@@ -14,8 +15,8 @@ struct HanlinAppleAlarmsNativeAppModule: NativeAppModule {
     var manifest: NativeAppManifest {
         .init(id: HanlinAppleAlarmRoute.appID,
             title: HanlinAppleAlarmText.string("Alarms and timers"),
-            subtitle: HanlinAppleAlarmText.string("Manage your Hanlin alarms"),
-            description: HanlinAppleAlarmText.string("View and control alarms and timers created by Hanlin."),
+            subtitle: HanlinAppleAlarmText.naming("Manage your %@ alarms"),
+            description: HanlinAppleAlarmText.naming("View and control alarms and timers created by %@."),
             systemImage: "alarm", category: .utility, entryPoints: [.fullApp],
             requiredCapabilities: ["alarms"], keywords: ["alarm", "timer", "clock", "שעון", "טיימר"],
             appearance: .init(startHex: "4C83E8", endHex: "4C83E8"), areAssistantToolsEnabledByDefault: false)
@@ -37,9 +38,9 @@ struct HanlinAppleAlarmsRegistration: HanlinStaticMiniAppRegistration, Sendable 
         return try! HanlinAppDescriptor(
             schemaVersion: .init(major: 1, minor: 0), descriptorRevision: .init(1), id: id,
             name: LocalizedValue(["en": "Alarms and timers", "he": "שעונים וטיימרים"]),
-            summary: LocalizedValue(["en": "Manage your Hanlin alarms", "he": "ניהול השעונים של Hanlin"]),
-            description: LocalizedValue(["en": "View and control alarms and timers created by Hanlin.",
-                "he": "הצגה ושליטה בשעונים ובטיימרים שנוצרו ב־Hanlin."]),
+            summary: LocalizedValue(["en": "Manage your \(HanlinHostNames.current.application) alarms", "he": "ניהול השעונים של \(HanlinHostNames.current.application)"]),
+            description: LocalizedValue(["en": "View and control alarms and timers created by \(HanlinHostNames.current.application).",
+                "he": "הצגה ושליטה בשעונים ובטיימרים שנוצרו באמצעות \(HanlinHostNames.current.application)."]),
             version: try! .init(validating: "1.0.0"), apiVersion: .init(major: 1, minor: 0),
             icon: .systemSymbol(name: "alarm"), appearance: .init(accentHex: "#4C83E8", isBeta: false),
             category: .utilities, implementation: .native(moduleID: try! .init(validating: HanlinAppleAlarmRoute.appID)),
