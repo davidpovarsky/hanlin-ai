@@ -49,3 +49,17 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Where:** `HanlinBridgeSettingsView.connectionSection`. VoiceOver reads the status text, not the symbol name.
 - **Test:** none; to be checked on a simulator screenshot (the cause is inferred from the code).
 
+### The host gives the assistant's and the app's names
+- **What:** `HanlinHostNames.current` (HanlinLocalization) holds the two names the SDK's own sentences insert:
+  the assistant, and the app as iOS Settings lists it. Both default to "Hanlin", so a host that sets nothing
+  keeps its names.
+- **Why:** The owner saw the old name in Maayanot and asked for one place to change it.
+- **Covered:** the sentences Maayanot can reach: MCP install, package import, prompt caching, the Keychain
+  notice, the alarms add-on, and the compact assistant's prompt. The help pages, the camera and notification
+  intents and the runtime tool descriptions are not shown there and still say Hanlin.
+- **Not covered on purpose:** Hanlin AI and Hanlin MiniApps where they name those separate apps, model provider
+  names, file formats and identifiers.
+- **Hebrew:** three alarm sentences were reworded in every host, because a Hebrew prefix joins a Hebrew name
+  without a hyphen.
+- **If undone:** a host with its own name for the assistant shows "Hanlin" in those screens again.
+- **Test:** `HanlinHostNamesTests`.
