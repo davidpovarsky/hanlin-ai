@@ -154,3 +154,12 @@ Use current repository-specific technical guidance together with the standing ow
    - Before starting work and before opening/updating a PR, run `git fetch origin` and merge the active canonical integration base (`git merge --no-edit origin/<base>`) so branches never drift.
    - Never delete a worktree unless `git status --porcelain` is clean AND exact `HEAD` SHA is verified on GitHub (otherwise preserve to `sync/<host>-preserve-<date>/<slug>`). Never force-push shared branches; merges to `main`/release and signing require explicit owner approval.
 <!-- /itorah-hygiene-and-catalog-policy-20261221 -->
+
+## Shared ideas and features: iOS and Linux (owner decision, 2026-12-24)
+
+Every user-facing idea or feature is recorded once, in the Asana project "iTorah: רעיונות ופיצ'רים" (gid 1221822868345321), for both platforms.
+
+- Before planning or building a user-facing feature, find its card there and follow the shared behaviour, names and Hebrew wording. No card yet: add one under "רעיונות חדשים". The owner decides whether it goes to iOS, Linux or both.
+- Behaviour and wording are shared; the design follows each platform's own app.
+- Execution tasks stay on the existing platform boards. The card holds the status of each platform and links to those tasks. Update it when the status or a decision changes.
+- Keep agent reports, mailboxes, builds and test runs out of that board.
