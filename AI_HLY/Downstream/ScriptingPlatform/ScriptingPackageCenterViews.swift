@@ -86,7 +86,7 @@ struct ScriptingPackageImportView: View {
                         Label(hanlin: "Import Script Package", systemImage: "doc.badge.plus")
                     }
                     .accessibilityIdentifier("hanlin-file-importer")
-                    Text("Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. Hanlin copies it into private staging and performs Import Preview without executing package code.", bundle: HanlinLocalization.bundle)
+                    Text("Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. \(HanlinHostNames.current.assistant) copies it into private staging and performs Import Preview without executing package code.", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.footnote)
                         .hanlinSecondaryForeground()
                 }

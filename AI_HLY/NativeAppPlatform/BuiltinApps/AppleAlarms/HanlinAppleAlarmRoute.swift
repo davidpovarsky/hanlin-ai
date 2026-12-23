@@ -28,4 +28,10 @@ enum HanlinAppleAlarmText {
     static func string(_ key: String) -> String {
         String(localized: String.LocalizationValue(key), table: "AlarmNativeTools", bundle: HanlinLocalization.bundle)
     }
+
+    /// A sentence with the app's own name: that is what iOS Settings lists.
+    static func naming(_ key: String) -> String {
+        String(format: HanlinLocalization.bundle.localizedString(forKey: key, value: key, table: "AlarmNativeTools"),
+               HanlinHostNames.current.application)
+    }
 }

@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinScriptExtensions
 import HanlinScriptingApplicationRuntime
 import SwiftData
@@ -86,7 +87,7 @@ final class HanlinScriptingPlatformAIIntegration: HanlinScriptingApplicationServ
             modelID: selectedModel.name ?? "gpt-4o-mini",
             company: selectedKey.company,
             displayName: selectedModel.displayName ?? selectedModel.name,
-            systemPrompt: "You are Hanlin, an intelligent AI assistant. Provide concise, helpful answers directly relating to the user's selected text and query.",
+            systemPrompt: "You are \(HanlinHostNames.current.assistant), an intelligent AI assistant. Provide concise, helpful answers directly relating to the user's selected text and query.",
             apiType: selectedKey.apiType.rawValue,
             temperature: HanlinDefaultChatPolicy.temperature,
             topP: HanlinDefaultChatPolicy.topP,

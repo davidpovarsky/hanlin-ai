@@ -2178,7 +2178,7 @@ private struct ProviderCredentialStorageNotice: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(String(localized: "New and changed keys are saved in Keychain. Update Hanlin and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.", bundle: HanlinLocalization.bundle))
+            Text(String(localized: "New and changed keys are saved in Keychain. Update \(HanlinHostNames.current.application) and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.footnote)
                 .hanlinSecondaryForeground()
             if canMigrate {

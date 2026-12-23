@@ -1,4 +1,5 @@
 import Foundation
+import HanlinLocalization
 import HanlinPlatformContracts
 import HanlinAgentCore
 import MCP
@@ -44,7 +45,7 @@ actor MCPClientSession {
         client = Client(
             name: "Hanlin",
             version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1",
-            title: "Hanlin MCP Client"
+            title: "\(HanlinHostNames.current.assistant) MCP Client"
         )
     }
 
