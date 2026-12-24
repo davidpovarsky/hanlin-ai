@@ -14,7 +14,7 @@ struct HanlinAppleContactsNativeAppModule: NativeAppModule {
         .init(id: HanlinAppleContactsRoute.appID,
             title: RuntimeL10n.appleNative("contactsNative.title"),
             subtitle: RuntimeL10n.appleNative("contactsNative.subtitle"),
-            description: RuntimeL10n.appleNative("contactsNative.description"),
+            description: HanlinHostNames.current.naming(RuntimeL10n.appleNative("contactsNative.description")),
             systemImage: "person.crop.rectangle", category: .utility, entryPoints: [.fullApp],
             requiredCapabilities: ["contacts"], keywords: ["contacts", "person", "אנשי קשר"],
             appearance: .init(startHex: "7A6B56", endHex: "7A6B56"),

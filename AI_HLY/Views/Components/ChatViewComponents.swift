@@ -4769,7 +4769,7 @@ struct SystemMessageSettingsView: View {
                 } else {
                     // 使用默认系统消息时的提示
                     Section(header: Text("使用默认提示词", bundle: HanlinLocalization.bundle)) {
-                        Text("推荐使用默认系统消息，AI翰林院专为群聊对话模式优化。", bundle: HanlinLocalization.bundle)
+                        Text(HanlinHostNames.string("推荐使用默认系统消息，AI翰林院专为群聊对话模式优化。"))
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }

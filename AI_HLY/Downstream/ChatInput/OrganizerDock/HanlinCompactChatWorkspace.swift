@@ -426,7 +426,7 @@ struct HanlinCompactChatWorkspace: View {
                     if path.isEmpty { observeNavigationContentTop(top) }
                 }
                 .compactWorkspaceGeometryProbe("home-navigation-content")
-                .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                .navigationTitle(Text(HanlinHostNames.string("Hanlin")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     if isCompact {
@@ -542,7 +542,7 @@ struct HanlinCompactChatWorkspace: View {
                                         guard isCompact else { return }
                                         navigate { path.removeAll() }
                                     } label: {
-                                        Label(hanlin: "Hanlin", systemImage: "house")
+                                        Label(HanlinHostNames.string("Hanlin"), systemImage: "house")
                                     }
                                 }
                         }

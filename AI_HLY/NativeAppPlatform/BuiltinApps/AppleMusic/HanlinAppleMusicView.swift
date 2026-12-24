@@ -62,7 +62,7 @@ private struct HanlinAppleMusicAccessView: View {
     var body: some View {
         Form {
             Section {
-                Text(RuntimeL10n.appleNative("musicNative.purpose"))
+                Text(HanlinHostNames.current.naming(RuntimeL10n.appleNative("musicNative.purpose")))
                     .foregroundStyle(.secondary)
             }
             Section(RuntimeL10n.appleNative("musicNative.authorization")) {

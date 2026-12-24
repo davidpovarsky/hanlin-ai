@@ -42,7 +42,7 @@ public struct HanlinToolbarActivityTitle<TitleContent: View, IdleContent: View>:
                         .id(snapshot.run?.id)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(phase == nil
-                            ? Text("Hanlin", bundle: HanlinLocalization.bundle)
+                            ? Text(HanlinHostNames.string("Hanlin"))
                             : Text(activeTitle))
                         .accessibilityIdentifier(phase.map { "hanlin-toolbar-orb-phase-\($0.rawValue)" }
                             ?? "hanlin-toolbar-orb-idle")

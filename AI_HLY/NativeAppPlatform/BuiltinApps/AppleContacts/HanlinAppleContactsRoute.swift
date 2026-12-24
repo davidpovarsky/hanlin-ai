@@ -36,7 +36,7 @@ enum HanlinAppleContactsRoute {
             case .invalidRoute: RuntimeL10n.appleNative("contactsNative.invalidRoute")
             case .invalidSession: RuntimeL10n.appleNative("contactsNative.sessionEnded")
             case .invalidResponse, .unavailable: RuntimeL10n.appleNative("contactsNative.unavailable")
-            case .contactUnavailable: RuntimeL10n.appleNative("contactsNative.contactUnavailable")
+            case .contactUnavailable: HanlinHostNames.current.naming(RuntimeL10n.appleNative("contactsNative.contactUnavailable"))
             }
         }
     }

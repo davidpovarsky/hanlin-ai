@@ -69,6 +69,17 @@ struct HanlinHostNamesTests {
             #expect(!sentence.contains("Hanlin"), "\(locale): \(key)")
         }
     }
+
+    @Test func aSentenceTakesTheHostsName() {
+        let hebrew = HanlinHostNames(assistant: "נבון", application: "מחברת")
+        #expect(hebrew.naming("תודה שהשתמשתם ב־Hanlin") == "תודה שהשתמשתם בנבון")
+        #expect(hebrew.naming("בקשת התיקון נשמרה ו־Hanlin AI נפתח.") == "בקשת התיקון נשמרה ונבון נפתח.")
+        #expect(hebrew.naming("Hanlin") == "נבון")
+        #expect(HanlinHostNames(assistant: "Navon").naming("Send to Hanlin AI to fix") == "Send to Navon to fix")
+        // Another app, and another host.
+        #expect(hebrew.naming("פתח את Hanlin MiniApps") == "פתח את Hanlin MiniApps")
+        #expect(HanlinHostNames().naming("Send to Hanlin AI to fix") == "Send to Hanlin AI to fix")
+    }
 }
 #endif
 

@@ -363,7 +363,7 @@ struct ListView: View {
                 NavigationStack {
                     if !useCompactWorkspace {
                         sidebarContent
-                            .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                            .navigationTitle(Text(HanlinHostNames.string("Hanlin")))
                             .safeAreaInset(edge: .bottom, spacing: 0) {
                                 HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
                                     onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
