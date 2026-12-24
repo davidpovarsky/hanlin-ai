@@ -138,10 +138,10 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
     ) async -> IdentificationResult {
         var localEngines: [any TorahLibrarySearchEngine] = []
 
-        if otzariaProvider.isAvailable {
+        if otzariaProvider.canSearchText {
             localEngines.append(otzariaProvider)
         }
-        if zayitProvider.isAvailable {
+        if zayitProvider.canSearchText {
             localEngines.append(zayitProvider)
         }
 
@@ -171,8 +171,8 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
         let onlyLocalProvidersRequested = !requested.isEmpty
             && requested.isSubset(of: ["otzaria", "zayit"])
         if onlyLocalProvidersRequested {
-            let canSearchLocally = (requested.contains("otzaria") && otzariaProvider.isAvailable)
-                || (requested.contains("zayit") && zayitProvider.isAvailable)
+            let canSearchLocally = (requested.contains("otzaria") && otzariaProvider.canSearchText)
+                || (requested.contains("zayit") && zayitProvider.canSearchText)
             guard canSearchLocally else {
                 throw TorahCoordinatorError.allProvidersUnavailable
             }
@@ -182,7 +182,7 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
 
         // 1. Local Otzaria
         if requested.isEmpty || requested.contains("otzaria") {
-            if otzariaProvider.isAvailable {
+            if otzariaProvider.canSearchText {
                 let localHits = try await otzariaProvider.search(query: query, limit: limit)
                 for hit in localHits where !seenLocators.contains(hit.locator.persistenceKey) {
                     seenLocators.insert(hit.locator.persistenceKey)
@@ -193,7 +193,7 @@ public final class TorahLibraryCoordinator: @unchecked Sendable {
 
         // 2. Local Zayit
         if requested.isEmpty || requested.contains("zayit") {
-            if zayitProvider.isAvailable && hits.count < limit {
+            if zayitProvider.canSearchText && hits.count < limit {
                 let zayitHits = try await zayitProvider.search(query: query, limit: limit - hits.count)
                 for hit in zayitHits where !seenLocators.contains(hit.locator.persistenceKey) {
                     seenLocators.insert(hit.locator.persistenceKey)

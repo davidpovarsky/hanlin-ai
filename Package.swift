@@ -87,6 +87,7 @@ let package = Package(
         .package(url: "https://github.com/tree-sitter/tree-sitter-bash", revision: "a06c2e4415e9bc0346c6b86d401879ffb44058f7"),
         .package(url: "https://github.com/jpsim/Yams.git", exact: "6.2.2"),
         .package(url: "https://github.com/weichsel/ZIPFoundation.git", "0.9.19"..<"0.10.0"),
+        .package(url: "https://github.com/facebook/zstd.git", exact: "1.6.0"),
         .package(name: "HanlinExpoNativeCore", path: "Packages/HanlinExpoNativeAPI/Sources"),
         .package(name: "HanlinNodeBridge", path: "AI_HLY/Downstream/RuntimeCore/Node")
     ],
@@ -668,11 +669,12 @@ let package = Package(
         .binaryTarget(name: "awk", url: "https://github.com/holzschu/ios_system/releases/download/v3.0.5/awk.xcframework.zip", checksum: "283f368df6c44ed9d49d15651ca4281706cdd86eb2b6ddb81808c8a3b18a4f7d"),
         .target(
             name: "TorahLibraryKit",
+            dependencies: [.product(name: "libzstd", package: "zstd")],
             path: "Packages/TorahLibraryKit/Sources/TorahLibraryKit"
         ),
         .testTarget(
             name: "TorahLibraryKitTests",
-            dependencies: [.target(name: "TorahLibraryKit")],
+            dependencies: [.target(name: "TorahLibraryKit"), .product(name: "libzstd", package: "zstd")],
             path: "Packages/TorahLibraryKit/Tests/TorahLibraryKitTests"
         ),
         .binaryTarget(name: "Python", path: "Vendor/Python/Python.xcframework"),

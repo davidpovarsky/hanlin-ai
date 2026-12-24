@@ -158,14 +158,11 @@ public final class SefariaLibraryProvider: TorahLibraryProvider, @unchecked Send
             let collectiveTitle = item["collectiveTitle"] as? [String: String]
             let enTitle = collectiveTitle?["en"]
             let heTitle = collectiveTitle?["he"]
-            let heText = item["he"] as? String
-            let enText = item["text"] as? String
+            // A link to several segments carries its text as a (nested) list.
+            let heText = Self.joinedText(item["he"])
+            let enText = Self.joinedText(item["text"])
 
-            if let targetType = type, !itemType.localizedCaseInsensitiveContains(targetType) {
-                return nil
-            }
-
-            return TorahLinkedSource(
+            let link = TorahLinkedSource(
                 sourceRef: ref,
                 sourceHebrewRef: item["heRef"] as? String,
                 category: category,
@@ -178,7 +175,15 @@ public final class SefariaLibraryProvider: TorahLibraryProvider, @unchecked Send
                 license: item["license"] as? String,
                 provenance: "sefaria_links"
             )
+            return TorahLinkFilter.matches(link, type: type) ? link : nil
         }
+    }
+
+    private static func joinedText(_ value: Any?) -> String? {
+        if let text = value as? String { return text.isEmpty ? nil : text }
+        guard let parts = value as? [Any] else { return nil }
+        let joined = parts.compactMap { joinedText($0) }.joined(separator: "\n")
+        return joined.isEmpty ? nil : joined
     }
 
     public func getTopics(locator: SourceLocator) async throws -> [TorahLinkedTopic] {

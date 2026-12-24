@@ -606,11 +606,13 @@ struct TorahGetLinksTool: NativeTool {
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(
             name: name,
-            description: "Fetch commentaries (Rashi, Tosafot, etc.) and related sources linked to this passage with full attribution.",
+            description: "List everyone who comments on this passage and read their whole texts (Rashi, Tosafot, etc.), with related sources. Long results continue with a cursor. Read a commentary to its end before explaining it.",
             parameters: NativeToolSchema.object(
                 properties: [
                     "locator": NativeToolSchema.string(description: "Source locator key."),
-                    "type": NativeToolSchema.string(description: "Optional filter: 'Commentary', 'Halakhah', 'Midrash', 'all'.")
+                    "type": NativeToolSchema.string(description: "Optional filter: 'Commentary', 'Halakhah', 'Midrash', 'all'."),
+                    "commentators": NativeToolSchema.stringArray(description: "Optional names of the commentators to read, such as 'רש\"י' or 'Rashi'. All of them when omitted.", maximumItems: 20),
+                    "cursor": NativeToolSchema.string(description: "The cursor of the previous result, to continue reading with the same arguments.")
                 ],
                 required: ["locator"]
             )
@@ -621,10 +623,13 @@ struct TorahGetLinksTool: NativeTool {
         do {
             let arguments = try NativeToolJSON.validatedDictionary(
                 from: argumentsJSON,
-                allowedKeys: ["locator", "type"]
+                allowedKeys: ["locator", "type", "commentators", "cursor"]
             )
             let locStr = try NativeToolJSON.strictRequiredString(arguments, "locator")
-            let filterType = arguments["type"] as? String
+            let filterType = try NativeToolJSON.strictOptionalString(arguments, "type")
+            let commentators = arguments["commentators"] == nil
+                ? [] : try NativeToolJSON.strictStringArray(arguments, "commentators")
+            let cursor = try NativeToolJSON.strictOptionalString(arguments, "cursor")
 
             let locator: SourceLocator
             if let parsed = SourceLocator.parse(persistenceKey: locStr) {
@@ -640,29 +645,21 @@ struct TorahGetLinksTool: NativeTool {
             }
 
             let linkedSources = try await TorahLibraryCoordinator.shared.getLinks(locator: locator, type: filterType)
-            let linkStrings: [String]
-            if !linkedSources.isEmpty {
-                linkStrings = linkedSources.map { "- \($0.sourceTitle) (\($0.category)): \($0.primaryText.prefix(120))..." }
-            } else {
-                linkStrings = ["No linked commentaries returned from provider."]
-            }
-
-            let modelText = """
-            Linked Commentaries for \(locStr):
-            \(linkStrings.joined(separator: "\n\n"))
-            """
+            let page = try TorahLinkedTextPage(links: linkedSources, commentators: commentators, cursor: cursor)
 
             let block = NativeUIBlock(
                 type: .card,
-                title: "Linked Commentaries (\(linkedSources.count))",
+                title: "Linked Commentaries (\(page.matchingCount))",
                 subtitle: locStr,
-                body: linkStrings.joined(separator: "\n\n"),
+                body: page.entries.map { entry in
+                    "\(entry.link.commentatorName): \(entry.text)\(entry.reachesEnd ? "" : " …")"
+                }.joined(separator: "\n\n"),
                 systemImage: "link"
             )
 
             return NativeToolResult(
-                modelText: modelText,
-                userText: "Fetched \(linkedSources.count) commentaries for \(locStr).",
+                modelText: page.modelText(for: locStr),
+                userText: "Read \(page.entries.count) of \(page.matchingCount) commentaries for \(locStr).",
                 uiBlocks: [block]
             )
         } catch {

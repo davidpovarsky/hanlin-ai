@@ -189,12 +189,15 @@ public struct SourceLocator: Codable, Hashable, Sendable {
     public static func parse(persistenceKey: String) -> SourceLocator? {
         let parts = persistenceKey.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
         guard parts.count >= 5 else { return nil }
-        guard let positionKind = PositionKind(rawValue: parts[3]) else { return nil }
-        let positionValue = parts[4...].joined(separator: ":")
+        // A work key may itself contain a colon: Otzaria's is "book:2".
+        guard let kindIndex = parts.indices.dropFirst(3).dropLast().first(where: {
+            PositionKind(rawValue: parts[$0]) != nil
+        }), let positionKind = PositionKind(rawValue: parts[kindIndex]) else { return nil }
+        let positionValue = parts[(kindIndex + 1)...].joined(separator: ":")
         return SourceLocator(
             providerID: parts[0],
             corpusID: parts[1],
-            workKey: parts[2],
+            workKey: parts[2..<kindIndex].joined(separator: ":"),
             positionKind: positionKind,
             positionValue: positionValue
         )

@@ -44,6 +44,9 @@ public final class ZayitLibraryProvider: TorahLibraryProvider, TorahLibrarySearc
         otzariaFallback.isAvailable
     }
 
+    /// Search runs on the Otzaria SQLite fallback, so it has the same limits.
+    public var canSearchText: Bool { otzariaFallback.canSearchText }
+
     public static func resolveDefaultSearchIndexURL() -> URL? {
         if let envPath = ProcessInfo.processInfo.environment["ZAYIT_SEARCH_INDEX_PATH"],
            !envPath.isEmpty,
