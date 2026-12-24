@@ -83,7 +83,8 @@ public struct MiniAppPicker: View {
 
     private func hostedPicker(_ chrome: MiniAppPickerChrome) -> some View {
         VStack(spacing: 0) {
-            chrome.header(MiniAppPickerText.string(showsPreferences ? "Apps" : "MiniApps"), showsPreferences) {
+            chrome.header(showsPreferences ? MiniAppPickerText.string("Apps", as: "Edit list")
+                : MiniAppPickerText.string("MiniApps"), showsPreferences) {
                 if showsPreferences { showsPreferences = false }
                 else { closeHost({}) }
             }
@@ -99,7 +100,7 @@ public struct MiniAppPicker: View {
                 }
                 List {
                     if let onManagePackages {
-                        Button(MiniAppPickerText.string("Apps"), systemImage: "square.and.arrow.down") {
+                        Button(MiniAppPickerText.string("Apps", as: "Manage MiniApps"), systemImage: "square.and.arrow.down") {
                             closeHost(onManagePackages)
                         }
                     }
@@ -434,7 +435,7 @@ private struct MiniAppPickerEditor: View {
             }
         }
         .disabled(isSaving)
-        .navigationTitle(MiniAppPickerText.string("Apps"))
+        .navigationTitle(MiniAppPickerText.string("Apps", as: "Edit list"))
         .toolbar {
             // Match Share > More > Apps: leading dismissal and trailing Edit
             // normally; one trailing Done while editing the native list.
@@ -579,8 +580,9 @@ private enum MiniAppPickerText {
         return string(description)
     }
 
-    static func string(_ key: String) -> String {
-        MiniAppHostText.string(key, original: NSLocalizedString(key, bundle: .module, comment: ""))
+    /// `hostKey` tells a host apart two places that share one original wording.
+    static func string(_ key: String, as hostKey: String? = nil) -> String {
+        MiniAppHostText.string(hostKey ?? key, original: NSLocalizedString(key, bundle: .module, comment: ""))
     }
 }
 #endif
