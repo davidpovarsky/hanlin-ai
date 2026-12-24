@@ -83,3 +83,45 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Also:** the panel is an accessibility container. Without that its identifier replaced those of the buttons in
   its header, so no test could find them.
 - **Test:** the host's UI tests close the sheet by pulling it down.
+
+## Hosted chats
+
+### A saved chat belongs to its host, not to the open book
+- **What:** `openHostedConversation` recognises a chat by its ID and the host's namespace
+  (`HanlinHostedConversation.ownerDigest`). The document, selection and revision are not part of it.
+- **Why:** 183775d7b hashed them too, so a saved chat was refused as soon as the reader moved to another book.
+- **Permission** is not in the saved row at all. Each session brings its own `validate` and `services`, and an
+  earlier session of the same chat admits nothing after it is closed.
+- **Rejected:** accepting the old digest as well. This branch never wrote one. A host built from the other branch may
+  hold such chats, and they are refused here; it would have to convert them.
+- **Storage is a separate check:** a chat whose model history the host keeps in its own store is not opened from
+  the SDK's, or the other way round. The messages would show while the model knew nothing of them.
+- **If undone:** every change of book loses the chat.
+- **Test:** `HanlinHostedConversationTests`.
+
+### The host's draft waits in the mounted composer
+- **What:** `initialDraft` is handed to the composer when it appears, once, and only if it is empty.
+  `initialDraftPlacement` tells the host whether it was placed or the reader's own draft was kept.
+- **Rejected:** writing it into the row when the chat opens. A closing screen saves its draft late, after the
+  sheet's animation, and erased the new one. For the same reason a closing screen no longer saves once another
+  screen of that chat is open.
+- **If undone:** a quotation sometimes vanishes, or replaces what the reader was writing.
+
+### One Connect action when no model is ready
+- **What:** a hosted chat shows one row with "Connect", which opens the SDK's providers screen. Afterwards the
+  chat takes its saved model, or the default one if it never had any.
+- **Rejected:** the earlier menu with providers and models. No model works before a provider is connected.
+- **If undone:** an error alert on opening, and a composer without a model after connecting.
+
+### A tapped link or source is offered to the host first
+- **What:** `hanlinOpenSource`. Without it nothing changes; when the host returns false the SDK opens the link.
+- **Why not only `openURL`:** the chat replaces that action to use its own browser, so a host's was never asked,
+  and it carries neither the title nor the reference.
+- **UIKit boundaries:** the handler is an environment value, so a new `UIHostingController` must pass it on.
+- **Test:** `tappedLinkGoesToTheHostFirst`, `chatLinksAskTheHostAndStayUnchangedWithoutOne`.
+
+### Hosted chats stay out of the application's own lists
+- **What:** `ListView`, the canvas library and `conversations()` skip them; `HanlinHostedConversationListView`
+  shows one host's chats. A chat that was opened but never written in is not listed.
+- **If undone:** rows in the full app that cannot be opened there.
+- **Test:** `historyListsOnlyThisHost`.

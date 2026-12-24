@@ -44,6 +44,23 @@ Provider/model management, conversation rename/pin/delete/history clearing and t
 
 The full original native runtime has one active model container/profile per process. Reuse that context across views and windows. Independently injectable agent products are available when a host needs concurrent independent account engines. This preserves the original runtime authority instead of redirecting a running singleton to another account.
 
+### A host's own chats
+
+A host that gives the assistant its own tools or document opens a hosted conversation. The chat is recognised by its ID and the session's namespace, so it reopens with another document; `validate` and `services` decide access again for every session. Keep the namespace stable, and never put the document in it.
+
+```swift
+let chat = try context.openHostedConversation(session: session, initialDraft: quotation,
+    validate: { try checkAccess() },
+    services: { session, original in original.addingHost(tools, session: session, onHostResult: { _ in }) })
+
+HanlinConversationView(hostedConversation: chat)
+    .hanlinOpenSource { source in openInReader(source) }  // false: the SDK opens it
+
+HanlinHostedConversationListView(context: context, namespace: namespace, onOpen: { id in open(id) })
+```
+
+On closing the screen or changing the document, `try await chat.revokeAndDrain()`; only then can the same chat be opened again. The draft is never sent and never replaces the reader's own; `chat.initialDraftPlacement` says what happened. Set `embeddedHost: true` in the configuration when the host owns its scene lifecycle.
+
 ## Evidence and release boundaries
 
 The source graph, portable checks, Apple compilation, native UI, real provider journeys, physical-device services and signed storage/cloud behavior are distinct evidence. The [dated requirement reconciliation](AcceptanceReconciliation20261123.md) records the original task scope and historical receipts; subsequent run and commit links in Asana identify newer results. [Motion acceptance](HanlinMotionAcceptance20261123.md) documents the original cases and the canonical SDK fixture.
