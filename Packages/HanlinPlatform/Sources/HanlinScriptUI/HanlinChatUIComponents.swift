@@ -45,6 +45,9 @@ public enum HanlinChatPresentationMode: Sendable {
 // MARK: - Shared Send Control
 
 public struct HanlinChatSendButton: View {
+    /// One arrow in every presentation mode: the triangle read as "play", not as "send".
+    static let symbolName = "arrow.up.circle.fill"
+
     public let canSend: Bool
     public let isStreaming: Bool
     public let presentationMode: HanlinChatPresentationMode
@@ -75,7 +78,7 @@ public struct HanlinChatSendButton: View {
         Button {
             if canSend && !isStreaming { action() }
         } label: {
-            Image(systemName: presentationMode == .compact ? "arrow.up.circle.fill" : "arrowtriangle.up.circle.fill")
+            Image(systemName: Self.symbolName)
                 .resizable()
                 .frame(width: size, height: size)
                 .foregroundStyle(canSend && !isStreaming ? sendStyle : .original(.chatSystemGray4))

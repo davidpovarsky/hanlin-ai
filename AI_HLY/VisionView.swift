@@ -755,7 +755,7 @@ extension VisionView {
                             isInputActive = false
                         }
                     }) {
-                        Image(systemName: "arrowtriangle.up.circle.fill")
+                        Image(systemName: "arrow.up.circle.fill")
                             .resizable()
                             .frame(width: 40, height: 40)
                             .foregroundColor(isProcessing ? .gray : Color(.systemBackground))
@@ -825,7 +825,7 @@ extension VisionView {
                         sendImageToAPI()
                     }
                 }) {
-                    Image(systemName: capturedImage != nil ? "arrowtriangle.up.circle.fill" : "circle.fill")
+                    Image(systemName: capturedImage != nil ? "arrow.up.circle.fill" : "circle.fill")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 70, height: 70)

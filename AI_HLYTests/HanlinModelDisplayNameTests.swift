@@ -21,3 +21,32 @@ struct HanlinModelDisplayNameTests {
         #expect(HanlinModelDisplayName.resolve(displayName: nil, modelName: "_repeat_3ADDD55C-F338-42B4-B363-3E306E5C70EF", fallback: "Choose a model") == "Choose a model")
     }
 }
+
+@MainActor
+@Suite("Composer model capsule")
+struct HanlinComposerModelCapsuleTests {
+    private func model(name: String? = "vendor/model-1", displayName: String? = "Model One",
+                       identity: String? = "model", company: String?, icon: String? = "") -> AllModels {
+        AllModels(name: name, displayName: displayName, identity: identity, position: 0, company: company, icon: icon)
+    }
+
+    @Test func everyKindOfModelHasAnIconThatExists() {
+        #expect(HanlinComposerModelCapsule.icon(for: model(company: "DEEPSEEK")) == .asset("deepseek"))
+        #expect(HanlinComposerModelCapsule.icon(for: model(company: "MY_OWN_SERVER")) == .asset("defaultIcon"))
+        #expect(HanlinComposerModelCapsule.icon(for: model(company: nil)) == .asset("defaultIcon"))
+        #expect(HanlinComposerModelCapsule.icon(for: model(company: "COREAI")) == .symbol("cpu"))
+        #expect(HanlinComposerModelCapsule.existingAsset("no-such-company-asset") == "defaultIcon")
+    }
+
+    /// The stored default is an empty string, which draws an empty space.
+    @Test(arguments: [nil, "", "no.such.symbol"] as [String?])
+    func aMissingSymbolFallsBack(icon: String?) {
+        #expect(HanlinComposerModelCapsule.icon(for: model(identity: "agent", company: "QWEN", icon: icon))
+            == .symbol("circle.dotted.circle"))
+    }
+
+    @Test func theNameIsTheModelsOwn() {
+        #expect(model(company: "QWEN").presentationName == "Model One")
+        #expect(model(displayName: nil, company: "QWEN").presentationName == "vendor/model-1")
+    }
+}

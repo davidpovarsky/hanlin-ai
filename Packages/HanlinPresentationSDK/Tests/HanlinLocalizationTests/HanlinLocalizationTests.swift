@@ -36,6 +36,16 @@ struct HanlinLocalizationTests {
             #expect(language.localizedString(forKey: entry.1, value: nil, table: entry.0) == values[index])
         }
     }
+
+    /// The composer's model capsule before a model is there. The keys are Chinese,
+    /// so a missing translation shows Chinese in every other language.
+    @Test(arguments: [("en", "Select Model", "Loading models…"), ("he", "בחירת מודל", "טוען מודלים…")])
+    func modelCapsulePlaceholdersAreTranslated(locale: String, select: String, loading: String) throws {
+        let url = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
+        let language = try #require(Bundle(url: url))
+        #expect(language.localizedString(forKey: "选择模型", value: nil, table: "Localizable") == select)
+        #expect(language.localizedString(forKey: "加载模型...", value: nil, table: "Localizable") == loading)
+    }
     #endif
 }
 
