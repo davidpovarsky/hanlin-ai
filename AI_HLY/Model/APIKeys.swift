@@ -33,6 +33,20 @@ class APIKeys {
     private var fromRawValue: String = APIFrom.system.rawValue
     var timestamp: Date = Date()
     var autoProbeCapabilities: Bool = true
+    /// Optional, so existing stores open unchanged. When set, requests use this account of the
+    /// host's source; `key` keeps the private key, unused, for a return to it.
+    var externalCredentialReference: String? = nil
+    /// Model states last applied from that account, so only later changes are applied again.
+    private var externalModelStatesJSON: String? = nil
+
+    var externalModelStates: [String: Bool] {
+        get { externalModelStatesJSON.flatMap { try? JSONDecoder().decode([String: Bool].self, from: Data($0.utf8)) } ?? [:] }
+        set { externalModelStatesJSON = (try? JSONEncoder().encode(newValue)).map { String(decoding: $0, as: UTF8.self) } }
+    }
+
+    var hasPrivateCredential: Bool {
+        !(key ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     var apiType: APIType {
         get { APIType(rawValue: apiTypeRawValue) ?? .openAI }
@@ -54,7 +68,8 @@ class APIKeys {
         apiType: APIType = .openAI,
         from: APIFrom = .system,
         timestamp: Date = Date(),
-        autoProbeCapabilities: Bool = true
+        autoProbeCapabilities: Bool = true,
+        externalCredentialReference: String? = nil
     ) {
         self.name = name
         self.company = company
@@ -66,5 +81,6 @@ class APIKeys {
         self.fromRawValue = from.rawValue
         self.timestamp = timestamp
         self.autoProbeCapabilities = autoProbeCapabilities
+        self.externalCredentialReference = externalCredentialReference
     }
 }

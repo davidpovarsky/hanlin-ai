@@ -12,6 +12,7 @@ struct HanlinAppProviderCredentials: Sendable {
 
     enum Failure: LocalizedError {
         case staleRecord, commitVerificationFailed, migrationUnavailable
+        case externalAccountRemoved, externalEndpointNotApproved, externalSourceUnavailable, externalSourceMissing
 
         var errorDescription: String? {
             switch self {
@@ -21,6 +22,10 @@ struct HanlinAppProviderCredentials: Sendable {
                 "The saved key could not be verified. Reopen these settings before trying again."
             case .migrationUnavailable:
                 "This key is not eligible for migration. Reopen its settings before trying again."
+            case .externalAccountRemoved: HanlinExternalAccountText.string("error.accountRemoved")
+            case .externalEndpointNotApproved: HanlinExternalAccountText.string("error.endpointNotApproved")
+            case .externalSourceUnavailable: HanlinExternalAccountText.string("error.storeUnavailable")
+            case .externalSourceMissing: HanlinExternalAccountText.string("error.storeMissing")
             }
         }
     }
@@ -53,8 +58,35 @@ struct HanlinAppProviderCredentials: Sendable {
         keychain(for: context.container)
     }
 
-    func resolve<Record: HanlinProviderCredentialRecord>(_ record: Record) throws -> String? {
-        try keychain(for: record.modelContext?.container).resolve(record.storedCredential, kind: Record.credentialKind)
+    /// `destination` is for the few requests that do not go to the provider's own address.
+    func resolve<Record: HanlinProviderCredentialRecord>(_ record: Record, destination: URL? = nil) throws -> String? {
+        if let reference = record.externalCredentialReference {
+            // No way back to the stored private key: a removed shared account must fail.
+            return try externalCredential(reference, endpoint: destination ?? record.credentialEndpoint,
+                                          container: record.modelContext?.container)
+        }
+        return try keychain(for: record.modelContext?.container).resolve(record.storedCredential, kind: Record.credentialKind)
+    }
+
+    func externalCredential(_ reference: String, endpoint: URL?, container: ModelContainer?) throws -> String {
+        guard let source = HanlinApplicationCredentialRegistry.shared.externalSource(for: container) else {
+            throw Failure.externalSourceMissing
+        }
+        guard let endpoint else { throw Failure.externalEndpointNotApproved }
+        do {
+            let value = try source.credential(for: reference, endpoint: endpoint)
+            guard !value.isEmpty else { throw HanlinExternalCredentialError.accountNotFound }
+            return value
+        } catch { throw Self.externalFailure(error) }
+    }
+
+    /// The source's own error text is not shown: it may contain account values.
+    static func externalFailure(_ error: Error) -> Failure {
+        switch error as? HanlinExternalCredentialError {
+        case .accountNotFound: .externalAccountRemoved
+        case .endpointNotApproved: .externalEndpointNotApproved
+        case .unavailable, nil: .externalSourceUnavailable
+        }
     }
 
     func matches<Record: HanlinProviderCredentialRecord>(_ value: String, for record: Record) throws -> Bool {
@@ -109,6 +141,7 @@ struct HanlinAppProviderCredentials: Sendable {
         if context.hasChanges { try context.save() }
         try requireDurableValue(record, expectedStoredValue: expectedStoredValue, in: context)
         record.storedCredential = value
+        record.usePrivateCredential()
         update(record)
         do { try context.save() }
         catch { context.rollback(); throw error }
@@ -148,6 +181,8 @@ struct HanlinAppProviderCredentials: Sendable {
         try requireCurrent(record, expectedStoredValue: expectedStoredValue, in: context)
         try requireDurableValue(record, expectedStoredValue: expectedStoredValue, in: context)
         record.storedCredential = reference
+        // Entering a private key is the switch away from a shared account.
+        record.usePrivateCredential()
         update(record)
         do {
             try context.save()
@@ -241,12 +276,25 @@ protocol HanlinProviderCredentialRecord: PersistentModel {
     static var credentialKind: HanlinKeychainCredentialStore.Kind { get }
     var storedCredential: String? { get set }
     var isBuiltInCredentialMarker: Bool { get }
+    var externalCredentialReference: String? { get }
+    var credentialEndpoint: URL? { get }
+    func usePrivateCredential()
 }
 
 extension HanlinProviderCredentialRecord {
+    // Search and tool keys have no external accounts.
+    var externalCredentialReference: String? { nil }
+    var credentialEndpoint: URL? { nil }
+    func usePrivateCredential() {}
+
     /// A delayed/locked Keychain must not silently reset a user's chosen provider.
     /// Request-time resolution still fails closed until the actual secret is available.
     var preservesCredentialSelection: Bool {
+        if externalCredentialReference != nil {
+            do { return try HanlinAppProviderCredentials.shared.resolve(self) != nil }
+            catch HanlinAppProviderCredentials.Failure.externalSourceUnavailable { return true }
+            catch { return false }
+        }
         guard let storedCredential, !storedCredential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return false
         }
@@ -266,6 +314,8 @@ extension APIKeys: HanlinProviderCredentialRecord {
         get { key }
         set { key = newValue }
     }
+    var credentialEndpoint: URL? { requestURL.flatMap { URL(string: $0) } }
+    func usePrivateCredential() { externalCredentialReference = nil }
     var resolvedKey: String? { try? HanlinAppProviderCredentials.shared.resolve(self) }
 }
 
@@ -310,6 +360,7 @@ struct HanlinCredentialEditDraft {
     func canMigrate<Record: HanlinProviderCredentialRecord>(_ record: Record) -> Bool {
         loaded && !hasCredentialReplacement && !text.isEmpty &&
             recordID == record.persistentModelID && !record.isBuiltInCredentialMarker &&
+            record.externalCredentialReference == nil &&
             !(expectedStoredValue.map(HanlinKeychainCredentialStore.isReference) ?? false)
     }
 
@@ -322,7 +373,8 @@ struct HanlinCredentialEditDraft {
         loaded = false
         edited = false
         loadedText = nil
-        text = try credentials.resolve(record) ?? ""
+        // A shared key is never put in the editor, where saving could copy it to this app.
+        text = record.externalCredentialReference == nil ? try credentials.resolve(record) ?? "" : ""
         loadedText = text
         loaded = true
     }

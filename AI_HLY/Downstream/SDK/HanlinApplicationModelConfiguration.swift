@@ -45,6 +45,8 @@ public struct HanlinApplicationProvider: Identifiable, Sendable {
     public let isBuiltIn: Bool
     /// Describes storage representation, not current Keychain availability.
     public let usesProtectedCredentialStorage: Bool
+    /// The shared account this provider uses, or nil for a key of this app.
+    public let externalCredentialReference: String?
 
     @MainActor init(_ row: APIKeys) {
         configuration = .init(identifier: row.company ?? "", displayName: row.name ?? "",
@@ -53,6 +55,7 @@ public struct HanlinApplicationProvider: Identifiable, Sendable {
             isEnabled: !row.isHidden, autoProbeCapabilities: row.autoProbeCapabilities)
         isBuiltIn = row.from == .system
         usesProtectedCredentialStorage = row.key.map(HanlinKeychainCredentialStore.isReference) ?? false
+        externalCredentialReference = row.externalCredentialReference
     }
 }
 
@@ -359,6 +362,10 @@ struct HanlinApplicationModelAccess {
         guard !configuredProvider.isHidden else {
             throw HanlinApplicationModelConfigurationError.providerDisabled(identifier)
         }
+        if let reference = configuredProvider.externalCredentialReference,
+           HanlinExternalAccounts.current(for: context.container)?.isMissing(reference) == true {
+            throw HanlinAppProviderCredentials.Failure.externalAccountRemoved
+        }
     }
 
     func setModelEnabled(_ enabled: Bool, forModel id: UUID) throws -> HanlinApplicationModel {
@@ -409,6 +416,10 @@ struct HanlinApplicationModelAccess {
                 record.useModel = previousIndex
                 throw error
             }
+        }
+        // Without a previous identifier this is an old chat being opened, not a choice.
+        if previousID != nil, previousID != id {
+            HanlinLastUsedModel.current(for: context.container)?.record(selected)
         }
         return (index, selected)
     }

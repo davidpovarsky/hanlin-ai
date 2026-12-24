@@ -94,6 +94,8 @@ public struct HanlinApplicationConfiguration {
     public let workspaceIdentifier: String
     public let storage: Storage
     public let credentials: HanlinApplicationCredentials
+    /// Accounts shared with other apps. Nil: only the keys saved in this app.
+    public let externalCredentials: (any HanlinExternalCredentialSource)?
     public let runtime: HanlinApplicationRuntimeConfiguration
     public let systemIntegrations: HanlinApplicationSystemIntegrations
     public let hostServices: HanlinApplicationHostServicesFactory?
@@ -101,6 +103,7 @@ public struct HanlinApplicationConfiguration {
     public init(appIdentifier: String, accountIdentifier: String = "default",
                 workspaceIdentifier: String = "default", storage: Storage = .applicationSupport,
                 credentials: HanlinApplicationCredentials? = nil,
+                externalCredentials: (any HanlinExternalCredentialSource)? = nil,
                 runtime: HanlinApplicationRuntimeConfiguration? = nil,
                 systemIntegrations: HanlinApplicationSystemIntegrations = .init(),
                 hostServices: HanlinApplicationHostServicesFactory? = nil) {
@@ -111,6 +114,7 @@ public struct HanlinApplicationConfiguration {
         let credentialScope = SHA256.hash(data: Data((accountIdentifier + "\u{0}" + workspaceIdentifier).utf8))
             .map { String(format: "%02x", $0) }.joined()
         self.credentials = credentials ?? .init(service: appIdentifier + ".provider-credentials." + credentialScope)
+        self.externalCredentials = externalCredentials
         self.runtime = runtime ?? .applicationSupport(appIdentifier: appIdentifier)
         self.systemIntegrations = systemIntegrations
         self.hostServices = hostServices
@@ -133,6 +137,17 @@ public struct HanlinApplicationConfiguration {
             : workspaceIdentifier
         return try .init(app: appIdentifier, account: accountIdentifier, workspace: workspace,
                          space: conversationID.uuidString)
+    }
+
+    /// Beside the store in scope, but not in it: which model was used last belongs to this
+    /// device, and an original Hanlin store synchronizes through CloudKit.
+    func makeLastUsedModel(container: ModelContainer) -> HanlinLastUsedModel {
+        var defaults: UserDefaults? = .standard
+        if case .inMemory = storage { defaults = nil }
+        let scope = SHA256.hash(data: Data([appIdentifier, accountIdentifier, workspaceIdentifier]
+            .joined(separator: "\u{0}").utf8)).map { String(format: "%02x", $0) }.joined()
+        return .init(defaults: defaults, key: "hanlin.lastUsedModel." + scope, container: container,
+                     source: externalCredentials)
     }
 
     func makeModelContainer() throws -> ModelContainer {
@@ -169,19 +184,32 @@ final class HanlinApplicationCredentialRegistry: @unchecked Sendable {
     private final class Entry {
         weak var container: ModelContainer?
         let credentials: HanlinApplicationCredentials
-        init(container: ModelContainer, credentials: HanlinApplicationCredentials) {
+        let external: (any HanlinExternalCredentialSource)?
+        init(container: ModelContainer, credentials: HanlinApplicationCredentials,
+             external: (any HanlinExternalCredentialSource)?) {
             self.container = container
             self.credentials = credentials
+            self.external = external
         }
     }
     private let lock = NSLock()
     private var entries: [ObjectIdentifier: Entry] = [:]
 
-    func register(_ container: ModelContainer, credentials: HanlinApplicationCredentials) {
+    func register(_ container: ModelContainer, credentials: HanlinApplicationCredentials,
+                  external: (any HanlinExternalCredentialSource)? = nil) {
         lock.lock()
         defer { lock.unlock() }
         entries = entries.filter { $0.value.container != nil }
-        entries[ObjectIdentifier(container)] = Entry(container: container, credentials: credentials)
+        entries[ObjectIdentifier(container)] = Entry(container: container, credentials: credentials,
+                                                          external: external)
+    }
+
+    func externalSource(for container: ModelContainer?) -> (any HanlinExternalCredentialSource)? {
+        lock.lock()
+        defer { lock.unlock() }
+        guard let container, let entry = entries[ObjectIdentifier(container)],
+              entry.container === container else { return nil }
+        return entry.external
     }
 
     func credentials(for container: ModelContainer?) -> HanlinApplicationCredentials {

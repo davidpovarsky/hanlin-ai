@@ -419,7 +419,7 @@ struct ModelManagementView: View {
                         updateProbeItem(step: step, status: status, message: message)
                     }
                 )
-                try ModelRefreshService.addModelToDatabase(
+                let added = try ModelRefreshService.addModelToDatabase(
                     modelId: model.id,
                     displayName: model.id,
                     company: company,
@@ -427,19 +427,21 @@ struct ModelManagementView: View {
                     capabilities: result.capabilities,
                     catalogMetadata: model.catalogMetadata
                 )
+                await HanlinExternalAccounts.current(for: modelContext.container)?.share(added)
             } catch {
                 errorMessage = "添加失败: \(error.localizedDescription)"
                 showError = true
             }
         } else {
             do {
-                try ModelRefreshService.addModelToDatabase(
+                let added = try ModelRefreshService.addModelToDatabase(
                     modelId: model.id,
                     displayName: model.id,
                     company: company,
                     context: modelContext,
                     catalogMetadata: model.catalogMetadata
                 )
+                await HanlinExternalAccounts.current(for: modelContext.container)?.share(added)
             } catch {
                 errorMessage = "添加失败: \(error.localizedDescription)"
                 showError = true

@@ -466,6 +466,7 @@ final class HanlinMiniAppAssistantModelResolver {
             let wireModelID = model.name
             let company = model.company
             let storedCredential = provider.key
+            let externalReference = provider.externalCredentialReference
             let apiType = provider.apiType.rawValue
             let admission: HanlinChatRequestAdmission = { [self] _ in
                 try lease.requireActive()
@@ -473,7 +474,8 @@ final class HanlinMiniAppAssistantModelResolver {
                     let live = try HanlinApplicationModelAccess(context: self.context).provider(company ?? "")
                     let liveModels = try self.context.fetch(FetchDescriptor<AllModels>()).filter { $0.id == modelID }
                     guard !live.isDeleted, live.persistentModelID == providerID, !live.isHidden,
-                          live.key == storedCredential, live.requestURL == rawEndpoint,
+                          live.key == storedCredential, live.externalCredentialReference == externalReference,
+                          live.requestURL == rawEndpoint,
                           live.apiType.rawValue == apiType,
                           liveModels.count == 1, let liveModel = liveModels.first,
                           !liveModel.isDeleted, liveModel.name == wireModelID, liveModel.company == company,
@@ -488,7 +490,8 @@ final class HanlinMiniAppAssistantModelResolver {
                     let models = try reader.fetch(FetchDescriptor<AllModels>()).filter { $0.id == modelID }
                     guard rows.count == 1, let current = rows.first,
                           current.persistentModelID == providerID, !current.isHidden,
-                          current.key == storedCredential, current.requestURL == rawEndpoint,
+                          current.key == storedCredential, current.externalCredentialReference == externalReference,
+                          current.requestURL == rawEndpoint,
                           current.apiType.rawValue == apiType,
                           models.count == 1, let currentModel = models.first,
                           currentModel.name == wireModelID, currentModel.company == company,

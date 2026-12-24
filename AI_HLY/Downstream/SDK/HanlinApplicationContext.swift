@@ -11,6 +11,8 @@ public final class HanlinApplicationContext {
     public let modelContainer: ModelContainer
     let dataManager: AppDataManager
     let applicationLifecycle = HanlinApplicationLifecycleState()
+    let lastUsedModel: HanlinLastUsedModel
+    let externalAccounts: HanlinExternalAccounts?
 
     /// Supply a container when the host owns persistence. Include
     /// `HanlinApplicationContext.schema` in that container's schema; no separate
@@ -29,12 +31,23 @@ public final class HanlinApplicationContext {
         self.configuration = configuration
         self.modelContainer = container
         self.dataManager = AppDataManager(modelContainer: container)
+        let lastUsedModel = configuration.makeLastUsedModel(container: container)
+        self.lastUsedModel = lastUsedModel
+        self.externalAccounts = configuration.externalCredentials.map {
+            HanlinExternalAccounts(source: $0, container: container, lastUsedModel: lastUsedModel)
+        }
         try HanlinApplicationContextRegistry.register(self)
-        HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials)
+        HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials,
+                                                              external: configuration.externalCredentials)
         // Opt-in simulator fixtures must finish their original reset/seed
         // before this context can be mounted by a scene or embedded SDK view.
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             dataManager.preloadDataIfNeeded()
+        }
+        if let externalAccounts {
+            // The accounts attach to the built-in provider rows, so those come first.
+            dataManager.preloadDataIfNeeded()
+            externalAccounts.start()
         }
     }
 
@@ -118,8 +131,19 @@ enum HanlinConversationCreation {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
-        let selectedIndex: Int
-        if requiresProvider {
+        let selectedIndex: Int?
+        var unavailableModelID: UUID?
+        let lastUsed = requiresProvider && modelID == nil
+            ? HanlinLastUsedModel.current(for: context.container)?.resolve() ?? .none : .none
+        if case .unavailable(let id) = lastUsed {
+            // The chat opens without a model and says why, instead of using another account.
+            // The identifier must be saved: a chat without one falls back to the first model.
+            selectedIndex = nil
+            unavailableModelID = id
+        } else if case .model(let id) = lastUsed {
+            selectedIndex = HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers, selectedModelID: id)
+            if selectedIndex == nil { unavailableModelID = id }
+        } else if requiresProvider {
             guard let index = HanlinDefaultChatPolicy.creationModelIndex(
                 in: models, providers: providers, selectedModelID: modelID) else { throw HanlinApplicationError.noChatModelReady }
             selectedIndex = index
@@ -133,10 +157,10 @@ enum HanlinConversationCreation {
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
         let record = ChatRecords(name: hasCustomTitle ? suppliedTitle : defaultTitle,
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
-        record.selectedModelID = models[selectedIndex].id
+        record.selectedModelID = selectedIndex.map { models[$0].id } ?? unavailableModelID
         record.metadataWasManuallyEdited = hasCustomTitle
         try HanlinAgentPresentation.applyToNewConversation(record,
-            profile: models[selectedIndex].agentProfileSnapshot(), context: context)
+            profile: selectedIndex.flatMap { try models[$0].agentProfileSnapshot() }, context: context)
         context.insert(record)
         do { try context.save() }
         catch {
@@ -144,6 +168,19 @@ enum HanlinConversationCreation {
             context.delete(record)
             throw error
         }
+        if modelID != nil, let selectedIndex {
+            HanlinLastUsedModel.current(for: context.container)?.record(models[selectedIndex])
+        }
         return record
+    }
+
+    /// The model a new chat shows before its first message, by the same rule. -1 is none.
+    static func initialModelIndex(models: [AllModels], providers: [APIKeys], container: ModelContainer) -> Int? {
+        switch HanlinLastUsedModel.current(for: container)?.resolve() ?? .none {
+        case .unavailable: -1
+        case .model(let id):
+            HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers, selectedModelID: id) ?? -1
+        case .none: HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers)
+        }
     }
 }

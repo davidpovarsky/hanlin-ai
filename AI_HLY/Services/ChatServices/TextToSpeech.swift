@@ -125,10 +125,12 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
         synthesizer.speak(utterance)
     }
     
-    private func getAPIKey(for company: String) -> String? {
+    private func getAPIKey(for company: String, destination: URL?) -> String? {
         let predicate = #Predicate<APIKeys> { $0.company == company }
         let fetchDescriptor = FetchDescriptor<APIKeys>(predicate: predicate)
-        return (try? context!.fetch(fetchDescriptor).first)?.resolvedKey
+        guard let record = try? context!.fetch(fetchDescriptor).first else { return nil }
+        // Speech has its own address, so a shared account must be approved for that one.
+        return try? HanlinAppProviderCredentials.shared.resolve(record, destination: destination)
     }
     
     private func speakAPISpeech(text: String, selectedModel: String) {
@@ -174,7 +176,7 @@ class TextToSpeech: NSObject, ObservableObject, AVSpeechSynthesizerDelegate, @un
             return
         }
         
-        guard let apiKey = getAPIKey(for: selected.company) else {
+        guard let apiKey = getAPIKey(for: selected.company, destination: URL(string: selected.requestURL)) else {
             print("缺少 \(selected.company) 的 API Key")
             DispatchQueue.main.async { self.isSpeaking = false }
             return

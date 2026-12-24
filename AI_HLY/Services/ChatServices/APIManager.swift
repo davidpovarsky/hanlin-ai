@@ -239,6 +239,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let providerID = configuration.persistentModelID
         let storedValue = configuration.key.map { Data($0.utf8) }
+        let externalReference = configuration.externalCredentialReference
         let endpoint = configuration.requestURL.map { Data($0.utf8) }
         let apiType = configuration.apiType.rawValue
         return { [weak self] _ in
@@ -251,6 +252,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                       current.modelContext === self.context, !current.isDeleted,
                       current.persistentModelID == providerID, current.company == model.provider,
                       current.key.map({ Data($0.utf8) }) == storedValue,
+                      current.externalCredentialReference == externalReference,
                       current.requestURL.map({ Data($0.utf8) }) == endpoint, current.apiType.rawValue == apiType else {
                     throw HanlinHostError.staleContext
                 }
@@ -261,6 +263,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 guard let durable = try reader.fetch(FetchDescriptor<APIKeys>())
                     .first(where: { $0.persistentModelID == providerID }),
                       durable.company == model.provider, durable.key.map({ Data($0.utf8) }) == storedValue,
+                      durable.externalCredentialReference == externalReference,
                       durable.requestURL.map({ Data($0.utf8) }) == endpoint, durable.apiType.rawValue == apiType,
                       try self.providerCredentials.matches(credential, for: current) else {
                     throw HanlinHostError.staleContext
@@ -1011,11 +1014,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     
     // MARK: - 数据库查询相关
     // 查询模型密钥
-    private func getAPIKey(for company: String) -> String? {
+    private func getAPIKey(for company: String, destination: URL? = nil) -> String? {
         let predicate = #Predicate<APIKeys> { $0.company == company }
         let fetchDescriptor = FetchDescriptor<APIKeys>(predicate: predicate)
         guard let record = try? context.fetch(fetchDescriptor).first else { return nil }
-        return try? providerCredentials.resolve(record)
+        return try? providerCredentials.resolve(record, destination: destination)
     }
     
     // 查询模型请求地址
@@ -2291,7 +2294,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         
         // 3. 根据模型的所属厂商，从数据库中查询 APIKey 记录
-        guard let key = getAPIKey(for: selectedModel.company) else {
+        // This request has its own address, so a shared account must be approved for that one.
+        guard let key = getAPIKey(for: selectedModel.company, destination: URL(string: selectedModel.requestURL)) else {
             throw NSError(domain: "EmbeddingAPI", code: -3, userInfo: [NSLocalizedDescriptionKey: "无效的 API Key"])
         }
         
@@ -4063,6 +4067,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             try bindDataAccess(request: agentSDKRequest,
                 model: .init(provider: modelInfo.company ?? "Unknown", modelID: modelInfo.name ?? modelName))
         }
+        HanlinLastUsedModel.current(for: context.container)?.record(modelInfo)
 
         let recorder = await AgentDiagnosticsRecorder.start(
             runID: runID,

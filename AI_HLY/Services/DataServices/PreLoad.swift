@@ -150,7 +150,7 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
             guard rows.count == 1, let key = rows.first, key.from == .system,
                   !predefinedCompanies.contains(company),
                   company.uppercased() != "LAN", company.uppercased() != "LOCAL",
-                  (key.key ?? "").isEmpty else { continue }
+                  (key.key ?? "").isEmpty, key.externalCredentialReference == nil else { continue }
             context.delete(key)
         }
         try context.save()
