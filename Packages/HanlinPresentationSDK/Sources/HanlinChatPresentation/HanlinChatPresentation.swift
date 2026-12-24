@@ -287,13 +287,19 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                     .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
                     .accessibilityIdentifier("hanlin-presentation-switch")
                 }
-                Button(action: controller.dismiss) {
-                    Image(systemName: "xmark")
-                        .frame(minWidth: 28, minHeight: 28)
+                // A sheet closes by pulling it down. The side column has no such
+                // gesture, so only there a button is needed.
+                if mode == .inspector {
+                    Button(action: controller.dismiss) {
+                        Image(systemName: "sidebar.trailing")
+                            .foregroundStyle(.secondary)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(labels.close)
+                    .accessibilityIdentifier("hanlin-presentation-close")
                 }
-                .buttonStyle(.glass)
-                .accessibilityLabel(labels.close)
-                .accessibilityIdentifier("hanlin-presentation-close")
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
@@ -301,6 +307,9 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Without a container the identifier below replaces those of the header's buttons.
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(.escape, controller.dismiss)
         .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")
     }
 }

@@ -74,3 +74,12 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   sheet back to the right. That fix and 267597934 also never reached the branch Maayanot uses.
 - **If undone:** the sheet covers the start of the text in Hebrew, on the side opposite its button.
 - **Test:** `testTheSheetOpensOnTheTrailingSideInEveryKindOfHost`.
+
+### The chat sheet has no close button
+- **What:** The sheet closes by pulling it down from its grabber, or with VoiceOver's escape gesture. The side
+  column keeps a plain, quiet button, because it has no such gesture.
+- **Why:** Owner decision, 2026-12-24: the X was not nice to look at and the sheet does not need it.
+- **If undone:** a glass X returns to a header that already has a grabber.
+- **Also:** the panel is an accessibility container. Without that its identifier replaced those of the buttons in
+  its header, so no test could find them.
+- **Test:** the host's UI tests close the sheet by pulling it down.
