@@ -48,6 +48,13 @@ enum HanlinTorahToolSchema {
     },"required":["providerID","stableBookID","editionID","canonicalRef"],"additionalProperties":false}
     """#
 
+    private static let work = #"""
+    {"type":"object","properties":{
+      "providerID":{"type":"string","minLength":1,"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"},
+      "workID":{"type":"string","minLength":1,"maxLength":4096}
+    },"required":["providerID","workID"],"additionalProperties":false}
+    """#
+
     static func data(for operation: HanlinTorahOperation) -> Data {
         let body: String
         switch operation {
@@ -65,8 +72,55 @@ enum HanlinTorahToolSchema {
               "query":{"type":"string","minLength":1,"maxLength":4096},
               "providerIDs":{"type":"array","maxItems":16,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"}},
               "limitPerProvider":{"type":"integer","minimum":1,"maximum":100},
-              "cursors":{"type":"object","maxProperties":16,"propertyNames":{"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"},"additionalProperties":{"type":"string","minLength":1,"maxLength":2048}}
+              "cursors":{"type":"object","maxProperties":16,"propertyNames":{"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"},"additionalProperties":{"type":"string","minLength":1,"maxLength":2048}},
+              "mode":{"type":"string","enum":["phrase","contains","anyWord","near"]},
+              "match":{"type":"string","enum":["exact","lemmatized"]},
+              "order":{"type":"string","enum":["relevance","canonical","chronological"]},
+              "wordDistance":{"type":"integer","minimum":1,"maximum":100},
+              "works":{"type":"array","minItems":1,"maxItems":64,"uniqueItems":true,"items":WORK}
             },"required":["query"],"additionalProperties":false}
+            """#
+        case .links:
+            body = #"""
+            {"type":"object","properties":{
+              "source":SOURCE,
+              "listOnly":{"type":"boolean"},
+              "kinds":{"type":"array","minItems":1,"maxItems":3,"uniqueItems":true,"items":{"type":"string","enum":["commentary","quotingCommentary","link"]}},
+              "commentators":{"type":"array","maxItems":32,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":512}},
+              "limit":{"type":"integer","minimum":1,"maximum":50},
+              "maximumCharacters":{"type":"integer","minimum":500,"maximum":40000},
+              "prefersTranslation":{"type":"boolean"},
+              "cursor":{"type":"string","minLength":1,"maxLength":2048}
+            },"required":["source"],"additionalProperties":false}
+            """#
+        case .findWorks:
+            body = #"""
+            {"type":"object","properties":{
+              "providerID":{"type":"string","minLength":1,"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"},
+              "query":{"type":"string","minLength":1,"maxLength":512},
+              "limit":{"type":"integer","minimum":1,"maximum":100}
+            },"required":["providerID","query"],"additionalProperties":false}
+            """#
+        case .contents:
+            body = #"""
+            {"type":"object","properties":{
+              "work":WORK,
+              "structureID":{"type":"string","minLength":1,"maxLength":4096},
+              "parentReference":{"type":"string","minLength":1,"maxLength":4096},
+              "offset":{"type":"integer","minimum":0,"maximum":1000000},
+              "limit":{"type":"integer","minimum":1,"maximum":200}
+            },"required":["work"],"additionalProperties":false}
+            """#
+        case .workDetails:
+            body = #"""
+            {"type":"object","properties":{"work":WORK},"required":["work"],"additionalProperties":false}
+            """#
+        case .resolveReference:
+            body = #"""
+            {"type":"object","properties":{
+              "providerID":{"type":"string","minLength":1,"maxLength":80,"pattern":"^[A-Za-z0-9_.-]+$"},
+              "text":{"type":"string","minLength":1,"maxLength":4096}
+            },"required":["providerID","text"],"additionalProperties":false}
             """#
         case .cite, .insertQuote:
             body = #"""
@@ -76,7 +130,8 @@ enum HanlinTorahToolSchema {
             },"required":["source"],"additionalProperties":false}
             """#
         }
-        return Data(body.replacingOccurrences(of: "SOURCE", with: source).utf8)
+        return Data(body.replacingOccurrences(of: "SOURCE", with: source)
+            .replacingOccurrences(of: "WORK", with: work).utf8)
     }
 
     static func metadata(for operation: HanlinTorahOperation) -> (String, String, String, String) {
@@ -93,6 +148,26 @@ enum HanlinTorahToolSchema {
             ("Cite verified Torah text", "ציטוט טקסט תורני מאומת",
              "Read the exact edition again and return a citation from actual text, never a search snippet.",
              "קריאה חוזרת של המהדורה המדויקת והחזרת ציטוט מהטקסט המקורי.")
+        case .links:
+            ("Read whole commentaries", "קריאת מפרשים במלואם",
+             "List everyone who comments on a passage and read their whole texts in pages. Read a text until reachesEnd before explaining it.",
+             "רשימת כל המפרשים על הקטע וקריאת דבריהם במלואם, בדפים. יש לקרוא עד סוף הדברים לפני שמסבירים אותם.")
+        case .findWorks:
+            ("Find a book", "חיפוש ספר",
+             "Find works by name in a provider's catalog, with their place on the shelves.",
+             "חיפוש ספרים לפי שם בקטלוג של הספק, עם מקומם במדפים.")
+        case .contents:
+            ("Open a table of contents", "פתיחת תוכן עניינים",
+             "Read one level of a work's contents; each heading's reference can be read or opened further.",
+             "קריאת רמה אחת של תוכן העניינים; כל כותרת אפשר לקרוא או לפתוח הלאה.")
+        case .workDetails:
+            ("Read about a book", "פרטי ספר",
+             "Read the provider's own description, authors and available editions of a work.",
+             "תיאור הספר, מחבריו והמהדורות הזמינות, כפי שהם אצל הספק.")
+        case .resolveReference:
+            ("Resolve a written reference", "זיהוי מראה מקום",
+             "Turn a reference as people write it into the provider's exact address.",
+             "הפיכת מראה מקום כפי שכותבים אותו לכתובת המדויקת אצל הספק.")
         case .insertQuote:
             ("Insert verified Torah quote", "הוספת ציטוט תורני מאומת",
              "After original host consent, insert freshly verified text at the original native selection using an atomic revision check.",

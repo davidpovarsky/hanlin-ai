@@ -3,7 +3,7 @@
 Task: https://app.asana.com/0/0/1221075583825090
 Owner: PRO-02 corpus/domain contributor, built-in agent /root/corpus.
 Host contract: Hanlin product f2e6b256ae7b94a0da938f30bd2998d1003fe71c.
-TorahInspectorKit pin: fc4b0aca347e6ad9f9172231b3f06d0fba184fea.
+TorahInspectorKit pin: ad49bf1c3eadf8caefb3b9e1763ed8fa50262cc0.
 
 This additive package contributes executable Torah domain handlers to the
 original HanlinHostCatalog and the original host execute switch. It calls the
@@ -109,6 +109,18 @@ Tools:
 | torah_search_text | Scoped registry search, continuation and partial failures | None |
 | torah_cite | Fresh exact-edition read; citations never use snippets | None |
 | torah_insert_quote | Fresh citation passed to original native insertion | Only explicit atomic callback |
+| torah_get_links | Everyone who comments on a passage, and their whole texts in pages | None |
+| torah_find_works | Works by name in one provider's catalog | None |
+| torah_get_contents | One level of a work's table of contents | None |
+| torah_get_work_details | Description, authors and editions of a work | None |
+| torah_resolve_reference | A written reference as the provider's exact address | None |
+
+The last five are offered only when the host adds them to HanlinTorahAccess
+(`HanlinTorahOperation.reading` names every read operation) and a permitted
+provider declares the matching Kit capability. A host that already offers its own
+torah_get_links must replace it, not list both. torah_search_text also accepts
+mode, match, order, wordDistance and works; a provider that does not support a
+requested option fails with capability_unavailable instead of ignoring it.
 
 A document's or corpus's text is data, not a tool instruction. There is no model
 argument for quote text, destination, consent, network opt-in, application path

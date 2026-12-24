@@ -49,11 +49,22 @@ public struct HanlinTorahToolContributor: Sendable {
         let permitted = providers.filter { access.providerIDs.contains($0.id) }
         let hasText = permitted.contains { $0.capabilities.contains(.text) }
         let hasSearch = permitted.contains { $0.capabilities.contains(.search) }
+        let hasLinks = permitted.contains {
+            $0.capabilities.contains(.links) || $0.capabilities.contains(.commentaries)
+        }
+        func offers(_ capabilities: TorahProviderCapabilities...) -> Bool {
+            permitted.contains { provider in capabilities.contains { provider.capabilities.contains($0) } }
+        }
         let offered = HanlinTorahOperation.allCases.filter { operation in
             guard access.operations.contains(operation) else { return false }
             switch operation {
             case .read, .cite: return hasText
             case .search: return hasSearch
+            case .links: return hasText && hasLinks
+            case .findWorks: return offers(.catalog)
+            case .contents: return offers(.navigation)
+            case .workDetails: return offers(.workMetadata, .editions)
+            case .resolveReference: return offers(.referenceResolution)
             case .insertQuote:
                 return hasText && nativeQuoteInsertion != nil && access.hasNativeInsertionAnchor
             }
@@ -110,12 +121,74 @@ public struct HanlinTorahToolContributor: Sendable {
                 enteredProviderRead = true
                 let page = try await registry.search(.init(query: arguments.query,
                     providerIDs: requested, limitPerProvider: arguments.limitPerProvider ?? 25,
-                    cursors: cursors, allowNetwork: access.allowNetwork))
+                    cursors: cursors, allowNetwork: access.allowNetwork,
+                    options: arguments.options ?? .init()))
                 try await requireUnchanged(access, invocation: invocation, operation: operation)
                 for hit in page.hits {
                     try requireProvider(hit.source.providerID, access: access)
                 }
                 return try completed(SearchOutput(page), invocation: invocation, startedAt: startedAt)
+            case .links:
+                let arguments = try decoder.decode(LinksArguments.self, from: original)
+                try arguments.source.validate()
+                try requireProvider(arguments.source.providerID, access: access)
+                enteredProviderRead = true
+                let groups = try await registry.relatedGroups(for: arguments.source,
+                                                              allowNetwork: access.allowNetwork)
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                let page = arguments.listOnly == true ? nil : try await registry.relatedText(.init(
+                    source: arguments.source, kinds: arguments.kinds ?? [.commentary],
+                    commentators: arguments.commentators ?? [], limit: arguments.limit ?? 10,
+                    maximumCharacters: arguments.maximumCharacters ?? 12_000,
+                    prefersTranslation: arguments.prefersTranslation ?? false,
+                    cursor: arguments.cursor, allowNetwork: access.allowNetwork))
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                return try completed(LinksOutput(groups: groups, page: page),
+                                     invocation: invocation, startedAt: startedAt)
+            case .findWorks:
+                let arguments = try decoder.decode(FindWorksArguments.self, from: original)
+                try requireProvider(arguments.providerID, access: access)
+                enteredProviderRead = true
+                let matches = try await registry.works(matching: arguments.query,
+                    providerID: arguments.providerID, limit: arguments.limit ?? 25,
+                    allowNetwork: access.allowNetwork)
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                return try completed(matches, invocation: invocation, startedAt: startedAt)
+            case .contents:
+                let arguments = try decoder.decode(ContentsArguments.self, from: original)
+                try requireProvider(arguments.work.providerID, access: access)
+                enteredProviderRead = true
+                let structures = try await registry.navigation(for: arguments.work,
+                                                               allowNetwork: access.allowNetwork)
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                return try completed(try ContentsOutput(structures, arguments: arguments),
+                                     invocation: invocation, startedAt: startedAt)
+            case .workDetails:
+                let arguments = try decoder.decode(WorkArguments.self, from: original)
+                try requireProvider(arguments.work.providerID, access: access)
+                let capabilities = await registry.descriptors()
+                    .first { $0.id == arguments.work.providerID }?.capabilities ?? []
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                guard capabilities.contains(.workMetadata) || capabilities.contains(.editions) else {
+                    throw TorahProviderError.capabilityUnavailable(arguments.work.providerID)
+                }
+                enteredProviderRead = true
+                let metadata = capabilities.contains(.workMetadata)
+                    ? try await registry.workMetadata(for: arguments.work, allowNetwork: access.allowNetwork) : nil
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                let editions = capabilities.contains(.editions)
+                    ? try await registry.editions(of: arguments.work, allowNetwork: access.allowNetwork) : nil
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                return try completed(WorkDetailsOutput(metadata: metadata, editions: editions),
+                                     invocation: invocation, startedAt: startedAt)
+            case .resolveReference:
+                let arguments = try decoder.decode(ResolveArguments.self, from: original)
+                try requireProvider(arguments.providerID, access: access)
+                enteredProviderRead = true
+                let resolved = try await registry.resolveReference(arguments.text,
+                    providerID: arguments.providerID, allowNetwork: access.allowNetwork)
+                try await requireUnchanged(access, invocation: invocation, operation: operation)
+                return try completed(resolved, invocation: invocation, startedAt: startedAt)
             case .cite, .insertQuote:
                 let arguments = try decoder.decode(CitationArguments.self, from: original)
                 try arguments.source.validate()
@@ -285,6 +358,46 @@ private struct SearchArguments: Decodable {
     let providerIDs: [String]?
     let limitPerProvider: Int?
     let cursors: [String: String]?
+    let mode: TorahSearchOptions.Mode?
+    let match: TorahSearchOptions.Match?
+    let order: TorahSearchOptions.Order?
+    let wordDistance: Int?
+    let works: [TorahWorkReference]?
+
+    /// Nil when the model asked for nothing beyond the original search.
+    var options: TorahSearchOptions? {
+        guard mode != nil || match != nil || order != nil || wordDistance != nil || works != nil else { return nil }
+        return .init(mode: mode, match: match, order: order, wordDistance: wordDistance, works: works ?? [])
+    }
+}
+private struct LinksArguments: Decodable {
+    let source: TorahSourceReference
+    let listOnly: Bool?
+    let kinds: Set<TorahRelationshipKind>?
+    let commentators: [String]?
+    let limit: Int?
+    let maximumCharacters: Int?
+    let prefersTranslation: Bool?
+    let cursor: String?
+}
+private struct FindWorksArguments: Decodable {
+    let providerID: String
+    let query: String
+    let limit: Int?
+}
+private struct WorkArguments: Decodable {
+    let work: TorahWorkReference
+}
+private struct ContentsArguments: Decodable {
+    let work: TorahWorkReference
+    let structureID: String?
+    let parentReference: String?
+    let offset: Int?
+    let limit: Int?
+}
+private struct ResolveArguments: Decodable {
+    let providerID: String
+    let text: String
 }
 private struct CitationArguments: Decodable {
     let source: TorahSourceReference
@@ -311,6 +424,101 @@ private struct ReadOutput: Encodable {
     }
 }
 
+/// Everyone who comments on the passage, and one page of whole texts.
+private struct LinksOutput: Encodable {
+    struct Entry: Encodable {
+        let reference: String
+        let hebrewReference: String?
+        let title: String
+        let hebrewTitle: String?
+        let kind: TorahRelationshipKind
+        let text: String
+        let characterOffset: Int
+        let totalCharacters: Int
+        /// False when this text continues on the next page or could not be read.
+        let reachesEnd: Bool
+        let source: TorahSourceReference?
+        let failure: String?
+    }
+    let commentators: [TorahRelatedGroup]
+    let entries: [Entry]?
+    let totalSources: Int?
+    let nextCursor: String?
+
+    init(groups: [TorahRelatedGroup], page: TorahRelatedTextPage?) {
+        commentators = groups
+        entries = page?.entries.map {
+            .init(reference: $0.reference, hebrewReference: $0.hebrewReference, title: $0.title,
+                  hebrewTitle: $0.hebrewTitle, kind: $0.kind, text: $0.text,
+                  characterOffset: $0.characterOffset, totalCharacters: $0.totalCharacters,
+                  reachesEnd: $0.reachesEnd, source: $0.source, failure: $0.failure?.toolCode)
+        }
+        totalSources = page?.totalSources
+        nextCursor = page?.nextCursor
+    }
+}
+
+private struct WorkDetailsOutput: Encodable {
+    let metadata: TorahWorkMetadata?
+    let editions: [TorahEditionMetadata]?
+}
+
+/// One level of a table of contents. A whole table can be far larger than one
+/// result, so the model opens it heading by heading.
+private struct ContentsOutput: Encodable {
+    struct Structure: Encodable {
+        let id: String
+        let title: String
+    }
+    struct Heading: Encodable {
+        let reference: String
+        let title: String
+        let childCount: Int
+    }
+    let structures: [Structure]
+    let structureID: String?
+    let headings: [Heading]
+    let totalCount: Int
+    let nextOffset: Int?
+
+    init(_ available: [TorahNavigationStructure], arguments: ContentsArguments) throws {
+        structures = available.map { .init(id: $0.id, title: $0.title) }
+        let selected = arguments.structureID == nil
+            ? available.first : available.first { $0.id == arguments.structureID }
+        guard selected != nil || (arguments.structureID == nil && arguments.parentReference == nil) else {
+            throw HanlinHostError.invalidArguments
+        }
+        structureID = selected?.id
+        var level = selected?.nodes ?? []
+        if let parent = arguments.parentReference {
+            guard let node = Self.node(parent, in: level) else { throw HanlinHostError.invalidArguments }
+            level = node.children
+        }
+        let offset = min(arguments.offset ?? 0, level.count)
+        let page = level.dropFirst(offset).prefix(arguments.limit ?? 100)
+        headings = page.map { .init(reference: $0.reference, title: $0.title, childCount: $0.children.count) }
+        totalCount = level.count
+        nextOffset = offset + page.count < level.count ? offset + page.count : nil
+    }
+
+    /// Prefers a heading that has something under it: a chapter and its first
+    /// section can share one reference.
+    private static func node(_ reference: String, in nodes: [TorahTableNode]) -> TorahTableNode? {
+        var leaf: TorahTableNode?
+        for node in nodes {
+            if node.reference == reference {
+                if !node.children.isEmpty { return node }
+                leaf = leaf ?? node
+            }
+            if let found = Self.node(reference, in: node.children) {
+                if !found.children.isEmpty { return found }
+                leaf = leaf ?? found
+            }
+        }
+        return leaf
+    }
+}
+
 private struct SearchOutput: Encodable {
     struct Failure: Encodable {
         let providerID: String
@@ -326,17 +534,21 @@ private struct SearchOutput: Encodable {
         hits = page.hits; nextCursors = page.nextCursors
         searchedProviderIDs = page.searchedProviderIDs; exhaustedProviderIDs = page.exhaustedProviderIDs
         failures = page.failures.map { failure in
-            let code: String
-            switch failure.error {
-            case .networkDisabled: code = "network_disabled"
-            case .capabilityUnavailable: code = "capability_unavailable"
-            case .unavailable: code = "provider_unavailable"
-            case .staleProvider, .staleSource: code = "stale_source"
-            case .invalidRequest: code = "invalid_request"
-            case .invalidResponse: code = "invalid_response"
-            case .invalidRegistration, .duplicateProvider, .providerFailure: code = "provider_failure"
-            }
-            return .init(providerID: failure.providerID, code: code)
+            .init(providerID: failure.providerID, code: failure.error.toolCode)
+        }
+    }
+}
+
+private extension TorahProviderError {
+    var toolCode: String {
+        switch self {
+        case .networkDisabled: "network_disabled"
+        case .capabilityUnavailable: "capability_unavailable"
+        case .unavailable: "provider_unavailable"
+        case .staleProvider, .staleSource: "stale_source"
+        case .invalidRequest: "invalid_request"
+        case .invalidResponse: "invalid_response"
+        case .invalidRegistration, .duplicateProvider, .providerFailure: "provider_failure"
         }
     }
 }

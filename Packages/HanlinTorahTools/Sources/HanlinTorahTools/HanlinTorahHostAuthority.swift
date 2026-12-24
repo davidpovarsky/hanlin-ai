@@ -4,11 +4,22 @@ import HanlinPlatformContracts
 import TorahInspectorCore
 
 /// Original native aliases are retained. The source schema is descriptor revision 2.
+/// The library operations expose what the host's registered providers support.
 public enum HanlinTorahOperation: String, CaseIterable, Codable, Sendable {
     case read = "torah_get_section"
     case search = "torah_search_text"
     case cite = "torah_cite"
     case insertQuote = "torah_insert_quote"
+    /// Whole commentary texts. Same alias as the application's original links tool.
+    case links = "torah_get_links"
+    case findWorks = "torah_find_works"
+    case contents = "torah_get_contents"
+    case workDetails = "torah_get_work_details"
+    case resolveReference = "torah_resolve_reference"
+
+    /// Every operation that only reads. A host opts in to what it wants to offer;
+    /// the default access keeps the original three.
+    public static let reading: Set<Self> = Set(allCases).subtracting([.insertQuote])
 }
 
 /// A transient projection returned by the original host, never a saved grant.
