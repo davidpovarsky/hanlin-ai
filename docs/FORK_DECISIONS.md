@@ -68,7 +68,8 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **What:** `TorahSourceReaderView` shows the text without its HTML markup (`TorahDisplayText`), the written
   reference instead of the line number, and the commentaries the library links to the line. It loads again when
   another source link arrives while it is open.
-  Links are named in Hebrew, give their place in the book, and a passage linked twice is listed once. The
+  Links are named in Hebrew, give their place in the book, and a passage linked twice is listed once.
+  Tapping one opens its whole text. The
   whole source reads from the right.
 - **Why:** Opening the shared Otzaria library in the simulator showed tags inside the verses, "2" instead of
   the reference, no commentaries, and the previous book's text under the new title.

@@ -15,6 +15,7 @@ public struct TorahSourceReaderView: View {
     @State private var errorMessage: String? = nil
     @State private var links: [TorahLinkedSource] = []
     @State private var linksUnavailable = false
+    @State private var expandedLinks: Set<String> = []
 
     public init(deepLink: TorahStudyDeepLink) {
         self.deepLink = deepLink
@@ -165,10 +166,17 @@ public struct TorahSourceReaderView: View {
                         Text(TorahDisplayText.plain(link.primaryText))
                             .font(HanlinTypography.footnote)
                             .hanlinSecondaryForeground(or: .secondary)
-                            .lineLimit(2)
+                            .lineLimit(expandedLinks.contains(link.id) ? nil : 2)
                     }
                 }
                 .padding(.vertical, 2)
+                .contentShape(Rectangle())
+                // A commentary is opened to its whole text, and closed again.
+                .onTapGesture {
+                    if expandedLinks.remove(link.id) == nil { expandedLinks.insert(link.id) }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
             }
         }
         .padding(.top, 12)
@@ -181,6 +189,7 @@ public struct TorahSourceReaderView: View {
         source = nil
         links = []
         linksUnavailable = false
+        expandedLinks = []
         errorMessage = nil
         isLoading = true
         do {

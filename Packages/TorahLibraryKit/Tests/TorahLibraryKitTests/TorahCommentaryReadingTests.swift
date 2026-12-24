@@ -89,7 +89,7 @@ struct TorahCommentaryReadingTests {
             TorahLinkedSource(sourceRef: ref, sourceHebrewRef: place, category: category, type: type,
                               hebrewCollectiveTitle: "מסילת ישרים", provenance: "otzaria_local_sqlite")
         }
-        let links = [link("a", "linker", "מוסר", "מסילת ישרים, ה, כו"), link("a", "other", "מוסר", "מסילת ישרים, ה, כו"),
+        let links = [link("a", "linker", "מוסר", "מסילת ישרים,  ה, כו"), link("a", "other", "מוסר", "מסילת ישרים, ה, כו"),
                      link("b", "other", "מוסר", "מסילת ישרים 17"), link("b", "quotation", "מוסר", "מסילת ישרים 17"),
                      link("c", "commentary", "Commentary", "ה, כו")].withoutRepeatedPassages()
         #expect(links.map(\.sourceRef) == ["a", "b", "c"])

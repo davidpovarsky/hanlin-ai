@@ -89,7 +89,9 @@ extension TorahLinkedSource {
     /// library file is left out.
     public var displayReference: String {
         let title = hebrewCollectiveTitle ?? collectiveTitle
-        guard let reference = sourceHebrewRef, !reference.isEmpty else { return title ?? sourceRef }
+        // The library itself writes some references with a double space.
+        guard let reference = sourceHebrewRef?.replacingOccurrences(of: " {2,}", with: " ", options: .regularExpression),
+              !reference.isEmpty else { return title ?? sourceRef }
         guard let title, !title.isEmpty else { return reference }
         guard reference.hasPrefix(title) else { return "\(title), \(reference)" }
         let place = reference.dropFirst(title.count).trimmingCharacters(in: .whitespaces)
