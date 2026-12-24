@@ -57,7 +57,7 @@ struct MiniAppImportDiagnosticsView: View {
                     Button {
                         sendToAgent()
                     } label: {
-                        Label(HanlinHostNames.string("Send to Hanlin AI to fix"), systemImage: "sparkles")
+                        Label(hanlin: "Send to Hanlin AI to fix", systemImage: "sparkles")
                     }
                     .disabled(!platform.canRepairImport || isSending)
                     .accessibilityIdentifier("hanlin-import-repair-agent")
@@ -78,7 +78,7 @@ struct MiniAppImportDiagnosticsView: View {
                             .accessibilityIdentifier("hanlin-import-repair-status")
                     }
                 } footer: {
-                    Text(HanlinHostNames.string("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package."))
+                    Text("The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package.", bundle: HanlinLocalization.bundle)
                 }
 
                 ForEach(files, id: \.self) { file in
@@ -124,8 +124,8 @@ struct MiniAppImportDiagnosticsView: View {
                 isSending = false
                 guard isCurrentAttempt else { return }
                 deliveryMessage = opened
-                    ? HanlinHostNames.string("Repair request saved and Hanlin AI opened.")
-                    : HanlinHostNames.string("Hanlin AI could not be opened. The repair request is saved; retry after opening Hanlin AI.")
+                    ? String(localized: "Repair request saved and Hanlin AI opened.", bundle: HanlinLocalization.bundle)
+                    : String(localized: "Hanlin AI could not be opened. The repair request is saved; retry after opening Hanlin AI.", bundle: HanlinLocalization.bundle)
             }
         } catch {
             isSending = false

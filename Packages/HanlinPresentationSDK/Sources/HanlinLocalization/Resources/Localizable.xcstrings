@@ -5936,13 +5936,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanlin AI could not be opened. The repair request is saved; retry after opening Hanlin AI."
+            "value": "The assistant could not be opened. The repair request is saved; try again after opening it."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן לפתוח את Hanlin AI. בקשת התיקון נשמרה; אפשר לנסות שוב לאחר פתיחת האפליקציה."
+            "value": "לא ניתן לפתוח את העוזר. בקשת התיקון נשמרה; אפשר לנסות שוב לאחר פתיחתו."
           }
         }
       }
@@ -10730,13 +10730,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repair request saved and Hanlin AI opened."
+            "value": "Repair request saved and the assistant opened."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בקשת התיקון נשמרה ו־Hanlin AI נפתח."
+            "value": "בקשת התיקון נשמרה והעוזר נפתח."
           }
         }
       }
@@ -13050,13 +13050,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send to Hanlin AI to fix"
+            "value": "Send to the assistant to fix"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שליחה לתיקון ב־Hanlin AI"
+            "value": "שליחה לעוזר לתיקון"
           }
         }
       }
@@ -14615,13 +14615,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package."
+            "value": "The original package and this report are sent together. The assistant opens a dedicated repair conversation and can rebuild, validate, and return the corrected package."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "החבילה המקורית והדוח נשלחים יחד. Hanlin AI פותח שיחה ייעודית לתיקון ויכול לבנות, לבדוק ולהחזיר את החבילה המתוקנת."
+            "value": "החבילה המקורית והדוח נשלחים יחד. העוזר פותח שיחה ייעודית לתיקון ויכול לבנות, לבדוק ולהחזיר את החבילה המתוקנת."
           }
         }
       }
@@ -30263,6 +30263,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "流式显示动画"
+          }
+        }
+      }
+    },
+    "Hanlin cannot access shared storage. This action is unavailable in this installation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared storage can’t be reached. This action is unavailable in this installation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין גישה לאחסון המשותף. הפעולה הזאת אינה זמינה בהתקנה הזאת."
           }
         }
       }

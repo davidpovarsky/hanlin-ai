@@ -3796,7 +3796,7 @@ final class HanlinScriptingPlatform {
         }
         if let storageError = error as? HanlinScriptExtensionStoreError,
            storageError == .appGroupUnavailable {
-            return String(localized: "\(HanlinHostNames.current.assistant) cannot access shared storage. This action is unavailable in this installation.", bundle: HanlinLocalization.bundle)
+            return String(localized: "Hanlin cannot access shared storage. This action is unavailable in this installation.", bundle: HanlinLocalization.bundle)
         }
         return String(String(describing: error).prefix(512))
     }
