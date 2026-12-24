@@ -178,6 +178,7 @@ struct ChatLinkPresentation: ViewModifier {
     var citationGroups: [HanlinCitationGroup] = []
     @State private var browser = ChatWebBrowser()
     @State private var citationGroup: HanlinCitationGroup?
+    @Environment(\.hanlinSourceOpener) private var sourceOpener
 
     func body(content: Content) -> some View {
         content
@@ -185,9 +186,13 @@ struct ChatLinkPresentation: ViewModifier {
             .environment(\.openURL, OpenURLAction { url in
                 if url.scheme == "hanlin-citation" {
                     guard let group = citationGroups.first(where: { $0.url == url }) else { return .discarded }
+                    // One source needs no list to choose from.
+                    if group.sources.count == 1, let source = group.sources.first,
+                       sourceOpener?.hostHandles(.init(source)) == true { return .handled }
                     citationGroup = group
                     return .handled
                 }
+                if sourceOpener?.hostHandles(.init(url: url)) == true { return .handled }
                 return browser.open(url) ? .handled : .discarded
             })
             .sheet(item: $citationGroup) { group in
@@ -200,10 +205,15 @@ struct ChatResourceSourcesSheet: View {
     let sources: [HanlinSourceReference]
     var openKnowledge: ((String) -> Void)? = nil
     @State private var browser = ChatWebBrowser()
+    @Environment(\.hanlinSourceOpener) private var sourceOpener
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         HanlinSourcesList(sources: sources, title: String(localized: "reference_materials", bundle: HanlinLocalization.bundle)) { source in
-            if let url = source.url, url.scheme != nil {
+            if sourceOpener?.hostHandles(.init(source)) == true {
+                // The host shows it behind this sheet.
+                dismiss()
+            } else if let url = source.url, url.scheme != nil {
                 browser.open(url)
             } else {
                 openKnowledge?(source.title)

@@ -239,6 +239,19 @@ enum HanlinApplicationContextRegistry {
         if let legacyConfiguration { return legacyConfiguration }
         return .init(appIdentifier: Bundle.main.bundleIdentifier ?? "HanlinHost")
     }
+
+    /// The namespace a chat's history is stored under. An open hosted chat uses
+    /// its host's, not the application's. Clearing it or opening one of its files
+    /// failed while each caller asked the configuration on its own.
+    static func namespace(for container: ModelContainer, conversationID: UUID,
+                          temporary: Bool) throws -> HanlinConversationNamespace {
+        if let mount = context(for: container)?.hostedConversations[conversationID] {
+            guard !temporary else { throw HanlinHostError.staleContext }
+            try mount.validate()
+            return mount.session.context.namespace
+        }
+        return try configuration(for: container).namespace(conversationID: conversationID, temporary: temporary)
+    }
 }
 
 public extension HanlinApplicationHostServices {

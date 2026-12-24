@@ -132,8 +132,8 @@ struct NativeUIRetainedFileAccess: Sendable {
                          modelContext: ModelContext, temporary: Bool) -> Self? {
         guard !rowIDs.isEmpty,
               let expectedNamespace = try? HanlinApplicationContextRegistry
-                .configuration(for: modelContext.container)
-                .namespace(conversationID: conversationID, temporary: temporary) else { return nil }
+                .namespace(for: modelContext.container, conversationID: conversationID,
+                    temporary: temporary) else { return nil }
         let snapshots: @MainActor @Sendable () throws -> (
             root: HanlinConversationRecord, children: [HanlinConversationRecord],
             bindings: [HanlinAppAgentRowBinding], rowIDs: Set<UUID>
@@ -143,8 +143,7 @@ struct NativeUIRetainedFileAccess: Sendable {
                 throw HanlinHostError.staleContext
             }
             let currentNamespace = try HanlinApplicationContextRegistry
-                .configuration(for: modelContext.container)
-                .namespace(conversationID: conversationID, temporary: temporary)
+                .namespace(for: modelContext.container, conversationID: conversationID, temporary: temporary)
             guard currentNamespace == expectedNamespace,
                   let root = try owner.canonicalPresentationSnapshot(conversation: conversation,
                     conversationID: conversationID, modelContext: modelContext, temporary: temporary),

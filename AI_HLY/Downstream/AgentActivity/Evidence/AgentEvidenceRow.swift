@@ -7,6 +7,8 @@ struct AgentEvidenceRow: View {
     let item: AgentEvidenceItem
 
     @Environment(\.openURL) private var openURL
+    @Environment(\.hanlinSourceOpener) private var sourceOpener
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -35,7 +37,12 @@ struct AgentEvidenceRow: View {
                 }
                 HStack(spacing: 16) {
                     if let url = item.primaryURL {
-                        Button(openTitle) { openURL(url) }
+                        Button(openTitle) {
+                            // openURL carries only the address; a host can find the place
+                            // in its own library by the reference.
+                            if sourceOpener?.hostHandles(.init(url: url, title: item.title,
+                                reference: item.reference)) == true { dismiss() } else { openURL(url) }
+                        }
                     }
                     if let copyValue {
                         Button(copyTitle) { UIPasteboard.general.string = copyValue }

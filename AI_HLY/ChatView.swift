@@ -54,6 +54,15 @@ struct ChatView: View {
     @State private var localSessionScopeID = UUID()
     @Environment(\.hanlinHostedSceneID) private var hostedSceneID
     private var sessionScopeID: UUID { hostedSceneID ?? localSessionScopeID }
+    @Environment(\.hanlinHostedModelReady) private var hostedModelReady
+    @Environment(\.hanlinSourceOpener) private var sourceOpener
+    // The mount this screen opened, not a later one of the same chat.
+    @State private var hostedMount: HanlinHostedConversation?
+    private var currentHostedMount: HanlinHostedConversation? {
+        guard hostedSceneID != nil else { return nil }
+        return HanlinApplicationContextRegistry.context(for: context.container)?
+            .hostedConversations[effectiveChatSessionID]
+    }
 
     private var effectiveChatSessionID: UUID {
         chatRecord.id ?? sessionScopeID
@@ -278,6 +287,11 @@ struct ChatView: View {
         composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
             try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
         } ?? []
+        if let mount = currentHostedMount {
+            hostedMount = mount
+            message = mount.openComposer(savedDraft: message,
+                hasAttachments: !composerDraft.capabilityAttachments.isEmpty)
+        }
         temperature = chatRecord.temperature
         topP = chatRecord.topP
         maxTokens = chatRecord.maxTokens
@@ -309,6 +323,9 @@ struct ChatView: View {
         outPutFeedBackEnabled = feedbackEnabled
         if chatRecord.selectedModelID != nil {
             synchronizeModelSelection()
+        } else if hostedModelReady == false {
+            // The Connect row says it. Selecting an unusable model would add an alert.
+            selectedModelIndex = -1
         } else {
             selectedModelIndex = chatRecord.useModel ?? -1
             if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
@@ -839,6 +856,9 @@ struct ChatView: View {
         .onChange(of: chatRecord.selectedModelID) { _, _ in
             synchronizeModelSelection()
         }
+        .onChange(of: hostedModelReady) { _, ready in
+            if ready == true { selectModelAfterConnecting() }
+        }
         .alert(Text("Select Model", bundle: HanlinLocalization.bundle),
             isPresented: Binding(get: { modelSelectionError != nil },
                 set: { if !$0 { modelSelectionError = nil } })) {
@@ -949,6 +969,8 @@ struct ChatView: View {
             }
             
             // 在右上角菜单按钮左侧增加 TemporaryRecord 状态图标
+            // A hosted chat is bound to its saved row, so a temporary turn is always refused.
+            if hostedSceneID == nil {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: {
                     TemporaryRecord.toggle() // 点击切换状态
@@ -971,6 +993,7 @@ struct ChatView: View {
                 .accessibilityIdentifier("hanlin-temporary-chat-toggle")
                 .accessibilityLabel(Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle))
                 .accessibilityValue(TemporaryRecord ? "on" : "off")
+            }
             }
             
             // 右侧按钮
@@ -1731,8 +1754,10 @@ struct ChatView: View {
         guard let event = action.parameters["event"]?.object,
               let type = event["type"]?.string else { throw HanlinHostError.invalidArguments }
         if type == "open_url" {
-            guard let destination = event["params"]?.object?["url"]?.string, let url = URL(string: destination),
-                  ChatWebLink(url) != nil else { throw HanlinHostError.invalidArguments }
+            guard let destination = event["params"]?.object?["url"]?.string,
+                  let url = URL(string: destination) else { throw HanlinHostError.invalidArguments }
+            if sourceOpener?.hostHandles(.init(url: url)) == true { return .bool(true) }
+            guard ChatWebLink(url) != nil else { throw HanlinHostError.invalidArguments }
             return .bool(richLinkBrowser.open(url))
         }
         guard type == "continue_conversation" else { throw HanlinHostError.unknownTool }
@@ -2078,6 +2103,7 @@ struct ChatView: View {
         // A disappearing/deleted view must not mutate a detached original row.
         guard (try? HanlinConversationMutation.requireOriginal(chatRecord, in: context,
             temporary: TemporaryRecord)) != nil else { return }
+        if let current = currentHostedMount, !current.acceptsDraft(from: hostedMount) { return }
         // 如果输入框有草稿内容，则优先保存草稿
         if !message.isEmpty {
             chatRecord.infoDescription = "[\(String(localized: "Draft", bundle: HanlinLocalization.bundle))] \(message)"
@@ -2599,8 +2625,26 @@ struct ChatView: View {
             applyModelSelectionCapabilities(selected)
         } catch {
             selectedModelIndex = -1
-            modelSelectionError = error.localizedDescription
+            if hostedModelReady != false { modelSelectionError = error.localizedDescription }
         }
+    }
+
+    /// A chat opened before any provider was connected has no usable model. Its
+    /// saved choice wins; only a chat that never had one takes the default.
+    private func selectModelAfterConnecting() {
+        guard selectedModelIndex < 0 else { return }
+        if chatRecord.selectedModelID != nil { return synchronizeModelSelection() }
+        do {
+            modelTemp = try HanlinApplicationModelAccess(context: context).orderedModels()
+            let providers = try context.fetch(FetchDescriptor<APIKeys>())
+            // The default policy may name a model of a provider that is still off.
+            let isReady = { (index: Int) in HanlinDefaultChatPolicy.creationModelIndex(in: modelTemp,
+                providers: providers, selectedModelID: modelTemp[index].id) != nil }
+            let preferred = HanlinDefaultChatPolicy.creationModelIndex(in: modelTemp, providers: providers)
+            guard let index = preferred.flatMap({ isReady($0) ? $0 : nil })
+                ?? modelTemp.indices.first(where: isReady) else { return }
+            selectModel(at: index)
+        } catch { modelSelectionError = error.localizedDescription }
     }
 
     private func applyModelSelectionCapabilities(_ model: AllModels) {

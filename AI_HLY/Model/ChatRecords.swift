@@ -52,9 +52,11 @@ class ChatRecords {
     var canvas: CanvasData? = nil     // 画布信息
     /// Canonical SDK metadata/parts in this existing conversation row. Nil preserves legacy rows.
     var agentSDKRecordData: Data? = nil
-    /// Only editor-hosted rows are scoped. A legacy nil never authorizes
-    /// adoption of an existing row by an embedding application.
+    /// Only editor-hosted rows are scoped, to the host's namespace. A legacy nil
+    /// never authorizes adoption of an existing row by an embedding application.
     var hostedScopeDigest: Data? = nil
+    /// The host keeps the model's history of this chat in its own store.
+    var hostedHistoryIsExternal: Bool = false
     /// Independent child transcripts share this original row without becoming user conversations.
     var agentChildSDKRecordsData: Data? = nil
     /// Temporary child runs survive a turn while this original conversation is alive, without disk storage.

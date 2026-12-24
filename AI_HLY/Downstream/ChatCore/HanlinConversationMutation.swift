@@ -162,8 +162,8 @@ enum HanlinConversationMutation {
                              originalStore: HanlinAppConversationStore? = nil) throws -> ChatMessages {
         try requireOriginal(record, in: context, temporary: temporary)
         let id = record.id!
-        let namespace = try HanlinApplicationContextRegistry.configuration(for: context.container)
-            .namespace(conversationID: id, temporary: temporary)
+        let namespace = try HanlinApplicationContextRegistry.namespace(for: context.container,
+            conversationID: id, temporary: temporary)
         let store: HanlinAppConversationStore
         if let originalStore {
             guard originalStore.namespace == namespace,

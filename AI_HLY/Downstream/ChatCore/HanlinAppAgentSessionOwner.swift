@@ -297,14 +297,8 @@ final class HanlinAppAgentSessionOwner {
 
     private static func namespace(conversationID: UUID, temporary: Bool,
                                   modelContext: ModelContext) throws -> HanlinConversationNamespace {
-        if let mount = HanlinApplicationContextRegistry.context(for: modelContext.container)?
-            .hostedConversations[conversationID] {
-            guard !temporary else { throw HanlinHostError.staleContext }
-            try mount.validate()
-            return mount.session.context.namespace
-        }
-        return try HanlinApplicationContextRegistry.configuration(for: modelContext.container)
-            .namespace(conversationID: conversationID, temporary: temporary)
+        try HanlinApplicationContextRegistry.namespace(for: modelContext.container,
+            conversationID: conversationID, temporary: temporary)
     }
 
     /// Called with the already-created original response row, real conversation and scene.

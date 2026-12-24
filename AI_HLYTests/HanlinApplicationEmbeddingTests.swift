@@ -3,35 +3,13 @@ import HanlinHostContracts
 import HanlinLocalization
 import Security
 import SwiftData
+import SwiftUI
 import Testing
 @testable import AI_Hanlin
 
 @MainActor
 @Suite("Original application embedding")
 struct HanlinApplicationEmbeddingTests {
-    @Test
-    func hostedRowsBindExactSourceWithoutPersistingSceneAuthority() throws {
-        let chatID = UUID()
-        func identity(account: String = "owner", space: String = "space", object: String? = "document",
-                      selection: [String] = ["a", "b"], revision: String? = "rev") throws -> HanlinHostSession {
-            let scope = try HanlinConversationNamespace(app: "reader", account: account, workspace: "workspace", space: space)
-            return .init(conversationID: chatID, context: .init(namespace: scope,
-                sceneID: UUID(), generation: UUID(), objectReference: object,
-                selectionReferences: selection, sourceRevision: revision))
-        }
-        let session = try identity()
-        let digest = try HanlinHostedConversation.scopeDigest(session, externalStore: true)
-        let anotherScene = try identity()
-        #expect(session != anotherScene)
-        #expect(try HanlinHostedConversation.scopeDigest(anotherScene, externalStore: true) == digest)
-        #expect(try HanlinHostedConversation.scopeDigest(session, externalStore: false) != digest)
-        let otherScopes = try [identity(account: "other"), identity(space: "other"), identity(object: nil),
-            identity(selection: ["b", "a"]), identity(selection: ["ab"]), identity(revision: nil)]
-        for scope in otherScopes {
-            #expect(try HanlinHostedConversation.scopeDigest(scope, externalStore: true) != digest)
-        }
-    }
-
     @Test
     func hostedRowMetadataSurvivesSwiftDataRefetchWithoutChangingLegacyRows() throws {
         let fixture = try selectionFixture()
@@ -45,6 +23,7 @@ struct HanlinApplicationEmbeddingTests {
         #expect(rows.first { $0.id == fixture.record.id }?.hostedScopeDigest == nil)
         #expect(rows.count == 2)
     }
+
     private func container() throws -> ModelContainer {
         try ModelContainer(for: APIKeys.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
@@ -707,4 +686,338 @@ struct HanlinApplicationEmbeddingTests {
         }
     }
 
+}
+
+/// Runs in the application's own context and on its real store: a process has
+/// one runtime, so a second context cannot be made here. Every test has its own
+/// namespace and deletes its rows.
+@MainActor
+@Suite("Hosted conversations")
+struct HanlinHostedConversationTests {
+    private let application: HanlinApplicationContext
+    private let host: HanlinConversationNamespace
+
+    init() throws {
+        application = try #require(HanlinApplicationContextRegistry.soleContext())
+        host = try .init(app: "reader-" + UUID().uuidString, account: "owner", workspace: "workspace", space: "space")
+    }
+
+    private func session(_ id: UUID, in namespace: HanlinConversationNamespace? = nil, book: String) -> HanlinHostSession {
+        .init(conversationID: id, context: .init(namespace: namespace ?? host, sceneID: UUID(), generation: UUID(),
+            objectReference: book, selectionReferences: [book + "/1"], sourceRevision: book + "-revision"))
+    }
+
+    private func open(_ id: UUID, in namespace: HanlinConversationNamespace? = nil, book: String = "first",
+                      draft: String? = nil, validate: @escaping @MainActor () throws -> Void = {}) throws -> HanlinHostedConversation {
+        try application.openHostedConversation(session: session(id, in: namespace, book: book),
+            initialDraft: draft, validate: validate, services: { _, original in original })
+    }
+
+    private func removeRows() throws {
+        let context = application.modelContainer.mainContext
+        let owner: Data? = HanlinHostedConversation.ownerDigest(host)
+        for row in try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.hostedScopeDigest == owner })) {
+            context.delete(row)
+        }
+        try context.save()
+    }
+
+    private func write(_ text: String, in id: UUID) throws {
+        let context = application.modelContainer.mainContext
+        context.insert(ChatMessages(role: "user", text: text, record: try application.record(id)))
+        try context.save()
+    }
+
+    @Test
+    func savedChatReopensWithAnotherBook() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        let first = try open(id, book: "first")
+        try write("A question about the first book", in: id)
+        try await first.revokeAndDrain()
+        #expect(!first.isOpen)
+
+        let second = try open(id, book: "second")
+        #expect(second.session.context.objectReference == "second")
+        #expect(try application.record(id).messages?.map(\.text) == ["A question about the first book"])
+        // The earlier session keeps nothing: its book is no longer admitted.
+        #expect(throws: HanlinHostError.staleContext) { try first.validate() }
+        try await second.revokeAndDrain()
+    }
+
+    @Test
+    func savedHistoryFromAnotherBookIsAccepted() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        try await open(id, book: "first").revokeAndDrain()
+        let record = try application.record(id)
+        record.agentSDKRecordData = try JSONEncoder().encode(HanlinConversationRecord(namespace: host, conversationID: id, revision: 0))
+        try await open(id, book: "second").revokeAndDrain()
+        // The same row with a history written under another namespace is damaged, not ours.
+        let other = try HanlinConversationNamespace(app: "other", account: "owner", workspace: "workspace", space: "space")
+        record.agentSDKRecordData = try JSONEncoder().encode(HanlinConversationRecord(namespace: other, conversationID: id, revision: 0))
+        #expect(throws: HanlinHostError.staleContext) { try open(id, book: "second") }
+    }
+
+    @Test
+    func anotherNamespaceIsRefused() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        try await open(id).revokeAndDrain()
+        for other in [
+            try HanlinConversationNamespace(app: "other", account: host.account, workspace: host.workspace, space: host.space),
+            try HanlinConversationNamespace(app: host.app, account: "other", workspace: host.workspace, space: host.space),
+            try HanlinConversationNamespace(app: host.app, account: host.account, workspace: "other", space: host.space),
+            try HanlinConversationNamespace(app: host.app, account: host.account, workspace: host.workspace, space: "other"),
+            // The same letters with another border between the fields.
+            try HanlinConversationNamespace(app: host.app + "o", account: "wner", workspace: host.workspace, space: host.space)
+        ] {
+            #expect(throws: HanlinHostError.staleContext) { try open(id, in: other) }
+        }
+    }
+
+    @Test
+    func applicationChatIsNeverAdopted() throws {
+        let context = application.modelContainer.mainContext
+        let row = ChatRecords(name: "The application's own", type: "chat", useModel: -1)
+        context.insert(row)
+        try context.save()
+        defer { context.delete(row); try? context.save() }
+        #expect(throws: HanlinHostError.staleContext) { try open(#require(row.id)) }
+    }
+
+    @Test
+    func bookPermissionIsCheckedForEverySession() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        try await open(id, book: "first").revokeAndDrain()
+        // Having been opened before grants nothing: this session's host refuses.
+        #expect(throws: HanlinHostError.denied) {
+            try open(id, book: "second", validate: { throw HanlinHostError.denied })
+        }
+        var allowed = true
+        let mount = try open(id, book: "second", validate: { if !allowed { throw HanlinHostError.denied } })
+        try mount.validate()
+        allowed = false
+        #expect(throws: HanlinHostError.denied) { try mount.validate() }
+        try await mount.revokeAndDrain()
+    }
+
+    @Test
+    func historyIsNotReadFromTheOtherStorage() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        try await open(id).revokeAndDrain()
+        try application.record(id).hostedHistoryIsExternal = true
+        #expect(throws: HanlinHostError.storeConflict) { try open(id) }
+    }
+
+    @Test
+    func initialDraftWaitsForTheReaderAndIsUsedOnce() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), quotation = "A quotation\n(Source 1:1)"
+        let mount = try open(id, draft: quotation)
+        #expect(mount.initialDraftPlacement == .waiting)
+        #expect(mount.openComposer(savedDraft: "", hasAttachments: false) == quotation)
+        #expect(mount.initialDraftPlacement == .placed)
+        // The reader cleared it, and the screen appears again.
+        #expect(mount.openComposer(savedDraft: "", hasAttachments: false).isEmpty)
+        #expect(!mount.isActive)
+        #expect((try application.record(id).messages ?? []).isEmpty)
+        try await mount.revokeAndDrain()
+
+        let blank = try open(id, draft: " \n")
+        #expect(blank.initialDraftPlacement == .noDraft)
+        try await blank.revokeAndDrain()
+    }
+
+    @Test
+    func initialDraftKeepsWhatTheReaderTyped() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        let typed = try open(id, draft: "A quotation")
+        #expect(typed.openComposer(savedDraft: "My own words", hasAttachments: false) == "My own words")
+        #expect(typed.initialDraftPlacement == .keptExistingDraft)
+        try await typed.revokeAndDrain()
+
+        let attached = try open(id, draft: "A quotation")
+        #expect(attached.openComposer(savedDraft: "", hasAttachments: true).isEmpty)
+        #expect(attached.initialDraftPlacement == .keptExistingDraft)
+        try await attached.revokeAndDrain()
+    }
+
+    @Test
+    func closingScreenDoesNotEraseTheNextDraft() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        let closing = try open(id)
+        _ = closing.openComposer(savedDraft: "", hasAttachments: false)
+        #expect(closing.acceptsDraft(from: closing))
+        try await closing.revokeAndDrain()
+        let next = try open(id, draft: "A quotation")
+        // Until the next screen reads the row, the closing one may still save into it.
+        #expect(next.acceptsDraft(from: closing))
+        _ = next.openComposer(savedDraft: "", hasAttachments: false)
+        #expect(!next.acceptsDraft(from: closing))
+        #expect(next.acceptsDraft(from: next))
+        try await next.revokeAndDrain()
+    }
+
+    @Test
+    func mountedScreenShowsTheDraftWithoutSendingIt() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), quotation = "A quotation\n(Source 1:1)"
+        let mount = try open(id, draft: quotation)
+        try await withWindow(HanlinConversationView(hostedConversation: mount)) {
+            // The composer saves what it shows, so the row proves the text reached it.
+            try await eventually { try application.record(id).input == quotation }
+            #expect(mount.initialDraftPlacement == .placed)
+            #expect(!mount.isActive)
+            #expect((try application.record(id).messages ?? []).isEmpty)
+        }
+        try await mount.revokeAndDrain()
+    }
+
+    @Test
+    func historyListsOnlyThisHost() async throws {
+        defer { try? removeRows() }
+        let written = UUID(), draftOnly = UUID(), untouched = UUID()
+        for id in [written, draftOnly, untouched] { try await open(id).revokeAndDrain() }
+        try write("A question", in: written)
+        try application.record(draftOnly).input = "Not sent yet"
+        try application.modelContainer.mainContext.save()
+
+        let other = try HanlinConversationNamespace(app: host.app, account: "other", workspace: host.workspace, space: host.space)
+        #expect(try Set(application.hostedConversationSummaries(in: host).map(\.id)) == [written, draftOnly])
+        #expect(try application.hostedConversationSummaries(in: other).isEmpty)
+        #expect(try !application.conversations().contains { [written, draftOnly, untouched].contains($0.id) })
+
+        #expect(try application.renameHostedConversation(written, in: host, title: "New name").title == "New name")
+        // Renaming from a list leaves no notice inside the chat.
+        #expect(try application.record(written).messages?.count == 1)
+        #expect(throws: HanlinApplicationError.self) {
+            try application.renameHostedConversation(written, in: other, title: "Stolen")
+        }
+        await #expect(throws: HanlinApplicationError.self) {
+            try await application.deleteHostedConversation(written, in: other)
+        }
+        #expect(try application.record(written).name == "New name")
+    }
+
+    @Test
+    func deletingAnOpenChatClosesIt() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        let mount = try open(id)
+        try write("A question", in: id)
+        try await application.deleteHostedConversation(id, in: host)
+        #expect(!mount.isOpen)
+        #expect(application.hostedConversations[id] == nil)
+        #expect(throws: HanlinApplicationError.self) { try application.record(id) }
+    }
+
+    @Test
+    func openHostedChatClearsItsHistoryUnderItsOwnNamespace() async throws {
+        defer { try? removeRows() }
+        let id = UUID()
+        let mount = try open(id)
+        try write("A question", in: id)
+        #expect(try HanlinApplicationContextRegistry.namespace(for: application.modelContainer,
+            conversationID: id, temporary: false) == host)
+        try application.clearConversationHistory(id)
+        #expect(try application.record(id).messages?.contains { $0.role == "user" } == false)
+        try await mount.revokeAndDrain()
+        try await open(id, book: "second").revokeAndDrain()
+    }
+
+    @Test
+    func tappedLinkGoesToTheHostFirst() async throws {
+        let passage = try #require(URL(string: "reader://book/1")), page = try #require(URL(string: "https://example.com"))
+        var offered: [HanlinTappedSource] = [], passedOn: [URL] = []
+        let probe = OpenURLProbe()
+        let view = probe.view
+            .hanlinOpenSource { source in
+                offered.append(source)
+                return source.url == passage
+            }
+            .environment(\.openURL, OpenURLAction { passedOn.append($0); return .handled })
+        try await withWindow(view) {
+            try await eventually { probe.open != nil && probe.opener != nil }
+            probe.open?(passage)
+            probe.open?(page)
+            try await eventually { !passedOn.isEmpty }
+            #expect(offered.map(\.url) == [passage, page])
+            #expect(passedOn == [page])
+            #expect(probe.opener?.hostHandles(.init(url: passage, title: "Title", reference: "1:1")) == true)
+            #expect(offered.last?.reference == "1:1")
+        }
+    }
+
+    @Test
+    func chatLinksAskTheHostAndStayUnchangedWithoutOne() async throws {
+        let passage = try #require(URL(string: "reader://book/1"))
+        var offered: [URL?] = []
+        let hosted = OpenURLProbe(), plain = OpenURLProbe()
+        let view = VStack {
+            hosted.view.modifier(ChatLinkPresentation()).hanlinOpenSource { offered.append($0.url); return true }
+            plain.view.modifier(ChatLinkPresentation())
+        }
+        try await withWindow(view) {
+            try await eventually { hosted.open != nil && plain.open != nil }
+            #expect(plain.opener == nil)
+            var accepted: [Bool] = []
+            hosted.open?(passage) { accepted.append($0) }
+            plain.open?(passage) { accepted.append($0) }
+            try await eventually { accepted.count == 2 }
+            #expect(accepted == [true, false])
+            #expect(offered == [passage])
+        }
+    }
+
+    @Test
+    func hostedTextIsTranslated() throws {
+        let path = try #require(HanlinLocalization.bundle.path(forResource: "he", ofType: "lproj"))
+        let hebrew = try #require(Bundle(path: path))
+        for key in ["Connect", "Connect a model to start chatting", "No saved chats yet", "Rename", "Rename chat",
+                    "Chat name", "The chat could not be renamed.", "Delete this chat?", "The chat could not be deleted."] {
+            let text = hebrew.localizedString(forKey: key, value: "missing", table: "HostedConversations")
+            #expect(text != "missing" && text != key, "\(key)")
+        }
+    }
+
+    // MARK: Mounting
+
+    @MainActor
+    private final class OpenURLProbe {
+        var open: OpenURLAction?
+        var opener: HanlinSourceOpener?
+        var view: some View { Reader(probe: self) }
+
+        private struct Reader: View {
+            let probe: OpenURLProbe
+            @Environment(\.openURL) private var open
+            @Environment(\.hanlinSourceOpener) private var opener
+
+            var body: some View {
+                Color.clear.onAppear { probe.open = open; probe.opener = opener }
+            }
+        }
+    }
+
+    private func withWindow(_ view: some View, _ body: () async throws -> Void) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: NavigationStack { view })
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil }
+        try await body()
+    }
+
+    private func eventually(_ condition: () throws -> Bool) async throws {
+        for _ in 0..<200 {
+            if try condition() { return }
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        Issue.record("The expected state was not reached within ten seconds")
+    }
 }

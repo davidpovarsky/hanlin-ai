@@ -19,14 +19,24 @@ public final class HanlinApplicationContext {
     /// Present the original ChatView with authority issued by an embedding
     /// editor. The application catalog remains shared. Authority never follows
     /// "the current editor" or a route opened by another scene.
+    ///
+    /// A saved chat is recognised by its conversation ID and the session's
+    /// namespace. The open document, selection and source revision may differ
+    /// from last time: they never come from the saved row, only from this
+    /// `session`, `validate` and `services`, which the host checks every time.
+    ///
+    /// `initialDraft` waits in the composer for the reader to send. It is never
+    /// sent by itself and never replaces a draft that is already there; see
+    /// `HanlinHostedConversation.initialDraftPlacement`.
     public func openHostedConversation(session: HanlinHostSession,
         store: (any HanlinConversationStore)? = nil,
+        initialDraft: String? = nil,
         messageAction: HanlinHostedMessageAction? = nil,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) throws -> HanlinHostedConversation {
         try validate()
         let id = session.conversationID
-        let digest = try HanlinHostedConversation.scopeDigest(session, externalStore: store != nil)
+        let digest = HanlinHostedConversation.ownerDigest(session.context.namespace)
         guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
         dataManager.preloadDataIfNeeded()
         let context = modelContainer.mainContext
@@ -36,6 +46,9 @@ public final class HanlinApplicationContext {
         if let record = existing.first {
             // Never adopt another host's row merely because its UUID matches.
             guard record.hostedScopeDigest == digest else { throw HanlinHostError.staleContext }
+            // Not identity: the model's history lives in one place. Opening it
+            // from the other would show the messages while the model sees none.
+            guard record.hostedHistoryIsExternal == (store != nil) else { throw HanlinHostError.storeConflict }
             if let bytes = record.agentSDKRecordData {
                 guard store == nil else { throw HanlinHostError.staleContext }
                 let history = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
@@ -46,13 +59,15 @@ public final class HanlinApplicationContext {
             }
         } else {
             do {
-                _ = try HanlinConversationCreation.create(in: context, conversationID: id, hostedScopeDigest: digest)
+                _ = try HanlinConversationCreation.create(in: context, conversationID: id,
+                    hostedScopeDigest: digest, hostedHistoryIsExternal: store != nil)
             } catch HanlinApplicationError.noChatModelReady {
                 // An empty catalog must still admit the original composer and
                 // picker. Provider readiness is checked again by the real send.
                 let row = ChatRecords(id: id, name: HanlinConversationCreation.defaultTitle,
                     type: "chat", lastEdited: Date(), useModel: -1)
                 row.hostedScopeDigest = digest
+                row.hostedHistoryIsExternal = store != nil
                 context.insert(row)
                 do { try context.save() }
                 catch { context.delete(row); throw error }
@@ -61,7 +76,7 @@ public final class HanlinApplicationContext {
         try validate()
         guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
         let mount = HanlinHostedConversation(application: self, session: session, store: store,
-            messageAction: messageAction, validate: validate, services: services)
+            initialDraft: initialDraft, messageAction: messageAction, validate: validate, services: services)
         hostedConversations[id] = mount
         return mount
     }
@@ -176,7 +191,8 @@ enum HanlinConversationCreation {
 
     static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
                        requiresProvider: Bool = true, conversationID: UUID = UUID(),
-                       hostedScopeDigest: Data? = nil) throws -> ChatRecords {
+                       hostedScopeDigest: Data? = nil,
+                       hostedHistoryIsExternal: Bool = false) throws -> ChatRecords {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
@@ -197,6 +213,7 @@ enum HanlinConversationCreation {
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
         record.selectedModelID = models[selectedIndex].id
         record.hostedScopeDigest = hostedScopeDigest
+        record.hostedHistoryIsExternal = hostedHistoryIsExternal
         record.metadataWasManuallyEdited = hasCustomTitle
         try HanlinAgentPresentation.applyToNewConversation(record,
             profile: models[selectedIndex].agentProfileSnapshot(), context: context)
@@ -239,15 +256,29 @@ public struct HanlinHostedMessageAction {
 /// provides the host only the exact route, activity and cancellation boundary.
 @Observable @MainActor
 public final class HanlinHostedConversation {
-    /// Frame the original UTF-8 fields, preserving order and nil values.
-    /// A new live scene needs its own validation, never a persisted grant.
-    static func scopeDigest(_ session: HanlinHostSession, externalStore: Bool) throws -> Data {
-        let scope = session.context
-        let namespace = scope.namespace
-        let fields: [String?] = ["v1", session.conversationID.uuidString, namespace.app, namespace.account,
-            namespace.workspace, namespace.space, scope.objectReference, scope.sourceRevision,
-            externalStore ? "external" : "application"] + scope.selectionReferences.map { Optional($0) }
-        return Data(SHA256.hash(data: try JSONEncoder().encode(fields)))
+    /// Names the host that owns a row; the row's own ID names the chat. The open
+    /// document is left out on purpose: with it, a saved chat was refused as soon
+    /// as the reader moved to another book. Access is a live check, never this value.
+    static func ownerDigest(_ namespace: HanlinConversationNamespace) -> Data {
+        var hash = SHA256()
+        for field in ["owner.v2", namespace.app, namespace.account, namespace.workspace, namespace.space] {
+            // The length keeps the field borders, so ("ab", "c") is not ("a", "bc").
+            withUnsafeBytes(of: UInt64(field.utf8.count).littleEndian) { hash.update(bufferPointer: $0) }
+            hash.update(data: Data(field.utf8))
+        }
+        return Data(hash.finalize())
+    }
+
+    public enum InitialDraftPlacement: Sendable {
+        /// The host supplied no draft.
+        case noDraft
+        /// The composer has not appeared yet.
+        case waiting
+        /// The draft is in the composer, for the reader to edit and send.
+        case placed
+        /// The reader had already written something here, and that was kept.
+        /// The host may offer its text in a new conversation instead.
+        case keptExistingDraft
     }
 
     public let application: HanlinApplicationContext
@@ -260,14 +291,24 @@ public final class HanlinHostedConversation {
     private weak var owner: HanlinAppAgentSessionOwner?
     private var drain: Task<Void, Error>?
     public var isActive: Bool { !revoked && owner?.hasHostedActivity == true }
+    /// False after `revoke()`, or after this chat was deleted from its history.
+    public var isOpen: Bool { !revoked }
+    public private(set) var initialDraftPlacement: InitialDraftPlacement
+    private var initialDraft: String?
+    private var composerHasOpened = false
 
     fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
-        store: (any HanlinConversationStore)?, messageAction: HanlinHostedMessageAction?,
+        store: (any HanlinConversationStore)?, initialDraft: String?, messageAction: HanlinHostedMessageAction?,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) {
         self.application = application
         self.session = session
         self.store = store
+        let draft = initialDraft.flatMap {
+            $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0
+        }
+        self.initialDraft = draft
+        self.initialDraftPlacement = draft == nil ? .noDraft : .waiting
         self.messageAction = messageAction
         self.check = validate
         self.services = services
@@ -279,6 +320,27 @@ public final class HanlinHostedConversation {
         guard !revoked, application.hostedConversations[session.conversationID] === self else {
             throw HanlinHostError.staleContext
         }
+    }
+
+    /// The text the composer starts with. Consumed once, so a draft the reader
+    /// deleted does not return when the same screen appears again.
+    func openComposer(savedDraft: String, hasAttachments: Bool) -> String {
+        composerHasOpened = true
+        guard !revoked, let draft = initialDraft else { return savedDraft }
+        initialDraft = nil
+        guard savedDraft.isEmpty, !hasAttachments else {
+            initialDraftPlacement = .keptExistingDraft
+            return savedDraft
+        }
+        initialDraftPlacement = .placed
+        return draft
+    }
+
+    /// A closing screen saves its draft late, after a sheet animation. Once this
+    /// chat is open again on another screen, that save would erase the new draft.
+    /// Compared by mount, because one window may keep its scene ID for both.
+    func acceptsDraft(from screen: HanlinHostedConversation?) -> Bool {
+        screen === self || !composerHasOpened
     }
 
     func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {
