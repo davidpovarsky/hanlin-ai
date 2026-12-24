@@ -141,8 +141,8 @@ public struct HanlinApplicationConfiguration {
 
     /// Beside the store in scope, but not in it: which model was used last belongs to this
     /// device, and an original Hanlin store synchronizes through CloudKit.
-    func makeLastUsedModel(container: ModelContainer) -> HanlinLastUsedModel {
-        var defaults: UserDefaults? = .standard
+    func makeLastUsedModel(container: ModelContainer, defaults: UserDefaults) -> HanlinLastUsedModel {
+        var defaults: UserDefaults? = defaults
         if case .inMemory = storage { defaults = nil }
         let scope = SHA256.hash(data: Data([appIdentifier, accountIdentifier, workspaceIdentifier]
             .joined(separator: "\u{0}").utf8)).map { String(format: "%02x", $0) }.joined()

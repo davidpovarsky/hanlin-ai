@@ -11,8 +11,7 @@ public final class HanlinApplicationContext {
     public let modelContainer: ModelContainer
     let dataManager: AppDataManager
     let applicationLifecycle = HanlinApplicationLifecycleState()
-    let lastUsedModel: HanlinLastUsedModel
-    let externalAccounts: HanlinExternalAccounts?
+    let providerState: HanlinProviderState
 
     /// Supply a container when the host owns persistence. Include
     /// `HanlinApplicationContext.schema` in that container's schema; no separate
@@ -31,20 +30,14 @@ public final class HanlinApplicationContext {
         self.configuration = configuration
         self.modelContainer = container
         self.dataManager = AppDataManager(modelContainer: container)
-        let lastUsedModel = configuration.makeLastUsedModel(container: container)
-        self.lastUsedModel = lastUsedModel
-        self.externalAccounts = configuration.externalCredentials.map {
-            HanlinExternalAccounts(source: $0, container: container, lastUsedModel: lastUsedModel)
-        }
+        self.providerState = HanlinProviderState(configuration: configuration, container: container)
         try HanlinApplicationContextRegistry.register(self)
-        HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials,
-                                                              external: configuration.externalCredentials)
         // Opt-in simulator fixtures must finish their original reset/seed
         // before this context can be mounted by a scene or embedded SDK view.
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             dataManager.preloadDataIfNeeded()
         }
-        if let externalAccounts {
+        if let externalAccounts = providerState.externalAccounts {
             // The accounts attach to the built-in provider rows, so those come first.
             dataManager.preloadDataIfNeeded()
             externalAccounts.start()

@@ -9,6 +9,42 @@ enum HanlinExternalAccountText {
     }
 }
 
+/// The provider state that belongs to one original store. Its context owns it; views and
+/// writers that only have a `ModelContext` find it here.
+@MainActor
+final class HanlinProviderState {
+    private final class Entry {
+        weak var state: HanlinProviderState?
+        init(_ state: HanlinProviderState) { self.state = state }
+    }
+    private static var entries: [ObjectIdentifier: Entry] = [:]
+
+    let lastUsedModel: HanlinLastUsedModel
+    let externalAccounts: HanlinExternalAccounts?
+    private weak var container: ModelContainer?
+
+    init(configuration: HanlinApplicationConfiguration, container: ModelContainer,
+         defaults: UserDefaults = .standard) {
+        self.container = container
+        let source = configuration.externalCredentials
+        let lastUsedModel = configuration.makeLastUsedModel(container: container, defaults: defaults)
+        self.lastUsedModel = lastUsedModel
+        externalAccounts = source.map {
+            HanlinExternalAccounts(source: $0, container: container, lastUsedModel: lastUsedModel)
+        }
+        HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials,
+                                                            external: source)
+        Self.entries = Self.entries.filter { $0.value.state != nil }
+        Self.entries[ObjectIdentifier(container)] = Entry(self)
+    }
+
+    static func current(for container: ModelContainer?) -> HanlinProviderState? {
+        guard let container, let state = entries[ObjectIdentifier(container)]?.state,
+              state.container === container else { return nil }
+        return state
+    }
+}
+
 /// Shows a host's external accounts in the original provider and model rows. A row keeps
 /// the account's reference only; every request reads the key from the source.
 @MainActor @Observable
@@ -31,7 +67,7 @@ final class HanlinExternalAccounts {
     deinit { observation?.cancel() }
 
     static func current(for container: ModelContainer?) -> HanlinExternalAccounts? {
-        container.flatMap(HanlinApplicationContextRegistry.context(for:))?.externalAccounts
+        HanlinProviderState.current(for: container)?.externalAccounts
     }
 
     func start() {
@@ -231,7 +267,7 @@ final class HanlinLastUsedModel {
     }
 
     static func current(for container: ModelContainer?) -> HanlinLastUsedModel? {
-        container.flatMap(HanlinApplicationContextRegistry.context(for:))?.lastUsedModel
+        HanlinProviderState.current(for: container)?.lastUsedModel
     }
 
     private func store(_ value: Choice) {
@@ -303,18 +339,18 @@ final class HanlinLastUsedModel {
 
 public extension HanlinApplicationContext {
     /// The accounts of the host's source, as last read. Empty without a source.
-    var sharedAccounts: [HanlinExternalAccount] { externalAccounts?.accounts ?? [] }
+    var sharedAccounts: [HanlinExternalAccount] { providerState.externalAccounts?.accounts ?? [] }
 
     /// Reads the host's source now. Changes are followed without calling this.
     func refreshExternalAccounts() async throws {
-        guard let externalAccounts else { return }
+        guard let externalAccounts = providerState.externalAccounts else { return }
         dataManager.preloadDataIfNeeded()
         try await externalAccounts.refresh()
     }
 
     /// Moves a provider to an external account, or with nil back to this app's own key.
     func useExternalAccount(_ reference: String?, forProvider identifier: String) throws {
-        guard let externalAccounts else { throw HanlinAppProviderCredentials.Failure.externalSourceMissing }
+        guard let externalAccounts = providerState.externalAccounts else { throw HanlinAppProviderCredentials.Failure.externalSourceMissing }
         try externalAccounts.use(reference,
             for: HanlinApplicationModelAccess(context: modelContainer.mainContext).provider(identifier))
     }
@@ -322,12 +358,12 @@ public extension HanlinApplicationContext {
     /// The model a new conversation starts with. Nil when none was used yet, or when it
     /// or its account is no longer available.
     var lastUsedModelID: UUID? {
-        guard case .model(let id) = lastUsedModel.resolve() else { return nil }
+        guard case .model(let id) = providerState.lastUsedModel.resolve() else { return nil }
         return id
     }
 
     /// For a host with its own model picker. The SDK's screens record their own choices.
     func recordLastUsedModel(_ id: UUID) throws {
-        lastUsedModel.record(try HanlinApplicationModelAccess(context: modelContainer.mainContext).model(id))
+        providerState.lastUsedModel.record(try HanlinApplicationModelAccess(context: modelContainer.mainContext).model(id))
     }
 }
