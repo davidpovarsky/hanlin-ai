@@ -84,6 +84,20 @@ struct TorahCommentaryReadingTests {
         #expect(source(.canonicalRef, "Genesis 1:1", reference: "מהדורה").displayReference == "Genesis 1:1")
     }
 
+    @Test func linksAreNamedInHebrewWithTheirPlaceAndListedOnce() {
+        func link(_ ref: String, _ type: String, _ category: String, _ place: String?) -> TorahLinkedSource {
+            TorahLinkedSource(sourceRef: ref, sourceHebrewRef: place, category: category, type: type,
+                              hebrewCollectiveTitle: "מסילת ישרים", provenance: "otzaria_local_sqlite")
+        }
+        let links = [link("a", "linker", "מוסר", "מסילת ישרים, ה, כו"), link("a", "other", "מוסר", "מסילת ישרים, ה, כו"),
+                     link("b", "other", "מוסר", "מסילת ישרים 17"), link("b", "quotation", "מוסר", "מסילת ישרים 17"),
+                     link("c", "commentary", "Commentary", "ה, כו")].withoutRepeatedPassages()
+        #expect(links.map(\.sourceRef) == ["a", "b", "c"])
+        #expect(links.map(\.typeLabel) == ["קישור", "ציטוט", "פירוש"])
+        #expect(links.map(\.displayReference) == ["מסילת ישרים, ה, כו", "מסילת ישרים", "מסילת ישרים, ה, כו"])
+        #expect(links.map(\.categoryLabel) == ["מוסר", "מוסר", nil])
+    }
+
     @Test func sefariaKeepsTextsGivenAsListsAndTheAllFilterKeepsEverything() async throws {
         let body = #"""
         [{"ref":"Rashi on Genesis 1:1","category":"Commentary","type":"commentary",

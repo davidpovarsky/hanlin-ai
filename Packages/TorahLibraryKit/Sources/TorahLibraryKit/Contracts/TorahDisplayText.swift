@@ -57,3 +57,55 @@ extension StudySource {
         return reference
     }
 }
+
+extension TorahLinkedSource {
+    private static let typeLabels = [
+        "commentary": "פירוש", "super_commentary": "פירוש", "parshanut": "פירוש", "explication": "פירוש",
+        "elucidation": "ביאור", "dibur_hamatchil": "פירוש", "footnotes": "הערות", "targum": "תרגום",
+        "midrash": "מדרש", "source": "מקור", "reference": "הפניה", "quotation": "ציטוט",
+        "mesorat_hashas": "מסורת הש״ס", "ein_mishpat": "עין משפט", "mishnah_in_talmud": "משנה בתלמוד",
+        "sifrei_mitzvot": "ספרי מצוות"
+    ]
+    private static let categoryLabels = [
+        "commentary": "פירוש", "quoting commentary": "מפרשים", "targum": "תרגום", "midrash": "מדרש",
+        "halakhah": "הלכה", "tanakh": "תנ״ך", "mishnah": "משנה", "talmud": "תלמוד", "tosefta": "תוספתא",
+        "kabbalah": "קבלה", "liturgy": "תפילה", "jewish thought": "מחשבת ישראל", "chasidut": "חסידות",
+        "musar": "מוסר", "responsa": "שו״ת", "reference": "ספרי עזר", "second temple": "ספרות בית שני"
+    ]
+
+    /// How a person names this connection. The libraries' other names, such as
+    /// "linker", say only that the two passages are connected.
+    public var typeLabel: String {
+        Self.typeLabels[type.lowercased().replacingOccurrences(of: " ", with: "_")] ?? "קישור"
+    }
+
+    /// The shelf of the linked book, unless it only repeats the connection.
+    public var categoryLabel: String? {
+        let label = Self.categoryLabels[category.lowercased()] ?? category
+        return label.isEmpty || label == typeLabel || label == "Other" ? nil : label
+    }
+
+    /// The book and the place in it. A place that is only a line number of the
+    /// library file is left out.
+    public var displayReference: String {
+        let title = hebrewCollectiveTitle ?? collectiveTitle
+        guard let reference = sourceHebrewRef, !reference.isEmpty else { return title ?? sourceRef }
+        guard let title, !title.isEmpty else { return reference }
+        guard reference.hasPrefix(title) else { return "\(title), \(reference)" }
+        let place = reference.dropFirst(title.count).trimmingCharacters(in: .whitespaces)
+        return provenance == "otzaria_local_sqlite" && Int(place) != nil ? title : reference
+    }
+}
+
+extension Array where Element == TorahLinkedSource {
+    /// The library can connect the same passage twice, once by name and once
+    /// only as "other". Each passage is listed once for each named connection.
+    public func withoutRepeatedPassages() -> [TorahLinkedSource] {
+        let named = Set(filter { $0.typeLabel != "קישור" }.map(\.sourceRef))
+        var listed = Set<String>()
+        return filter { link in
+            if link.typeLabel == "קישור", named.contains(link.sourceRef) { return false }
+            return listed.insert("\(link.sourceRef)|\(link.typeLabel)").inserted
+        }
+    }
+}

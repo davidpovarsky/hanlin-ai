@@ -42,20 +42,17 @@ public struct TorahSourceReaderView: View {
                                 Text(TorahDisplayText.plain(before))
                                     .font(HanlinTypography.body)
                                     .hanlinSecondaryForeground(or: .secondary)
-                                    .environment(\.layoutDirection, .rightToLeft)
                             }
 
                             highlightedText(primary: TorahDisplayText.plain(studySource.primaryText),
                                             highlight: deepLink.highlightText.map(TorahDisplayText.plain))
                                 .font(HanlinTypography.title3)
                                 .lineSpacing(6)
-                                .environment(\.layoutDirection, .rightToLeft)
 
                             if let after = studySource.contextAfter, !after.isEmpty {
                                 Text(TorahDisplayText.plain(after))
                                     .font(HanlinTypography.body)
                                     .hanlinSecondaryForeground(or: .secondary)
-                                    .environment(\.layoutDirection, .rightToLeft)
                             }
 
                             if !links.isEmpty {
@@ -66,7 +63,11 @@ public struct TorahSourceReaderView: View {
                                     .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .padding()
+                        // The source is Hebrew in every interface language, so all of it reads from the right.
+                        .multilineTextAlignment(.leading)
+                        .environment(\.layoutDirection, .rightToLeft)
                     }
                 } else {
                     ContentUnavailableView(
@@ -144,26 +145,27 @@ public struct TorahSourceReaderView: View {
             ForEach(links) { link in
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
-                        Text(link.type)
+                        Text(link.typeLabel)
                             .font(HanlinTypography.caption)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(Color.secondary.opacity(0.1))
                             .cornerRadius(4)
-                        Text(link.sourceTitle)
+                        Text(link.displayReference)
                             .font(HanlinTypography.subheadline)
                             .bold()
                         Spacer()
-                        Text(link.category)
-                            .font(HanlinTypography.caption2)
-                            .hanlinSecondaryForeground(or: .secondary)
+                        if let category = link.categoryLabel {
+                            Text(category)
+                                .font(HanlinTypography.caption2)
+                                .hanlinSecondaryForeground(or: .secondary)
+                        }
                     }
                     if !link.primaryText.isEmpty {
                         Text(TorahDisplayText.plain(link.primaryText))
                             .font(HanlinTypography.footnote)
                             .hanlinSecondaryForeground(or: .secondary)
                             .lineLimit(2)
-                            .environment(\.layoutDirection, .rightToLeft)
                     }
                 }
                 .padding(.vertical, 2)
@@ -185,7 +187,7 @@ public struct TorahSourceReaderView: View {
             let fetched = try await TorahLibraryCoordinator.shared.getSection(locator: locator)
             guard !Task.isCancelled else { return }
             source = fetched
-            links = fetched.links
+            links = fetched.links.withoutRepeatedPassages()
             isLoading = false
         } catch {
             guard !Task.isCancelled else { return }
@@ -197,7 +199,7 @@ public struct TorahSourceReaderView: View {
         do {
             let fetched = try await TorahLibraryCoordinator.shared.getLinks(locator: locator)
             guard !Task.isCancelled else { return }
-            links = fetched
+            links = fetched.withoutRepeatedPassages()
         } catch {
             guard !Task.isCancelled else { return }
             linksUnavailable = true
