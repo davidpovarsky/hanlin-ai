@@ -25,7 +25,7 @@ def main():
         except urllib.error.HTTPError as error:
             data=json.loads(error.read())
             return {"errors":[{k:e.get(k) for k in ("status","code","title","detail")} for e in data.get("errors",[])]}
-    wanted=("com.itorah.hanlinminiapps","com.davidpovarsky.chavrusatext","io.anytype.app.NA6HPWARQ2")
+    wanted=("com.itorah.hanlinminiapps","com.itorah.maayanot","io.anytype.app.NA6HPWARQ2")
     all_bundles=get("/v1/bundleIds",{"limit":200})
     bundle_rows=all_bundles.get("data",[])
     if all_bundles.get("links",{}).get("next"):

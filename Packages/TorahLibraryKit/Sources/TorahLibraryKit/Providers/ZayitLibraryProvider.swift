@@ -56,7 +56,7 @@ public final class ZayitLibraryProvider: TorahLibraryProvider, TorahLibrarySearc
 
         #if os(iOS)
         if let containerURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.itorah"
+            forSecurityApplicationGroupIdentifier: "group.com.itorah.shared"
         ) {
             let candidate = containerURL.appendingPathComponent("Otzaria/SearchResources/zayit_index")
             if FileManager.default.fileExists(atPath: candidate.path) {

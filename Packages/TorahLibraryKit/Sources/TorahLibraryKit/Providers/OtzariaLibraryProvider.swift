@@ -4,7 +4,7 @@ import SQLite3
 #endif
 
 /// Real local Otzaria Torah library provider querying the on-device `seforim.db`
-/// SQLite database and shared iTorah App Group container (`group.com.davidpovarsky.itorah`).
+/// SQLite database and shared iTorah App Group container (`group.com.itorah.shared`).
 public final class OtzariaLibraryProvider: TorahLibraryProvider, TorahLibrarySearchEngine, @unchecked Sendable {
     public let providerID = "otzaria"
     public let displayName = "Otzaria Local Library"
@@ -85,10 +85,10 @@ public final class OtzariaLibraryProvider: TorahLibraryProvider, TorahLibrarySea
             return URL(fileURLWithPath: envPath)
         }
 
-        // 2. Shared App Group container: group.com.davidpovarsky.itorah
+        // 2. Shared App Group container: group.com.itorah.shared
         #if os(iOS)
         if let containerURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.itorah"
+            forSecurityApplicationGroupIdentifier: "group.com.itorah.shared"
         ) {
             let candidate = containerURL.appendingPathComponent("Otzaria/seforim.db")
             if FileManager.default.fileExists(atPath: candidate.path) {

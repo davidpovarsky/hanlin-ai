@@ -41,7 +41,7 @@ public enum ITorahStorageMode: String, Codable, Sendable {
 }
 
 public enum ITorahSharedStorage: Sendable {
-    public static let appGroupIdentifier = "group.com.davidpovarsky.itorah"
+    public static let appGroupIdentifier = "group.com.itorah.shared"
     public static let otzariaNamespace = "Otzaria"
     public static let zayitNamespace = "Zayit"
 
