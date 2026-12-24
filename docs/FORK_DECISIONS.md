@@ -63,3 +63,13 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   without a hyphen.
 - **If undone:** a host with its own name for the assistant shows "Hanlin" in those screens again.
 - **Test:** `HanlinHostNamesTests`.
+
+### The source reader shows clean text, the reference, and the library's commentaries
+- **What:** `TorahSourceReaderView` shows the text without its HTML markup (`TorahDisplayText`), the written
+  reference instead of the line number, and the commentaries the library links to the line. It loads again when
+  another source link arrives while it is open.
+- **Why:** Opening the shared Otzaria library in the simulator showed tags inside the verses, "2" instead of
+  the reference, no commentaries, and the previous book's text under the new title.
+- **Kept:** the providers still return the text exactly as stored, for the tools that check quotations.
+- **If undone:** those four faults return.
+- **Test:** `TorahCommentaryReadingTests`.

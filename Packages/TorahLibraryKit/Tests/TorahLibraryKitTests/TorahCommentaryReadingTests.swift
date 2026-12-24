@@ -63,6 +63,27 @@ struct TorahCommentaryReadingTests {
         }
     }
 
+    @Test func aReaderSeesTheTextWithoutItsMarkup() {
+        #expect(TorahDisplayText.plain("(א) <big>בְּ</big>רֵאשִׁית") == "(א) בְּרֵאשִׁית")
+        #expect(TorahDisplayText.plain("אֲשֶׁר&thinsp;<b>׀</b> לֹא<span class=\"mam-implicit-maqaf\">־</span>הָאִישׁ")
+            == "אֲשֶׁר\u{2009}׀ לֹא־הָאִישׁ")
+        #expect(TorahDisplayText.plain("יתגבר<i data-commentator=\"Magen Avraham\" data-order=\"1\"></i> כארי") == "יתגבר כארי")
+        #expect(TorahDisplayText.plain("א<br/>ב<h2>ג</h2>") == "א\nבג")
+        #expect(TorahDisplayText.plain("&amp;lt; &#1488;&#x5D1; & 1 < 2") == "&lt; אב & 1 < 2")
+    }
+
+    @Test func aLineNumberIsNotShownAsAReference() {
+        func source(_ kind: PositionKind, _ value: String, reference: String?) -> StudySource {
+            StudySource(locator: SourceLocator(providerID: "otzaria", corpusID: "canonical", workKey: "book:1",
+                                               positionKind: kind, positionValue: value),
+                        primaryText: "", versionMetadata: VersionMetadata(versionTitle: "בראשית", versionTitleInHebrew: reference),
+                        licenseMetadata: LicenseMetadata(licenseName: ""))
+        }
+        #expect(source(.line, "2", reference: "בראשית, א, א").displayReference == "בראשית, א, א")
+        #expect(source(.line, "2", reference: nil).displayReference == nil)
+        #expect(source(.canonicalRef, "Genesis 1:1", reference: "מהדורה").displayReference == "Genesis 1:1")
+    }
+
     @Test func sefariaKeepsTextsGivenAsListsAndTheAllFilterKeepsEverything() async throws {
         let body = #"""
         [{"ref":"Rashi on Genesis 1:1","category":"Commentary","type":"commentary",

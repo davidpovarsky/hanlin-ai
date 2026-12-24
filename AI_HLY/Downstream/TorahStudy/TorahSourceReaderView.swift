@@ -13,6 +13,8 @@ public struct TorahSourceReaderView: View {
     @State private var source: StudySource? = nil
     @State private var isLoading: Bool = true
     @State private var errorMessage: String? = nil
+    @State private var links: [TorahLinkedSource] = []
+    @State private var linksUnavailable = false
 
     public init(deepLink: TorahStudyDeepLink) {
         self.deepLink = deepLink
@@ -37,26 +39,31 @@ public struct TorahSourceReaderView: View {
                             Divider()
 
                             if let before = studySource.contextBefore, !before.isEmpty {
-                                Text(before)
+                                Text(TorahDisplayText.plain(before))
                                     .font(HanlinTypography.body)
                                     .hanlinSecondaryForeground(or: .secondary)
                                     .environment(\.layoutDirection, .rightToLeft)
                             }
 
-                            highlightedText(primary: studySource.primaryText, highlight: deepLink.highlightText)
+                            highlightedText(primary: TorahDisplayText.plain(studySource.primaryText),
+                                            highlight: deepLink.highlightText.map(TorahDisplayText.plain))
                                 .font(HanlinTypography.title3)
                                 .lineSpacing(6)
                                 .environment(\.layoutDirection, .rightToLeft)
 
                             if let after = studySource.contextAfter, !after.isEmpty {
-                                Text(after)
+                                Text(TorahDisplayText.plain(after))
                                     .font(HanlinTypography.body)
                                     .hanlinSecondaryForeground(or: .secondary)
                                     .environment(\.layoutDirection, .rightToLeft)
                             }
 
-                            if !studySource.links.isEmpty {
-                                linksSection(links: studySource.links)
+                            if !links.isEmpty {
+                                linksSection(links: links)
+                            } else if linksUnavailable {
+                                Text(String(localized: "לא ניתן לטעון פירושים וקישורים", bundle: HanlinLocalization.bundle))
+                                    .font(HanlinTypography.footnote)
+                                    .hanlinSecondaryForeground(or: .secondary)
                             }
                         }
                         .padding()
@@ -79,7 +86,7 @@ public struct TorahSourceReaderView: View {
                     }
                 }
             }
-            .task {
+            .task(id: deepLink) {
                 await loadSource()
             }
         }
@@ -89,9 +96,11 @@ public struct TorahSourceReaderView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(deepLink.workTitle ?? studySource.locator.workKey)
                 .font(HanlinTypography.headline)
-            Text(studySource.locator.positionValue)
-                .font(HanlinTypography.subheadline)
-                .hanlinSecondaryForeground(or: .secondary)
+            if let reference = studySource.displayReference {
+                Text(reference)
+                    .font(HanlinTypography.subheadline)
+                    .hanlinSecondaryForeground(or: .secondary)
+            }
 
             let version = studySource.versionMetadata.versionTitle
             if !version.isEmpty {
@@ -150,7 +159,7 @@ public struct TorahSourceReaderView: View {
                             .hanlinSecondaryForeground(or: .secondary)
                     }
                     if !link.primaryText.isEmpty {
-                        Text(link.primaryText)
+                        Text(TorahDisplayText.plain(link.primaryText))
                             .font(HanlinTypography.footnote)
                             .hanlinSecondaryForeground(or: .secondary)
                             .lineLimit(2)
@@ -163,20 +172,35 @@ public struct TorahSourceReaderView: View {
         .padding(.top, 12)
     }
 
+    /// Runs again for every new link while the reader stays open. A load that a
+    /// newer link replaced must not put its text under the newer title.
     private func loadSource() async {
-        isLoading = true
+        let locator = deepLink.locator
+        source = nil
+        links = []
+        linksUnavailable = false
         errorMessage = nil
+        isLoading = true
         do {
-            let fetched = try await TorahLibraryCoordinator.shared.getSection(locator: deepLink.locator)
-            await MainActor.run {
-                self.source = fetched
-                self.isLoading = false
-            }
+            let fetched = try await TorahLibraryCoordinator.shared.getSection(locator: locator)
+            guard !Task.isCancelled else { return }
+            source = fetched
+            links = fetched.links
+            isLoading = false
         } catch {
-            await MainActor.run {
-                self.errorMessage = error.localizedDescription
-                self.isLoading = false
-            }
+            guard !Task.isCancelled else { return }
+            errorMessage = error.localizedDescription
+            isLoading = false
+            return
+        }
+        guard links.isEmpty else { return }
+        do {
+            let fetched = try await TorahLibraryCoordinator.shared.getLinks(locator: locator)
+            guard !Task.isCancelled else { return }
+            links = fetched
+        } catch {
+            guard !Task.isCancelled else { return }
+            linksUnavailable = true
         }
     }
 }
