@@ -63,3 +63,14 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   without a hyphen.
 - **If undone:** a host with its own name for the assistant shows "Hanlin" in those screens again.
 - **Test:** `HanlinHostNamesTests`.
+
+### The chat sheet opens on the side of its button
+- **What:** The default placement is trailing. The edge is swapped only when the host's SwiftUI content runs in
+  another direction than the app itself (`sheetPlacement(content:app:)`).
+- **Why:** In Hebrew the sheet opened on the right, away from its button on the left. The system resolves the edge by
+  the app's direction, so leading was the right side there.
+- **Rejected:** 528a04929 (2026-12-16), which swaps the edge for every right-to-left host. It suits an app that the
+  system runs left to right with Hebrew content; in an app that runs in Hebrew, as Maayanot does, it brings the
+  sheet back to the right. That fix and 267597934 also never reached the branch Maayanot uses.
+- **If undone:** the sheet covers the start of the text in Hebrew, on the side opposite its button.
+- **Test:** `testTheSheetOpensOnTheTrailingSideInEveryKindOfHost`.

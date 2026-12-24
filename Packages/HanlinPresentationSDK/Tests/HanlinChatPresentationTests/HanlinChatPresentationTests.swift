@@ -1,7 +1,27 @@
+#if os(iOS) && canImport(SwiftUI)
+import SwiftUI
+#endif
 import XCTest
 @testable import HanlinChatPresentation
 
 final class HanlinChatPresentationTests: XCTestCase {
+    #if os(iOS) && canImport(SwiftUI)
+    /// The sheet opened on the right in Hebrew, away from its button on the left.
+    func testTheSheetOpensOnTheTrailingSideInEveryKindOfHost() {
+        let standard = HanlinChatPresentationConfiguration()
+        XCTAssertEqual(standard.placement, .trailing)
+        for direction in [LayoutDirection.leftToRight, .rightToLeft] {
+            XCTAssertEqual(standard.sheetPlacement(content: direction, app: direction), .trailing)
+        }
+        // Hebrew content inside an app that the system runs left to right.
+        XCTAssertEqual(standard.sheetPlacement(content: .rightToLeft, app: .leftToRight), .leading)
+        XCTAssertEqual(HanlinChatPresentationConfiguration(placement: .leading)
+            .sheetPlacement(content: .rightToLeft, app: .leftToRight), .trailing)
+        XCTAssertEqual(HanlinChatPresentationConfiguration(placement: .center)
+            .sheetPlacement(content: .rightToLeft, app: .leftToRight), .center)
+    }
+    #endif
+
     func testSingleModePolicies() {
         var sheet = HanlinChatPresentationState(policy: .init(modes: [.sheet], initialMode: .inspector))
         sheet.open()

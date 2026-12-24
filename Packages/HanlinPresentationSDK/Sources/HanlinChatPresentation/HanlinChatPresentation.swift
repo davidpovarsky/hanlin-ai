@@ -1,5 +1,6 @@
 #if os(iOS) && canImport(SwiftUI)
 import SwiftUI
+import UIKit
 import Observation
 
 public enum HanlinSheetAppearance: String, CaseIterable, Hashable, Sendable {
@@ -22,6 +23,7 @@ public enum HanlinSheetPlacement: String, CaseIterable, Hashable, Sendable {
 public struct HanlinChatPresentationConfiguration {
     public var policy: HanlinChatPresentationPolicy
     public var sheetAppearance: HanlinSheetAppearance
+    /// The side in reading direction. Trailing is where hosts keep the assistant's button.
     public var placement: HanlinSheetPlacement
     public var detents: Set<PresentationDetent>
     public var initialDetent: PresentationDetent
@@ -33,7 +35,7 @@ public struct HanlinChatPresentationConfiguration {
     public init(modes: Set<HanlinChatPresentationMode> = [.sheet, .inspector],
                 initialMode: HanlinChatPresentationMode = .sheet,
                 sheetAppearance: HanlinSheetAppearance = .clearGlass,
-                placement: HanlinSheetPlacement = .leading,
+                placement: HanlinSheetPlacement = .trailing,
                 detents: Set<PresentationDetent> = [.height(240), .medium, .large],
                 initialDetent: PresentationDetent = .medium,
                 backgroundInteraction: PresentationBackgroundInteraction = .enabled(upThrough: .medium),
@@ -54,6 +56,17 @@ public struct HanlinChatPresentationConfiguration {
         self.inspectorMinimumWidth = low
         self.inspectorMaximumWidth = high
         self.inspectorIdealWidth = min(high, max(low, ideal))
+    }
+
+    /// The system resolves a sheet's edge by the app's own direction and ignores
+    /// a SwiftUI override. Only a host whose content runs the other way needs the
+    /// edge swapped; swapping it for every Hebrew host puts the sheet on the wrong side.
+    func sheetPlacement(content: LayoutDirection, app: LayoutDirection) -> PresentationPlacement {
+        switch placement {
+        case .leading where content != app: .trailing
+        case .trailing where content != app: .leading
+        default: placement.systemValue
+        }
     }
 }
 
@@ -185,8 +198,12 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
     // Read the environment of the host owning both presentations, not the
     // potentially compact content inside an already presented panel.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.layoutDirection) private var layoutDirection
 
     private var hostAllowsInspector: Bool { horizontalSizeClass == .regular }
+    private var appDirection: LayoutDirection {
+        UIView.userInterfaceLayoutDirection(for: .unspecified) == .rightToLeft ? .rightToLeft : .leftToRight
+    }
 
     let controller: HanlinChatPresentationController
     let labels: HanlinLauncherLabels
@@ -241,7 +258,7 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
             .presentationDragIndicator(.visible)
             .presentationContentInteraction(.scrolls)
             .presentationBackgroundInteraction(config.backgroundInteraction)
-            .presentationPlacement(config.placement.systemValue)
+            .presentationPlacement(config.sheetPlacement(content: layoutDirection, app: appDirection))
         let decorated = base.modifier(HanlinSheetSurface(appearance: config.sheetAppearance))
         if let transition {
             decorated.navigationTransition(.zoom(sourceID: transition.sourceID, in: transition.namespace))
