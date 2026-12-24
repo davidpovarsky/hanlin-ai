@@ -237,7 +237,7 @@ final class HanlinExternalAccounts {
 @MainActor
 final class HanlinLastUsedModel {
     enum Resolution: Equatable {
-        case none
+        case neverUsed
         /// The model or its account is gone. Callers must not choose another one.
         case unavailable(UUID)
         case model(UUID)
@@ -313,7 +313,7 @@ final class HanlinLastUsedModel {
     }
 
     func resolve() -> Resolution {
-        guard let choice, let context = container?.mainContext else { return .none }
+        guard let choice, let context = container?.mainContext else { return .neverUsed }
         let access = HanlinApplicationModelAccess(context: context)
         let missing = Resolution.unavailable(choice.modelRecordID ?? UUID())
         let model: AllModels

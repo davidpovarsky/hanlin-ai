@@ -83,3 +83,34 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Also:** the panel is an accessibility container. Without that its identifier replaced those of the buttons in
   its header, so no test could find them.
 - **Test:** the host's UI tests close the sheet by pulling it down.
+
+## Providers and models
+
+### A provider can use an account from the host's shared store
+- **What:** A host passes `externalCredentials` to `HanlinApplicationConfiguration`. A provider row then keeps only
+  the account's reference, and `HanlinAppProviderCredentials.resolve` reads the key from the host at each request.
+  Without a source nothing changes.
+- **Why:** Owner decision, 2026-12-24: accounts are added once and used by every iTorah app. The SDK kept its keys
+  per app, so its own screens could not show them.
+- **Never another key:** a removed account, an unapproved address or a locked store is an error. The row keeps its
+  reference, because clearing it would let the old private key or another account answer.
+- **A private key stays** in use until the person picks an account or types another key, and is kept after that.
+- **Several accounts of one provider:** one is active at a time, because requests find their provider by
+  `company`. Without a default the person chooses.
+- **Models:** only what changed in the store since the last read is applied, so a model hidden here stays hidden.
+- **Compact extension:** its file carries a key or a Keychain handle of this app. With a shared account it is
+  cleared, and the extension has no assistant until it can read the shared store itself.
+- **Rejected:** copying shared keys into the SDK's Keychain (a removed or changed key would live on); a row for each
+  account (the original request code depends on the built-in `company` names); moving the SDK database to the App
+  Group; a dependency on the shared store's package (hosts outside iTorah have none).
+- **If undone:** rows with a reference lose their key, and accounts must be entered again in each app.
+- **Where:** `HanlinExternalCredentialSource.swift`, `HanlinExternalAccounts.swift`.
+- **Test:** `HanlinExternalCredentialSourceTests`.
+
+### A new chat starts with the last model used
+- **What:** Every host remembers it between launches. With shared accounts the store's value is used and updated.
+  When that model or its account is gone, the chat opens without a model and says so.
+- **Why:** Owner decision, 2026-12-24. Choosing the first model instead could charge another account.
+- **Rejected:** keeping it in the database, which synchronizes between devices in the original app.
+- **If undone:** each new chat goes back to the first model in the list.
+- **Test:** `HanlinExternalCredentialSourceTests`.

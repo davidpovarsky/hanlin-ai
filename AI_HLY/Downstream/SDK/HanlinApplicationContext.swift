@@ -127,7 +127,7 @@ enum HanlinConversationCreation {
         let selectedIndex: Int?
         var unavailableModelID: UUID?
         let lastUsed = requiresProvider && modelID == nil
-            ? HanlinLastUsedModel.current(for: context.container)?.resolve() ?? .none : .none
+            ? HanlinLastUsedModel.current(for: context.container)?.resolve() ?? .neverUsed : .neverUsed
         if case .unavailable(let id) = lastUsed {
             // The chat opens without a model and says why, instead of using another account.
             // The identifier must be saved: a chat without one falls back to the first model.
@@ -169,11 +169,11 @@ enum HanlinConversationCreation {
 
     /// The model a new chat shows before its first message, by the same rule. -1 is none.
     static func initialModelIndex(models: [AllModels], providers: [APIKeys], container: ModelContainer) -> Int? {
-        switch HanlinLastUsedModel.current(for: container)?.resolve() ?? .none {
+        switch HanlinLastUsedModel.current(for: container)?.resolve() ?? .neverUsed {
         case .unavailable: -1
         case .model(let id):
             HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers, selectedModelID: id) ?? -1
-        case .none: HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers)
+        case .neverUsed: HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers)
         }
     }
 }
