@@ -502,6 +502,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinChatPresentation",
+            dependencies: [.target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation"
         ),
         .target(
