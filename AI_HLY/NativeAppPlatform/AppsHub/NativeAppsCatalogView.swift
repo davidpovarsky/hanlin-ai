@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinMiniAppCore
+import HanlinMiniAppsBridge
 import HanlinPlatformContracts
 import HanlinPresentationKit
 import HanlinScriptStore
@@ -58,8 +59,10 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             }
             .accessibilityIdentifier("hanlin-apps-catalog")
             .background(Color(uiColor: .systemGroupedBackground))
-            .navigationTitle(String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle))
-            .searchable(text: $searchText, prompt: Text("hanlin.apps.search", bundle: HanlinLocalization.bundle))
+            .navigationTitle(MiniAppHostText.string("MiniApps",
+                original: String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle)))
+            .searchable(text: $searchText, prompt: Text(MiniAppHostText.string("Search MiniApps",
+                original: String(localized: "hanlin.apps.search", bundle: HanlinLocalization.bundle))))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showsAddSheet = true } label: {

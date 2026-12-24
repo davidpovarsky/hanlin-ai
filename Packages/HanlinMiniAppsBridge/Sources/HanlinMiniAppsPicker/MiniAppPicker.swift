@@ -571,6 +571,7 @@ private actor MiniAppPickerStorage {
     }
 }
 
+@MainActor
 private enum MiniAppPickerText {
     static func error(_ error: Error) -> String {
         guard let bridgeError = error as? MiniAppBridgeError,
@@ -579,7 +580,7 @@ private enum MiniAppPickerText {
     }
 
     static func string(_ key: String) -> String {
-        NSLocalizedString(key, bundle: .module, comment: "")
+        MiniAppHostText.string(key, original: NSLocalizedString(key, bundle: .module, comment: ""))
     }
 }
 #endif

@@ -283,3 +283,11 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     #expect(item.subtitle(locale: Locale(identifier: "he_IL")) == "Old description")
     #expect(item.title(locale: Locale(identifier: "he_IL")) == "מקורי")
 }
+
+@MainActor @Test func hostNamesReplaceOnlyWhatTheHostAnswers() {
+    defer { MiniAppHostText.resolve = { _ in nil } }
+    #expect(MiniAppHostText.string("MiniApps", original: "Original") == "Original")
+    MiniAppHostText.resolve = { $0 == "MiniApps" ? "Add-ons" : nil }
+    #expect(MiniAppHostText.string("MiniApps", original: "Original") == "Add-ons")
+    #expect(MiniAppHostText.string("More", original: "Original") == "Original")
+}

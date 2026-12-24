@@ -333,11 +333,12 @@ final class HanlinExternalMiniAppSession {
 
     private func failure(_ message: String) -> NSError {
         NSError(domain: "HanlinMiniApps.CrossApp", code: 1,
-                userInfo: [NSLocalizedDescriptionKey: message])
+                userInfo: [NSLocalizedDescriptionKey: MiniAppHostText.string(message, original: message)])
     }
 
     static func localized(_ english: String, _ hebrew: String) -> String {
-        Locale.current.language.languageCode?.identifier == "he" ? hebrew : english
+        MiniAppHostText.string(english,
+            original: Locale.current.language.languageCode?.identifier == "he" ? hebrew : english)
     }
 }
 
@@ -382,7 +383,7 @@ public struct HanlinExternalMiniAppView: View {
     }
 
     public static var embeddedDoneTitle: String {
-        String(localized: "Done", bundle: HanlinLocalization.bundle)
+        MiniAppHostText.string("Done", original: String(localized: "Done", bundle: HanlinLocalization.bundle))
     }
 
     public static func embeddedPackageManagement(onDismiss: @escaping @MainActor () -> Void) -> AnyView {
@@ -431,7 +432,7 @@ public struct HanlinExternalMiniAppView: View {
                     }
                 }
             }
-            .navigationTitle(session.request?.source.documentTitle ?? "MiniApps")
+            .navigationTitle(session.request?.source.documentTitle ?? label("MiniApps", "MiniApps"))
             // Do not retain the state owner in suspended loading work: removal
             // must close its session even while an engine preparation awaits.
             .task { [session = lifetime.session] in await session.load() }

@@ -56,7 +56,8 @@ public struct HanlinMiniAppsCatalogView: View {
     private var catalogPreparation: some View {
         if let catalogError {
             ContentUnavailableView {
-                Label(hanlin: "MiniApps unavailable", systemImage: "exclamationmark.triangle")
+                Label(MiniAppHostText.string("MiniApps unavailable", original: String(localized: "MiniApps unavailable", bundle: HanlinLocalization.bundle)),
+                      systemImage: "exclamationmark.triangle")
             } description: {
                 Text(catalogError)
             } actions: {
@@ -71,7 +72,7 @@ public struct HanlinMiniAppsCatalogView: View {
     private var embeddedDismissToolbar: some ToolbarContent {
         if let onDismiss {
             ToolbarItem(placement: .confirmationAction) {
-                Button(hanlin: "Done", action: onDismiss)
+                Button(HanlinExternalMiniAppView.embeddedDoneTitle, action: onDismiss)
                     .accessibilityIdentifier("hanlin-miniapps-catalog-done")
             }
         }
@@ -95,12 +96,13 @@ public struct HanlinMiniAppsCatalogView: View {
                     do { preferencesStore = try MiniAppBridgeStore() }
                     catch { launchError = error.localizedDescription }
                 } label: { Image(systemName: "slider.horizontal.3") }
-                .accessibilityLabel(Locale.current.language.languageCode?.identifier == "he"
-                    ? "עריכת המיני אפליקציות וחלונות" : "Edit MiniApps and windows")
+                .accessibilityLabel(HanlinExternalMiniAppSession.localized(
+                    "Edit MiniApps and windows", "עריכת המיני אפליקציות וחלונות"))
                 .accessibilityIdentifier("miniapps-preferences")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
+                Button(MiniAppHostText.string("Transfer from Hanlin", original: String(localized: "Transfer from Hanlin", bundle: HanlinLocalization.bundle)),
+                       systemImage: "arrow.down.doc") { showsTransfer = true }
                     .accessibilityIdentifier("hanlin-miniapps-transfer")
             }
             embeddedDismissToolbar
@@ -121,7 +123,7 @@ public struct HanlinMiniAppsCatalogView: View {
                 HanlinMiniAppTransferView(mode: .receive)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { showsTransfer = false }
+                            Button(HanlinExternalMiniAppView.embeddedDoneTitle) { showsTransfer = false }
                                 .disabled(provider.platform.isTransferringProductData)
                         }
                     }
@@ -132,7 +134,7 @@ public struct HanlinMiniAppsCatalogView: View {
         }) { app in
             app.view
         }
-        .alert(Text("MiniApps unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
+        .alert(MiniAppHostText.string("MiniApps unavailable", original: String(localized: "MiniApps unavailable", bundle: HanlinLocalization.bundle)), isPresented: Binding(
             get: { launchError != nil },
             set: { if !$0 { launchError = nil } }
         )) {
