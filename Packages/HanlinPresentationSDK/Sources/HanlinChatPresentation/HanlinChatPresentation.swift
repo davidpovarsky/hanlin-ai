@@ -301,6 +301,8 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                     .accessibilityIdentifier("hanlin-presentation-close")
                 }
             }
+            // On iPhone the row holds only the title; without this it sits against the grabber.
+            .frame(minHeight: 44)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             chat(mode)
