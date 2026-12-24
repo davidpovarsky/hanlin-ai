@@ -69,6 +69,7 @@ env:
   NOTIFICATION_BUNDLE_ID: com.itorah.chavrusachat.notification-service
   PRIVATE_APP_GROUP: group.com.itorah.chavrusachat
   SHARED_APP_GROUP: group.com.itorah.shared
+  LIBRARY_APP_GROUP: group.com.davidpovarsky.itorah
   ICLOUD_CONTAINER: iCloud.com.itorah.chavrusachat
   BUILD_DIR: ${{ github.workspace }}/build/signed-ios
 
@@ -324,6 +325,12 @@ jobs:
             grep -Fq "$PRIVATE_APP_GROUP" <<< "$groups"
             grep -Fq "$SHARED_APP_GROUP" <<< "$groups"
             if [ "$bundle_id" = "$APP_BUNDLE_ID" ]; then
+              # Maayanot installs the offline library there. Apple's API cannot assign
+              # a group to an App ID, so say what to do before the archive fails.
+              grep -Fq "$LIBRARY_APP_GROUP" <<< "$groups" || {
+                echo "::error::Assign $LIBRARY_APP_GROUP to $bundle_id in Apple Developer > Identifiers, then create a new profile"
+                exit 1
+              }
               local containers services
               containers=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.icloud-container-identifiers' "$plist")
               services=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.icloud-services' "$plist")
