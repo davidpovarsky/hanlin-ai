@@ -226,7 +226,7 @@ def main():
     assert info["CFBundleURLTypes"][0]["CFBundleURLSchemes"] == ["hanlinminiapps"]
     assert "chavrusachat" in info["LSApplicationQueriesSchemes"]
     ai_info = plistlib.loads((ROOT / "AI-HLY-Info.plist").read_bytes())
-    assert {"maktabah", "hanlinminiapps"} <= set(ai_info["LSApplicationQueriesSchemes"])
+    assert {"maayanot", "hanlinminiapps"} <= set(ai_info["LSApplicationQueriesSchemes"])
     assert any("chavrusachat" in item["CFBundleURLSchemes"] for item in ai_info["CFBundleURLTypes"])
     assert info["CFBundleDocumentTypes"][0]["LSItemContentTypes"] == [
         "com.hanlin.scripting-package", "public.zip-archive"]

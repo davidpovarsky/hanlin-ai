@@ -30,8 +30,8 @@ public struct TorahStudyDeepLink: Codable, Hashable, Sendable {
         self.requestID = requestID
     }
 
-    /// Serializes this deep link into a URL with the given scheme (`maktabah`, `itorah`, or `hanlin`).
-    public func url(scheme: String = "maktabah") -> URL? {
+    /// Serializes this deep link into a URL with the given scheme (`maayanot`, `itorah`, or `hanlin`).
+    public func url(scheme: String = "maayanot") -> URL? {
         var components = URLComponents()
         components.scheme = scheme
         components.host = "study"
@@ -71,7 +71,7 @@ public struct TorahStudyDeepLink: Codable, Hashable, Sendable {
     /// Parses a URL into a `TorahStudyDeepLink` if valid.
     public static func parse(url: URL) -> TorahStudyDeepLink? {
         guard let scheme = url.scheme?.lowercased(),
-              ["maktabah", "itorah", "hanlin", "chavrusachat"].contains(scheme),
+              ["maayanot", "maktabah", "itorah", "hanlin", "chavrusachat"].contains(scheme),
               url.host?.lowercased() == "study",
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let queryItems = components.queryItems else {

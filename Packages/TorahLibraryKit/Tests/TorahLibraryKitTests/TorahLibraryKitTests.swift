@@ -148,15 +148,15 @@ struct TorahLibraryKitTests {
             requestID: "req_001"
         )
 
-        guard let maktabahURL = deepLink.url(scheme: "maktabah") else {
-            Issue.record("Failed to generate Maktabah URL")
+        guard let maayanotURL = deepLink.url(scheme: "maayanot") else {
+            Issue.record("Failed to generate Maayanot URL")
             return
         }
 
-        #expect(maktabahURL.scheme == "maktabah")
-        #expect(maktabahURL.host == "study")
+        #expect(maayanotURL.scheme == "maayanot")
+        #expect(maayanotURL.host == "study")
 
-        let parsed = TorahStudyDeepLink.parse(url: maktabahURL)
+        let parsed = TorahStudyDeepLink.parse(url: maayanotURL)
         #expect(parsed != nil)
         #expect(parsed?.action == .open)
         #expect(parsed?.locator.workKey == "Berakhot")
@@ -188,7 +188,7 @@ struct TorahLibraryKitTests {
             requestID: "req_versioned"
         )
 
-        for scheme in ["maktabah", "itorah", "hanlin", "chavrusachat"] {
+        for scheme in ["maayanot", "maktabah", "itorah", "hanlin", "chavrusachat"] {
             let url = try #require(deepLink.url(scheme: scheme))
             let transportedURL = try #require(URL(string: url.absoluteString))
             let parsed = try #require(TorahStudyDeepLink.parse(url: transportedURL))
@@ -241,7 +241,7 @@ struct TorahLibraryKitTests {
             generation: "gen_202610"
         )
         #expect(TorahStudyDeepLink.parse(url: legacyURL) == expected)
-        #expect(expected.url()?.absoluteString == legacyURLString)
+        #expect(expected.url(scheme: "maktabah")?.absoluteString == legacyURLString)
 
         let withoutGeneration = try #require(URL(string: legacyURLString.replacingOccurrences(of: "&generation=gen_202610", with: "")))
         let parsedDefault = try #require(TorahStudyDeepLink.parse(url: withoutGeneration))
