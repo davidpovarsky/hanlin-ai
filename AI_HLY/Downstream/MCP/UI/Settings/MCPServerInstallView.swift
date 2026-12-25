@@ -1,3 +1,4 @@
+import HanlinLocalization
 import SwiftUI
 
 struct MCPServerInstallView: View {
@@ -28,7 +29,8 @@ struct MCPServerInstallView: View {
 
             Section {
                 Label(
-                    MCPL10n.string("This package contains executable JavaScript and will run inside Hanlin's application sandbox. Install only packages you trust."),
+                    MCPL10n.format("This package contains executable JavaScript and will run inside %@'s application sandbox. Install only packages you trust.",
+                               HanlinHostNames.current.assistant),
                     systemImage: "exclamationmark.shield"
                 )
                 .font(HanlinTypography.callout)

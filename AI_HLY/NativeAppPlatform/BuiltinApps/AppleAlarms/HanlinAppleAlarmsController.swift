@@ -1,5 +1,6 @@
 #if os(iOS) && !targetEnvironment(macCatalyst) && canImport(AlarmKit)
 import Foundation
+import HanlinLocalization
 import Observation
 import HanlinScriptDeviceServices
 
@@ -101,7 +102,7 @@ final class HanlinAppleAlarmsController {
     static func message(for error: Error) -> String {
         guard let alarmError = error as? HanlinAppleAlarmError else { return error.localizedDescription }
         switch alarmError {
-        case .permissionDenied: return HanlinAppleAlarmText.string("Allow alarms for Hanlin in Settings to control this alarm.")
+        case .permissionDenied: return HanlinAppleAlarmText.naming("Allow alarms for %@ in Settings to control this alarm.")
         case .notFound: return HanlinAppleAlarmText.string("This alarm is no longer available.")
         case .operationInProgress: return HanlinAppleAlarmText.string("This alarm is already being updated. Try again.")
         case .snoozeNotConfigured: return HanlinAppleAlarmText.string("Snooze is not configured for this alarm.")

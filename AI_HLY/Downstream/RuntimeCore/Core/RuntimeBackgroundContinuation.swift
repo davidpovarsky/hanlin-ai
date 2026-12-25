@@ -60,7 +60,7 @@ final class RuntimeBackgroundContinuation {
         }
         entries[operation.id]?.handoffID = handoffID
         logger.info("Requested continuation for \(operation.id.uuidString, privacy: .public)")
-        let title = "Hanlin"
+        let title = HanlinHostNames.current.assistant
         let subtitle = subtitle(for: operation.snapshot.presentation)
         // iOS 27 submission is asynchronous and belongs off the main thread.
         Task.detached(priority: .userInitiated) { [weak self, weak operation] in
@@ -182,7 +182,7 @@ final class RuntimeBackgroundContinuation {
         task.progress.totalUnitCount = snapshot.progressTotalUnits
         task.progress.completedUnitCount = snapshot.progressCompletedUnits
         if updatePresentation {
-            task.updateTitle("Hanlin", subtitle: subtitle(for: snapshot.presentation))
+            task.updateTitle(HanlinHostNames.current.assistant, subtitle: subtitle(for: snapshot.presentation))
         }
     }
 

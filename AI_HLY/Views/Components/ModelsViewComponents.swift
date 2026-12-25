@@ -1799,9 +1799,9 @@ struct EditModelSheetView: View {
         case .preset(let preset):
             switch preset {
             case .automatic:
-                String(localized: "Use Hanlin's automatic caching policy for this provider.", bundle: HanlinLocalization.bundle)
+                String(localized: "Use \(HanlinHostNames.current.assistant)'s automatic caching policy for this provider.", bundle: HanlinLocalization.bundle)
             case .providerDefault:
-                String(localized: "Use the provider's defaults without Hanlin's cache hints.", bundle: HanlinLocalization.bundle)
+                String(localized: "Use the provider's defaults without \(HanlinHostNames.current.assistant)'s cache hints.", bundle: HanlinLocalization.bundle)
             case .noExplicitCaching:
                 String(localized: "Send no explicit cache controls. The provider may still use automatic caching.", bundle: HanlinLocalization.bundle)
             case .anthropicOneHour, .openAITwentyFourHours, .openAIExplicitThirtyMinutes, .openAIExplicitTwelveHours:

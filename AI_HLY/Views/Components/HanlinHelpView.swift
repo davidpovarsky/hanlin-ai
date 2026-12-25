@@ -29,13 +29,13 @@ struct HanlinHelpView: View {
                 helpSection("Tools and external services",
                     "Search, media, remote code execution and other connected services can have separate limits or charges. A model subscription does not automatically include these services. Review the destination before sending data.")
                 helpSection("On-device execution",
-                    "Local Python runs through Hanlin's embedded runtime without calling a cloud model for that execution. It uses device resources. A script can still call a service itself, and an AI conversation that writes or runs the script can incur model charges.")
+                    .init(HanlinHostNames.string("Local Python runs through Hanlin's embedded runtime without calling a cloud model for that execution. It uses device resources. A script can still call a service itself, and an AI conversation that writes or runs the script can incur model charges.")))
                 helpSection("Check actual usage",
                     "Usage and cost displays depend on data reported by each provider. Missing usage is not evidence that a request was free. Stop a run when it is no longer needed and verify charges with the provider.")
             }
         }
         .accessibilityIdentifier(topic == .guide ? "hanlin-help-guide" : "hanlin-help-costs")
-        .navigationTitle(topic == .guide ? String(localized: "Hanlin guide", bundle: HanlinLocalization.bundle) : String(localized: "Costs and services", bundle: HanlinLocalization.bundle))
+        .navigationTitle(topic == .guide ? HanlinHostNames.string("Hanlin guide") : String(localized: "Costs and services", bundle: HanlinLocalization.bundle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if showsDone {
@@ -75,7 +75,7 @@ struct HanlinSupportView: View {
     var body: some View {
         Form {
             Section(hanlin: "Support information") {
-                Text("Share these build details and the steps that reproduce the issue with the person who supplied your Hanlin build. Review any screenshots or logs before sharing.", bundle: HanlinLocalization.bundle)
+                Text(HanlinHostNames.string("Share these build details and the steps that reproduce the issue with the person who supplied your Hanlin build. Review any screenshots or logs before sharing."))
                 Text(details).textSelection(.enabled)
                     .accessibilityIdentifier("hanlin-support-details")
                 Button {
@@ -91,7 +91,7 @@ struct HanlinSupportView: View {
                 }
                 .accessibilityIdentifier("hanlin-support-share")
             }
-            Section(hanlin: "Hanlin project") {
+            Section(HanlinHostNames.string("Hanlin project")) {
                 Link(hanlin: "Project source", destination: URL(string: "https://github.com/davidpovarsky/hanlin-ai")!)
                     .accessibilityIdentifier("hanlin-project-source")
             }

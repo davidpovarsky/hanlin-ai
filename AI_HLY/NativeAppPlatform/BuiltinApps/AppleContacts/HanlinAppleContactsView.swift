@@ -57,7 +57,7 @@ private struct HanlinAppleContactsBoundView: View {
                                 ? "contactsNative.chooseTitle" : "contactsNative.unavailable"),
                             systemImage: "person.crop.rectangle",
                             description: Text(controller.errorMessage
-                                ?? RuntimeL10n.appleNative("contactsNative.chooseHint")))
+                                ?? HanlinHostNames.current.naming(RuntimeL10n.appleNative("contactsNative.chooseHint"))))
                     }
                 }
                 .accessibilityIdentifier("hanlin-contacts-native-app")
@@ -121,7 +121,7 @@ private struct HanlinAppleContactsBoundView: View {
                 value: RuntimeL10n.appleNative("contactsNative.authorization." + statusKey(controller)))
                 .accessibilityIdentifier("hanlin-contacts-authorization-status")
             if controller.authorizationStatus == "limited" {
-                Text(RuntimeL10n.appleNative("contactsNative.limitedHint"))
+                Text(HanlinHostNames.current.naming(RuntimeL10n.appleNative("contactsNative.limitedHint")))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             ViewThatFits(in: .horizontal) {

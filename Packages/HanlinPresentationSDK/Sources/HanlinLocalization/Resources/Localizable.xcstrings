@@ -5936,13 +5936,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanlin AI could not be opened. The repair request is saved; retry after opening Hanlin AI."
+            "value": "The assistant could not be opened. The repair request is saved; try again after opening it."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן לפתוח את Hanlin AI. בקשת התיקון נשמרה; אפשר לנסות שוב לאחר פתיחת האפליקציה."
+            "value": "לא ניתן לפתוח את העוזר. בקשת התיקון נשמרה; אפשר לנסות שוב לאחר פתיחתו."
           }
         }
       }
@@ -10730,13 +10730,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repair request saved and Hanlin AI opened."
+            "value": "Repair request saved and the assistant opened."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בקשת התיקון נשמרה ו־Hanlin AI נפתח."
+            "value": "בקשת התיקון נשמרה והעוזר נפתח."
           }
         }
       }
@@ -13050,13 +13050,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send to Hanlin AI to fix"
+            "value": "Send to the assistant to fix"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שליחה לתיקון ב־Hanlin AI"
+            "value": "שליחה לעוזר לתיקון"
           }
         }
       }
@@ -14615,13 +14615,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original package and this report are sent together. Hanlin AI opens a dedicated repair conversation and can rebuild, validate, and return the corrected package."
+            "value": "The original package and this report are sent together. The assistant opens a dedicated repair conversation and can rebuild, validate, and return the corrected package."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "החבילה המקורית והדוח נשלחים יחד. Hanlin AI פותח שיחה ייעודית לתיקון ויכול לבנות, לבדוק ולהחזיר את החבילה המתוקנת."
+            "value": "החבילה המקורית והדוח נשלחים יחד. העוזר פותח שיחה ייעודית לתיקון ויכול לבנות, לבדוק ולהחזיר את החבילה המתוקנת."
           }
         }
       }
@@ -16367,25 +16367,73 @@
         }
       }
     },
-    "Use Hanlin's automatic caching policy for this provider.": {
-      "extractionState": "manual",
+    "%@ cannot access shared storage. This action is unavailable in this installation.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Hanlin's automatic caching policy for this provider."
+            "value": "%@ cannot access shared storage. This action is unavailable in this installation."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שימוש במדיניות המטמון האוטומטית של Hanlin עבור הספק הזה."
+            "value": "האחסון המשותף אינו נגיש עבור %@. הפעולה אינה זמינה בהתקנה זו."
+          }
+        }
+      }
+    },
+    "Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. %@ copies it into private staging and performs Import Preview without executing package code.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a .scripting, .hanlinNativeScript, .hanlinExpo, or .zip package. %@ copies it into private staging and performs Import Preview without executing package code."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו חבילה מסוג ‎.scripting,‏ ‎.hanlinNativeScript,‏ ‎.hanlinExpo או ‎.zip. החבילה תועתק לאזור פרטי של %@ ותוצג תצוגה מקדימה של הייבוא, בלי להריץ את הקוד שלה."
+          }
+        }
+      }
+    },
+    "New and changed keys are saved in Keychain. Update %@ and enable iCloud Keychain on your other devices to use them there. Synchronization can take time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New and changed keys are saved in Keychain. Update %@ and enable iCloud Keychain on your other devices to use them there. Synchronization can take time."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתחות חדשים ומפתחות ששונו נשמרים במחזיק המפתחות. כדי להשתמש בהם במכשירים האחרים, יש לעדכן בהם את %@ ולהפעיל את מחזיק המפתחות של iCloud. הסנכרון עשוי להימשך זמן מה."
+          }
+        }
+      }
+    },
+    "Use %@'s automatic caching policy for this provider.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@'s automatic caching policy for this provider."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש במדיניות המטמון האוטומטית של %@ עבור הספק הזה."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "对该提供商使用 Hanlin 的自动缓存策略。"
+            "value": "对该提供商使用 %@ 的自动缓存策略。"
           }
         }
       }
@@ -16482,25 +16530,25 @@
         }
       }
     },
-    "Use the provider's defaults without Hanlin's cache hints.": {
+    "Use the provider's defaults without %@'s cache hints.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the provider's defaults without Hanlin's cache hints."
+            "value": "Use the provider's defaults without %@'s cache hints."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שימוש בברירות המחדל של הספק, ללא הנחיות מטמון של Hanlin."
+            "value": "שימוש בברירות המחדל של הספק, ללא הנחיות מטמון של %@."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用提供商默认设置，不发送 Hanlin 的缓存提示。"
+            "value": "使用提供商默认设置，不发送 %@ 的缓存提示。"
           }
         }
       }
@@ -30215,6 +30263,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "流式显示动画"
+          }
+        }
+      }
+    },
+    "Hanlin cannot access shared storage. This action is unavailable in this installation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared storage can’t be reached. This action is unavailable in this installation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין גישה לאחסון המשותף. הפעולה הזאת אינה זמינה בהתקנה הזאת."
           }
         }
       }

@@ -1203,7 +1203,7 @@ struct ChatView: View {
                 Image(hanlinAsset: "applogo")
                     .resizable().scaledToFit()
                     .frame(width: 28, height: 28)
-                    .accessibilityLabel(Text("Hanlin", bundle: HanlinLocalization.bundle))
+                    .accessibilityLabel(Text(HanlinHostNames.string("Hanlin")))
             }
             // Temporary mode remains clearly visible even with a brand/Orb
             // principal. The toggle itself belongs exclusively to More.
@@ -3878,7 +3878,7 @@ struct HanlinConversationProfileStyle {
             }?.profile
             // Retain the original readable layout/recovery controls, while
             // explicitly reporting that the selected presentation was not applied.
-            return Self(profile: nil, shell: .init(id: "hanlin.standard", title: "Hanlin"),
+            return Self(profile: nil, shell: .init(id: "hanlin.standard", title: HanlinHostNames.string("Hanlin")),
                         issues: [.profileUnavailable(reference)])
         }
     }

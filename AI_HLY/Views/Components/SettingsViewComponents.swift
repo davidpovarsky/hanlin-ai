@@ -209,7 +209,7 @@ struct VersionInfoView: View {
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 
-                Text(String(localized: "Thank you for using Hanlin", bundle: HanlinLocalization.bundle))
+                Text(HanlinHostNames.string("Thank you for using Hanlin"))
                     .font(HanlinTypography.footnote)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)

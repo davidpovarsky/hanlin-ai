@@ -1,3 +1,4 @@
+import HanlinLocalization
 import Foundation
 import HanlinExternalBridgeUI
 import Observation
@@ -53,7 +54,7 @@ final class HanlinApplicationBridgeOwner {
 
     init(deviceDisplayName: String) {
         defaultDeviceDisplayName = deviceDisplayName
-        scene = .init(appDisplayName: "Hanlin", deviceDisplayName: deviceDisplayName)
+        scene = .init(appDisplayName: HanlinHostNames.current.application, deviceDisplayName: deviceDisplayName)
     }
 
     @discardableResult
@@ -85,11 +86,11 @@ final class HanlinApplicationBridgeOwner {
                 throw CancellationError()
             }
             if let configuration {
-                self.scene = HanlinBridgeHostScene(appDisplayName: "Hanlin",
+                self.scene = HanlinBridgeHostScene(appDisplayName: HanlinHostNames.current.application,
                     deviceDisplayName: configuration.deviceDisplayName, scope: configuration.scope,
                     makeInstallation: { try await configuration.makeInstallation(receivingWindowID) })
             } else {
-                self.scene = HanlinBridgeHostScene(appDisplayName: "Hanlin",
+                self.scene = HanlinBridgeHostScene(appDisplayName: HanlinHostNames.current.application,
                     deviceDisplayName: self.defaultDeviceDisplayName)
             }
             self.transition = nil
