@@ -249,3 +249,19 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Decision:** the three texts of that error are keys of `HostedConversations` and say what can be done.
 - **If undone:** the alert is English again in every language.
 - **Test:** `conversationErrorsAreInHebrew`.
+
+### An answer names a model only when one was recorded
+- **What:** the line above an answer shows the recorded model, with the catalog's name when only its ID was saved.
+  Without a record it shows no name (`HanlinModelDisplayName.answer`).
+- **Why:** answers imported from a host's old chats often have no model. They were headed "Unknown", in English in
+  every language.
+- **Rejected:** naming the model chosen now. It did not write the old answer.
+- **Test:** `HanlinModelDisplayNameTests.anAnswerWithoutARecordedModelHasNoName`.
+
+### The model capsule gives up its own padding before it cuts the name
+- **What:** where the name does not fit, `composerModelCapsuleLabel` uses smaller gaps inside the capsule and a
+  slightly smaller letter. Where it fits, nothing changes.
+- **Why:** owner decision: the model's name and icon are always visible. On a 402-point iPhone the row has no free
+  width left beside the three buttons, and "Claude4.5-Sonnet" was cut a few points short.
+- **Rejected:** smaller buttons (below the 44-point touch size); removing the arrows that say it opens a menu.
+- **Limit:** a longer name is still cut on iPhone.

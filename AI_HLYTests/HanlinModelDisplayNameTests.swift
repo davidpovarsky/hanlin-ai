@@ -1,4 +1,6 @@
 import Foundation
+import HanlinChatUI
+import HanlinLocalization
 import Testing
 @testable import AI_Hanlin
 
@@ -19,6 +21,22 @@ struct HanlinModelDisplayNameTests {
         #expect(HanlinModelDisplayName.resolve(displayName: nil, modelName: "nvidia/model_repeat_custom_repeat_3ADDD55C-F338-42B4-B363-3E306E5C70EF") == "nvidia/model_repeat_custom")
         #expect(HanlinModelDisplayName.resolve(displayName: nil, modelName: nil, fallback: "Choose a model") == "Choose a model")
         #expect(HanlinModelDisplayName.resolve(displayName: nil, modelName: "_repeat_3ADDD55C-F338-42B4-B363-3E306E5C70EF", fallback: "Choose a model") == "Choose a model")
+    }
+
+    @Test func anAnswerWithoutARecordedModelHasNoName() {
+        #expect(HanlinModelDisplayName.answer(displayName: nil, modelName: nil, catalogName: nil) == "")
+        // Imported: only the ID was saved.
+        #expect(HanlinModelDisplayName.answer(displayName: "vendor-1", modelName: "vendor-1", catalogName: "Vendor One") == "Vendor One")
+        #expect(HanlinModelDisplayName.answer(displayName: "vendor-1", modelName: "vendor-1", catalogName: nil) == "vendor-1")
+        // The name saved with the answer stays, also after the model is renamed.
+        #expect(HanlinModelDisplayName.answer(displayName: "Old name", modelName: "vendor-1", catalogName: "New name") == "Old name")
+    }
+
+    @Test func theSkillsChipUsesTheTranslatedWord() throws {
+        let path = try #require(HanlinLocalization.bundle.path(forResource: "he", ofType: "lproj"))
+        let hebrew = try #require(Bundle(path: path)).localizedString(forKey: "Skills", value: nil, table: nil)
+        #expect(hebrew == "מיומנויות")
+        #expect(HanlinDetachedCapability.skills.title == String(localized: "Skills", bundle: HanlinLocalization.bundle))
     }
 }
 

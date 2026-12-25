@@ -17,7 +17,7 @@ public enum HanlinDetachedCapability: String, CaseIterable, Identifiable, Sendab
         case .search: return String(localized: "Search", bundle: HanlinLocalization.bundle)
         case .thinking: return String(localized: "composer.capability.thinking", bundle: HanlinLocalization.bundle)
         case .tools: return String(localized: "Tools", bundle: HanlinLocalization.bundle)
-        case .skills: return "Skills"
+        case .skills: return String(localized: "Skills", bundle: HanlinLocalization.bundle)
         case .mcp: return "MCP"
         case .runtimes: return String(localized: "composer.capability.runtimes", bundle: HanlinLocalization.bundle)
         case .creative: return String(localized: "Creative", bundle: HanlinLocalization.bundle)

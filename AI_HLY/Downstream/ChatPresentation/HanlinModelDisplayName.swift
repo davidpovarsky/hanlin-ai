@@ -25,6 +25,14 @@ enum HanlinModelDisplayName {
         }
         return fallback
     }
+
+    /// The name above an answer, or an empty string when no model was recorded, as in a host's
+    /// old chat: neither "Unknown" nor the model chosen now wrote that answer.
+    static func answer(displayName: String?, modelName: String?, catalogName: String?) -> String {
+        // An imported answer has only the model's ID; the catalog knows the name people see.
+        let recorded = displayName == modelName ? catalogName ?? displayName : displayName
+        return resolve(displayName: recorded, modelName: modelName, fallback: "")
+    }
 }
 
 /// What the composer's model capsule draws. A missing symbol or asset draws nothing

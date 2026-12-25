@@ -554,9 +554,11 @@ struct ChatBubbleView: View {
                                 )
                         )
                 }
-                Text(HanlinModelDisplayName.clean(model))
-                    .font(HanlinTypography.caption)
-                    .hanlinSecondaryForeground(or: .secondary)
+                if !model.isEmpty {
+                    Text(HanlinModelDisplayName.clean(model))
+                        .font(HanlinTypography.caption)
+                        .hanlinSecondaryForeground(or: .secondary)
+                }
             }
             .padding(.top, 6)
             .chatMessagePreviewSource { source, point in

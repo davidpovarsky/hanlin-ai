@@ -1793,10 +1793,20 @@ struct ChatViewBottom: View {
     }
 
     /// Always the chosen model's own name and icon, never the assistant's name (owner decision).
-    @ViewBuilder
+    /// The buttons beside it need their touch size, so on iPhone a name such as "Claude4.5-Sonnet"
+    /// was cut a few points short. The capsule then gives up its own padding first.
     private func composerModelCapsuleLabel(isOpen: Bool, accent: Color) -> some View {
+        ViewThatFits(in: .horizontal) {
+            composerModelCapsule(isOpen: isOpen, accent: accent, spacing: 5, padding: 7, smallestScale: 0.8)
+            composerModelCapsule(isOpen: isOpen, accent: accent, spacing: 3, padding: 4, smallestScale: 0.75)
+        }
+    }
+
+    @ViewBuilder
+    private func composerModelCapsule(isOpen: Bool, accent: Color, spacing: CGFloat, padding: CGFloat,
+                                      smallestScale: CGFloat) -> some View {
         let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
-        HStack(spacing: 5) {
+        HStack(spacing: spacing) {
             if let model {
                 // The fixed frame keeps the icon at every width; only the name truncates.
                 switch HanlinComposerModelCapsule.icon(for: model) {
@@ -1817,7 +1827,7 @@ struct ChatViewBottom: View {
                     .foregroundStyle(accent)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(smallestScale)
                     .frame(maxWidth: 132, alignment: .leading)
             } else {
                 Image(systemName: "cpu")
@@ -1828,13 +1838,13 @@ struct ChatViewBottom: View {
                     .hanlinSecondaryForeground()
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(smallestScale)
             }
             Image(systemName: "chevron.up.chevron.down")
                 .font(HanlinTypography.fixed(size: 9, weight: .bold))
                 .foregroundStyle(accent.opacity(0.75))
         }
-        .padding(.horizontal, 7)
+        .padding(.horizontal, padding)
         .padding(.vertical, 5)
         .frame(minHeight: 28)
         .background(
