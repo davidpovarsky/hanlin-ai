@@ -84,6 +84,15 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   its header, so no test could find them.
 - **Test:** the host's UI tests close the sheet by pulling it down.
 
+### The composer measures again when its width changes
+- **What:** `MultilineInnerTextView` reports a new width after layout, and a height that waited for an older width
+  is measured again instead of dropped.
+- **Why:** UIKit can resize the box without a SwiftUI update. The height then stayed as measured for the old
+  width. In Maayanot 11309 on iPhone the box stayed one line high around a quotation of three lines.
+- **If undone:** text that wraps more after a resize is cut at the edges of the box.
+- **Test:** `NativeMultilineTextEditorHeightTests`. `laterWidthChange` fails on the old code. The opening case
+  passes on both, so it guards the behaviour but does not prove what happened in Maayanot.
+
 ## Providers and models
 
 ### A provider can use an account from the host's shared store
