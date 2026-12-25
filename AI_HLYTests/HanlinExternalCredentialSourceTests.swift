@@ -116,8 +116,11 @@ private final class Fixture {
 
     func row(_ company: String) throws -> APIKeys { try access.provider(company) }
     func visibleModels(_ company: String) throws -> Set<String> {
-        Set(try access.orderedModels().filter { $0.company == company && !$0.isHidden }
-            .map { restoreBaseModelName(from: $0.name ?? "") })
+        var names = Set<String>()
+        for model in try access.orderedModels() where model.company == company && !model.isHidden {
+            names.insert(restoreBaseModelName(from: model.name ?? ""))
+        }
+        return names
     }
 
     func remove() {
