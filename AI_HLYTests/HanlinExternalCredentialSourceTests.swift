@@ -118,7 +118,7 @@ private final class Fixture {
     func visibleModels(_ company: String) throws -> Set<String> {
         var names = Set<String>()
         for model in try access.orderedModels() where model.company == company && !model.isHidden {
-            names.insert(restoreBaseModelName(from: model.name ?? ""))
+            names.insert((model.name ?? "").components(separatedBy: "_repeat_")[0])
         }
         return names
     }
