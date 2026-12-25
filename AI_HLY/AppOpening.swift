@@ -66,15 +66,11 @@ final class AppOpening: NSObject {
         #endif
     }
 
-    /// For the app delegate's `configurationForConnecting`. UIKit asks it only about a new scene session. For one that
-    /// it saved, what opened the app is known to the scene delegate alone, so an app without one gets one here.
+    /// For the app delegate's `configurationForConnecting`. A SwiftUI app is asked on every launch. An app whose scene
+    /// stands in Info.plist is asked only about a new session, so its scene delegate tells `sceneConnects` as well.
     func connect(_ session: UISceneSession, _ options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         sceneConnects(options)
-        let configuration = UISceneConfiguration(name: session.configuration.name, sessionRole: session.role)
-        if configuration.delegateClass == nil, session.role == .windowApplication {
-            configuration.delegateClass = AppOpeningSceneDelegate.self
-        }
-        return configuration
+        return UISceneConfiguration(name: session.configuration.name, sessionRole: session.role)
     }
 
     /// Whoever asked for one thing gets it at once. A scene connects before it enters the foreground, where the
@@ -174,13 +170,6 @@ final class AppOpening: NSObject {
         window?.isHidden = true
         window?.windowScene = nil
         window = nil
-    }
-}
-
-/// Only tells the opening what opened the app.
-final class AppOpeningSceneDelegate: NSObject, UIWindowSceneDelegate {
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
-        AppOpening.shared.sceneConnects(options)
     }
 }
 
