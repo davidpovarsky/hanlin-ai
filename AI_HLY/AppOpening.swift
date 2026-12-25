@@ -66,13 +66,19 @@ final class AppOpening: NSObject {
         #endif
     }
 
-    /// The app delegate's `configurationForConnecting` is the only place where UIKit tells what opened the app before
-    /// anything is drawn. Whoever asked for one thing gets it at once.
+    /// For the app delegate's `configurationForConnecting`. UIKit asks it only about a new scene session. For one that
+    /// it saved, what opened the app is known to the scene delegate alone, so an app without one gets one here.
     func connect(_ session: UISceneSession, _ options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         sceneConnects(options)
-        return UISceneConfiguration(name: session.configuration.name, sessionRole: session.role)
+        let configuration = UISceneConfiguration(name: session.configuration.name, sessionRole: session.role)
+        if configuration.delegateClass == nil, session.role == .windowApplication {
+            configuration.delegateClass = AppOpeningSceneDelegate.self
+        }
+        return configuration
     }
 
+    /// Whoever asked for one thing gets it at once. A scene connects before it enters the foreground, where the
+    /// opening begins.
     func sceneConnects(_ options: UIScene.ConnectionOptions) {
         if !options.urlContexts.isEmpty || !options.userActivities.isEmpty
             || options.notificationResponse != nil || options.shortcutItem != nil {
@@ -168,6 +174,13 @@ final class AppOpening: NSObject {
         window?.isHidden = true
         window?.windowScene = nil
         window = nil
+    }
+}
+
+/// Only tells the opening what opened the app.
+final class AppOpeningSceneDelegate: NSObject, UIWindowSceneDelegate {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        AppOpening.shared.sceneConnects(options)
     }
 }
 
@@ -282,6 +295,7 @@ final class AppOpeningView: UIView {
     func play(at start: CFTimeInterval, still: Bool) {
         appear(paper, at: start - 0.1, over: 0.25)
         if still {
+            canvas.freeze(at: art.seconds)
             appear(canvas.layer, at: start, over: 0.3)
             appear(name.layer, at: start, over: 0.3)
             return
