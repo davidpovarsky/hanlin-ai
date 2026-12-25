@@ -232,3 +232,11 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **If undone:** deleted chats return at the next launch, or a continued chat is overwritten by its old copy.
 - **Before a release with iCloud storage:** `CD_HostedImportReceipt` is a new record type for the CloudKit schema.
 - **Test:** the import tests in `HanlinHostedConversationTests`.
+
+## 2026-12-25: Conversation errors follow the app's language
+
+- **Problem:** sending without a connected model showed "The selected original model is unavailable in this application
+  context." in a Hebrew app. The text was fixed in `HanlinConversationControllerError`, outside every string table.
+- **Decision:** the three texts of that error are keys of `HostedConversations` and say what can be done.
+- **If undone:** the alert is English again in every language.
+- **Test:** `conversationErrorsAreInHebrew`.

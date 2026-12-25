@@ -694,6 +694,16 @@ struct HanlinApplicationEmbeddingTests {
 @MainActor
 @Suite("Hosted conversations")
 struct HanlinHostedConversationTests {
+    /// The model alert was English in a Hebrew app: sending with no model showed a fixed English text.
+    @Test func conversationErrorsAreInHebrew() throws {
+        let path = try #require(HanlinLocalization.bundle.path(forResource: "he", ofType: "lproj"))
+        let hebrew = try #require(Bundle(path: path))
+        for error in [HanlinConversationControllerError.invalidImage, .unavailableModel, .emptyResponse] {
+            let text = String(localized: error.messageKey, table: "HostedConversations", bundle: hebrew)
+            #expect(text.unicodeScalars.contains { (0x05D0...0x05EA).contains($0.value) }, "\(text)")
+        }
+    }
+
     private let application: HanlinApplicationContext
     private let host: HanlinConversationNamespace
 
