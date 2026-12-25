@@ -19,6 +19,7 @@ struct MyApp: App {
     private let context: HanlinApplicationContext
 
     init() {
+        AppOpening.shared.install(.navon)
         do { context = try HanlinApplicationContext(configuration: .hanlin) }
         catch { fatalError("Unable to initialize Hanlin: \(error)") }
     }
