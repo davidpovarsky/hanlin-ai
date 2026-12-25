@@ -50,6 +50,7 @@ public struct HanlinChatSendButton: View {
 
     public let canSend: Bool
     public let isStreaming: Bool
+    /// Public API that callers pass. It chose between two send icons and no longer changes the look.
     public let presentationMode: HanlinChatPresentationMode
     public let tint: Color
     public let size: CGFloat
