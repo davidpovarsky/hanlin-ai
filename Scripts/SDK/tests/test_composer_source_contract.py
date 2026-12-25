@@ -24,6 +24,15 @@ class ComposerSourceContractTests(unittest.TestCase):
                  if path.name not in allowed and "arrowtriangle.up" in read(path)]
         self.assertEqual(found, [])
 
+    def test_module_files_stay_out_of_the_app_target(self):
+        # The Hanlin app compiles its whole folder except this list. A module file left
+        # off it is compiled in the app too, where the module's own types do not exist.
+        manifest = next(line for line in read(ROOT / "Package.swift").splitlines()
+                        if '"Downstream/ChatInput/HanlinQuotation.swift"' in line)
+        project = read(ROOT / "AI_HLY.xcodeproj/project.pbxproj")
+        excluded = set(re.findall(r'^\t{4}"?([^"\n]+?\.swift)"? ?,', project, re.M))
+        self.assertEqual(sorted(set(re.findall(r'"([^"]+\.swift)"', manifest)) - excluded), [])
+
     def test_send_controls_use_the_arrow(self):
         for path, count in [(ROOT / "AI_HLY/VisionView.swift", 2),
                             (VIEWS / "KnowledgeWritingView.swift", 1),
@@ -49,6 +58,14 @@ class ComposerSourceContractTests(unittest.TestCase):
             values = catalog[key]["localizations"]
             self.assertRegex(values["he"]["stringUnit"]["value"], "[א-ת]")
             self.assertRegex(values["en"]["stringUnit"]["value"], "[A-Za-z]")
+
+    def test_a_language_model_is_never_a_device_model_in_hebrew(self):
+        # "דגם" is a product's model; an AI model is "מודל".
+        catalog = json.loads(read(ROOT / "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"
+                                         "/Resources/Localizable.xcstrings"))["strings"]
+        found = [key for key, entry in catalog.items()
+                 if re.search("דגם|דגמי", entry.get("localizations", {}).get("he", {}).get("stringUnit", {}).get("value", ""))]
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

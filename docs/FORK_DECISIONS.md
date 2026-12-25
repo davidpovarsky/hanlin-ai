@@ -153,6 +153,30 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   screen of that chat is open.
 - **If undone:** a quotation sometimes vanishes, or replaces what the reader was writing.
 
+- **Saved at once:** the placed draft is written into the row in the same step. SwiftUI may report one screen's
+  appearance twice with no leaving between; the second time reads the row again, and the draft was gone.
+- **Test:** `mountedScreenShowsTheDraftWithoutSendingIt`.
+
+### A quotation is its own part of the message
+- **What:** `initialQuotation` stands in `ChatRecords.quotationDraftData` until it is sent, then in
+  `ChatMessages.quotationData`. `HanlinComposerCapabilities.messageText` and the exports put it before the question.
+- **Why:** Owner decision, 2026-12-25: raw "> text" in the composer looked broken. No reply or quotation component
+  existed here; `ChatSavedExcerpt` is a bookmark of an answer and `PromptCard` is an instruction.
+- **Why written into the row, against the entry above:** the closing screen's late save touches only the text.
+- **Rejected:** recognising "> " in the text. A reader may type it, and the source line has no mark of its own.
+- **Rejected:** a tool attachment: it is refused by models without tools.
+- **If undone:** raw marks in the composer, or a model that does not see what the reader asks about.
+- **Before a release with iCloud storage:** two new optional fields for the CloudKit schema.
+- **Test:** the quotation tests in `HanlinHostedConversationTests`.
+
+### One bar for a chat inside the floating window
+- **What:** `showsHeader: false` removes the panel's header. The chat's bar then shows the host's assistant name
+  (`hanlinConversationBar`), and the host places `hanlinChatPresentationControls` in it.
+- **Why:** Owner decision, 2026-12-25: two bars on two backgrounds. The default keeps the header, for other hosts.
+- **Narrow column:** `combinesOptions` moves the options into the "…" menu. Seven items leave no room for the name.
+- **If undone:** the double header returns; without the controls the side column cannot be closed.
+- **Test:** `testTheColumnCanAlwaysBeClosedFromTheChatsOwnBar`.
+
 ### One Connect action when no model is ready
 - **What:** a hosted chat shows one row with "Connect", which opens the SDK's providers screen. Afterwards the
   chat takes its saved model, or the default one if it never had any.

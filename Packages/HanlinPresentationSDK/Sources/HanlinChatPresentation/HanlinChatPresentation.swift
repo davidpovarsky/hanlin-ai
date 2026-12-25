@@ -31,6 +31,10 @@ public struct HanlinChatPresentationConfiguration {
     public var inspectorMinimumWidth: CGFloat
     public var inspectorIdealWidth: CGFloat
     public var inspectorMaximumWidth: CGFloat
+    /// False for a chat whose own bar carries the title: a second bar above it would
+    /// repeat the name on another background. That chat then has to place
+    /// `hanlinChatPresentationControls` itself, or the side column cannot be closed.
+    public var showsHeader: Bool
 
     public init(modes: Set<HanlinChatPresentationMode> = [.sheet, .inspector],
                 initialMode: HanlinChatPresentationMode = .sheet,
@@ -41,7 +45,8 @@ public struct HanlinChatPresentationConfiguration {
                 backgroundInteraction: PresentationBackgroundInteraction = .enabled(upThrough: .medium),
                 inspectorMinimumWidth: CGFloat = 300,
                 inspectorIdealWidth: CGFloat = 420,
-                inspectorMaximumWidth: CGFloat = 650) {
+                inspectorMaximumWidth: CGFloat = 650,
+                showsHeader: Bool = true) {
         self.policy = .init(modes: modes, initialMode: initialMode)
         self.sheetAppearance = sheetAppearance
         self.placement = placement
@@ -56,6 +61,7 @@ public struct HanlinChatPresentationConfiguration {
         self.inspectorMinimumWidth = low
         self.inspectorMaximumWidth = high
         self.inspectorIdealWidth = min(high, max(low, ideal))
+        self.showsHeader = showsHeader
     }
 
     /// The system resolves a sheet's edge by the app's own direction and ignores
@@ -183,6 +189,54 @@ public final class HanlinChatPresentationController {
     }
 }
 
+public extension EnvironmentValues {
+    /// Set inside the presented chat. Nil where there is nothing to press, as on iPhone,
+    /// so that a toolbar does not draw an empty button.
+    @Entry var hanlinChatPresentationControls: HanlinChatPresentationControls? = nil
+}
+
+/// The buttons that move the chat between the floating window and the side column and
+/// close the column. A sheet closes by pulling it down; the column has no such gesture.
+@MainActor
+public struct HanlinChatPresentationControls: View {
+    let controller: HanlinChatPresentationController
+    let labels: HanlinLauncherLabels
+    let mode: HanlinChatPresentationMode
+    let alternative: HanlinChatPresentationMode?
+
+    var isEmpty: Bool { alternative == nil && mode == .sheet }
+
+    public var body: some View {
+        HStack(spacing: 0) {
+            switchButton
+            closeButton
+        }
+    }
+
+    var switchButton: (some View)? {
+        alternative.map { alternative in
+            Button {
+                controller.switchTo(alternative)
+            } label: {
+                Image(systemName: alternative == .inspector ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
+                    .frame(minWidth: 28, minHeight: 28)
+            }
+            .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
+            .accessibilityIdentifier("hanlin-presentation-switch")
+        }
+    }
+
+    var closeButton: (some View)? {
+        mode != .inspector ? nil : Button(action: controller.dismiss) {
+            Image(systemName: "sidebar.trailing")
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(labels.close)
+        .accessibilityIdentifier("hanlin-presentation-close")
+    }
+}
+
 /// Opt-in native zoom. Host must provide one stable namespace/source ID for
 /// its launcher and sheet. Off by default to preserve the system placement.
 public struct HanlinLauncherTransition {
@@ -268,44 +322,25 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
     }
 
     private func panel(_ mode: HanlinChatPresentationMode) -> some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Label(labels.title, systemImage: "sparkles")
-                    .font(.headline)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-                if hostAllowsInspector,
-                   let alternative = controller.state.effectivePolicy.alternative(to: mode) {
-                    Button {
-                        controller.switchTo(alternative)
-                    } label: {
-                        Image(systemName: alternative == .inspector
-                              ? "sidebar.right" : "rectangle.bottomthird.inset.filled")
-                            .frame(minWidth: 28, minHeight: 28)
-                    }
-                    .buttonStyle(.glass)
-                    .accessibilityLabel(alternative == .inspector ? labels.inspector : labels.sheet)
-                    .accessibilityIdentifier("hanlin-presentation-switch")
+        let controls = HanlinChatPresentationControls(controller: controller, labels: labels, mode: mode,
+            alternative: hostAllowsInspector ? controller.state.effectivePolicy.alternative(to: mode) : nil)
+        return VStack(spacing: 0) {
+            if controller.configuration.showsHeader {
+                HStack(spacing: 10) {
+                    Label(labels.title, systemImage: "sparkles")
+                        .font(.headline)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    controls.switchButton?.buttonStyle(.glass)
+                    controls.closeButton?.buttonStyle(.plain).foregroundStyle(.secondary)
                 }
-                // A sheet closes by pulling it down. The side column has no such
-                // gesture, so only there a button is needed.
-                if mode == .inspector {
-                    Button(action: controller.dismiss) {
-                        Image(systemName: "sidebar.trailing")
-                            .foregroundStyle(.secondary)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(labels.close)
-                    .accessibilityIdentifier("hanlin-presentation-close")
-                }
+                // On iPhone the row holds only the title; without this it sits against the grabber.
+                .frame(minHeight: 44)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
             }
-            // On iPhone the row holds only the title; without this it sits against the grabber.
-            .frame(minHeight: 44)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
             chat(mode)
+                .environment(\.hanlinChatPresentationControls, controls.isEmpty ? nil : controls)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

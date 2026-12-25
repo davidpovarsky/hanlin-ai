@@ -20,6 +20,20 @@ final class HanlinChatPresentationTests: XCTestCase {
         XCTAssertEqual(HanlinChatPresentationConfiguration(placement: .center)
             .sheetPlacement(content: .rightToLeft, app: .leftToRight), .center)
     }
+
+    /// A chat without the panel's header has only these to close the side column.
+    @MainActor func testTheColumnCanAlwaysBeClosedFromTheChatsOwnBar() {
+        XCTAssertTrue(HanlinChatPresentationConfiguration().showsHeader)
+        let controller = HanlinChatPresentationController(configuration: .init(showsHeader: false))
+        func controls(_ mode: HanlinChatPresentationMode, _ other: HanlinChatPresentationMode?) -> HanlinChatPresentationControls {
+            .init(controller: controller, labels: .init(), mode: mode, alternative: other)
+        }
+        XCTAssertNotNil(controls(.inspector, nil).closeButton)
+        XCTAssertFalse(controls(.inspector, nil).isEmpty)
+        XCTAssertNotNil(controls(.sheet, .inspector).switchButton)
+        XCTAssertNil(controls(.sheet, .inspector).closeButton)
+        XCTAssertTrue(controls(.sheet, nil).isEmpty, "An iPhone sheet closes by pulling it down")
+    }
     #endif
 
     func testSingleModePolicies() {

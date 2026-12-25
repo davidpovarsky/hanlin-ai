@@ -9,7 +9,8 @@ import HanlinPlatformContracts
 enum HanlinComposerCapabilities {
     #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
     static func messageText(for row: ChatMessages) -> String {
-        let text = row.text ?? ""
+        // Every request, retry and later turn passes here, so the model always has the quotation.
+        let text = row.role == "user" ? row.quotedText : row.text ?? ""
         guard row.role == "user", let data = row.capabilityAttachmentsData,
               let attachments = try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: data),
               !attachments.isEmpty else { return text }

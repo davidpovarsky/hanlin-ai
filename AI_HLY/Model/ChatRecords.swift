@@ -38,6 +38,8 @@ class HostedImportReceipt {
 @Model
 class ChatRecords {
     var capabilityDraftData: Data? = nil
+    /// See `quotationDraft`. Optional for lightweight migration.
+    var quotationDraftData: Data? = nil
     /// A new agent remains an editable draft on its original authoring conversation until explicitly saved.
     var agentCreationDraftData: Data? = nil
     /// Conversation-specific versioned presentation. Nil keeps the original default.

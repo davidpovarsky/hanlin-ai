@@ -390,6 +390,7 @@ final class HanlinActiveComposerSessionBridge {
             selectedDocumentsCount: endpoint.selectedDocumentURLs.wrappedValue.count,
             selectedPromptsCount: endpoint.selectedPrompts.wrappedValue.count,
             selectedCapabilitiesCount: endpoint.capabilityDraft?.capabilityAttachments.count ?? 0,
+            hasQuotation: endpoint.chatRecord.quotationDraftData != nil,
             isResponding: endpoint.isResponding.wrappedValue
         ) else {
             return false

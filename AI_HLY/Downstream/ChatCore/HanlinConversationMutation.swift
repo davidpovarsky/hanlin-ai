@@ -262,7 +262,7 @@ enum HanlinConversationAutoMetadata {
         let users = messages.filter { $0.role == "user" }
         guard (1...3).contains(users.count) else { return false }
         let history = users.map {
-            [$0.text, $0.images_text, $0.document_text].compactMap { $0 }.joined(separator: "\n")
+            [$0.quotedText, $0.images_text, $0.document_text].compactMap { $0 }.joined(separator: "\n")
         }.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !history.isEmpty else { return false }
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
