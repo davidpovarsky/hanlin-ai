@@ -4,8 +4,27 @@
 #include <atomic>
 #include <cstdlib>
 #include <cstring>
+#include <sys/mman.h>
+#include <unistd.h>
 
 static std::atomic_bool gNodeEngineExited(false);
+
+// NodeMobile's V8 is built with pointer compression (RuntimeDependencies.lock.json).
+// As it starts it reserves a 4 GB cage aligned to 4 GB, asking for size + alignment
+// - page at once, and traps the whole process when the reservation is refused. An iOS
+// app without com.apple.developer.kernel.extended-virtual-addressing can be refused.
+// Make the same reservation first and give it back, so a host gets an error instead.
+static bool HanlinNodeAddressSpaceIsAvailable() {
+    const size_t cage = size_t{1} << 32;
+    const size_t request = cage + (cage - static_cast<size_t>(getpagesize()));
+    void *reservation = mmap(nullptr, request, PROT_NONE,
+                             MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+    if (reservation == MAP_FAILED) {
+        return false;
+    }
+    munmap(reservation, request);
+    return true;
+}
 
 @interface HanlinNodeEngine : NSObject
 + (void)runArguments:(NSArray<NSString *> *)arguments;
@@ -78,6 +97,11 @@ int HanlinNodeStart(const char *argumentsJSON) {
             started.store(false);
             return -3;
         }
+    }
+
+    if (!HanlinNodeAddressSpaceIsAvailable()) {
+        started.store(false);
+        return HanlinNodeStartAddressSpaceUnavailable;
     }
 
     NSThread *thread = [[NSThread alloc] initWithBlock:^{

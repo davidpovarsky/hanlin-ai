@@ -15,6 +15,12 @@ enum NodeRuntimeBridge {
             throw MCPError.runtimeUnavailable("Could not encode Node launch arguments.")
         }
         let result = json.withCString(HanlinNodeStart)
+        // HanlinNodeStartAddressSpaceUnavailable in NodeRunner.h.
+        guard result != -4 else {
+            throw MCPError.runtimeUnavailable(
+                "This app does not have enough address space to start embedded Node. The host app needs the com.apple.developer.kernel.extended-virtual-addressing entitlement."
+            )
+        }
         guard result == 0 else {
             throw MCPError.runtimeUnavailable(
                 result == 1
