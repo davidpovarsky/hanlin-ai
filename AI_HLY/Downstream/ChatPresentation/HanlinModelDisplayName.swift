@@ -1,5 +1,6 @@
 import HanlinLocalization
 import Foundation
+import UIKit
 
 /// Routing identifiers are persisted separately from the label shown to people.
 /// Older custom models also appended their generated UUID to the display label;
@@ -23,5 +24,38 @@ enum HanlinModelDisplayName {
             if !label.isEmpty { return label }
         }
         return fallback
+    }
+}
+
+/// What the composer's model capsule draws. A missing symbol or asset draws nothing
+/// in SwiftUI, without an error, so each case here ends in an icon that exists.
+@MainActor
+enum HanlinComposerModelCapsule {
+    enum Icon: Equatable {
+        case symbol(String)
+        case asset(String)
+    }
+
+    static func icon(for model: AllModels) -> Icon {
+        guard model.identity == "model" else {
+            // `AllModels.icon` defaults to an empty string, not to nil.
+            let name = model.icon ?? ""
+            return .symbol(UIImage(systemName: name) == nil ? "circle.dotted.circle" : name)
+        }
+        if HanlinCoreAIModelCatalogAdapter.isNative(model) { return .symbol("cpu") }
+        return .asset(existingAsset(getCompanyIcon(for: model.company ?? "Unknown")))
+    }
+
+    static func existingAsset(_ name: String) -> String {
+        // The same two places `Image(hanlinAsset:)` looks in: the SDK, then the host.
+        let exists = UIImage(named: name, in: HanlinLocalization.bundle, compatibleWith: nil) != nil
+            || UIImage(named: name) != nil
+        return exists ? name : "defaultIcon"
+    }
+
+    static func placeholder(isLoading: Bool) -> String {
+        isLoading
+            ? String(localized: "加载模型...", bundle: HanlinLocalization.bundle)
+            : String(localized: "选择模型", bundle: HanlinLocalization.bundle)
     }
 }

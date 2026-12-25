@@ -432,10 +432,13 @@ final class HanlinConversationStreamProjection {
         Self.appendCancellation(to: &messages, record: chatRecord, context: context)
     }
 
+    static var interruptedText: String {
+        "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))"
+    }
+
     static func appendCancellation(to messages: inout [ChatMessages], record: ChatRecords, context: ModelContext) {
         guard !record.isDeleted else { return }
-        let information = ChatMessages(role: "information",
-            text: "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))",
+        let information = ChatMessages(role: "information", text: interruptedText,
             modelName: "system", modelDisplayName: "system", timestamp: Date(), record: record)
         messages.append(information)
         context.insert(information)

@@ -1,0 +1,55 @@
+"""Source contract of the composers. It reads the checkout and needs no Apple build."""
+from pathlib import Path
+import json
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+VIEWS = ROOT / "AI_HLY/Views/Components"
+CAPSULE_BUILDER = "private func composerModelCapsuleLabel("
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+class ComposerSourceContractTests(unittest.TestCase):
+    def test_send_is_never_a_triangle(self):
+        # Voice input keeps its outlined triangle: there it stops a recording.
+        # InfoServices is the list of symbols a user can pick for a chat.
+        allowed = {"VoiceInputView.swift", "InfoServices.swift"}
+        sources = list((ROOT / "AI_HLY").rglob("*.swift")) + list((ROOT / "Packages").glob("*/Sources/**/*.swift"))
+        self.assertTrue(sources)
+        found = [str(path.relative_to(ROOT)) for path in sources
+                 if path.name not in allowed and "arrowtriangle.up" in read(path)]
+        self.assertEqual(found, [])
+
+    def test_send_controls_use_the_arrow(self):
+        for path, count in [(ROOT / "AI_HLY/VisionView.swift", 2),
+                            (VIEWS / "KnowledgeWritingView.swift", 1),
+                            (VIEWS / "ChatViewComponents.swift", 2)]:
+            self.assertEqual(read(path).count('"arrow.up.circle.fill"'), count, path.name)
+
+    def test_capsule_draws_the_models_own_icon_and_name(self):
+        source = read(VIEWS / "ChatViewBottom.swift")
+        self.assertIn("composerModelCapsuleLabel(isOpen: isModelOpen", source)
+        body = source.split(CAPSULE_BUILDER, 1)[1].split("\n    }\n", 1)[0]
+        self.assertIn("HanlinComposerModelCapsule.icon(for: model)", body)
+        self.assertIn("Text(model.presentationName)", body)
+        self.assertIn("HanlinComposerModelCapsule.placeholder(", body)
+        self.assertNotIn("HanlinHostNames", body)
+        self.assertIsNone(re.search(r'Text\("|נבון|Navon', body))
+        # A fixed frame on both kinds of icon, so a narrow row shortens only the name.
+        self.assertEqual(body.count(".frame(width: 16, height: 16)"), 2)
+
+    def test_capsule_placeholders_have_hebrew_and_english(self):
+        catalog = json.loads(read(ROOT / "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"
+                                         "/Resources/Localizable.xcstrings"))["strings"]
+        for key in ["选择模型", "加载模型..."]:
+            values = catalog[key]["localizations"]
+            self.assertRegex(values["he"]["stringUnit"]["value"], "[א-ת]")
+            self.assertRegex(values["en"]["stringUnit"]["value"], "[A-Za-z]")
+
+
+if __name__ == "__main__":
+    unittest.main()

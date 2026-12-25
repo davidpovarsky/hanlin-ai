@@ -98,6 +98,9 @@ public struct HanlinApplicationConfiguration {
     public let externalCredentials: (any HanlinExternalCredentialSource)?
     public let runtime: HanlinApplicationRuntimeConfiguration
     public let systemIntegrations: HanlinApplicationSystemIntegrations
+    /// Catalog and conversation hosts own their scene lifecycle. Opening a
+    /// picker must not resume scripts or launch application-wide background jobs.
+    public let embeddedHost: Bool
     public let hostServices: HanlinApplicationHostServicesFactory?
 
     public init(appIdentifier: String, accountIdentifier: String = "default",
@@ -106,6 +109,7 @@ public struct HanlinApplicationConfiguration {
                 externalCredentials: (any HanlinExternalCredentialSource)? = nil,
                 runtime: HanlinApplicationRuntimeConfiguration? = nil,
                 systemIntegrations: HanlinApplicationSystemIntegrations = .init(),
+                embeddedHost: Bool = false,
                 hostServices: HanlinApplicationHostServicesFactory? = nil) {
         self.appIdentifier = appIdentifier
         self.accountIdentifier = accountIdentifier
@@ -117,6 +121,7 @@ public struct HanlinApplicationConfiguration {
         self.externalCredentials = externalCredentials
         self.runtime = runtime ?? .applicationSupport(appIdentifier: appIdentifier)
         self.systemIntegrations = systemIntegrations
+        self.embeddedHost = embeddedHost
         self.hostServices = hostServices
     }
 
@@ -261,5 +266,138 @@ enum HanlinApplicationContextRegistry {
         // the installed original app policy; unrelated hosts never inherit it.
         if let legacyConfiguration { return legacyConfiguration }
         return .init(appIdentifier: Bundle.main.bundleIdentifier ?? "HanlinHost")
+    }
+
+    /// The namespace a chat's history is stored under. An open hosted chat uses
+    /// its host's, not the application's. Clearing it or opening one of its files
+    /// failed while each caller asked the configuration on its own.
+    static func namespace(for container: ModelContainer, conversationID: UUID,
+                          temporary: Bool) throws -> HanlinConversationNamespace {
+        if let mount = context(for: container)?.hostedConversations[conversationID] {
+            guard !temporary else { throw HanlinHostError.staleContext }
+            try mount.validate()
+            return mount.session.context.namespace
+        }
+        return try configuration(for: container).namespace(conversationID: conversationID, temporary: temporary)
+    }
+}
+
+public extension HanlinApplicationHostServices {
+    /// Retain the original runtime, skill preparation, inline interactions and
+    /// approvals. The embedding host contributes only its own validated tools.
+    @MainActor
+    func addingHost(_ host: any HanlinHostIntegration, session: HanlinHostSession,
+                    onHostResult observer: @escaping @MainActor @Sendable (HanlinHostResultEvent) -> Void)
+        -> HanlinApplicationHostServices {
+        let router = HanlinEmbeddedToolRouter(original: self, editor: host, session: session)
+        return .init(host: router, capabilities: router, interactions: interactions,
+            onHostResult: { event in
+                self.onHostResult?(event)
+                if event.call.session == session { observer(event) }
+            }, onHostProgress: onHostProgress, onRunCompletion: onRunCompletion,
+            onSessionInvalidated: onSessionInvalidated)
+    }
+}
+
+@MainActor
+private final class HanlinEmbeddedToolRouter: HanlinHostCancellationDrainSource, HanlinHostAgentProfileSource {
+    nonisolated let apiVersion = HanlinAPIVersion(major: 1, minor: 1)
+    private let original: HanlinApplicationHostServices
+    private let editor: any HanlinHostIntegration
+    private let identity: HanlinHostSession
+    private var dispatched: [HanlinToolInvocationID: any HanlinHostIntegration] = [:]
+
+    init(original: HanlinApplicationHostServices, editor: any HanlinHostIntegration, session: HanlinHostSession) {
+        self.original = original
+        self.editor = editor
+        self.identity = session
+    }
+
+    func context(for session: HanlinHostSession) async throws -> HanlinHostContext {
+        guard session == identity, try await original.host.context(for: session) == session.context,
+              try await editor.context(for: session) == session.context else { throw HanlinHostError.staleContext }
+        return session.context
+    }
+
+    private func routes(_ scope: HanlinHostContext) async throws
+        -> (all: HanlinHostCatalog, sdk: HanlinHostCatalog, native: HanlinHostCatalog) {
+        guard scope == identity.context else { throw HanlinHostError.staleContext }
+        let sdk = try await original.host.catalog(for: scope)
+        let native = try await editor.catalog(for: scope)
+        try sdk.validate()
+        try native.validate()
+        guard sdk.context == scope, native.context == scope else { throw HanlinHostError.staleContext }
+        let tools = sdk.tools + native.tools
+        let revisionParts = [String(sdk.revision.rawValue), String(native.revision.rawValue)]
+            + tools.map { $0.route.alias }
+        let digest = SHA256.hash(data: try JSONEncoder().encode(revisionParts))
+        let revision = digest.prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+        let all = HanlinHostCatalog(apiVersion: apiVersion, revision: .init(revision), context: scope, tools: tools)
+        try all.validate()
+        return (all, sdk, native)
+    }
+
+    func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
+        try await routes(context).all
+    }
+
+    func prepareStep(_ step: Int, session: HanlinHostSession) async throws -> HanlinHostStepPreparation {
+        _ = try await context(for: session)
+        let prepared = try await original.capabilities?.prepareStep(step, session: session)
+        let native = try await routes(session.context).native
+        return .init(activeAliases: (prepared?.activeAliases ?? []) + native.tools.map(\.route.alias),
+            skillIDs: prepared?.skillIDs ?? [], instructions: prepared?.instructions ?? [])
+    }
+
+    func prepareAgentProfile(_ profile: HanlinAgentProfile, session: HanlinHostSession) async throws -> HanlinAgentToolScope {
+        _ = try await context(for: session)
+        guard let source = original.capabilities as? any HanlinHostAgentProfileSource else {
+            throw HanlinHostError.unsupportedProviderCapability
+        }
+        // A profile's existing grants never implicitly include editor tools.
+        return try await source.prepareAgentProfile(profile, session: session)
+    }
+
+    func execute(_ invocation: HanlinHostInvocation,
+                 progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
+        _ = try await context(for: invocation.session)
+        let catalogs = try await routes(identity.context)
+        let request = invocation.request
+        guard request.routingTableRevision == catalogs.all.revision,
+              let entry = catalogs.all.tools.first(where: { $0.route.logicalToolID == request.logicalToolID }),
+              entry.route.alias.utf8.elementsEqual(request.aliasUsed.utf8),
+              entry.route.descriptorRevision == request.descriptorRevision,
+              entry.writeGuarantee == invocation.writeGuarantee else { throw HanlinHostError.unknownTool }
+        let isNative = catalogs.native.tools.contains { $0.route.logicalToolID == request.logicalToolID }
+        let authority = isNative ? editor : original.host
+        // Only the routing revision is translated, after validating the exact
+        // combined revision. Both underlying hosts revalidate their own routes.
+        let scoped = HanlinToolInvocationRequest(id: request.id, logicalToolID: request.logicalToolID,
+            aliasUsed: request.aliasUsed, descriptorRevision: request.descriptorRevision,
+            routingTableRevision: isNative ? catalogs.native.revision : catalogs.sdk.revision,
+            arguments: request.arguments, origin: request.origin, appSessionID: request.appSessionID,
+            runtimeSessionID: request.runtimeSessionID, grantIDs: request.grantIDs,
+            idempotencyKey: request.idempotencyKey, deadline: request.deadline, limits: request.limits)
+        try Task.checkCancellation()
+        guard dispatched[request.id] == nil else { throw HanlinHostError.duplicateInvocation }
+        dispatched[request.id] = authority
+        return try await authority.execute(.init(request: scoped, session: identity, runID: invocation.runID,
+            step: invocation.step, providerCallID: invocation.providerCallID, writeGuarantee: invocation.writeGuarantee,
+            expectedRevision: invocation.expectedRevision, originalArgumentsJSON: invocation.originalArgumentsJSON,
+            resultID: invocation.resultID), progress: progress)
+    }
+
+    func cancel(_ invocation: HanlinToolInvocationID) async {
+        await dispatched[invocation]?.cancel(invocation)
+    }
+
+    func drainCancelledInvocation(_ invocation: HanlinToolInvocationID) async -> HanlinHostExecutionResult? {
+        guard let source = dispatched[invocation] as? any HanlinHostCancellationDrainSource else { return nil }
+        return await source.drainCancelledInvocation(invocation)
+    }
+
+    func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult {
+        guard destination.context == identity.context else { throw HanlinHostError.staleContext }
+        return try await editor.open(destination)
     }
 }

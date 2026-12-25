@@ -109,8 +109,10 @@ struct ListView: View {
     }
 
     private var visibleLegacyChatRecords: [ChatRecords] {
+        // A host's own chats open only through that host's session.
         chatRecords.filter { record in
-            record.id.map { !migratedConversationIDs.contains($0) } ?? true
+            guard record.hostedScopeDigest == nil else { return false }
+            return record.id.map { !migratedConversationIDs.contains($0) } ?? true
         }
     }
 

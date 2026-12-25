@@ -131,7 +131,7 @@ private struct HanlinCanvasLibraryView: View {
 
     private var records: [ChatRecords] {
         conversations.filter { record in
-            guard record.id != nil, let canvas = record.canvas, !canvas.content.isEmpty else { return false }
+            guard record.id != nil, record.hostedScopeDigest == nil, let canvas = record.canvas, !canvas.content.isEmpty else { return false }
             return query.isEmpty || canvas.title.localizedStandardContains(query)
                 || canvas.content.localizedStandardContains(query)
                 || (record.name ?? "").localizedStandardContains(query)

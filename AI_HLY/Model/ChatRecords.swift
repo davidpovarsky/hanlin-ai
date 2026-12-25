@@ -21,6 +21,20 @@ public struct CanvasData: Codable, Hashable, Sendable {
     public var index: Int? = 0
 }
 
+/// Says that a host's old chat was imported once. It outlives the chat itself:
+/// a receipt without its chat means the reader deleted it, by any route.
+@Model
+class HostedImportReceipt {
+    var ownerDigest: Data = Data()
+    var conversationID: UUID = UUID()
+    var importedAt: Date = Date()
+
+    init(ownerDigest: Data, conversationID: UUID) {
+        self.ownerDigest = ownerDigest
+        self.conversationID = conversationID
+    }
+}
+
 @Model
 class ChatRecords {
     var capabilityDraftData: Data? = nil
@@ -52,6 +66,11 @@ class ChatRecords {
     var canvas: CanvasData? = nil     // 画布信息
     /// Canonical SDK metadata/parts in this existing conversation row. Nil preserves legacy rows.
     var agentSDKRecordData: Data? = nil
+    /// Only editor-hosted rows are scoped, to the host's namespace. A legacy nil
+    /// never authorizes adoption of an existing row by an embedding application.
+    var hostedScopeDigest: Data? = nil
+    /// The host keeps the model's history of this chat in its own store.
+    var hostedHistoryIsExternal: Bool = false
     /// Independent child transcripts share this original row without becoming user conversations.
     var agentChildSDKRecordsData: Data? = nil
     /// Temporary child runs survive a turn while this original conversation is alive, without disk storage.
