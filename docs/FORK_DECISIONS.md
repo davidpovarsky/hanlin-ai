@@ -145,3 +145,20 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Rejected:** showing the assistant's name there.
 - **If undone:** a capsule without an icon, or in Chinese, comes back in some hosts.
 - **Test:** `HanlinComposerModelCapsuleTests`, `modelCapsulePlaceholdersAreTranslated`, and the source contract above.
+
+### A host's old chats are imported once, by receipt
+- **What:** `importHostedConversation` turns a host's own chat into a hosted chat. `HostedImportReceipt` (owner,
+  conversation ID) is written in the same save. A receipt without its chat means the reader deleted it.
+- **Why a receipt at import and not a mark at deletion:** a chat can be deleted by several routes, and each would
+  have to remember to leave the mark.
+- **Rejected:** keeping the emptied row as the mark: every lookup by ID would find it. UserDefaults or a file: not in
+  the same save, so a crash between the two brings a deleted chat back.
+- **Rejected:** writing the messages into the canonical model history. It needs runs and receipts that never took
+  place here; the visible messages are already what the next question carries.
+- **Too large:** the limit is that of the canonical history, 4 MiB, and such a chat is reported and not cut.
+- **Unfinished answers** end with the notice of a stopped answer. Nothing is sent.
+- **Tool results** are steps of kind `toolCall`: the activity list hides `result` steps. They are not sent to the model.
+- **Dates** are nudged to be strictly rising and not in the future, because the chat sorts by date alone.
+- **If undone:** deleted chats return at the next launch, or a continued chat is overwritten by its old copy.
+- **Before a release with iCloud storage:** `CD_HostedImportReceipt` is a new record type for the CloudKit schema.
+- **Test:** the import tests in `HanlinHostedConversationTests`.

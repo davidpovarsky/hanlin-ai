@@ -719,6 +719,9 @@ struct HanlinHostedConversationTests {
         for row in try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.hostedScopeDigest == owner })) {
             context.delete(row)
         }
+        for receipt in try context.fetch(FetchDescriptor<HostedImportReceipt>()) where receipt.ownerDigest == owner {
+            context.delete(receipt)
+        }
         try context.save()
     }
 
@@ -983,6 +986,219 @@ struct HanlinHostedConversationTests {
             let text = hebrew.localizedString(forKey: key, value: "missing", table: "HostedConversations")
             #expect(text != "missing" && text != key, "\(key)")
         }
+    }
+
+    // MARK: Importing a host's old chats
+
+    private func oldChat(_ id: UUID = UUID(), title: String? = "Old chat",
+                         _ messages: [HanlinHostedConversationImport.Message]? = nil) -> HanlinHostedConversationImport {
+        let day = Date(timeIntervalSince1970: 1_700_000_000)
+        return .init(conversationID: id, title: title, lastEdited: day.addingTimeInterval(60), messages: messages ?? [
+            .init(id: UUID(), role: .user, text: "First question", date: day),
+            .init(id: UUID(), role: .assistant, text: "First answer", date: day.addingTimeInterval(1))
+        ])
+    }
+
+    private func rows(_ id: UUID) throws -> [ChatMessages] {
+        try (application.record(id).messages ?? []).sorted { $0.timestamp < $1.timestamp }
+    }
+
+    /// What the next question would carry, built by the code that sends it.
+    private func modelContext(_ id: UUID) throws -> [String] {
+        try HanlinConversationStreamProjection.requestMessages(from: rows(id), limit: application.record(id).maxMessagesNum)
+            .filter { $0.role != "information" }.map { $0.role + ": " + $0.text }
+    }
+
+    private func isImported(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .imported = outcome { true } else { false } }
+    private func isUnchanged(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .alreadyImported = outcome { true } else { false } }
+    private func isDeleted(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .deletedByReader = outcome { true } else { false } }
+    private func isFailed(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .failed = outcome { true } else { false } }
+
+    @Test
+    func importedChatOpensWithItsMessagesForTheModel() async throws {
+        defer { try? removeRows() }
+        var chat = oldChat()
+        chat.draft = "Not sent yet"
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+
+        let summary = try #require(application.hostedConversationSummaries(in: host).first)
+        #expect(summary.id == chat.conversationID && summary.title == "Old chat" && summary.lastEdited == chat.lastEdited)
+        #expect(try rows(chat.conversationID).map(\.id) == chat.messages.map(\.id))
+        #expect(try modelContext(chat.conversationID) == ["user: First question", "assistant: First answer"])
+
+        let mount = try open(chat.conversationID)
+        try await withWindow(HanlinConversationView(hostedConversation: mount)) {
+            try await eventually { mount.initialDraftPlacement == .noDraft }
+            try await Task.sleep(for: .seconds(1))
+            // Opening it sends nothing and changes nothing.
+            #expect(!mount.isActive)
+            #expect(try rows(chat.conversationID).count == 2)
+        }
+        try await mount.revokeAndDrain()
+        #expect(try application.record(chat.conversationID).input == "Not sent yet")
+        try await open(chat.conversationID, book: "second").revokeAndDrain()
+    }
+
+    @Test
+    func secondImportChangesNothing() throws {
+        defer { try? removeRows() }
+        let chat = oldChat()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(isUnchanged(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).count == 2)
+
+        // Continued and renamed since; the host's old copy even says something else.
+        try write("A new question", in: chat.conversationID)
+        try application.renameHostedConversation(chat.conversationID, in: host, title: "New name")
+        #expect(isUnchanged(application.importHostedConversation(oldChat(chat.conversationID, title: "Other", []), in: host)))
+        #expect(try rows(chat.conversationID).map(\.text) == ["First question", "First answer", "A new question"])
+        #expect(try application.record(chat.conversationID).name == "New name")
+    }
+
+    @Test
+    func deletedChatDoesNotComeBackInItsNamespace() async throws {
+        defer { try? removeRows() }
+        let chat = oldChat(), other = oldChat()
+        for chat in [chat, other] { #expect(isImported(application.importHostedConversation(chat, in: host))) }
+        try await application.deleteHostedConversation(chat.conversationID, in: host)
+        // Deleted by another route than the hosted list.
+        try application.deleteConversation(other.conversationID)
+        for chat in [chat, other] { #expect(isDeleted(application.importHostedConversation(chat, in: host))) }
+        #expect(try application.hostedConversationSummaries(in: host).isEmpty)
+
+        // Another account never deleted it.
+        let account = try HanlinConversationNamespace(app: host.app, account: "other", workspace: host.workspace, space: host.space)
+        #expect(isImported(application.importHostedConversation(chat, in: account)))
+        // Here it now belongs to that account, and must be neither filled nor judged.
+        #expect(isFailed(application.importHostedConversation(chat, in: host)))
+        try await application.deleteHostedConversation(chat.conversationID, in: account)
+        let digest = HanlinHostedConversation.ownerDigest(account), context = application.modelContainer.mainContext
+        for receipt in try context.fetch(FetchDescriptor<HostedImportReceipt>()) where receipt.ownerDigest == digest { context.delete(receipt) }
+        try context.save()
+    }
+
+    @Test
+    func tooLargeChatIsReportedAndNothingIsKept() throws {
+        defer { try? removeRows() }
+        let limit = HanlinHostedConversationImport.maximumByteCount
+        var chat = oldChat()
+        chat.messages[1].text = ""
+        chat.messages[1].text = String(repeating: "a", count: limit - chat.byteCount + 1)
+        for _ in 0..<2 {
+            guard case .tooLarge(let size, limit) = application.importHostedConversation(chat, in: host) else {
+                Issue.record("Expected a report of the size"); return
+            }
+            #expect(size == limit + 1)
+        }
+        #expect(throws: HanlinApplicationError.self) { try application.record(chat.conversationID) }
+
+        // One byte less is imported whole.
+        chat.messages[1].text.removeLast()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).last?.text?.utf8.count == chat.messages[1].text.utf8.count)
+    }
+
+    @Test
+    func unfinishedAnswerIsShownAsInterrupted() throws {
+        defer { try? removeRows() }
+        let day = Date(timeIntervalSince1970: 1_700_000_000)
+        let cut = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: day),
+            .init(id: UUID(), role: .assistant, text: "Half an ans", date: day, isUnfinished: true)
+        ])
+        let empty = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: day),
+            .init(id: UUID(), role: .assistant, text: "", date: day, isUnfinished: true)
+        ])
+        for chat in [cut, empty] { #expect(isImported(application.importHostedConversation(chat, in: host))) }
+        #expect(try rows(cut.conversationID).map(\.role) == ["user", "assistant", "information"])
+        #expect(try rows(cut.conversationID)[1].agentRun?.status == .cancelled)
+        #expect(try rows(empty.conversationID).map(\.role) == ["user", "information"])
+        #expect(try rows(empty.conversationID).last?.text == HanlinConversationStreamProjection.interruptedText)
+    }
+
+    @Test
+    func badChatDoesNotStopTheOthers() throws {
+        defer { try? removeRows() }
+        let first = oldChat(), last = oldChat(), repeated = UUID(), date = Date.now
+        let bad = oldChat(UUID(), [.init(id: repeated, role: .user, text: "a", date: date),
+                                   .init(id: repeated, role: .user, text: "b", date: date)])
+        let outcomes = [first, bad, oldChat(UUID(), []), last].map { application.importHostedConversation($0, in: host) }
+        #expect(outcomes.map(isImported) == [true, false, false, true])
+        #expect(outcomes.map(isFailed) == [false, true, true, false])
+        #expect(try Set(application.hostedConversationSummaries(in: host).map(\.id)) == [first.conversationID, last.conversationID])
+        #expect(!application.modelContainer.mainContext.hasChanges)
+        // Nothing was remembered about it, so a corrected copy still comes in.
+        #expect(isImported(application.importHostedConversation(oldChat(bad.conversationID), in: host)))
+    }
+
+    @Test
+    func toolResultsAndSourcesAreShownButNotSent() throws {
+        defer { try? removeRows() }
+        let passage = try #require(URL(string: "reader://book/1")), date = Date(timeIntervalSince1970: 1_700_000_000)
+        let chat = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: date),
+            .init(id: UUID(), role: .assistant, text: "Answer", date: date, modelName: "Model",
+                  sources: [.init(url: passage, title: "Genesis 1:1")],
+                  toolResults: [.init(title: "search_books", input: "{}", output: "Found in one book"),
+                                .init(title: "open_book", output: "No such book", status: .failed)])
+        ])
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        let answer = try #require(rows(chat.conversationID).last)
+        #expect(answer.resources?.map(\.link) == [passage.absoluteString])
+        #expect(answer.modelDisplayName == "Model")
+        let run = try #require(answer.agentRun)
+        // The list the reader sees, not only what is stored.
+        let shown = AgentActivityComposer.compose(run).activities
+        #expect(shown.contains { $0.outputPreview?.contains("Found in one book") == true && $0.status == .completed })
+        #expect(shown.contains { $0.outputPreview?.contains("No such book") == true && $0.status == .failed })
+        #expect(run.approvals.isEmpty && run.transcriptItems.isEmpty)
+        #expect(try !modelContext(chat.conversationID).joined().contains("Found in one book"))
+    }
+
+    @Test
+    func importedMessagesKeepTheirOrderAndStayBeforeNewOnes() throws {
+        defer { try? removeRows() }
+        // Equal dates, one that goes back, and one from a clock that was ahead.
+        let day = Date(timeIntervalSince1970: 1_700_000_000), ahead = Date.now.addingTimeInterval(86_400)
+        let dates = [day, day, day.addingTimeInterval(-60), ahead, ahead]
+        let chat = oldChat(UUID(), dates.enumerated().map { index, date in
+            .init(id: UUID(), role: index.isMultiple(of: 2) ? .user : .assistant, text: "\(index)", date: date)
+        })
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        try write("new", in: chat.conversationID)
+        #expect(try rows(chat.conversationID).map(\.text) == ["0", "1", "2", "3", "4", "new"])
+    }
+
+    @Test
+    func storeFromBeforeTheImportStillOpens() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "hanlin-import-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "Chat.store")
+        func container(_ schema: Schema) throws -> ModelContainer {
+            try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)])
+        }
+        func seed() throws {
+            let old = try container(Schema(AppDataManager.modelTypes.filter { $0 != HostedImportReceipt.self }))
+            old.mainContext.insert(ChatRecords(name: "Existing", type: "chat"))
+            try old.mainContext.save()
+        }
+        try seed()
+        let current = try container(AppDataManager.schema)
+        #expect(try current.mainContext.fetch(FetchDescriptor<ChatRecords>()).map(\.name) == ["Existing"])
+        #expect(try current.mainContext.fetchCount(FetchDescriptor<HostedImportReceipt>()) == 0)
+    }
+
+    @Test
+    func chatOpenedBeforeTheImportIsFilledOnceItIsClosed() async throws {
+        defer { try? removeRows() }
+        let chat = oldChat()
+        let mount = try open(chat.conversationID)
+        #expect(isFailed(application.importHostedConversation(chat, in: host)))
+        try await mount.revokeAndDrain()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).count == 2)
     }
 
     // MARK: Mounting

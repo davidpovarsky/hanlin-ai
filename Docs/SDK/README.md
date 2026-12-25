@@ -61,6 +61,22 @@ HanlinHostedConversationListView(context: context, namespace: namespace, onOpen:
 
 On closing the screen or changing the document, `try await chat.revokeAndDrain()`; only then can the same chat be opened again. The draft is never sent and never replaces the reader's own; `chat.initialDraftPlacement` says what happened. Set `embeddedHost: true` in the configuration when the host owns its scene lifecycle.
 
+### Importing a host's old chats
+
+The host reads its own files and hands over one `HanlinHostedConversationImport` at a time. The SDK never sees or changes the files.
+
+```swift
+for file in oldChats {
+    switch context.importHostedConversation(file.chat, in: namespace) {
+    case .imported, .alreadyImported, .deletedByReader: break
+    case .tooLarge: showReadOnly(file)      // nothing was imported, nothing was cut
+    case .failed(let error): report(file, error)  // safe to try again later
+    }
+}
+```
+
+It is safe to repeat: a chat that was continued is left alone, and one the reader deleted does not return. Open an imported chat without an external `store`. Tool results are shown but never sent to the model. As in every chat, a question carries the most recent messages up to the chat's message limit (20 unless the reader changes it).
+
 ## Evidence and release boundaries
 
 The source graph, portable checks, Apple compilation, native UI, real provider journeys, physical-device services and signed storage/cloud behavior are distinct evidence. The [dated requirement reconciliation](AcceptanceReconciliation20261123.md) records the original task scope and historical receipts; subsequent run and commit links in Asana identify newer results. [Motion acceptance](HanlinMotionAcceptance20261123.md) documents the original cases and the canonical SDK fixture.
