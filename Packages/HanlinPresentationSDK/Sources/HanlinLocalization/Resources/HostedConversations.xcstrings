@@ -208,6 +208,29 @@
         }
       }
     },
+    "The attached image could not be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The attached image could not be opened."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את התמונה המצורפת."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开所附图片。"
+          }
+        }
+      }
+    },
     "The chat could not be deleted.": {
       "extractionState": "manual",
       "localizations": {
@@ -250,6 +273,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法重命名对话。"
+          }
+        }
+      }
+    },
+    "The model returned an empty answer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an empty answer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל החזיר תשובה ריקה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型返回了空的回答。"
+          }
+        }
+      }
+    },
+    "The selected model is not available here. Connect a model or choose another one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model is not available here. Connect a model or choose another one."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו זמין כאן. אפשר לחבר מודל או לבחור מודל אחר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型在此不可用。请连接模型或选择其他模型。"
           }
         }
       }
