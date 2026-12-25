@@ -24,6 +24,15 @@ class ComposerSourceContractTests(unittest.TestCase):
                  if path.name not in allowed and "arrowtriangle.up" in read(path)]
         self.assertEqual(found, [])
 
+    def test_module_files_stay_out_of_the_app_target(self):
+        # The Hanlin app compiles its whole folder except this list. A module file left
+        # off it is compiled in the app too, where the module's own types do not exist.
+        manifest = next(line for line in read(ROOT / "Package.swift").splitlines()
+                        if '"Downstream/ChatInput/HanlinQuotation.swift"' in line)
+        project = read(ROOT / "AI_HLY.xcodeproj/project.pbxproj")
+        excluded = set(re.findall(r'^\t{4}"?([^"\n]+?\.swift)"? ?,', project, re.M))
+        self.assertEqual(sorted(set(re.findall(r'"([^"]+\.swift)"', manifest)) - excluded), [])
+
     def test_send_controls_use_the_arrow(self):
         for path, count in [(ROOT / "AI_HLY/VisionView.swift", 2),
                             (VIEWS / "KnowledgeWritingView.swift", 1),
