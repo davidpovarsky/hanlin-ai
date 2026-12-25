@@ -326,6 +326,38 @@ struct HanlinExternalCredentialSourceTests {
         #expect(try fixture.context.fetch(FetchDescriptor<APIKeys>()).isEmpty)
     }
 
+    @Test func aStoreThatCannotBeReadSaysSoAndKeepsTheRows() async throws {
+        let source = FakeSharedStore([account()], keys: ["ref-a": sharedKey])
+        let fixture = try Fixture(source); defer { fixture.remove() }
+        let row = try fixture.provider("OPENAI")
+        try await fixture.external.refresh()
+        #expect(fixture.external.loadFailure == nil)
+        for (error, failure) in [(HanlinExternalCredentialError.accessDenied, HanlinAppProviderCredentials.Failure.externalSourceDenied),
+                                 (.unavailable, .externalSourceUnavailable)] {
+            source.fail(with: error)
+            try? await fixture.external.refresh()
+            #expect(fixture.external.loadFailure == failure && failure.errorDescription?.isEmpty == false)
+            #expect(row.externalCredentialReference == "ref-a" && !row.isHidden && row.preservesCredentialSelection)
+            #expect(throws: failure) { try HanlinAppProviderCredentials.shared.resolve(row) }
+        }
+        source.fail(with: nil)
+        try await fixture.external.refresh()
+        #expect(fixture.external.loadFailure == nil)
+    }
+
+    @Test func copyingAPrivateKeyKeepsIt() async throws {
+        let source = FakeSharedStore([], keys: [:])
+        let fixture = try Fixture(source); defer { fixture.remove() }
+        let row = try fixture.provider("OPENAI", key: "made-up-private")
+        try await fixture.external.refresh()
+        #expect(source.drafts.isEmpty, "Nothing is copied before a person asks")
+        try await fixture.external.add(.init(provider: "OPENAI", displayName: "OpenAI", endpoint: #require(row.credentialEndpoint),
+                                             api: .openAI, secret: "made-up-private"), for: row)
+        #expect(row.externalCredentialReference == "added-1" && row.hasPrivateCredential)
+        try fixture.external.use(nil, for: row)
+        #expect(try HanlinAppProviderCredentials.shared.resolve(row) == "made-up-private")
+    }
+
     // MARK: The key stays outside
 
     @Test func theSharedKeyReachesNoFileEditorOrExport() async throws {

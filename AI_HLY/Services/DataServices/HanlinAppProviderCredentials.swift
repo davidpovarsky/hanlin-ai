@@ -13,6 +13,7 @@ struct HanlinAppProviderCredentials: Sendable {
     enum Failure: LocalizedError {
         case staleRecord, commitVerificationFailed, migrationUnavailable
         case externalAccountRemoved, externalEndpointNotApproved, externalSourceUnavailable, externalSourceMissing
+        case externalAccountNotUsable, externalSourceDenied
 
         var errorDescription: String? {
             switch self {
@@ -26,6 +27,8 @@ struct HanlinAppProviderCredentials: Sendable {
             case .externalEndpointNotApproved: HanlinExternalAccountText.string("error.endpointNotApproved")
             case .externalSourceUnavailable: HanlinExternalAccountText.string("error.storeUnavailable")
             case .externalSourceMissing: HanlinExternalAccountText.string("error.storeMissing")
+            case .externalAccountNotUsable: HanlinExternalAccountText.string("error.accountNotUsable")
+            case .externalSourceDenied: HanlinExternalAccountText.string("error.accessDenied")
             }
         }
     }
@@ -85,6 +88,8 @@ struct HanlinAppProviderCredentials: Sendable {
         switch error as? HanlinExternalCredentialError {
         case .accountNotFound: .externalAccountRemoved
         case .endpointNotApproved: .externalEndpointNotApproved
+        case .accountNotUsable: .externalAccountNotUsable
+        case .accessDenied: .externalSourceDenied
         case .unavailable, nil: .externalSourceUnavailable
         }
     }
@@ -293,6 +298,7 @@ extension HanlinProviderCredentialRecord {
         if externalCredentialReference != nil {
             do { return try HanlinAppProviderCredentials.shared.resolve(self) != nil }
             catch HanlinAppProviderCredentials.Failure.externalSourceUnavailable { return true }
+            catch HanlinAppProviderCredentials.Failure.externalSourceDenied { return true }
             catch { return false }
         }
         guard let storedCredential, !storedCredential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

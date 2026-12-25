@@ -220,6 +220,116 @@
           }
         }
       }
+    },
+    "account.copy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy to the shared accounts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתקה לחשבונות המשותפים"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制到共享账户"
+          }
+        }
+      }
+    },
+    "account.copyNotice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key saved here stays here too. After copying, this provider uses the shared account."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח השמור כאן נשאר גם כאן. אחרי ההעתקה הספק הזה משתמש בחשבון המשותף."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处保存的密钥仍会保留。复制后，该厂商将使用共享账户。"
+          }
+        }
+      }
+    },
+    "error.accountNotUsable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key of this shared account is no longer valid. Update it, or choose another account in the provider's settings."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח של החשבון המשותף הזה אינו תקף עוד. אפשר לעדכן אותו או לבחור חשבון אחר בהגדרות הספק."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此共享账户的密钥已失效。请更新密钥，或在厂商设置中选择其他账户。"
+          }
+        }
+      }
+    },
+    "error.accessDenied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app has no access to the shared accounts. Keys saved in this app still work."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאפליקציה הזאת אין גישה לחשבונות המשותפים. מפתחות שנשמרו באפליקציה הזאת ממשיכים לעבוד."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用无法访问共享账户。保存在此应用中的密钥仍可使用。"
+          }
+        }
+      }
+    },
+    "list.retry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיון נוסף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

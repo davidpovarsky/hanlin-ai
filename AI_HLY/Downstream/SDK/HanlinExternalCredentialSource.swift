@@ -43,8 +43,13 @@ public enum HanlinExternalCredentialError: Error, Equatable, Sendable {
     case accountNotFound
     /// The account exists, but not for this server.
     case endpointNotApproved
+    /// The account exists, but its key can no longer be used, for example because it expired.
+    case accountNotUsable
     /// The store cannot be read now, for example before the first unlock.
     case unavailable
+    /// This app has no access to the store at all. Unlocking or waiting does not help, so
+    /// people must not be told to try that.
+    case accessDenied
 }
 
 public struct HanlinExternalModel: Hashable, Sendable {

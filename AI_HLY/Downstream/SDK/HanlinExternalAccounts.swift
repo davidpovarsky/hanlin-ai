@@ -57,6 +57,9 @@ final class HanlinExternalAccounts {
     private(set) var accounts: [HanlinExternalAccount] = []
     /// False until the store was read once: before that a missing account proves nothing.
     private(set) var isLoaded = false
+    /// Why the last read failed, or nil after a good one. The providers screen shows it:
+    /// without it an unreadable store looks like a store without accounts.
+    private(set) var loadFailure: HanlinAppProviderCredentials.Failure?
 
     init(source: any HanlinExternalCredentialSource, container: ModelContainer, lastUsedModel: HanlinLastUsedModel) {
         self.source = source
@@ -90,9 +93,16 @@ final class HanlinExternalAccounts {
         let task = Task { @MainActor [weak self] in
             _ = try? await previous?.value
             guard let self else { return }
-            let accounts = try await source.accounts()
-            let selection = try? await source.lastUsedModel()
-            try apply(accounts)
+            let selection: HanlinExternalModelSelection?
+            do {
+                let accounts = try await source.accounts()
+                selection = try? await source.lastUsedModel()
+                try apply(accounts)
+                loadFailure = nil
+            } catch {
+                loadFailure = HanlinAppProviderCredentials.externalFailure(error)
+                throw error
+            }
             if let selection { lastUsedModel.adopt(selection) }
         }
         refreshing = task
@@ -340,6 +350,9 @@ final class HanlinLastUsedModel {
 public extension HanlinApplicationContext {
     /// The accounts of the host's source, as last read. Empty without a source.
     var sharedAccounts: [HanlinExternalAccount] { providerState.externalAccounts?.accounts ?? [] }
+
+    /// What people are told when the host's source could not be read, or nil when it was.
+    var sharedAccountsFailure: String? { providerState.externalAccounts?.loadFailure?.errorDescription }
 
     /// Reads the host's source now. Changes are followed without calling this.
     func refreshExternalAccounts() async throws {

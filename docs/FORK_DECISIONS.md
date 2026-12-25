@@ -107,6 +107,21 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Where:** `HanlinExternalCredentialSource.swift`, `HanlinExternalAccounts.swift`.
 - **Test:** `HanlinExternalCredentialSourceTests`.
 
+### An unreadable shared store is named on the providers screen
+- **What:** `loadFailure` keeps why the last read failed, and `APIKeysView` shows it with "Try again".
+  `accessDenied` (no access at all) and `unavailable` (locked now) have different texts.
+- **Why:** the read at start ignored its error, so a store that could not be opened looked like one without accounts.
+- **Rejected:** clearing the rows after a failure. The account may still exist, and another key could answer.
+- **If undone:** people add the same account again in each app and are not told why it does not appear.
+- **Test:** `aStoreThatCannotBeReadSaysSoAndKeepsTheRows`.
+
+### A key saved in one app is copied to the shared accounts only on request
+- **What:** the provider's settings offer "Copy to the shared accounts". The provider then uses the shared account,
+  and the private key stays and can be chosen again.
+- **Rejected:** copying at start. Other apps would get a key nobody chose to share.
+- **LAN is left out:** its address belongs to one device.
+- **Test:** `copyingAPrivateKeyKeepsIt`.
+
 ### A new chat starts with the last model used
 - **What:** Every host remembers it between launches. With shared accounts the store's value is used and updated.
   When that model or its account is gone, the chat opens without a model and says so.
