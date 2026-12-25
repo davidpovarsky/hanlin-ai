@@ -708,9 +708,10 @@ struct HanlinHostedConversationTests {
     }
 
     private func open(_ id: UUID, in namespace: HanlinConversationNamespace? = nil, book: String = "first",
-                      draft: String? = nil, validate: @escaping @MainActor () throws -> Void = {}) throws -> HanlinHostedConversation {
+                      draft: String? = nil, quotation: HanlinQuotation? = nil,
+                      validate: @escaping @MainActor () throws -> Void = {}) throws -> HanlinHostedConversation {
         try application.openHostedConversation(session: session(id, in: namespace, book: book),
-            initialDraft: draft, validate: validate, services: { _, original in original })
+            initialDraft: draft, initialQuotation: quotation, validate: validate, services: { _, original in original })
     }
 
     private func removeRows() throws {
@@ -873,12 +874,71 @@ struct HanlinHostedConversationTests {
         let mount = try open(id, draft: quotation)
         try await withWindow(HanlinConversationView(hostedConversation: mount)) {
             // The composer saves what it shows, so the row proves the text reached it.
-            try await eventually { try application.record(id).input == quotation }
-            #expect(mount.initialDraftPlacement == .placed)
+            try await eventually { mount.initialDraftPlacement == .placed }
+            // At once and not with the delayed save: a screen that appears a second time
+            // reads the row again, and the mount gives its draft only once.
+            #expect(try application.record(id).input == quotation)
             #expect(!mount.isActive)
             #expect((try application.record(id).messages ?? []).isEmpty)
         }
         try await mount.revokeAndDrain()
+    }
+
+    @Test
+    func quotationWaitsUnsentAndOutlivesItsScreen() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), quotation = try #require(HanlinQuotation(text: "First line\nSecond line", source: "Source 1:1"))
+        let mount = try open(id, book: "first", quotation: quotation)
+        #expect(mount.initialQuotationPlacement == .placed)
+        #expect(!mount.isActive)
+        #expect((try application.record(id).messages ?? []).isEmpty)
+        #expect(try application.hostedConversationSummaries(in: host).map(\.id) == [id])
+        try await withWindow(HanlinConversationView(hostedConversation: mount)) {
+            try await Task.sleep(for: .seconds(1))
+            #expect(try application.record(id).quotationDraft == quotation)
+            // It is beside the question, not inside its text.
+            #expect((try application.record(id).input ?? "").isEmpty)
+        }
+        try await mount.revokeAndDrain()
+
+        let next = try open(id, book: "second")
+        #expect(next.initialQuotationPlacement == .noDraft)
+        #expect(try application.record(id).quotationDraft == quotation)
+        try await next.revokeAndDrain()
+    }
+
+    @Test
+    func quotationStandsBesideTypedTextButNotOverAnotherQuotation() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try #require(HanlinQuotation(text: "First"))
+        try await open(id).revokeAndDrain()
+        try application.record(id).input = "My own words"
+        let mount = try open(id, quotation: first)
+        #expect(mount.initialQuotationPlacement == .placed)
+        #expect(try application.record(id).input == "My own words")
+        try await mount.revokeAndDrain()
+
+        let again = try open(id, quotation: first)
+        #expect(again.initialQuotationPlacement == .placed)
+        try await again.revokeAndDrain()
+        let other = try open(id, quotation: HanlinQuotation(text: "Second"))
+        #expect(other.initialQuotationPlacement == .keptExistingDraft)
+        #expect(try application.record(id).quotationDraft == first)
+        try await other.revokeAndDrain()
+    }
+
+    @Test
+    func modelReceivesTheWholeQuotationWithItsSource() throws {
+        let quotation = try #require(HanlinQuotation(text: " First line\nSecond line ", source: "Source 1:1"))
+        #expect(HanlinQuotation(text: " \n", source: "Source") == nil)
+        let message = ChatMessages(role: "user", text: "What does it mean?")
+        message.quotationData = try JSONEncoder().encode(quotation)
+        let request = HanlinConversationStreamProjection.requestMessages(from: [message], limit: -1)
+        #expect(request.map(\.text) == ["Source 1:1\n\n> First line\n> Second line\n\nWhat does it mean?"])
+        message.text = ""
+        #expect(HanlinComposerCapabilities.messageText(for: message) == "Source 1:1\n\n> First line\n> Second line")
+        #expect(ChatViewBottom.shouldEnableSend(message: "", selectedImagesCount: 0, selectedDocumentsCount: 0,
+            selectedPromptsCount: 0, hasQuotation: true))
     }
 
     @Test

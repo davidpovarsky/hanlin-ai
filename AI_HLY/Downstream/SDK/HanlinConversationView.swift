@@ -11,6 +11,12 @@ extension EnvironmentValues {
     /// Nil outside a hosted chat, where the application guides model setup.
     @Entry var hanlinHostedModelReady: Bool? = nil
     @Entry var hanlinSourceOpener: HanlinSourceOpener? = nil
+    @Entry var hanlinConversationBar: HanlinConversationBar? = nil
+}
+
+struct HanlinConversationBar {
+    let assistantName: String
+    let combinesOptions: Bool
 }
 
 /// A link or source the reader tapped in a chat. A plain link has only its URL.
@@ -61,6 +67,16 @@ public extension View {
     @MainActor
     func hanlinOpenSource(_ handler: @escaping @MainActor (HanlinTappedSource) -> Bool) -> some View {
         modifier(HanlinSourceHandlerModifier(handler: handler))
+    }
+
+    /// Lets the chat's own bar be the host's only one. The assistant's name heads it, and
+    /// the chat's title stands under it once the chat has a real one. The host adds its
+    /// buttons with an ordinary `toolbar` around the conversation.
+    ///
+    /// - Parameter combinesOptions: moves the model and history options into the "…" menu,
+    ///   for a narrow column where a further button would leave no room for the name.
+    func hanlinConversationBar(assistantName: String, combinesOptions: Bool = false) -> some View {
+        environment(\.hanlinConversationBar, .init(assistantName: assistantName, combinesOptions: combinesOptions))
     }
 }
 

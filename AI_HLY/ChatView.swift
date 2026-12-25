@@ -9,6 +9,7 @@ import HanlinLocalization
 import SwiftUI
 import HanlinChatUI
 import HanlinAgentActivityUI
+import HanlinChatCore
 import HanlinPresentationKit
 import HanlinRichUI
 import AVFoundation
@@ -56,6 +57,7 @@ struct ChatView: View {
     private var sessionScopeID: UUID { hostedSceneID ?? localSessionScopeID }
     @Environment(\.hanlinHostedModelReady) private var hostedModelReady
     @Environment(\.hanlinSourceOpener) private var sourceOpener
+    @Environment(\.hanlinConversationBar) private var conversationBar
     // The mount this screen opened, not a later one of the same chat.
     @State private var hostedMount: HanlinHostedConversation?
     private var currentHostedMount: HanlinHostedConversation? {
@@ -291,6 +293,12 @@ struct ChatView: View {
             hostedMount = mount
             message = mount.openComposer(savedDraft: message,
                 hasAttachments: !composerDraft.capabilityAttachments.isEmpty)
+            // SwiftUI may report one screen's appearance twice. The second time reads the
+            // row again, before the delayed save, and would find the host's draft missing.
+            if message != chatRecord.input ?? "" {
+                chatRecord.input = message
+                do { try context.save() } catch { print("Failed to save the host's draft: \(error)") }
+            }
         }
         temperature = chatRecord.temperature
         topP = chatRecord.topP
@@ -930,9 +938,22 @@ struct ChatView: View {
                 } else {
                     ZStack {
                         // 普通显示模式
-                        Text(chatTitle)
-                            .font(HanlinTypography.headline)
-                            .foregroundColor(.primary)
+                        VStack(spacing: 0) {
+                            if let conversationBar {
+                                Text(conversationBar.assistantName)
+                                    .font(HanlinTypography.headline)
+                                    .foregroundColor(.primary)
+                            }
+                            if conversationBar == nil {
+                                Text(chatTitle)
+                                    .font(HanlinTypography.headline)
+                                    .foregroundColor(.primary)
+                            } else if !HanlinConversationMetadataPolicy.isPlaceholderTitle(chatTitle) {
+                                Text(chatTitle)
+                                    .font(HanlinTypography.caption)
+                                    .hanlinSecondaryForeground()
+                            }
+                        }
                             .lineLimit(1)
                             .truncationMode(.tail)
                             .opacity(isEditingTitle ? 0 : 1)
@@ -942,6 +963,8 @@ struct ChatView: View {
                             }
                         
                         // 编辑模式
+                        // Hidden, it still asks for its 120 points, which a side column does not have.
+                        if conversationBar == nil || isEditingTitle {
                         TextField(String(localized: "请输入群聊名称", bundle: HanlinLocalization.bundle, locale: hanlinLocalizationLocale), text: $newChatTitle, onCommit: {
                             if !newChatTitle.isEmpty {
                                 if chatTitle != newChatTitle {
@@ -964,6 +987,7 @@ struct ChatView: View {
                         .frame(minWidth: 120, maxWidth: 220) // 限制输入框宽度
                         .multilineTextAlignment(.center)
                         .opacity(isEditingTitle ? 1 : 0) // 仅编辑模式可见
+                        }
                     }
                 }
             }
@@ -997,7 +1021,7 @@ struct ChatView: View {
             }
             
             // 右侧按钮
-            ToolbarItem(placement: .navigationBarTrailing) {
+            ToolbarItem(placement: conversationBar?.combinesOptions == true ? .secondaryAction : .navigationBarTrailing) {
                 Menu {
                     // ------ 调整参数 ------
                     Menu(hanlin: "调整模型参数", systemImage: "slider.horizontal.3"){
@@ -1070,10 +1094,14 @@ struct ChatView: View {
                         }
                     }
                 } label: {
+                    if conversationBar?.combinesOptions == true {
+                        Label(HanlinHostedText.string("Chat options"), systemImage: "slider.horizontal.3")
+                    } else {
                     Image(systemName: "slider.horizontal.3")
                         .font(HanlinTypography.body)
                         .foregroundColor(.primary)
                         .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: TemporaryRecord)
+                    }
                 }
             }
         }
@@ -1932,6 +1960,14 @@ struct ChatView: View {
         if msg.role == "user", !msg.capabilityAttachments.isEmpty {
             HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
         }
+        if msg.role == "user", let quotation = msg.quotation {
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                // As wide as the message under it may be.
+                HanlinQuotationView(quotation: quotation)
+                    .frame(maxWidth: chatContainerWidth > 0 ? chatContainerWidth * 0.75 : 320, alignment: .trailing)
+            }
+        }
         ChatBubbleView(
             temporaryRecord: TemporaryRecord,
             containerWidth: chatContainerWidth,
@@ -2292,6 +2328,9 @@ struct ChatView: View {
                     userMessage?.promptUse = promptCards
                 }
                 userMessage?.capabilityAttachmentsData = capabilityData
+                if continuationText == nil && nativeInteraction == nil {
+                    userMessage?.quotationData = chatRecord.quotationDraftData
+                }
                 // 写入用户发送的信息
                 if let userMessage = userMessage, !isObserving, !isRetry {
                     chatTemps.append(userMessage)
@@ -2302,6 +2341,7 @@ struct ChatView: View {
                     if nativeInteraction == nil {
                         composerDraft.clearCapabilities()
                         chatRecord.capabilityDraftData = nil
+                        chatRecord.quotationDraftData = nil
                     }
                     selectedImages.removeAll()
                     selectedDocumentURLs = []
@@ -2671,7 +2711,7 @@ struct ChatView: View {
             var txtContent = ""
             for msg in filteredMessages {
                 let roleStr = (msg.role == "user") ? "User" : msg.modelDisplayName ?? "Assistant"
-                let textContent = msg.text ?? ""
+                let textContent = msg.quotedText
                 txtContent.append("\(roleStr): \(textContent)\n\n")
             }
             return txtContent
@@ -2682,7 +2722,7 @@ struct ChatView: View {
                 var arrayOfObjects = [[String: String]]()
                 for msg in filteredMessages {
                     let role = (msg.role == "user") ? "user" : "assistant"
-                    let text = msg.text ?? ""
+                    let text = msg.quotedText
                     arrayOfObjects.append(["role": role, "content": text])
                 }
                 do {
@@ -2729,7 +2769,8 @@ struct ChatView: View {
                     }
                     
                     // 添加文本项（若有）
-                    if let text = msg.text, !text.isEmpty {
+                    let text = msg.quotedText
+                    if !text.isEmpty {
                         let textItem = ExportContentItem(
                             type: "text",
                             text: text,

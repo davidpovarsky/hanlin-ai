@@ -50,6 +50,14 @@ class ComposerSourceContractTests(unittest.TestCase):
             self.assertRegex(values["he"]["stringUnit"]["value"], "[א-ת]")
             self.assertRegex(values["en"]["stringUnit"]["value"], "[A-Za-z]")
 
+    def test_a_language_model_is_never_a_device_model_in_hebrew(self):
+        # "דגם" is a product's model; an AI model is "מודל".
+        catalog = json.loads(read(ROOT / "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"
+                                         "/Resources/Localizable.xcstrings"))["strings"]
+        found = [key for key, entry in catalog.items()
+                 if re.search("דגם|דגמי", entry.get("localizations", {}).get("he", {}).get("stringUnit", {}).get("value", ""))]
+        self.assertEqual(found, [])
+
 
 if __name__ == "__main__":
     unittest.main()

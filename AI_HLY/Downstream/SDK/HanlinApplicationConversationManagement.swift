@@ -81,7 +81,7 @@ public extension HanlinApplicationContext {
 extension ChatRecords {
     /// Opening a hosted chat saves its row at once; an untouched one is not history.
     var isListedInHostedHistory: Bool {
-        id != nil && (!(messages ?? []).isEmpty || !(input ?? "").isEmpty)
+        id != nil && (!(messages ?? []).isEmpty || !(input ?? "").isEmpty || quotationDraftData != nil)
     }
 }
 

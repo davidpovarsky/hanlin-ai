@@ -391,11 +391,12 @@ struct ChatViewBottom: View {
         selectedDocumentsCount: Int,
         selectedPromptsCount: Int,
         selectedCapabilitiesCount: Int = 0,
+        hasQuotation: Bool = false,
         isResponding: Bool = false
     ) -> Bool {
         guard !isResponding else { return false }
         let hasText = !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        return hasText || selectedImagesCount > 0 || selectedDocumentsCount > 0 || selectedPromptsCount > 0 || selectedCapabilitiesCount > 0
+        return hasText || hasQuotation || selectedImagesCount > 0 || selectedDocumentsCount > 0 || selectedPromptsCount > 0 || selectedCapabilitiesCount > 0
     }
 
     @ScaledMetric(relativeTo: .body) var size_16: CGFloat = 16
@@ -850,7 +851,8 @@ struct ChatViewBottom: View {
     }
 
     private var hasComposerAccessories: Bool {
-        !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
+        chatRecord.quotationDraftData != nil
+            || !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
             || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty
             || !capabilityConfigurationsAreValid || !filteredCapabilitySuggestions.isEmpty
             || (showModelSuggestions && !filteredModels.isEmpty)
@@ -979,6 +981,7 @@ struct ChatViewBottom: View {
 
     private var attachmentOverheadHeightEstimate: CGFloat {
         var overhead: CGFloat = 0
+        if chatRecord.quotationDraftData != nil { overhead += 76 }
         if !selectedImages.isEmpty { overhead += 108 }
         if !selectedDocumentURLs.isEmpty { overhead += 58 }
         if !selectedURLs.isEmpty { overhead += 48 }
@@ -1070,6 +1073,14 @@ struct ChatViewBottom: View {
     // downstream composer host can position them without copying their state.
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
+            if let quotation = chatRecord.quotationDraft {
+                HanlinQuotationView(quotation: quotation) {
+                    chatRecord.quotationDraft = nil
+                    do { try context.save() } catch { print("Failed to remove the quotation: \(error)") }
+                }
+                .padding(.top, 12)
+                .padding(.horizontal, 12)
+            }
             imagePreviewSection
             documentPreviewSection
             linkPreviewSection
@@ -1507,6 +1518,7 @@ struct ChatViewBottom: View {
                         selectedDocumentsCount: selectedDocumentURLs.count,
                         selectedPromptsCount: selectedPrompts.count,
                         selectedCapabilitiesCount: attachedCapabilities.count,
+                        hasQuotation: chatRecord.quotationDraftData != nil,
                         isResponding: isResponding
                     ) && capabilityConfigurationsAreValid { onSendUser() }
                 },
@@ -1740,6 +1752,7 @@ struct ChatViewBottom: View {
                         || !selectedDocumentURLs.isEmpty
                         || !selectedPrompts.isEmpty
                         || !attachedCapabilities.isEmpty
+                        || chatRecord.quotationDraftData != nil
                         || !message.isEmpty {
                 let sendEnabled = Self.shouldEnableSend(
                     message: message,
@@ -1747,6 +1760,7 @@ struct ChatViewBottom: View {
                     selectedDocumentsCount: selectedDocumentURLs.count,
                     selectedPromptsCount: selectedPrompts.count,
                     selectedCapabilitiesCount: attachedCapabilities.count,
+                    hasQuotation: chatRecord.quotationDraftData != nil,
                     isResponding: isResponding
                 ) && capabilityConfigurationsAreValid
                 Button(action: onSendUser) {

@@ -28,9 +28,13 @@ public final class HanlinApplicationContext {
     /// `initialDraft` waits in the composer for the reader to send. It is never
     /// sent by itself and never replaces a draft that is already there; see
     /// `HanlinHostedConversation.initialDraftPlacement`.
+    ///
+    /// `initialQuotation` waits there too, beside whatever the reader has typed.
+    /// Only another quotation that is still unsent is kept instead of it.
     public func openHostedConversation(session: HanlinHostSession,
         store: (any HanlinConversationStore)? = nil,
         initialDraft: String? = nil,
+        initialQuotation: HanlinQuotation? = nil,
         messageAction: HanlinHostedMessageAction? = nil,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) throws -> HanlinHostedConversation {
@@ -75,10 +79,22 @@ public final class HanlinApplicationContext {
         }
         try validate()
         guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
+        let quotationPlacement = try placeQuotation(initialQuotation, in: id)
         let mount = HanlinHostedConversation(application: self, session: session, store: store,
-            initialDraft: initialDraft, messageAction: messageAction, validate: validate, services: services)
+            initialDraft: initialDraft, initialQuotationPlacement: quotationPlacement, messageAction: messageAction, validate: validate, services: services)
         hostedConversations[id] = mount
         return mount
+    }
+
+    private func placeQuotation(_ quotation: HanlinQuotation?, in id: UUID) throws
+        -> HanlinHostedConversation.InitialDraftPlacement {
+        guard let quotation else { return .noDraft }
+        let row = try record(id)
+        if let unsent = row.quotationDraft { return unsent == quotation ? .placed : .keptExistingDraft }
+        row.quotationDraft = quotation
+        do { try modelContainer.mainContext.save() }
+        catch { row.quotationDraft = nil; throw error }
+        return .placed
     }
 
     fileprivate func retire(_ mount: HanlinHostedConversation) {
@@ -294,11 +310,14 @@ public final class HanlinHostedConversation {
     /// False after `revoke()`, or after this chat was deleted from its history.
     public var isOpen: Bool { !revoked }
     public private(set) var initialDraftPlacement: InitialDraftPlacement
+    /// The same for `initialQuotation`, known as soon as the chat is open.
+    public let initialQuotationPlacement: InitialDraftPlacement
     private var initialDraft: String?
     private var composerHasOpened = false
 
     fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
-        store: (any HanlinConversationStore)?, initialDraft: String?, messageAction: HanlinHostedMessageAction?,
+        store: (any HanlinConversationStore)?, initialDraft: String?, initialQuotationPlacement: InitialDraftPlacement,
+        messageAction: HanlinHostedMessageAction?,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) {
         self.application = application
@@ -309,6 +328,7 @@ public final class HanlinHostedConversation {
         }
         self.initialDraft = draft
         self.initialDraftPlacement = draft == nil ? .noDraft : .waiting
+        self.initialQuotationPlacement = initialQuotationPlacement
         self.messageAction = messageAction
         self.check = validate
         self.services = services
