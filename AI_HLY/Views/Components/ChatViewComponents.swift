@@ -3156,7 +3156,7 @@ struct AICanvasView: View {
                     refineSelectedTextRequest()
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: isEditingCanvas ? "sparkle" : "arrowtriangle.up.circle.fill")
+                        Image(systemName: isEditingCanvas ? "sparkle" : "arrow.up.circle.fill")
                             .font(HanlinTypography.fixed(size: size_16, weight: .medium))
                             .symbolEffect(.breathe)
                         Text(isEditingCanvas
@@ -3443,7 +3443,7 @@ struct AICanvasView: View {
         if !selectedReadingLevel.isEmpty || !selectedLengthOption.isEmpty {
             Button(action: sendEditRequest) {
                 HStack(spacing: 4) {
-                    Image(systemName: isEditingCanvas ? "sparkle" : "arrowtriangle.up.circle.fill")
+                    Image(systemName: isEditingCanvas ? "sparkle" : "arrow.up.circle.fill")
                         .font(HanlinTypography.fixed(size: size_16, weight: .medium))
                         .symbolEffect(.breathe)
                     Text(isEditingCanvas

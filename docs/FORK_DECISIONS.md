@@ -125,3 +125,23 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   shows one host's chats. A chat that was opened but never written in is not listed.
 - **If undone:** rows in the full app that cannot be opened there.
 - **Test:** `historyListsOnlyThisHost`.
+
+### Send is an arrow in every composer
+- **What:** `arrow.up.circle.fill` where a filled triangle stood: the shared `HanlinChatSendButton`, the camera
+  screen, the web address row in knowledge writing, and the two canvas edit buttons.
+- **Why:** Owner decision, 2026-12-24: the triangle reads as "play", and the full conversation already used an arrow.
+- **Not changed on purpose:** the triangle in voice input stops a recording, and the downward ones in the quick
+  tools do not send a message.
+- **If undone:** the same action has two different icons again.
+- **Test:** `HanlinChatSendButtonTests`, `Scripts/SDK/tests/test_composer_source_contract.py`.
+
+### The composer always shows the model's own name and icon
+- **What:** The capsule draws `presentationName` (the identifier when there is no display name) and the icon from
+  `HanlinComposerModelCapsule`, which ends in one that exists: `defaultIcon` for an unknown company or a missing
+  asset, `circle.dotted.circle` for a missing symbol.
+- **Why:** Owner decision, 2026-12-24. A person must see which model answers. An empty symbol name, which is the
+  stored default, drew an empty space. The two texts without a model were looked up in the host's bundle, so other
+  apps showed them in Chinese.
+- **Rejected:** showing the assistant's name there.
+- **If undone:** a capsule without an icon, or in Chinese, comes back in some hosts.
+- **Test:** `HanlinComposerModelCapsuleTests`, `modelCapsulePlaceholdersAreTranslated`, and the source contract above.

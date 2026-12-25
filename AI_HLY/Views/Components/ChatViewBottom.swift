@@ -1778,28 +1778,24 @@ struct ChatViewBottom: View {
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
+    /// Always the chosen model's own name and icon, never the assistant's name (owner decision).
     @ViewBuilder
     private func composerModelCapsuleLabel(isOpen: Bool, accent: Color) -> some View {
         let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
         HStack(spacing: 5) {
             if let model {
-                if model.identity == "model" {
-                    if HanlinCoreAIModelCatalogAdapter.isNative(model) {
-                        Image(systemName: "cpu")
-                            .font(HanlinTypography.fixed(size: 13, weight: .semibold))
-                            .foregroundStyle(accent)
-                            .frame(width: 16, height: 16)
-                    } else {
-                        Image(hanlinAsset: getCompanyIcon(for: model.company ?? "Unknown"))
-                            .renderingMode(.original)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
-                    }
-                } else {
-                    Image(systemName: model.icon ?? "circle.dotted.circle")
+                // The fixed frame keeps the icon at every width; only the name truncates.
+                switch HanlinComposerModelCapsule.icon(for: model) {
+                case .symbol(let name):
+                    Image(systemName: name)
                         .font(HanlinTypography.fixed(size: 13, weight: .semibold))
                         .foregroundStyle(accent)
+                        .frame(width: 16, height: 16)
+                case .asset(let name):
+                    Image(hanlinAsset: name)
+                        .renderingMode(.original)
+                        .resizable()
+                        .scaledToFit()
                         .frame(width: 16, height: 16)
                 }
                 Text(model.presentationName)
@@ -1813,7 +1809,7 @@ struct ChatViewBottom: View {
                 Image(systemName: "cpu")
                     .font(HanlinTypography.fixed(size: 12, weight: .semibold))
                     .hanlinSecondaryForeground()
-                Text(modelTemp.isEmpty ? "加载模型..." : "选择模型")
+                Text(HanlinComposerModelCapsule.placeholder(isLoading: modelTemp.isEmpty))
                     .font(HanlinTypography.caption.weight(.medium))
                     .hanlinSecondaryForeground()
                     .lineLimit(1)

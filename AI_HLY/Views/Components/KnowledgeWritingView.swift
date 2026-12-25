@@ -377,7 +377,7 @@ struct KnowledgeWritingView: View {
                                 }
                             }
                         }) {
-                            Image(systemName: "arrowtriangle.up.circle.fill")
+                            Image(systemName: "arrow.up.circle.fill")
                                 .resizable()
                                 .frame(width: 44, height: 44)
                                 .foregroundStyle(isWeb ? HanlinHostStyle.original(.gray) : .accent(or: .hanlinHLBluefont))
