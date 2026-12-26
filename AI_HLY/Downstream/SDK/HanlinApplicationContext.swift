@@ -395,7 +395,11 @@ public final class HanlinHostedConversation {
 
     func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {
         try validate()
-        guard session.context.sceneID == sceneID, owner == nil || owner === candidate else {
+        // SwiftUI may build the same screen twice, for example in a sheet, and the first one's
+        // owner can outlive it. Refusing the second left a chat that could not send at all.
+        // An owner that is still answering keeps the chat.
+        guard session.context.sceneID == sceneID,
+              owner == nil || owner === candidate || owner?.hasHostedActivity == false else {
             throw HanlinHostError.staleContext
         }
         owner = candidate

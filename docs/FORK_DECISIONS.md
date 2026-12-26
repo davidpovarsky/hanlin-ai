@@ -265,3 +265,11 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   width left beside the three buttons, and "Claude4.5-Sonnet" was cut a few points short.
 - **Rejected:** smaller buttons (below the 44-point touch size); removing the arrows that say it opens a menu.
 - **Limit:** a longer name is still cut on iPhone.
+
+### A later screen of the same open chat takes over from an idle one
+- **What:** `HanlinHostedConversation.attach` accepts another session owner while the earlier one is idle.
+- **Why:** in Maayanot's sheet SwiftUI built the chat's screen twice. The first owner was still alive, so each
+  question was refused with "The original account, Space, document or scene is no longer current."
+- **Kept:** an owner that is still answering is not replaced, and another scene is still refused.
+- **Rejected:** dropping the check. Two screens could then write one chat at the same time.
+- **Test:** `aSecondScreenOfTheSameChatCanSend`.
