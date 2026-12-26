@@ -14,7 +14,8 @@ struct HanlinApplicationToolContributionTests {
     private static let schema = Data(#"{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}"#.utf8)
 
     private static func tool(alias: String = "contributed_read", localID: String = "read",
-                             guarantee: HanlinHostWriteGuarantee = .readOnly) throws -> HanlinHostTool {
+                             guarantee: HanlinHostWriteGuarantee = .readOnly,
+                             readRisk: HanlinRiskLevel = .read) throws -> HanlinHostTool {
         let logical = try HanlinLogicalToolID(providerInstanceID: .init(validating: "fixture.contribution"),
             localToolID: .init(validating: localID))
         let revision = try HanlinDescriptorRevision(1)
@@ -22,7 +23,7 @@ struct HanlinApplicationToolContributionTests {
             owner: .system, title: .init(["en": "Contributed fixture"]),
             summary: .init(["en": "Exercise the original application's contribution boundary"]),
             inputSchema: HanlinJSONSchemaDocument.decodeCanonicalJSON(schema, defaultDialect: .draft2020_12),
-            risk: guarantee == .readOnly ? .read : .write, presentation: .init())
+            risk: guarantee == .readOnly ? readRisk : .write, presentation: .init())
         return .init(route: .init(alias: alias, logicalToolID: logical, descriptorRevision: revision),
             descriptor: descriptor, writeGuarantee: guarantee, originalInputSchemaJSON: schema)
     }
@@ -31,7 +32,7 @@ struct HanlinApplicationToolContributionTests {
     /// Positive contribution calls below obtain their invocation from the real dispatcher.
     private static func invocation(tool: HanlinHostTool, session: HanlinHostSession,
                                    catalog: HanlinHostCatalog) throws -> HanlinHostInvocation {
-        let request = try HanlinToolInvocationRequest(id: .init(validating: UUID().uuidString),
+        let request = try HanlinToolInvocationRequest(id: .init(validating: UUID().uuidString.lowercased()),
             logicalToolID: tool.route.logicalToolID, aliasUsed: tool.route.alias,
             descriptorRevision: tool.route.descriptorRevision, routingTableRevision: catalog.revision,
             arguments: HanlinJSONValue.decodeCanonicalJSON(Data(arguments.utf8)),
@@ -51,7 +52,24 @@ struct HanlinApplicationToolContributionTests {
     }
 
     @MainActor
-    private final class Contributor: HanlinApplicationToolContributor {
+    private final class Contributor: HanlinApplicationReadDeliveryAuthority {
+        var authorityGeneration = UUID()
+        var deliveryChecks = 0
+        var capturedReads = 0
+
+        func readDeliveryCheck(for invocation: HanlinHostInvocation) throws
+            -> @MainActor @Sendable () throws -> Void {
+            capturedReads += 1
+            let generation = authorityGeneration
+            return { [weak self] in
+                guard let self else { throw HanlinHostError.staleContext }
+                self.deliveryChecks += 1
+                guard self.observedInvocation?.request.id == invocation.request.id,
+                      self.observedInvocation?.session == invocation.session,
+                      self.authorityGeneration == generation else { throw HanlinHostError.staleContext }
+            }
+        }
+
         let declarations: [HanlinHostTool]
         var onCatalog: (@MainActor @Sendable () async throws -> Void)?
         var onExecute: (@MainActor @Sendable (HanlinHostInvocation,
@@ -126,11 +144,12 @@ struct HanlinApplicationToolContributionTests {
             try container.mainContext.save()
             let namespace = try HanlinConversationNamespace(app: "contribution-fixture",
                 account: UUID().uuidString, workspace: "fixture", space: "fixture")
-            let target = child ? UUID() : row.id
+            let rowID = try #require(row.id)
+            let target = child ? UUID() : rowID
             let identity = HanlinHostSession(conversationID: target,
                 context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
             let store = HanlinAppConversationStore(context: container.mainContext, conversation: row,
-                namespace: namespace, conversationID: row.id, temporary: false,
+                namespace: namespace, conversationID: rowID, temporary: false,
                 childConversationID: child ? target : nil)
             let state = State()
             let host = HanlinAppHostIntegration(identity: identity, store: store, isCurrent: { state.current })
@@ -409,6 +428,85 @@ struct HanlinApplicationToolContributionTests {
         } catch HanlinHostError.cancelled {}
     }
 
+    @Test(arguments: [false, true])
+    func finalReadCheckRejectsProductRevocationDuringCatalogRefresh(_ revoked: Bool) async throws {
+        try await withFixture { f in
+            let read = try Self.tool()
+            let contribution = Contributor([read])
+            _ = try await f.start(contribution)
+            contribution.onExecute = { [weak contribution] invocation, _ in
+                contribution?.onCatalog = { [weak contribution] in
+                    await Task.yield()
+                    if revoked { contribution?.authorityGeneration = UUID() }
+                }
+                return Self.receipt(invocation)
+            }
+            let receipt = try await f.dispatch(read)
+            #expect(contribution.capturedReads == 1)
+            #expect(contribution.deliveryChecks == 1)
+            #expect(contribution.calls == 1)
+            #expect(receipt.effectState == .confirmedNoEffect)
+            switch receipt.result.outcome {
+            case .completed(let values):
+                #expect(!revoked)
+                #expect(values == [.text("contributed receipt")])
+            case .failed:
+                #expect(revoked)
+                let bytes = try JSONEncoder().encode(receipt)
+                #expect(!String(decoding: bytes, as: UTF8.self).contains("contributed receipt"))
+            default:
+                Issue.record("Unexpected contributed read outcome")
+            }
+        }
+    }
+
+    @Test func sensitiveReadRequiresAnEffectiveGrantThroughDelivery() async throws {
+        try await withFixture { f in
+            let read = try Self.tool(readRisk: .sensitiveRead)
+            let contribution = Contributor([read])
+            _ = try await f.start(contribution)
+            f.host.confirmInvocation = { [weak f] _, scope in
+                guard let f else { return false }
+                f.state.confirmationCount += 1
+                return !f.state.allowRememberedGrant || f.remember(scope)
+            }
+
+            let missing = try await f.dispatch(read)
+            #expect(missing.effectState == .notDispatched)
+            #expect(contribution.calls == 0)
+
+            f.state.allowRememberedGrant = true
+            let allowed = try await f.dispatch(read)
+            let admitted = try #require(contribution.observedInvocation)
+            #expect(allowed.result.invocationID == admitted.request.id)
+            #expect(allowed.result.logicalToolID == read.route.logicalToolID)
+            guard case .completed(let values) = allowed.result.outcome else {
+                Issue.record("An authorized sensitive read did not complete")
+                return
+            }
+            #expect(values == [.text("contributed receipt")])
+            f.revokeGrants()
+
+            contribution.onExecute = { [weak f] invocation, _ in
+                await Task.yield()
+                f?.revokeGrants()
+                return Self.receipt(invocation)
+            }
+            let revoked = try await f.dispatch(read)
+            #expect(contribution.calls == 2)
+            #expect(f.state.confirmationCount == 3)
+            #expect(revoked.effectState == .confirmedNoEffect)
+            #expect(revoked.result.invocationID != admitted.request.id)
+            #expect(revoked.result.invocationID == contribution.observedInvocation?.request.id)
+            guard case .failed = revoked.result.outcome else {
+                Issue.record("Revoked read returned a result")
+                return
+            }
+            let bytes = try JSONEncoder().encode(revoked)
+            #expect(!String(decoding: bytes, as: UTF8.self).contains("contributed receipt"))
+        }
+    }
+
     @Test func effectiveConsentIsCheckedWithoutAnotherPromptAndCancellationStopsFurtherWork() async throws {
         try await withFixture { f in
             let write = try Self.tool(alias: "contributed_write", localID: "write", guarantee: .hostManagedMutation)
@@ -490,6 +588,8 @@ struct HanlinApplicationToolContributionTests {
             } catch HanlinHostError.staleContext {}
             #expect(contribution.calls == 1)
             #expect(f.state.confirmationCount == 1)
+            #expect(contribution.capturedReads == 0)
+            #expect(contribution.deliveryChecks == 0)
             let committed = try #require(f.state.committedReceipt)
             let session = try #require(f.session)
             let retained = await session.dispatcher.receipts(for: f.identity)
