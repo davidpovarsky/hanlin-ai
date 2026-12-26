@@ -314,7 +314,7 @@ final class HanlinAISDKToolAdapter {
         let schema = LoadSkillTool.schema
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
         let description = (schema["function"] as? [String: Any])?["description"] as? String ?? ""
-        let inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let inputSchemaData = try HanlinToolSchemaData.encode(parameters)
 
         return HanlinAISDKToolDefinition(
             name: LoadSkillTool.toolName,
@@ -400,7 +400,7 @@ final class HanlinAISDKToolAdapter {
         let schema = ReadSkillResourceTool.schema
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
         let description = (schema["function"] as? [String: Any])?["description"] as? String ?? ""
-        let inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let inputSchemaData = try HanlinToolSchemaData.encode(parameters)
 
         return HanlinAISDKToolDefinition(
             name: ReadSkillResourceTool.toolName,
@@ -482,7 +482,7 @@ final class HanlinAISDKToolAdapter {
         let schema = ToolSearchTool.schema
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
         let description = (schema["function"] as? [String: Any])?["description"] as? String ?? ""
-        let inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let inputSchemaData = try HanlinToolSchemaData.encode(parameters)
 
         return HanlinAISDKToolDefinition(
             name: ToolSearchTool.toolName,
@@ -567,7 +567,7 @@ final class HanlinAISDKToolAdapter {
         let schema = ReadToolResultTool.schema
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
         let description = (schema["function"] as? [String: Any])?["description"] as? String ?? ""
-        let inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let inputSchemaData = try HanlinToolSchemaData.encode(parameters)
 
         return HanlinAISDKToolDefinition(
             name: ReadToolResultTool.toolName,
@@ -647,7 +647,7 @@ final class HanlinAISDKToolAdapter {
         let schema = ToolSchemaDecorator.reportProgressSchema()
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
         let description = (schema["function"] as? [String: Any])?["description"] as? String ?? ""
-        let inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let inputSchemaData = try HanlinToolSchemaData.encode(parameters)
 
         return HanlinAISDKToolDefinition(
             name: ToolSchemaDecorator.reportProgressName,
@@ -708,9 +708,9 @@ final class HanlinAISDKToolAdapter {
             // Host metadata is appended at the existing decorator boundary. The original
             // business schema must survive that projection exactly before it can execute.
             try HanlinHostSchemaValidation.requireSameValue(originalJSON: original,
-                projectedJSON: JSONSerialization.data(withJSONObject: (preparedTools.authority.schemasByAlias[alias]?["function"] as? [String: Any])?["parameters"] ?? parameters, options: [.sortedKeys]))
-            inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
-        } else { inputSchemaData = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys]) }
+                projectedJSON: HanlinToolSchemaData.encode((preparedTools.authority.schemasByAlias[alias]?["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? parameters))
+            inputSchemaData = try HanlinToolSchemaData.encode(parameters)
+        } else { inputSchemaData = try HanlinToolSchemaData.encode(parameters) }
 
         return HanlinAISDKToolDefinition(
             name: alias,
@@ -1025,5 +1025,28 @@ final class HanlinAISDKToolAdapter {
             resultReference: resultRef,
             isError: !isSuccess
         )
+    }
+}
+
+/// Writes a tool's Foundation schema as JSON without changing its numbers.
+enum HanlinToolSchemaData {
+    /// JSONSerialization writes the Double 0.1 as 0.10000000000000001. The hosted agent
+    /// session compares schemas as exact decimals, so one such default refused every message.
+    static func encode(_ schema: [String: Any]) throws -> Data {
+        try JSONSerialization.data(withJSONObject: exact(schema), options: [.sortedKeys])
+    }
+
+    private static func exact(_ value: Any) -> Any {
+        switch value {
+        case let object as [String: Any]: return object.mapValues(exact)
+        case let array as [Any]: return array.map(exact)
+        // Integers, booleans and decimals are already written exactly.
+        case is NSDecimalNumber: return value
+        case let number as NSNumber where CFGetTypeID(number) == CFNumberGetTypeID()
+            && CFNumberIsFloatType(number) && number.doubleValue.isFinite:
+            // Swift's description is the shortest text that reads back as the same Double.
+            return NSDecimalNumber(string: "\(number.doubleValue)", locale: Locale(identifier: "en_US_POSIX"))
+        default: return value
+        }
     }
 }

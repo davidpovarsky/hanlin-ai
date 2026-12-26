@@ -1,4 +1,5 @@
 import Foundation
+import HanlinAgentCore
 import HanlinPlatformContracts
 import HanlinChatCore
 import AISDKProviderUtils
@@ -480,5 +481,24 @@ private final class ManagedAtomicArray<T>: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         return elements[index]
+    }
+}
+
+@Suite("Tool schema bytes")
+struct HanlinToolSchemaDataTests {
+    /// A default of 0.1 once refused every message of a hosted chat.
+    @Test func aDecimalDefaultPassesTheHostedComparison() throws {
+        let data = try HanlinToolSchemaData.encode(["type": "object", "properties": [
+            "interval": ["type": "number", "default": 0.1, "minimum": 1e-7],
+            "list": ["type": "array", "default": [0.3, 2.5]]
+        ]])
+        #expect(try HanlinHostSchemaValidation.providerSchema(data) == data)
+        #expect(String(decoding: data, as: UTF8.self).contains("\"default\":0.1,"))
+    }
+
+    @Test func integersAndBooleansStayAsTheyWere() throws {
+        let data = try HanlinToolSchemaData.encode(["additionalProperties": false, "maximum": Int64.max, "minimum": 1])
+        #expect(String(decoding: data, as: UTF8.self)
+            == "{\"additionalProperties\":false,\"maximum\":9223372036854775807,\"minimum\":1}")
     }
 }

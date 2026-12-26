@@ -273,3 +273,27 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Kept:** an owner that is still answering is not replaced, and another scene is still refused.
 - **Rejected:** dropping the check. Two screens could then write one chat at the same time.
 - **Test:** `aSecondScreenOfTheSameChatCanSend`.
+
+- **Correction (2026-12-26):** this was only part of the cause. The box stayed too short after it because the lines
+  were counted wrongly; see "The composer counts lines in the measured height".
+
+### The composer counts lines in the measured height
+- **What:** `visualLineLimit` gives the text container the height from `sizeThatFits` before it counts lines, in TextKit 2
+  as it already did in TextKit 1, and then restores the container.
+- **Why:** an editor that does not scroll has a container only as high as its box. When the text needed one more line than
+  the box had, TextKit 2 left that line out. The count was then "incomplete", and the height fell back to two lines. Measured
+  with the draft from Maayanot (reference, empty line, Genesis 1:3): needed 104 pt, published 60 pt, for every editor
+  width from 180 to 216 pt, and in the hosting composer at every tested width from 300 to 398 pt.
+- **If undone:** a draft present at opening loses its last line whenever the real width is narrower than the 240 pt of the
+  first measurement and one more line is needed.
+- **Rejected:** `invalidateLayout` before counting again. The container stays too low and the result is the same.
+- **Test:** `countsLinesBelowTheBox` and `wholeDraftAtOpening` in `NativeMultilineTextEditorHeightTests` fail without it.
+
+### Tool schemas are written with the number the tool declared
+- **What:** `HanlinToolSchemaData.encode` writes the assistant's tool schemas; a Double is written as its shortest
+  decimal.
+- **Why:** JSONSerialization writes 0.1 as 0.10000000000000001. The hosted session compares schemas as exact
+  decimals, so one media tool with the default 0.1 refused every message in a hosted chat
+  ("HanlinHostSchemaValidation.Failure - 2").
+- **Rejected:** comparing as Double. Two different large integers would then count as equal.
+- **Test:** `HanlinToolSchemaDataTests`.

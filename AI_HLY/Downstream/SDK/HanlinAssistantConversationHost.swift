@@ -256,7 +256,7 @@ private final class HanlinAssistantToolSource: HanlinOriginalToolSource {
         guard let function = schema["function"] as? [String: Any],
               let name = function["name"] as? String,
               let parameters = function["parameters"] as? [String: Any] else { throw HanlinHostError.invalidArguments }
-        let bytes = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+        let bytes = try HanlinToolSchemaData.encode(parameters)
         return .init(name: name, description: function["description"] as? String ?? "", inputSchemaData: bytes,
             execute: { [weak self] arguments, callID in
                 guard let self else { throw HanlinHostError.staleContext }
