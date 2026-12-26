@@ -206,7 +206,7 @@ public struct TorahPhotoStudyCaptureView: View {
             )) {
                 if let localSource { TorahSourceReaderView(deepLink: localSource) }
             }
-            .alert(Text("Maktabah", bundle: HanlinLocalization.bundle), isPresented: Binding(
+            .alert(Text("Maayanot", tableName: "PhotoStudy", bundle: HanlinLocalization.bundle), isPresented: Binding(
                 get: { statusMessage != nil },
                 set: { if !$0 { statusMessage = nil } }
             )) {
@@ -358,12 +358,12 @@ public struct TorahPhotoStudyCaptureView: View {
                 .disabled(presentation.sourceToOpen == nil)
                 .accessibilityIdentifier("hanlin-torah-open-source")
 
-                Button(action: openInMaktabah) {
-                    Label(String(localized: "Open in Maktabah", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
+                Button(action: openInMaayanot) {
+                    Label(String(localized: "Open in Maayanot", table: "PhotoStudy", bundle: HanlinLocalization.bundle), systemImage: "arrow.up.forward.app")
                         .font(HanlinTypography.subheadline)
                 }
                 .disabled(presentation.sourceToOpen == nil)
-                .accessibilityIdentifier("hanlin-torah-open-maktabah")
+                .accessibilityIdentifier("hanlin-torah-open-maayanot")
 
                 Spacer()
 
@@ -538,14 +538,14 @@ public struct TorahPhotoStudyCaptureView: View {
         }
     }
 
-    private func openInMaktabah() {
+    private func openInMaayanot() {
         guard let link = presentation.sourceToOpen,
-              let url = link.url(scheme: "maktabah") else { return }
+              let url = link.url(scheme: "maayanot") else { return }
         #if canImport(UIKit)
-        if UIApplication.shared.canOpenURL(url) {
-            UIApplication.shared.open(url)
-        } else {
-            statusMessage = String(localized: "Maktabah is not installed on this device.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
+        // Asks iOS to open it rather than whether it can: canOpenURL also refuses a scheme the host did not declare.
+        UIApplication.shared.open(url) { opened in
+            guard !opened else { return }
+            statusMessage = String(localized: "Maayanot is not installed on this device.", table: "PhotoStudy", bundle: HanlinLocalization.bundle)
         }
         #endif
     }
