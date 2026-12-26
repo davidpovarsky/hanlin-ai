@@ -33,6 +33,8 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var contextGeneration: UUID?
     private var activeUIRunID: UUID?
     var hasHostedActivity: Bool { activeUIRunID != nil || inlineToolIsRunning }
+    /// Also true while a request is being prepared, before it has a run.
+    var holdsHostedChat: Bool { starting || hasHostedActivity }
     private(set) var completedHostedRows: Set<UUID> = []
     @ObservationIgnored private var activeReference: HanlinAppAgentRowReference?
     @ObservationIgnored private weak var activeUserOperation: RuntimeUserOperation?

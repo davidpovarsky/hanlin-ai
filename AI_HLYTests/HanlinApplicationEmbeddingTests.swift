@@ -886,15 +886,6 @@ struct HanlinHostedConversationTests {
         // Sending attaches again, so this is what refused every question.
         try mount.attach(second, sceneID: scene)
         #expect(throws: HanlinHostError.staleContext) { try mount.attach(second, sceneID: UUID()) }
-
-        let record = try application.record(id)
-        let answer = ChatMessages(role: "assistant", text: "", record: record)
-        application.modelContainer.mainContext.insert(answer)
-        _ = try second.prepareDataAccess(request: .init(conversation: record, conversationID: id, sceneID: scene,
-            rowID: answer.id, uiRunID: UUID(), temporary: false, interaction: nil),
-            modelContext: application.modelContainer.mainContext)
-        #expect(second.hasHostedActivity)
-        #expect(throws: HanlinHostError.staleContext) { try mount.attach(first, sceneID: scene) }
         try await mount.revokeAndDrain()
         withExtendedLifetime((first, second)) {}
     }

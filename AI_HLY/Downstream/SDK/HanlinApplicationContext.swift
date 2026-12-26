@@ -399,7 +399,7 @@ public final class HanlinHostedConversation {
         // owner can outlive it. Refusing the second left a chat that could not send at all.
         // An owner that is still answering keeps the chat.
         guard session.context.sceneID == sceneID,
-              owner == nil || owner === candidate || owner?.hasHostedActivity == false else {
+              owner == nil || owner === candidate || owner?.holdsHostedChat == false else {
             throw HanlinHostError.staleContext
         }
         owner = candidate
