@@ -23,6 +23,15 @@ public protocol HanlinApplicationToolContributor: Sendable {
         async throws -> HanlinHostExecutionResult
 }
 
+/// Adopt for reads whose authority depends on product state outside the SDK.
+/// Capture an immutable witness for this invocation before suspension. The
+/// returned check must synchronously reject a changed lifetime, selection,
+/// revision or permission, including changes away and back to the same values.
+public protocol HanlinApplicationReadDeliveryAuthority: HanlinApplicationToolContributor {
+    @MainActor func readDeliveryCheck(for invocation: HanlinHostInvocation) throws
+        -> @MainActor @Sendable () throws -> Void
+}
+
 extension HanlinApplicationHostServices {
     /// Installs once into the concrete original Host and returns these same
     /// services, including their private provenance, optional ports and observers.
@@ -374,6 +383,13 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
         if let contribution = toolContribution, contribution.source.recognizes(invocation) {
             do {
                 try Task.checkCancellation()
+                let productCheck: (@MainActor @Sendable () throws -> Void)?
+                if invocation.writeGuarantee == .readOnly,
+                   let authority = contribution.source as? any HanlinApplicationReadDeliveryAuthority {
+                    productCheck = try authority.readDeliveryCheck(for: invocation)
+                } else {
+                    productCheck = nil
+                }
                 _ = try await context(for: invocation.session)
                 let source = catalogSource
                 let profile = selectedProfile
@@ -384,7 +400,7 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
                         && $0.route.descriptorRevision == invocation.request.descriptorRevision
                 }) else { throw HanlinHostError.unknownTool }
                 let contributionID = contribution.id
-                let validateSource: @MainActor @Sendable () async throws -> Void = { [weak self, weak session = splitSession] in
+                let validateLifetime: @MainActor @Sendable () throws -> Void = { [weak self, weak session = splitSession] in
                     guard let self, let session, self.splitSession === session, !session.isInvalidated,
                           session.identity == invocation.session, self.toolContribution?.id == contributionID,
                           self.catalogSource == source, self.selectedProfile == profile,
@@ -394,15 +410,19 @@ final class HanlinAppHostIntegration: HanlinHostIntegration, HanlinHostAgentProf
                     if let profile, profile.exposure(for: Self.capabilityReference(for: entry)) == .disabled {
                         throw HanlinHostError.denied
                     }
-                    guard await session.dispatcher.isReserved(invocation) else { throw HanlinHostError.resultMismatch }
-                    guard self.splitSession === session, !session.isInvalidated,
-                          self.toolContribution?.id == contributionID, self.catalogSource == source,
-                          self.selectedProfile == profile, self.contributionIsPermitted(entry) else {
-                        throw HanlinHostError.staleContext
+                }
+                let validateSource: @MainActor @Sendable () async throws -> Void = { [weak session = splitSession] in
+                    try validateLifetime()
+                    guard let session, await session.dispatcher.isReserved(invocation) else {
+                        throw HanlinHostError.resultMismatch
                     }
+                    try validateLifetime()
                 }
                 return await originalExecution.executeContribution(invocation, tool: entry,
-                    validateSource: validateSource) { validateCurrent in
+                    validateSource: validateSource, validateReadDelivery: {
+                        try validateLifetime()
+                        try productCheck?()
+                    }) { validateCurrent in
                     try await contribution.source.execute(invocation, progress: progress,
                         validateCurrent: validateCurrent)
                 }
