@@ -14,6 +14,23 @@ struct HanlinHostSurfaceStyleTests {
     private let red = HostSurfaceColor(red: 190, green: 20, blue: 30)
     private let blue = HostSurfaceColor(red: 20, green: 30, blue: 190)
 
+    /// At the lowest window height a quotation and the composer need more room than there is.
+    @Test func aComposerTallerThanTheWindowKeepsItsLowerEdge() {
+        var frame = CGRect.zero
+        let view = HanlinChatView(shell: .init(id: "test", title: "Test")) { Color.clear } composer: {
+            Color.red.frame(height: 300).onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+        }.ignoresSafeArea()
+        let controller = UIHostingController(rootView: view)
+        let window = UIWindow(frame: .init(x: 0, y: 0, width: 320, height: 180))
+        window.rootViewController = controller
+        window.isHidden = false
+        defer { window.isHidden = true }
+        controller.view.layoutIfNeeded()
+        RunLoop.main.run(until: .now + 0.2)
+        #expect(frame.height == 300)
+        #expect(abs(frame.maxY - 180) < 1)
+    }
+
     @Test func originalStyleLeavesEveryNewOverrideAbsent() {
         let original = HanlinHostSurface.original
         #expect(original.title == nil && original.background == nil && original.accent == nil)

@@ -297,3 +297,17 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   ("HanlinHostSchemaValidation.Failure - 2").
 - **Rejected:** comparing as Double. Two different large integers would then count as equal.
 - **Test:** `HanlinToolSchemaDataTests`.
+
+### What a reader sees when a hosted chat fails
+- **What:** `HanlinHostError` has its text in Hebrew too; an error without a text of its own is shown as one general
+  sentence (`HanlinHostedText.message(for:)`).
+- **Why:** the Hebrew chat showed English sentences and "HanlinHostSchemaValidation.Failure error 2".
+- **Rejected:** a string catalogue for `HanlinHostContracts`. The module has no resources and also builds on Linux.
+- **Test:** `everyRefusalHasAHebrewTextWithoutATypeName`, `aSendErrorNeverShowsATypeName`.
+
+### A low window keeps the composer's lower edge
+- **What:** `HanlinChatView` gives its stack the window's height with bottom alignment.
+- **Why:** at the lowest height of a host's sheet (240 pt) a waiting quotation made the composer taller than the
+  window. SwiftUI centred the overflow, so the send button left the screen.
+- **Rejected:** hiding the quotation or raising the window. Both change what the person chose.
+- **Test:** `aComposerTallerThanTheWindowKeepsItsLowerEdge`.

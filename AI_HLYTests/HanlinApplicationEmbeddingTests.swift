@@ -24,6 +24,17 @@ struct HanlinApplicationEmbeddingTests {
         #expect(rows.count == 2)
     }
 
+    @Test
+    func aSendErrorNeverShowsATypeName() {
+        enum Internal: Error { case first, second }
+        #expect(!HanlinHostedText.message(for: Internal.second).contains("Internal"))
+        #expect(HanlinHostedText.message(for: HanlinHostError.denied) == HanlinHostError.denied.localizedDescription)
+        let offline = URLError(.notConnectedToInternet)
+        #expect(HanlinHostedText.message(for: offline) == offline.localizedDescription)
+        let provider = NSError(domain: "provider", code: 401, userInfo: [NSLocalizedDescriptionKey: "refused"])
+        #expect(HanlinHostedText.message(for: provider) == "refused")
+    }
+
     private func container() throws -> ModelContainer {
         try ModelContainer(for: APIKeys.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))

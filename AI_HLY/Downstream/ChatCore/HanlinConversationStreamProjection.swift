@@ -400,7 +400,7 @@ final class HanlinConversationStreamProjection {
         agentCoordinator.fail(error)
         groupBeginMessage.agentRun = agentCoordinator.run
         if let row = messages.last(where: { $0.role == "assistant" }) {
-            row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), error.localizedDescription)
+            row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), HanlinHostedText.message(for: error))
             row.role = "error"
             row.modelDisplayName = "system"
         }

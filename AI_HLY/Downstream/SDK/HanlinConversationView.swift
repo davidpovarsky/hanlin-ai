@@ -220,6 +220,15 @@ enum HanlinHostedText {
     static func string(_ key: String.LocalizationValue) -> String {
         String(localized: key, table: "HostedConversations", bundle: HanlinLocalization.bundle)
     }
+
+    /// Foundation describes a Swift error that has no text of its own by its type and number,
+    /// such as "HanlinHostSchemaValidation.Failure error 2", which tells a reader nothing.
+    static func message(for error: any Error) -> String {
+        if let text = (error as? any LocalizedError)?.errorDescription { return text }
+        // Errors of the system, such as no connection, have a localized text.
+        if error is any CustomNSError || type(of: error) is NSError.Type { return error.localizedDescription }
+        return string("Something went wrong inside the app. You can try again.")
+    }
 }
 
 /// The saved chats of one host, newest first. Chats of other hosts and of the

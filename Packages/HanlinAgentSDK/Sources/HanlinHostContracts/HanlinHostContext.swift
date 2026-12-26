@@ -6,7 +6,37 @@ public enum HanlinHostError: String, Error, Codable, Sendable, LocalizedError {
     case unsupportedConditionalWrite, invalidArguments, denied, cancelled, deadlineExceeded
     case duplicateInvocation, idempotencyConflict, resultMismatch, outputLimitExceeded
     case unresolvedWrite, unsupportedProviderCapability, storeConflict, invalidRecord, storageLimitExceeded
-    public var errorDescription: String? {
+    public var errorDescription: String? { description(language: Locale.preferredLanguages.first ?? "en") }
+
+    /// Chat screens show this text as it is. The module has no resources, so both languages stay here,
+    /// where a new case cannot be added without its Hebrew.
+    func description(language: String) -> String {
+        // "iw" is the old code for Hebrew.
+        language.hasPrefix("he") || language.hasPrefix("iw") ? hebrewDescription : englishDescription
+    }
+
+    private var hebrewDescription: String {
+        switch self {
+        case .staleContext, .invalidContext: "הספר או החלון השתנו בינתיים. אפשר לסגור את השיחה, לפתוח אותה שוב ולנסות."
+        case .unsupportedConditionalWrite: "אי אפשר לבצע כאן את השינוי בבטחה. דבר לא השתנה."
+        case .unresolvedWrite: "ייתכן שהפעולה הקודמת כבר בוצעה. כדאי לבדוק לפני שמנסים שוב."
+        case .denied: "הפעולה הזאת אינה מותרת כאן."
+        case .cancelled: "הפעולה בוטלה. אם היא כבר התחילה, כדאי לבדוק מה נשמר."
+        case .unknownTool, .duplicateAlias: "הכלים של העוזר אינם זמינים כרגע."
+        case .duplicateInvocation, .idempotencyConflict: "הפעולה הזאת כבר נשלחה, ולכן לא בוצעה פעם נוספת."
+        case .unsupportedVersion: "השיחה נשמרה בגרסה שאינה נתמכת כאן."
+        case .invalidArguments: "הבקשה לא הובנה ולכן לא בוצעה."
+        case .deadlineExceeded: "הפעולה ארכה יותר מדי זמן ונעצרה."
+        case .resultMismatch: "התקבלה תשובה שאינה מתאימה לבקשה."
+        case .outputLimitExceeded: "התשובה ארוכה מדי ואי אפשר להציג אותה."
+        case .unsupportedProviderCapability: "המודל שנבחר אינו תומך בבקשה הזאת. אפשר לבחור מודל אחר."
+        case .storeConflict: "השיחה השתנתה בזמן השמירה. יש לפתוח אותה שוב לפני שממשיכים."
+        case .invalidRecord: "אי אפשר לקרוא את השיחה השמורה. הנתונים המקוריים נשמרו."
+        case .storageLimitExceeded: "השיחה ארוכה מדי לשמירה. אפשר להמשיך בשיחה חדשה."
+        }
+    }
+
+    private var englishDescription: String {
         switch self {
         case .staleContext, .invalidContext: "The original account, Space, document or scene is no longer current."
         case .unsupportedConditionalWrite: "This host cannot perform an atomic conditional edit. No write was dispatched."

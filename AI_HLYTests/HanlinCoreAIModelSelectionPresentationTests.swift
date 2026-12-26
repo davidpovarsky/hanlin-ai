@@ -27,6 +27,15 @@ struct HanlinCoreAIModelSelectionPresentationTests {
     }
 
     @Test
+    func aCustomProviderHeadsItsModelsWithItsNameAndNotItsIdentifier() {
+        let custom = APIKeys(name: "ספק לדוגמה", company: "AI.CUSTOM.1111", isHidden: false, from: .custom)
+        let nameless = APIKeys(name: " ", company: "ai.custom.2222", isHidden: false, from: .custom)
+        #expect(HanlinModelPickerPopover.groupTitle("AI.CUSTOM.1111", providers: [custom, nameless]) == "ספק לדוגמה")
+        #expect(HanlinModelPickerPopover.groupTitle("AI.CUSTOM.2222", providers: [custom, nameless]) == "AI.CUSTOM.2222")
+        #expect(HanlinModelPickerPopover.groupTitle("OPENAI", providers: [custom]) == "OPENAI")
+    }
+
+    @Test
     func nativeVisibilityPreservesOriginalIndicesWithoutInventingAProvider() {
         let models = [
             model("Remote", position: 0),

@@ -2293,7 +2293,7 @@ struct ChatView: View {
             }
             capabilityData = capabilityAttachments.isEmpty ? nil : try JSONEncoder().encode(capabilityAttachments)
         } catch {
-            capabilitySendError = error.localizedDescription
+            capabilitySendError = HanlinHostedText.message(for: error)
             showsCapabilitySendError = true
             return
         }

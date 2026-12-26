@@ -132,6 +132,13 @@ struct HanlinModelPickerPopover: View {
         var id: String { provider }
     }
 
+    /// A provider the person added has a generated identifier, which says nothing as a heading.
+    static func groupTitle(_ company: String, providers: [APIKeys]) -> String {
+        guard let row = providers.first(where: { $0.company?.uppercased() == company }), row.from == .custom,
+              let name = row.name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else { return company }
+        return name
+    }
+
     private var providerGroups: [ProviderGroup] {
         var order: [String] = []
         var grouped: [String: [Int]] = [:]
@@ -316,7 +323,7 @@ struct HanlinModelPickerPopover: View {
                 LazyVStack(alignment: .leading, spacing: 10) {
                     ForEach(groups) { group in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(group.provider)
+                            Text(Self.groupTitle(group.provider, providers: providers))
                                 .font(HanlinTypography.caption2.weight(.semibold))
                                 .hanlinSecondaryForeground()
                                 .padding(.horizontal, 10)
