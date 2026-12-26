@@ -1,3 +1,4 @@
+import AISDKProvider
 import Foundation
 import HanlinHostContracts
 import HanlinLocalization
@@ -33,6 +34,10 @@ struct HanlinApplicationEmbeddingTests {
         #expect(HanlinHostedText.message(for: offline) == offline.localizedDescription)
         let provider = NSError(domain: "provider", code: 401, userInfo: [NSLocalizedDescriptionKey: "refused"])
         #expect(HanlinHostedText.message(for: provider) == "refused")
+        let key = APICallError(message: "Incorrect API key provided: made-up", url: "https://example.com", requestBodyValues: nil, statusCode: 401)
+        #expect(!HanlinHostedText.message(for: key).contains("made-up"))
+        let request = APICallError(message: "max_tokens is too large", url: "https://example.com", requestBodyValues: nil, statusCode: 400)
+        #expect(HanlinHostedText.message(for: request) == request.localizedDescription)
     }
 
     private func container() throws -> ModelContainer {

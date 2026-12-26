@@ -300,8 +300,10 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 
 ### What a reader sees when a hosted chat fails
 - **What:** `HanlinHostError` has its text in Hebrew too; an error without a text of its own is shown as one general
-  sentence (`HanlinHostedText.message(for:)`).
+  sentence (`HanlinHostedText.message(for:)`). A provider's refusal of the key, credit, model or rate, and a fault
+  of its service, have texts of ours; other answers of a provider are shown as they came.
 - **Why:** the Hebrew chat showed English sentences and "HanlinHostSchemaValidation.Failure error 2".
+  A refused key was "invalid x-api-key", and some providers repeat a part of the key in that answer.
 - **Rejected:** a string catalogue for `HanlinHostContracts`. The module has no resources and also builds on Linux.
 - **Test:** `everyRefusalHasAHebrewTextWithoutATypeName`, `aSendErrorNeverShowsATypeName`.
 
