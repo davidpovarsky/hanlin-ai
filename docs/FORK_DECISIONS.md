@@ -92,3 +92,17 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **If undone:** text that wraps more after a resize is cut at the edges of the box.
 - **Test:** `NativeMultilineTextEditorHeightTests`. `laterWidthChange` fails on the old code. The opening case
   passes on both, so it guards the behaviour but does not prove what happened in Maayanot.
+- **Correction (2026-12-26):** this was only part of the cause. The box stayed too short after it because the lines
+  were counted wrongly; see "The composer counts lines in the measured height".
+
+### The composer counts lines in the measured height
+- **What:** `visualLineLimit` gives the text container the height from `sizeThatFits` before it counts lines, in TextKit 2
+  as it already did in TextKit 1, and then restores the container.
+- **Why:** an editor that does not scroll has a container only as high as its box. When the text needed one more line than
+  the box had, TextKit 2 left that line out. The count was then "incomplete", and the height fell back to two lines. Measured
+  with the draft from Maayanot (reference, empty line, Genesis 1:3): needed 104 pt, published 60 pt, for every editor
+  width from 180 to 216 pt, and in the hosting composer at every tested width from 300 to 398 pt.
+- **If undone:** a draft present at opening loses its last line whenever the real width is narrower than the 240 pt of the
+  first measurement and one more line is needed.
+- **Rejected:** `invalidateLayout` before counting again. The container stays too low and the result is the same.
+- **Test:** `countsLinesBelowTheBox` and `wholeDraftAtOpening` in `NativeMultilineTextEditorHeightTests` fail without it.
