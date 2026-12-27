@@ -7,7 +7,7 @@
 - `torah_get_section`: Retrieves canonical passage text and context.
 - `torah_get_links`: Retrieves commentaries (Rashi, Tosafot) and cross-references.
 - `torah_get_topics`: Retrieves conceptual tags.
-- `torah_open_source`: Navigates to source in Hanlin or Maktabah.
+- `torah_open_source`: Navigates to source in Hanlin or Maayanot.
 
 ## Results Contract
 - `status`: Must be one of `verified`, `ambiguous`, `notFound`, `insufficientImage`, `corpusUnavailable`.
