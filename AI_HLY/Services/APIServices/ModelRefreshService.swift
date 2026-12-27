@@ -193,22 +193,31 @@ class ModelRefreshService {
     @TaskLocal private static var requestSession: URLSession = .shared
     @MainActor private static var lastCatalogAttempt: Date?
 
-    @MainActor static func refreshOpenRouterMetadata(in context: ModelContext) async {
+    @MainActor static func refreshOpenRouterMetadata(
+        in context: ModelContext,
+        load: @Sendable (URLRequest) async throws -> (Data, URLResponse) = { try await URLSession.shared.data(for: $0) }
+    ) async {
         guard lastCatalogAttempt.map({ Date().timeIntervalSince($0) < 300 }) != true,
               let models = try? context.fetch(FetchDescriptor<AllModels>()) else { return }
         let targets = models.filter { $0.company?.uppercased() == "OPENROUTER" }
         guard !targets.isEmpty, targets.contains(where: { $0.catalogMetadata?.isFresh != true }) else { return }
-        lastCatalogAttempt = Date()
+        let attempt = Date()
+        lastCatalogAttempt = attempt
         do {
             guard let url = URL(string: "https://openrouter.ai/api/v1/models?output_modalities=all") else { return }
             var request = URLRequest(url: url)
             request.timeoutInterval = 15
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await load(request)
+            try Task.checkCancellation()
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let catalog = try await decodeOpenRouterCatalog(data, requestURL: url, responseURL: response.url)
             try Task.checkCancellation()
             try applyOpenRouterCatalog(catalog, to: targets, in: context)
         } catch {
+            if Task.isCancelled || error is CancellationError || (error as? URLError)?.code == .cancelled {
+                if lastCatalogAttempt == attempt { lastCatalogAttempt = nil }
+                return
+            }
             NativeToolTraceLogger.shared.log("ModelCatalogRefreshFailed", ["errorCode": (error as NSError).code])
         }
     }

@@ -469,3 +469,194 @@ struct HanlinAssistantOpeningTests {
         #expect(model.displayName == (save ? "Pending" : "Fixture"))
     }
 }
+
+extension HanlinAssistantOpeningTests {
+    @Test func searchSeedsImmediatelyAndRechecksSelectionAfterProtectedReads() async throws {
+        let database = try container(), context = database.mainContext
+        preloadSearchKeysIfNeeded(context: context)
+        let keys = try context.fetch(FetchDescriptor<SearchKeys>())
+        let automatic = try #require(keys.first { $0.company == AutomaticSearchMigration.automaticCompany })
+        let manual = try #require(keys.first { $0.company != AutomaticSearchMigration.automaticCompany })
+        #expect(automatic.isUsing && !context.hasChanges)
+        manual.key = "hanlin-keychain:v1:search:" + UUID().uuidString.lowercased()
+        try context.save()
+        let calls = Calls()
+        let locked = AutomaticSearchMigration.reconcileDefaultProvider(in: context) { _ in
+            calls.record()
+            throw ReadError.locked
+        }
+        #expect(calls.total == 0 && automatic.isUsing)
+        await locked?.value
+        #expect(calls.total == 1 && automatic.isUsing && !manual.isUsing)
+
+        let stale = AutomaticSearchMigration.reconcileDefaultProvider(in: context) { _ in
+            calls.record()
+            return "fixture"
+        }
+        manual.key = "hanlin-keychain:v1:search:" + UUID().uuidString.lowercased()
+        try context.save()
+        await stale?.value
+        #expect(automatic.isUsing && !manual.isUsing)
+        let fresh = AutomaticSearchMigration.reconcileDefaultProvider(in: context) { _ in
+            calls.record()
+            return "fixture"
+        }
+        await fresh?.value
+        #expect(calls.total == 3 && !automatic.isUsing && !manual.isUsing)
+        manual.isUsing = true
+        try context.save()
+        let unavailable = AutomaticSearchMigration.reconcileDefaultProvider(in: context) { _ in nil }
+        await unavailable?.value
+        #expect(manual.isUsing && !automatic.isUsing && !context.hasChanges)
+
+        automatic.isUsing = true
+        manual.isUsing = false
+        try context.save()
+        let external = AutomaticSearchMigration.reconcileDefaultProvider(in: context) { _ in "fixture" }
+        let writer = ModelContext(database)
+        let otherRows = try writer.fetch(FetchDescriptor<SearchKeys>())
+        let other = try #require(otherRows.first { $0.persistentModelID == manual.persistentModelID })
+        other.key = ""
+        try writer.save()
+        await external?.value
+        let reader = ModelContext(database)
+        let saved = try reader.fetch(FetchDescriptor<SearchKeys>())
+        #expect(saved.contains { $0.company == AutomaticSearchMigration.automaticCompany && $0.isUsing })
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func providerTogglesSettleIndependentlyAndRetryOnlyUnavailableHandles() async throws {
+        let database = try container(), context = database.mainContext
+        let blocked = handle(), transient = handle()
+        let rows = [APIKeys(company: "LOCAL", key: "LOCAL"), APIKeys(company: "Plain", key: "fixture"),
+                    APIKeys(company: "Empty", key: ""), APIKeys(company: "Slow", key: blocked),
+                    APIKeys(company: "Retry", key: transient), APIKeys(company: "Shared", key: transient)]
+        for row in rows { context.insert(row) }
+        try context.save()
+        @MainActor func enabled(_ result: HanlinCredentialProbe.Result?) -> [Bool] {
+            rows.map { HanlinCredentialProbe.toggleEnabled($0, result: result, in: context) }
+        }
+        let initial = [true, true, false, false, false, false]
+        #expect(enabled(nil) == initial)
+        let gate = DispatchSemaphore(value: 0)
+        let slow = Calls(), fast = Calls()
+        var snapshots: [[Bool]] = []
+        let probe = HanlinCredentialProbe(rows, in: context)
+        await probe.observeAvailability(read: { reference in
+            if reference == blocked {
+                slow.record()
+                let released = gate.wait(timeout: .now() + 5)
+                #expect(released == .success)
+            } else {
+                fast.record()
+                if fast.total == 1 { throw ReadError.locked }
+            }
+            return "fixture"
+        }, retryDelay: .milliseconds(10)) { result in
+            let next = enabled(result)
+            snapshots.append(next)
+            if next[4] && !next[3] { gate.signal() }
+        }
+        #expect(slow.total == 1 && fast.total == 2)
+        #expect(snapshots == [initial, initial, [true, true, false, false, true, true],
+                              [true, true, false, true, true, true]])
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func dismissalStopsProviderRetriesAndReactivationReprobesTheSameHandle() async throws {
+        let database = try container(), context = database.mainContext
+        let key = APIKeys(company: "A", key: handle())
+        context.insert(key)
+        try context.save()
+        let probe = HanlinCredentialProbe([key], in: context)
+        let calls = Calls()
+        let mounted = Task { @MainActor in
+            await probe.observeAvailability(read: { _ in
+                calls.record()
+                throw ReadError.locked
+            }) { state in
+                #expect(!HanlinCredentialProbe.toggleEnabled(key, result: state, in: context))
+                if calls.total > 0 { withUnsafeCurrentTask { $0?.cancel() } }
+            }
+        }
+        await mounted.value
+        #expect(calls.total == 1)
+        var enabled = false
+        await probe.observeAvailability(read: { _ in calls.record(); return "fixture" }) { state in
+            enabled = HanlinCredentialProbe.toggleEnabled(key, result: state, in: context)
+        }
+        #expect(calls.total == 2 && enabled)
+    }
+
+    @Test func workspaceReadinessCannotReplaceAnExplicitChoiceOrAuthorizeSend() async throws {
+        let database = try container(), context = database.mainContext
+        let local = row("LOCAL"), remote = row("A")
+        remote.position = -1
+        let provider = APIKeys(company: "A", key: handle(), isHidden: false)
+        let offline = APIKeys(company: "LOCAL", key: "LOCAL", isHidden: false)
+        context.insert(remote)
+        context.insert(local)
+        context.insert(provider)
+        context.insert(offline)
+        try context.save()
+        let calls = Calls()
+        let bridge = HanlinActiveComposerSessionBridge()
+        let suggestion = try await HanlinDefaultChatPolicy.workspaceDefault(in: [local, remote],
+            providers: [provider, offline], context: context,
+            read: { _ in calls.record(); return "fixture" },
+            downloaded: { name in calls.record(); return name == "fixture" })
+        #expect(calls.total == 2 && suggestion == 1)
+        bridge.homeSelectedModelIndex = 0
+        bridge.applyHomeDefault(suggestion)
+        #expect(bridge.homeSelectedModelIndex == 0)
+        let automatic = HanlinActiveComposerSessionBridge()
+        automatic.applyHomeDefault(suggestion)
+        #expect(automatic.homeSelectedModelIndex == 1)
+        provider.key = ""
+        try context.save()
+        do {
+            _ = try HanlinConversationCreation.makeDetached(in: context, modelID: remote.id)
+            Issue.record("Home readiness bypassed the provider check")
+        } catch HanlinApplicationError.noChatModelReady {}
+    }
+
+    @Test func pendingOrderDisplaysLiveGroupsAndRejectsOutdatedSorts() async throws {
+        let database = try container(), context = database.mainContext
+        let z = APIKeys(name: "Zulu", company: "Z", from: .custom)
+        let a = APIKeys(name: "Alpha", company: "A", from: .custom)
+        let duplicate = APIKeys(name: "Other", company: "Z", from: .custom)
+        let rows = [z, a, duplicate]
+        for row in rows { context.insert(row) }
+        try context.save()
+        let order = HanlinProviderOrder(rows, in: context)
+        #expect(order.displayIDs(nil) == [z.persistentModelID, a.persistentModelID])
+        let sorted = try await order.sortedIDs()
+        #expect(order.displayIDs((order, sorted)) == [a.persistentModelID, z.persistentModelID])
+        context.delete(z)
+        try context.save()
+        let current = HanlinProviderOrder(rows, in: context)
+        #expect(current.displayIDs((order, sorted)) == [a.persistentModelID, duplicate.persistentModelID])
+    }
+
+    @Test func pickerCancellationAllowsImmediateCatalogRetry() async throws {
+        let database = try container(), context = database.mainContext
+        context.insert(row("OPENROUTER"))
+        try context.save()
+        let attempts = Calls()
+        let dismissed = Task { @MainActor in
+            await ModelRefreshService.refreshOpenRouterMetadata(in: context) { request in
+                attempts.count.withLock { $0 += 1 }
+                let url = try #require(request.url)
+                let response = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+                withUnsafeCurrentTask { $0?.cancel() }
+                return (Data(#"{"data":[{"id":"fixture"}]}"#.utf8), response)
+            }
+        }
+        await dismissed.value
+        await ModelRefreshService.refreshOpenRouterMetadata(in: context) { _ in
+            attempts.count.withLock { $0 += 1 }
+            throw URLError(.cancelled)
+        }
+        #expect(attempts.total == 2)
+    }
+}

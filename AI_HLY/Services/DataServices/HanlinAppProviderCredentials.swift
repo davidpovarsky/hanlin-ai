@@ -462,23 +462,75 @@ struct HanlinCredentialProbe: Equatable, Sendable {
         }
     }
 
+    @MainActor
+    static func toggleEnabled(_ provider: APIKeys, result: Result?, in context: ModelContext) -> Bool {
+        let current = result ?? Self([provider], in: context).initial
+        return current.presence(of: provider, in: context).isNonempty
+    }
+
+    var hasReferences: Bool { !references.isEmpty }
+
+    var initial: Result { Result(scope: scope, kind: kind, states: [:]) }
+
+    private func presence(_ reference: String, read: Read?) -> HanlinCredentialPresence {
+        do {
+            let value: String?
+            if let read { value = try read(reference) }
+            else { value = try scope.store.resolve(reference, kind: kind) }
+            guard let value else { return .unavailable }
+            return HanlinCredentialPresence(value)
+        } catch {
+            return .unavailable
+        }
+    }
+
     @concurrent
     func resolve(read: Read? = nil) async throws -> Result {
         let interval = HanlinOpeningMetrics.begin("CredentialPresence")
         defer { interval.end() }
-        let store = scope.store
-        let reader: Read = read ?? { @Sendable reference in try store.resolve(reference, kind: self.kind) }
         var states: [String: HanlinCredentialPresence] = [:]
         for reference in references {
             try Task.checkCancellation()
-            do {
-                if let value = try reader(reference) { states[reference] = HanlinCredentialPresence(value) }
-                else { states[reference] = .unavailable }
-            }
-            catch { states[reference] = .unavailable }
+            states[reference] = presence(reference, read: read)
         }
         try Task.checkCancellation()
         return Result(scope: scope, kind: kind, states: states)
+    }
+
+    /// A blocked Security call must not occupy the cooperative executor or delay sibling rows.
+    @MainActor
+    func observeAvailability(read: Read? = nil, retryDelay: Duration = .seconds(5),
+                             publish: @MainActor (Result) -> Void) async {
+        guard !Task.isCancelled else { return }
+        publish(initial)
+        await withTaskGroup(of: (String, HanlinCredentialPresence).self) { group in
+            for reference in references {
+                group.addTask { (reference, await self.readAvailability(reference, read: read)) }
+            }
+            var states: [String: HanlinCredentialPresence] = [:]
+            while let (reference, state) = await group.next() {
+                guard !Task.isCancelled else { return }
+                states[reference] = state
+                publish(Result(scope: scope, kind: kind, states: states))
+                if state == .unavailable {
+                    group.addTask {
+                        try? await Task.sleep(for: retryDelay)
+                        return (reference, await self.readAvailability(reference, read: read))
+                    }
+                }
+            }
+        }
+    }
+
+    private func readAvailability(_ reference: String, read: Read?) async -> HanlinCredentialPresence {
+        guard !Task.isCancelled else { return .unavailable }
+        return await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let interval = HanlinOpeningMetrics.begin("CredentialPresence")
+                defer { interval.end() }
+                continuation.resume(returning: self.presence(reference, read: read))
+            }
+        }
     }
 }
 

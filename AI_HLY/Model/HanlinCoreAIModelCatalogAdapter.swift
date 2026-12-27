@@ -151,7 +151,7 @@ enum HanlinCoreAIModelCatalogAdapter {
         namePrefix + identity.uuidString.lowercased()
     }
 
-    private static func resourceIdentity(for model: AllModels) throws -> UUID {
+    static func resourceIdentity(for model: AllModels) throws -> UUID {
         let base = restoreBaseModelName(from: model.name ?? "")
         guard isNative(model), ["model", "agent"].contains(model.identity ?? ""),
               base.hasPrefix(namePrefix),

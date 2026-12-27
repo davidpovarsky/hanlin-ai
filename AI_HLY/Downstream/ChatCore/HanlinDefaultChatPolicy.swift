@@ -1,4 +1,6 @@
 import Foundation
+import SwiftData
+import HanlinAgentCore
 import HanlinChatCore
 
 /// The single model/generation policy used when Hanlin creates a conversation
@@ -59,10 +61,22 @@ enum HanlinDefaultChatPolicy {
             return ready ? index : nil
         }
         let remoteConfigured = providers.contains {
-            $0.company?.uppercased() != "LOCAL" && $0.company?.uppercased() != "APPLE"
-                && $0.company?.uppercased() != HanlinCoreAIModelCatalogAdapter.company
-                && !$0.isHidden && !($0.resolvedKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            isRemoteCandidate($0) && !($0.resolvedKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
+        return automaticIndex(in: models, providers: providers, remoteConfigured: remoteConfigured,
+            nativeAvailable: nativeAvailable, downloadedLocalModels: downloadedLocalModels,
+            readyCoreAIModelIDs: readyCoreAIModelIDs)
+    }
+
+    private static func isRemoteCandidate(_ provider: APIKeys) -> Bool {
+        let company = provider.company?.uppercased()
+        return company != "LOCAL" && company != "APPLE" && company != HanlinCoreAIModelCatalogAdapter.company
+            && !provider.isHidden
+    }
+
+    private static func automaticIndex(in models: [AllModels], providers: [APIKeys], remoteConfigured: Bool,
+                                       nativeAvailable: Bool, downloadedLocalModels: Set<String>,
+                                       readyCoreAIModelIDs: Set<UUID>) -> Int? {
         if remoteConfigured {
             return defaultModelIndex(in: models) { model in
                 !HanlinCoreAIModelCatalogAdapter.isNative(model)
@@ -84,6 +98,58 @@ enum HanlinDefaultChatPolicy {
             let rhs = models[$1].position ?? Int.max
             return lhs == rhs ? $0 < $1 : lhs < rhs
         }
+    }
+
+    /// Home only proposes a default. Conversation creation still validates the selected model from scratch.
+    @MainActor
+    static func workspaceDefault(in models: [AllModels], providers: [APIKeys], context: ModelContext,
+                                 read: HanlinCredentialProbe.Read? = nil,
+                                 downloaded: @Sendable (String) -> Bool = { getLocalModelPath(for: $0) != nil })
+        async throws -> Int? {
+        let interval = HanlinOpeningMetrics.begin("ChatModelReadiness")
+        defer { interval.end() }
+        guard models.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else { return nil }
+        let remote = providers.filter { $0.modelContext === context && !$0.isDeleted && isRemoteCandidate($0) }
+        let probe = HanlinCredentialProbe(remote, in: context)
+        var local = Set<String>()
+        var core: [(UUID, UUID)] = []
+        for model in models where !model.isHidden {
+            if model.company?.uppercased() == "LOCAL", let name = model.name {
+                local.insert(name.components(separatedBy: "_agent_").first ?? name)
+            } else if HanlinCoreAIModelCatalogAdapter.runtimeAvailable, HanlinCoreAIModelCatalogAdapter.isNative(model),
+                      let resource = try? HanlinCoreAIModelCatalogAdapter.resourceIdentity(for: model) {
+                core.append((model.id, resource))
+            }
+        }
+        let presence = try await probe.resolve(read: read)
+        let ready = try await workspaceResources(local: local, core: core, downloaded: downloaded)
+        try Task.checkCancellation()
+        guard models.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else { return nil }
+        let live = providers.filter { $0.modelContext === context && !$0.isDeleted }
+        let current = live.filter(isRemoteCandidate)
+        guard probe == HanlinCredentialProbe(current, in: context) else { return nil }
+        let states = current.map { presence.presence(of: $0, in: context) }
+        let configured = states.contains(.present)
+        guard configured || !states.contains(.unavailable) else { return nil }
+        return automaticIndex(in: models, providers: live, remoteConfigured: configured,
+            nativeAvailable: ready.native, downloadedLocalModels: ready.local, readyCoreAIModelIDs: ready.core)
+    }
+
+    @concurrent
+    private static func workspaceResources(local: Set<String>, core: [(UUID, UUID)],
+                                           downloaded: @Sendable (String) -> Bool) async throws
+        -> (native: Bool, local: Set<String>, core: Set<UUID>) {
+        var ready = Set<UUID>()
+        for (model, resource) in core {
+            try Task.checkCancellation()
+            let url = HanlinCoreAIModelCatalogAdapter.resourceURL(resource)
+            if (try? HanlinCoreAIProvider.resourcesDirectory(for: url)) != nil { ready.insert(model) }
+        }
+        let files = try local.filter { name in
+            try Task.checkCancellation()
+            return downloaded(name)
+        }
+        return (HanlinAppleModelCatalogAdapter.isAvailable, files, ready)
     }
 
     @MainActor

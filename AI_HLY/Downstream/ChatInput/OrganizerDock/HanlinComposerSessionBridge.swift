@@ -472,7 +472,17 @@ final class HanlinActiveComposerSessionBridge {
     var homeSelectedDocumentURLs: [URL] = []
     var homeSelectedURLs: [String] = []
     var homeSelectedPrompts: [PromptRepo] = []
-    var homeSelectedModelIndex: Int = 0
+    private(set) var hasHomeModelSelection = false
+    var homeSelectedModelIndex: Int = 0 {
+        didSet { hasHomeModelSelection = true }
+    }
+
+    func applyHomeDefault(_ index: Int?) {
+        // A binding write, even reselecting index zero, wins over suspended preparation.
+        guard !hasHomeModelSelection, let index else { return }
+        homeSelectedModelIndex = index
+    }
+
     var homeIfKnowledge: Bool = false
     var homeIfSearch: Bool = false
     var homeIfToolUse: Bool = true

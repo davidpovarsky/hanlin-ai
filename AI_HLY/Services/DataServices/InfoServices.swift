@@ -1455,6 +1455,11 @@ struct HanlinProviderOrder: Equatable, Sendable {
         }
     }
 
+    func displayIDs(_ sorted: (order: Self, ids: [PersistentIdentifier])?) -> [PersistentIdentifier] {
+        if let sorted, sorted.order == self { return sorted.ids }
+        return entries.map(\.id)
+    }
+
     @concurrent
     func sortedIDs(transform: @Sendable (String) -> String = Self.pinyin) async throws -> [PersistentIdentifier] {
         let interval = HanlinOpeningMetrics.begin("ProviderOrdering")
