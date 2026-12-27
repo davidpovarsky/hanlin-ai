@@ -74,7 +74,7 @@ struct UserInfoView: View {
             Text(String(localized: "您的用户信息已成功更新。", bundle: HanlinLocalization.bundle))
         }
         // 弹窗反馈
-        .alert(String(localized: "保存失败", bundle: HanlinLocalization.bundle), isPresented: $showToast) {
+        .alert(String(localized: "保存失败", bundle: HanlinLocalization.bundle), isPresented: $showToastError) {
             Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) { }
         } message: {
             Text(String(localized: "您的用户信息更新失败！", bundle: HanlinLocalization.bundle))
