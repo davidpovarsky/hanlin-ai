@@ -487,6 +487,22 @@ struct HanlinConversationLifetimeTests {
         }
     }
 
+    /// The view disappears between the surface closing and the host retiring the lifetime.
+    /// Its own save must not retire the writer that the final save still needs.
+    @Test
+    func viewDisappearingAfterItsSurfaceClosedLeavesTheFinalSaveToRetirement() async throws {
+        try await withApp(separateFinalWriteAuthority: true) { f in
+            try await withMountedConversation(f, presentation: nil, lifetime: f.lifetime) { window in
+                f.source.current = false
+                window.rootViewController = UIViewController()
+                window.layoutIfNeeded()
+                try await Task.sleep(for: .milliseconds(300))
+                try await f.lifetime.invalidateAndDrain()
+                #expect(f.lifetime.isInvalidated && f.source.finalWriteChecks == 1)
+            }
+        }
+    }
+
     @Test
     func realConversationRetirementRetainsARevokedCanonicalWriterFailure() async throws {
         try await withApp(separateFinalWriteAuthority: true) { f in

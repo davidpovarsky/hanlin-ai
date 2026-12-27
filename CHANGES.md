@@ -22,6 +22,16 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
 
+## 2026-12-27: Closing a chat inside a host app
+
+- **Before:** when the host closed its panel, the chat view tried to save as it disappeared. The panel was already
+  closed, so the save was refused, and the refusal also shut down the writer that the final save needs. The final
+  save failed and the host could not open a chat again.
+- **Now:** a view whose panel has closed leaves the save to the retirement of its `HanlinConversationLifetime`.
+- **Why:** closing and opening the chat again must work, and the last draft must be kept.
+- **Do not break:** a refused save still retires the writer everywhere else. The host must still retire the lifetime.
+  Guarded by `HanlinConversationLifetimeTests.viewDisappearingAfterItsSurfaceClosedLeavesTheFinalSaveToRetirement`.
+
 ## 2026-12-27: Searching the model picker
 
 - **Before:** after scrolling "All Models", a search kept the old scroll position, so its first results were

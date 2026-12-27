@@ -2669,6 +2669,9 @@ struct ChatView: View {
     private func openHistory() {
         // Explicit terminal retirement owns its final throwing flush.
         guard conversationLifetime?.isInvalidated != true, !chatRecord.isDeleted else { return }
+        // An embedding surface can close before it retires this lifetime. Flushing now would be
+        // refused and retire the captured writer, so the retirement could not save the draft.
+        if conversationLifetime != nil, retainsOriginalExecutionScene, !admitsCurrentExecutionScene { return }
         do {
             guard let draftWriter else { throw HanlinHostError.staleContext }
             _ = try draftWriter.flushLatest(draft: composerDraft, record: chatRecord, context: context,
