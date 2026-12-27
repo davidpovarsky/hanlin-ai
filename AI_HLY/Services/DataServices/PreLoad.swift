@@ -8,9 +8,18 @@
 import SwiftData
 import Foundation
 
+// Even a same-value setter can mark a SwiftData row as changed.
+private func refresh<Row: AnyObject, Value: Equatable>(
+    _ row: Row, from source: Row, _ field: ReferenceWritableKeyPath<Row, Value>
+) {
+    let value = source[keyPath: field]
+    if row[keyPath: field] != value { row[keyPath: field] = value }
+}
+
 // MARK: - 模型数据预加载
 @MainActor
-func preloadModelDataIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadModelDataIfNeeded(context: ModelContext) -> PersistentIdentifier? {
     var checkpointEstablished = false
     do {
         if context.hasChanges { try context.save() }
@@ -39,24 +48,23 @@ func preloadModelDataIfNeeded(context: ModelContext) {
                 guard matches.count == 1, let existingModel = matches.first else { continue }
                 // 若记录已存在，则更新（系统预置的才更新部分字段）
                 if existingModel.systemProvision {
-//                    existingModel.displayName = model.displayName
-                    existingModel.identity = model.identity
+                    refresh(existingModel, from: model, \.identity)
                     if model.identity == "agent" {
-                        existingModel.displayName = model.displayName
-                        existingModel.characterDesign = model.characterDesign
-                        existingModel.icon = model.icon
-                        existingModel.briefDescription = model.briefDescription
+                        refresh(existingModel, from: model, \.displayName)
+                        refresh(existingModel, from: model, \.characterDesign)
+                        refresh(existingModel, from: model, \.icon)
+                        refresh(existingModel, from: model, \.briefDescription)
                     }
-                    existingModel.price = model.price
-                    existingModel.company = model.company
-                    existingModel.supportsSearch = model.supportsSearch
-                    existingModel.supportsTextGen = model.supportsTextGen
-                    existingModel.supportsMultimodal = model.supportsMultimodal
-                    existingModel.supportsReasoning = model.supportsReasoning
-                    existingModel.supportReasoningChange = model.supportReasoningChange
-                    existingModel.supportsImageGen = model.supportsImageGen
-                    existingModel.supportsVoiceGen = model.supportsVoiceGen
-                    existingModel.supportsToolUse = model.supportsToolUse
+                    refresh(existingModel, from: model, \.price)
+                    refresh(existingModel, from: model, \.company)
+                    refresh(existingModel, from: model, \.supportsSearch)
+                    refresh(existingModel, from: model, \.supportsTextGen)
+                    refresh(existingModel, from: model, \.supportsMultimodal)
+                    refresh(existingModel, from: model, \.supportsReasoning)
+                    refresh(existingModel, from: model, \.supportReasoningChange)
+                    refresh(existingModel, from: model, \.supportsImageGen)
+                    refresh(existingModel, from: model, \.supportsVoiceGen)
+                    refresh(existingModel, from: model, \.supportsToolUse)
                 }
             } else {
                 // 插入记录
@@ -67,7 +75,7 @@ func preloadModelDataIfNeeded(context: ModelContext) {
         
         // 增加逻辑：确保所有本地模型的 systemProvision 设为 false
         for model in existingData {
-            if model.company == "LOCAL" {
+            if model.company == "LOCAL", model.systemProvision {
                 model.systemProvision = false
                 print("更新本地模型 systemProvision: \(model.name ?? "Unknown") -> false")
             }
@@ -93,19 +101,22 @@ func preloadModelDataIfNeeded(context: ModelContext) {
             context.delete(model)
         }
         
-        try context.save()
-        try HanlinAppleModelCatalogAdapter.register(in: context)
+        if context.hasChanges { try context.save() }
+        let native = try HanlinAppleModelCatalogAdapter.register(in: context)
         print("模型数据同步完成")
+        return native.persistentModelID
         
     } catch {
         if checkpointEstablished { context.rollback() }
         print("读取/更新/插入模型数据失败")
+        return nil
     }
 }
 
 // MARK: - APIKeys 预加载（以稳定的 company 标识同步预定义数据）
 @MainActor
-func preloadAPIKeysIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadAPIKeysIfNeeded(context: ModelContext) -> Bool {
     var checkpointEstablished = false
     do {
         // A failed catalog save must not leave partial mutations for a later host
@@ -135,11 +146,11 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
             // Only catalog-owned metadata follows a built-in update. The original
             // row, routing identity, name, credential, visibility and probe choice
             // remain intact. Explicit host request overrides are custom-owned.
-            if let newURL = predefinedKey.requestURL, !newURL.isEmpty {
+            if let newURL = predefinedKey.requestURL, !newURL.isEmpty, key.requestURL != newURL {
                 key.requestURL = newURL
             }
-            key.help = predefinedKey.help
-            key.apiType = predefinedKey.apiType
+            refresh(key, from: predefinedKey, \.help)
+            refresh(key, from: predefinedKey, \.apiType)
         }
 
         // Retire only an unambiguous, unused catalog definition. Retain custom
@@ -152,17 +163,20 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
                   (key.key ?? "").isEmpty else { continue }
             context.delete(key)
         }
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("API 密钥同步完成")
+        return true
     } catch {
         if checkpointEstablished { context.rollback() }
         // SwiftData errors may contain original row values. Do not print secrets.
         print("API 密钥同步失败")
+        return false
     }
 }
 
 // MARK: - SearchKeys 预加载（去重时保留最新数据，删除旧数据，最后插入预定义数据）
-func preloadSearchKeysIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadSearchKeysIfNeeded(context: ModelContext) -> Bool {
     do {
         // 1. 获取所有 SearchKeys 数据
         let fetchDescriptor = FetchDescriptor<SearchKeys>()
@@ -228,18 +242,10 @@ func preloadSearchKeysIfNeeded(context: ModelContext) {
             guard let name = predefinedKey.name, !name.isEmpty else { continue }
             
             if let existingRecord = retainedMap[name] {
-                // 仅在字段有变化时执行更新操作
-                if existingRecord.requestURL != predefinedKey.requestURL ||
-                   existingRecord.company != predefinedKey.company ||
-                   existingRecord.price != predefinedKey.price ||
-                    existingRecord.help != predefinedKey.help {
-                    
-                    existingRecord.requestURL = predefinedKey.requestURL
-                    existingRecord.company = predefinedKey.company
-                    existingRecord.price = predefinedKey.price
-                    existingRecord.help = predefinedKey.help
-                    print("更新 SearchKey：\(name)")
-                }
+                refresh(existingRecord, from: predefinedKey, \.requestURL)
+                refresh(existingRecord, from: predefinedKey, \.company)
+                refresh(existingRecord, from: predefinedKey, \.price)
+                refresh(existingRecord, from: predefinedKey, \.help)
             } else {
                 // 数据库中不存在该 name 的记录，则插入新的预定义数据
                 context.insert(predefinedKey)
@@ -248,19 +254,22 @@ func preloadSearchKeysIfNeeded(context: ModelContext) {
         }
         
         // 5. 迁移与默认激活协调（由单一权威 AutomaticSearchMigration 统一管理）
-        AutomaticSearchMigration.reconcileDefaultProvider(in: context)
+        let reconciled = AutomaticSearchMigration.reconcileDefaultProvider(in: context)
         
         // 6. 保存所有更改
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("SearchKeys 同步完成")
+        return reconciled
     } catch {
         print("SearchKeys 同步失败")
+        return false
     }
 }
 
 
 // MARK: - ToolKeys 预加载（去重时保留最新数据，删除旧数据，最后插入预定义数据）
-func preloadToolKeysIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadToolKeysIfNeeded(context: ModelContext) -> Bool {
     do {
         // 1. 获取所有 ToolKeys 数据
         let fetchDescriptor = FetchDescriptor<ToolKeys>()
@@ -328,21 +337,12 @@ func preloadToolKeysIfNeeded(context: ModelContext) {
             if predefined.name.isEmpty { continue }
             
             if let existingRecord = retainedMap[predefined.name] {
-                // 判断需要更新的字段是否不同，只有不一致时才进行更新
-                if existingRecord.requestURL != predefined.requestURL ||
-                   existingRecord.company != predefined.company ||
-                   existingRecord.price != predefined.price ||
-                   existingRecord.toolClass != predefined.toolClass ||
-                    existingRecord.help != predefined.help
-                {
-                    existingRecord.company = predefined.company
-                    existingRecord.price = predefined.price
-                    existingRecord.toolClass = predefined.toolClass
-                    existingRecord.help = predefined.help
-                    if existingRecord.toolClass != "weather" {
-                        existingRecord.requestURL = predefined.requestURL
-                    }
-                    print("更新 ToolKey: \(predefined.name)")
+                refresh(existingRecord, from: predefined, \.company)
+                refresh(existingRecord, from: predefined, \.price)
+                refresh(existingRecord, from: predefined, \.toolClass)
+                refresh(existingRecord, from: predefined, \.help)
+                if existingRecord.toolClass != "weather" {
+                    refresh(existingRecord, from: predefined, \.requestURL)
                 }
             } else {
                 // 没有该 name 的记录，则插入预定义数据
@@ -352,15 +352,18 @@ func preloadToolKeysIfNeeded(context: ModelContext) {
         }
         
         // 6. 保存更改
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("ToolKeys 同步完成")
+        return true
     } catch {
         print("ToolKeys 同步失败")
+        return false
     }
 }
 
 // MARK: - UserInfo 预加载（保证仅存在一条记录，保留最早数据）
-func preloadUserInfoIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadUserInfoIfNeeded(context: ModelContext) -> Bool {
     do {
         let fetchDescriptor = FetchDescriptor<UserInfo>()
         let existingData = try context.fetch(fetchDescriptor)
@@ -414,16 +417,19 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
             }
         }
 
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("UserInfo 同步完成")
+        return true
 
     } catch {
         print("UserInfo 同步失败")
+        return false
     }
 }
 
 // MARK: - PromptRepo 预加载（仅当数据库为空时插入预置数据）
-func preloadPromptIfNeeded(context: ModelContext) {
+@discardableResult
+func preloadPromptIfNeeded(context: ModelContext) -> Bool {
     do {
         let fetchDescriptor = FetchDescriptor<PromptRepo>()
         let existingPrompts = try context.fetch(fetchDescriptor)
@@ -431,7 +437,7 @@ func preloadPromptIfNeeded(context: ModelContext) {
         // 如果数据库已存在数据，则不插入预置内容
         if !existingPrompts.isEmpty {
             print("PromptRepo 已存在数据，跳过预加载")
-            return
+            return true
         }
 
         // 预置 prompt 数据
@@ -443,25 +449,27 @@ func preloadPromptIfNeeded(context: ModelContext) {
             context.insert(prompt)
         }
 
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("PromptRepo 已插入预置数据")
+        return true
 
     } catch {
         print("PromptRepo 预加载失败")
+        return false
     }
 }
 
 // MARK: - 清理孤立数据（ChatMessages、ModelsInfo、KnowledgeChunk）
-func clearOrphanData(context: ModelContext) {
+@discardableResult
+func clearOrphanData(context: ModelContext) -> Bool {
     // MARK: 1. 清理没有关联 ChatRecords 的 ChatMessages
     let messagesFetchDescriptor = FetchDescriptor<ChatMessages>(
         predicate: #Predicate { chatMessage in
             chatMessage.record == nil
         }
     )
-    // 使用 try? 避免在此处写 do/catch，若失败则返回空数组
-    let orphanMessages = (try? context.fetch(messagesFetchDescriptor)) ?? []
-    for message in orphanMessages {
+    let orphanMessages = try? context.fetch(messagesFetchDescriptor)
+    for message in orphanMessages ?? [] {
         context.delete(message)
     }
     print("孤立的 ChatMessages 清理完成")
@@ -472,17 +480,19 @@ func clearOrphanData(context: ModelContext) {
             chunk.knowledgeRecord == nil
         }
     )
-    let orphanChunks = (try? context.fetch(chunkFetchDescriptor)) ?? []
-    for chunk in orphanChunks {
+    let orphanChunks = try? context.fetch(chunkFetchDescriptor)
+    for chunk in orphanChunks ?? [] {
         context.delete(chunk)
     }
     print("孤立的 KnowledgeChunk 清理完成")
 
     // MARK: 4. 保存更改
     do {
-        try context.save()
+        if context.hasChanges { try context.save() }
         print("孤立数据清理保存成功")
+        return orphanMessages != nil && orphanChunks != nil
     } catch {
         print("保存孤立数据清理结果失败")
+        return false
     }
 }

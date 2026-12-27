@@ -1,5 +1,26 @@
-import Combine
 import Foundation
+
+struct HanlinSaveChange: Sendable {
+    let storeID: String?
+    let entity: String
+
+    // An empty or undecodable notification cannot rule out a deletion.
+    static func isRelevant(_ changes: [Self], storeIDs: Set<String>) -> Bool {
+        guard !changes.isEmpty, !storeIDs.isEmpty else { return true }
+        return changes.contains { change in
+            guard let storeID = change.storeID, !storeID.isEmpty, !change.entity.isEmpty else { return true }
+            guard storeIDs.contains(storeID) else { return false }
+            // AllModels also stores order, visibility, prompt policy, agent profiles and queues.
+            switch change.entity {
+            case "APIKeys", "AllModels", "PromptRepo": return true
+            default: return false
+            }
+        }
+    }
+}
+
+#if canImport(SwiftData)
+import Combine
 import HanlinExpoRuntime
 import HanlinHostContracts
 import HanlinScriptExtensions
@@ -33,9 +54,10 @@ final class HanlinApplicationLifecycleState {
 
 extension HanlinApplicationLifecycleState {
     func observeDuringPreparation(center: NotificationCenter = .default,
+                                  container: ModelContainer? = nil,
                                   onSave: @escaping @MainActor @Sendable () -> Void,
                                   prepare: @MainActor () async -> Void) async {
-        saveObserver = Self.observeModelSaves(center: center, onSave)
+        saveObserver = Self.observeModelSaves(center: center, container: container, onSave)
         await prepare()
     }
 
@@ -44,11 +66,58 @@ extension HanlinApplicationLifecycleState {
     /// a closure formed inside a main-actor task would otherwise trap on its isolation check.
     nonisolated static func observeModelSaves(
         center: NotificationCenter = .default,
+        container: ModelContainer? = nil,
         _ onSave: @escaping @MainActor @Sendable () -> Void
     ) -> AnyCancellable {
         center.publisher(for: ModelContext.didSave)
+            .filter { notification in
+                guard let container else { return true }
+                return isRelevantSave(notification, in: container)
+            }
+            .map { _ in () }
             .receive(on: DispatchQueue.main)
             .sink { _ in MainActor.assumeIsolated { onSave() } }
+    }
+
+    // Inspect persistent IDs on the posting thread. Never move a writer context
+    // across queues or resolve a row that may have just been deleted.
+    nonisolated static func isRelevantSave(_ notification: Notification, in container: ModelContainer) -> Bool {
+        guard let info = notification.userInfo else { return true }
+        typealias Key = ModelContext.NotificationKey
+        let invalidation = Key.invalidatedAllIdentifiers
+        for field in [AnyHashable(invalidation), AnyHashable(invalidation.rawValue)] {
+            guard let value = info[field] else { continue }
+            if let flag = value as? Bool {
+                if flag { return true }
+            } else if (value as? [PersistentIdentifier])?.isEmpty != true,
+                      (value as? Set<PersistentIdentifier>)?.isEmpty != true {
+                return true
+            }
+        }
+
+        // SwiftData may omit empty groups. Accept both enum and raw keys,
+        // and never discard an unreadable group alongside a known one.
+        var changes: [HanlinSaveChange] = []
+        for key in [Key.insertedIdentifiers, .updatedIdentifiers, .deletedIdentifiers] {
+            for field in [AnyHashable(key), AnyHashable(key.rawValue)] {
+                guard let value = info[field] else { continue }
+                guard let ids = value as? [PersistentIdentifier]
+                    ?? (value as? Set<PersistentIdentifier>).map(Array.init) else { return true }
+                for id in ids {
+                    changes.append(.init(storeID: id.storeIdentifier, entity: id.entityName))
+                }
+            }
+        }
+
+        var storeIDs = Set<String>()
+        if #available(iOS 27, macOS 27, *) {
+            for configuration in container.configurations {
+                guard let id = container.storeIdentifier(forConfigurationNamed: configuration.name),
+                      !id.isEmpty else { return true }
+                storeIDs.insert(id)
+            }
+        }
+        return HanlinSaveChange.isRelevant(changes, storeIDs: storeIDs)
     }
 }
 
@@ -60,6 +129,10 @@ extension HanlinApplicationContext {
         defer { interval.end() }
         if let task = applicationLifecycle.preparationTask {
             await task.value
+            // The runtime task outlives a store erase or an unsuccessful seed.
+            if !HanlinNativeA2UIAcceptanceProvider.isEnabled {
+                dataManager.preloadDataIfNeeded()
+            }
             return
         }
         let task = Task { @MainActor [self] in
@@ -78,7 +151,7 @@ extension HanlinApplicationContext {
             applicationLifecycle.systemIntegrationTask = Task { @MainActor in
                 await ChavrusaSystemIntegrationBootstrap.configure()
             }
-            await applicationLifecycle.observeDuringPreparation(onSave: { [weak self] in
+            await applicationLifecycle.observeDuringPreparation(container: modelContainer, onSave: { [weak self] in
                 Task { @MainActor [weak self] in
                     guard let self else { return }
                     self.agentTriggers.savedOriginalData()
@@ -163,3 +236,4 @@ final class HanlinCommittedScriptingServices: HanlinScriptingApplicationServices
         }
     }
 }
+#endif

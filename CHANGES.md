@@ -118,3 +118,20 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Now** — Restore the original runtime. The host publishes synchronously from a fresh committed context. Startup can publish twice and credential reads can block. Route editor and platform setup calls through the same service.
 - **Why** — The locked NodeMobile support ZIP contains RuntimeHostResources.zip. Its MiniApp SDK manifest records the exact source fingerprint, including four prepared documents. Test that value against installation inputs and bind the offline receipt to the ZIP checksum.
 - **Do not break** — Keep archive validation, locks and source coverage intact. Reject obsolete queued publishers, keep draft endpoints out of published settings and export only handles for protected keys.
+
+**Save notifications in the embedded assistant**
+- **Before** — Every SwiftData save in the process scheduled agent work and compact configuration publication.
+- **Now** — Check the store and entity of inserted, updated and deleted identifiers before scheduling work.
+  Provider, model, agent and prompt changes from any context of the store still reach the main queue.
+- **Why** — Saving unrelated host or conversation data does not change these settings.
+- **Do not break** — Deliver uncertain notifications, including invalidations. Keep credential removals,
+  hidden models and changes to ordering, prompt policy and agent queues visible to the observer.
+  Keep main-queue delivery and synchronous publication from committed rows.
+
+**Preload during chat creation and application preparation**
+- **Before** — Both entry points rebuilt the catalogs and assigned unchanged fields on first opening.
+- **Now** — Share a completed preload while the store retains its native model and provider data.
+  Refresh only changed fields and save only when the context has changes.
+- **Why** — Opening an up-to-date catalog should neither rewrite it nor trigger another save notification.
+- **Do not break** — Seed empty, reset and replacement stores, retry incomplete passes and retain the
+  original checkpoints. Keep search reconciliation, cleanup and Home selection synchronous and in order.
