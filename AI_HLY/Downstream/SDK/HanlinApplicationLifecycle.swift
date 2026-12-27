@@ -2,6 +2,8 @@ import Combine
 import Foundation
 import HanlinExpoRuntime
 import HanlinHostContracts
+import HanlinScriptExtensions
+import HanlinScriptingApplicationRuntime
 import os
 import SwiftData
 import SwiftUI
@@ -70,7 +72,8 @@ extension HanlinApplicationContext {
             // original data before waiting for independent system integrations.
             dataManager.preloadDataIfNeeded()
             HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
-            HanlinScriptingPlatform.shared.configure(modelContext: modelContainer.mainContext)
+            HanlinScriptingPlatform.shared.configure(applicationServices:
+                HanlinCommittedScriptingServices(modelContext: modelContainer.mainContext))
             // Optional system setup must not gate the local stores or runtimes.
             applicationLifecycle.systemIntegrationTask = Task { @MainActor in
                 await ChavrusaSystemIntegrationBootstrap.configure()
@@ -121,3 +124,42 @@ public struct HanlinNativeScriptAcceptanceView: View {
     public var body: some View { HanlinNativeScriptPOCView() }
 }
 #endif
+
+/// Keep assistant requests on the host context. Each synchronous publication reads a
+/// new committed snapshot after the runtime has checked its service generation.
+@MainActor
+final class HanlinCommittedScriptingServices: HanlinScriptingApplicationServices {
+    private let assistant: HanlinScriptingPlatformAIIntegration
+    private let container: ModelContainer
+    private let store: HanlinCompactAgentConfigStore?
+    enum PublicationError: Error { case failed }
+
+    init(modelContext: ModelContext, compactConfigStore: HanlinCompactAgentConfigStore? = nil) {
+        assistant = HanlinScriptingPlatformAIIntegration(modelContext: modelContext)
+        container = modelContext.container
+        store = compactConfigStore
+    }
+
+    var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? {
+        assistant.assistantServiceFactory
+    }
+
+    func loadAssistant(_ request: HanlinScriptingAssistantRequest) async throws
+        -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error> {
+        try await assistant.loadAssistant(request)
+    }
+
+    func publishCompactAgentConfig() throws {
+        let interval = HanlinOpeningMetrics.begin("CompactPublication")
+        defer { interval.end() }
+        let reader = ModelContext(container)
+        reader.autosaveEnabled = false
+        do {
+            try HanlinScriptingPlatformAIIntegration(modelContext: reader, compactConfigStore: store)
+                .publishCompactAgentConfig()
+        } catch {
+            // The runtime logs the service error publicly. Never forward store or model details.
+            throw PublicationError.failed
+        }
+    }
+}

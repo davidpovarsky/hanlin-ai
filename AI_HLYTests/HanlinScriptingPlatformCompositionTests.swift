@@ -111,46 +111,17 @@ struct HanlinScriptingPlatformCompositionTests {
         #expect(services.requests.count == 1)
     }
 
-    @Test func explicitBootstrapPublicationSupersedesTheQueuedOne() async {
+    @Test func queuedPublisherCannotOverwriteExplicitPublicationByReplacement() async {
         let (root, platform, queue) = makePlatform()
         defer { try? FileManager.default.removeItem(at: root) }
-        let services = RecordingServices()
-        platform.configure(applicationServices: services)
+        let old = RecordingServices(), current = RecordingServices()
+        platform.configure(applicationServices: old)
+        platform.configure(applicationServices: current)
         await platform.publishCompactAgentConfig()
+        #expect(current.publicationCount == 1)
         queue.drain()
-        #expect(services.publicationCount == 1)
-    }
-
-    @Test func revokedPublisherCannotCommitAfterSuspension() async {
-        let (root, platform, queue) = makePlatform()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let services = RevokedPublisher()
-        services.revoke = { platform.configure(applicationServices: nil) }
-        platform.configure(applicationServices: services)
-        await platform.publishCompactAgentConfig()
-        queue.drain()
-        #expect(services.started && !services.committed)
-    }
-
-    @MainActor
-    private final class RevokedPublisher: HanlinPreparedCompactPublisher {
-        var revoke: () -> Void = {}
-        var started = false
-        var committed = false
-
-        func publishCompactAgentConfig() throws { committed = true }
-
-        func publishCompactAgentConfig(ifCurrent: @MainActor () -> Bool) async throws {
-            started = ifCurrent()
-            await Task.yield()
-            revoke()
-            committed = ifCurrent()
-        }
-
-        func loadAssistant(_ request: HanlinScriptingAssistantRequest) async throws
-            -> AsyncThrowingStream<HanlinScriptingAssistantChunk, Error> {
-            throw FixtureFailure.loading
-        }
+        #expect(old.publicationCount == 0)
+        #expect(current.publicationCount == 2)
     }
 
     @Test func queuedPublicationIsRevokedWhenServicesAreRemoved() async throws {

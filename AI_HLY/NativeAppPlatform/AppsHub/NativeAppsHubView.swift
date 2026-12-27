@@ -14,7 +14,7 @@ struct NativeAppsHubView: View {
     var body: some View {
         NativeAppsCatalogView(
             prepareCatalog: {
-                launchSession.platform.configure(modelContext: modelContext)
+                launchSession.platform.configure(applicationServices: HanlinCommittedScriptingServices(modelContext: modelContext))
                 await launchSession.platform.restore()
                 await launchSession.refreshCatalog()
             },
@@ -51,7 +51,7 @@ final class NativeAppsLaunchSession {
         guard !didLoad, !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
-        platform.configure(modelContext: modelContext)
+        platform.configure(applicationServices: HanlinCommittedScriptingServices(modelContext: modelContext))
         await platform.restore()
         await host.refresh(installedPackages: platform.installedPackages)
         didLoad = true

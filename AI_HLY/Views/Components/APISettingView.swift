@@ -438,7 +438,7 @@ private struct EditKeyContent: View {
     
     private func saveOrRetryCompactPublication(migrate: Bool = false) {
         let publish = {
-            try HanlinScriptingPlatformAIIntegration(modelContext: modelContext).publishCompactAgentConfig()
+            try HanlinCommittedScriptingServices(modelContext: modelContext).publishCompactAgentConfig()
         }
         let publication: HanlinCredentialEditDraft.Publication
         // An explicit migration must not be mistaken for a publication-only retry.

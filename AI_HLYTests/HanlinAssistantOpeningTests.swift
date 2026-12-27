@@ -1,5 +1,6 @@
 import Foundation
 import HanlinScriptExtensions
+import Security
 import SwiftData
 import Synchronization
 import Testing
@@ -175,9 +176,26 @@ struct HanlinAssistantOpeningTests {
         #expect(Set(live.map { $0.key.persistentModelID }).count == 2)
     }
 
-    @Test func backgroundPublicationKeepsUnavailableHandleAndRejectsEmptyPayloads() async throws {
-        let database = try container()
-        let context = database.mainContext
+    private func publicationCredentials(_ database: ModelContainer) -> HanlinApplicationCredentials {
+        let credentials = HanlinApplicationCredentials(service: "test.compact." + UUID().uuidString)
+        HanlinApplicationCredentialRegistry.shared.register(database, credentials: credentials)
+        return credentials
+    }
+
+    private func removeFixture(_ credentials: HanlinApplicationCredentials) {
+        let status = SecItemDelete([
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: credentials.service,
+            kSecAttrSynchronizable as String: false,
+            kSecUseDataProtectionKeychain as String: true
+        ] as CFDictionary)
+        #expect(status == errSecSuccess || status == errSecItemNotFound)
+    }
+
+    @Test func publicationKeepsUnavailableHandleAndRejectsEmptyPayloads() throws {
+        let database = try container(), context = database.mainContext
+        let credentials = publicationCredentials(database)
+        defer { removeFixture(credentials) }
         let reference = handle()
         let key = APIKeys(company: "A", key: reference, requestURL: "https://example.invalid", isHidden: false)
         context.insert(key)
@@ -186,27 +204,20 @@ struct HanlinAssistantOpeningTests {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let store = HanlinCompactAgentConfigStore(customURL: url)
-        let calls = Calls()
-        let locked = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { _ in
-            calls.record()
-            throw ReadError.locked
-        }
-        try await locked.publishCompactAgentConfig { true }
+        let service = HanlinCommittedScriptingServices(modelContext: context, compactConfigStore: store)
+        #expect(throws: Error.self) { _ = try credentials.store.resolve(reference, kind: .model) }
+        try service.publishCompactAgentConfig()
         let published = try #require(try store.load())
         #expect(published.credentialReference == reference && published.apiKey.isEmpty)
-        #expect(calls.total == 1)
-        let blank = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { _ in " \n" }
-        var current = true
-        try await blank.publishCompactAgentConfig {
-            defer { current = false }
-            return current
-        }
+        key.key = try credentials.store.stage(" \n", kind: .model, previousStoredValue: nil)
+        try service.publishCompactAgentConfig()
         #expect(try store.load()?.credentialReference == reference)
-        try await blank.publishCompactAgentConfig { true }
+        try context.save()
+        try service.publishCompactAgentConfig()
         #expect(try store.load() == nil)
     }
 
-    @Test func compactPublicationRechecksGenerationAndRereadsRotatedHandles() async throws {
+    @Test func compactPublicationRereadsRotatedHandles() throws {
         let database = try container()
         let context = database.mainContext
         let key = APIKeys(company: "A", key: handle(), requestURL: "https://example.invalid", isHidden: false)
@@ -216,24 +227,15 @@ struct HanlinAssistantOpeningTests {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let store = HanlinCompactAgentConfigStore(customURL: url)
-        let rotated = handle()
-        let calls = Calls()
-        let service = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { ref in
-            calls.record()
-            return ref == rotated ? "synthetic-resolved-value" : ""
-        }
-        try await service.publishCompactAgentConfig {
-            if calls.total == 1 && key.key != rotated {
-                key.key = rotated
-                do { try context.save() }
-                catch {
-                    Issue.record("Could not commit the rotated fixture handle")
-                    return false
-                }
-            }
-            return true
-        }
-        #expect(calls.total == 2)
+        let credentials = publicationCredentials(database)
+        defer { removeFixture(credentials) }
+        let service = HanlinCommittedScriptingServices(modelContext: context, compactConfigStore: store)
+        try service.publishCompactAgentConfig()
+        #expect(try store.load()?.credentialReference == key.key)
+        let rotated = try credentials.store.stage("synthetic-resolved-value", kind: .model, previousStoredValue: nil)
+        key.key = rotated
+        try context.save()
+        try service.publishCompactAgentConfig()
         #expect(try store.load()?.credentialReference == rotated)
         let data = try Data(contentsOf: url)
         #expect(data.range(of: Data("synthetic-resolved-value".utf8)) == nil)
@@ -305,7 +307,7 @@ struct HanlinAssistantOpeningTests {
         #expect(HanlinDefaultChatPolicy.defaultModelIndex(in: [first, second]) == 1)
     }
 
-    @Test func publicationIgnoresPendingEndpointAndCredentialEvenAfterSuspension() async throws {
+    @Test func publicationIgnoresPendingEndpointAndCredential() throws {
         let database = try container(), context = database.mainContext
         context.autosaveEnabled = false
         let reference = handle()
@@ -316,20 +318,15 @@ struct HanlinAssistantOpeningTests {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let store = HanlinCompactAgentConfigStore(customURL: url)
-        let calls = Calls()
-        let service = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { _ in
-            calls.record()
-            return "fixture"
-        }
-        try await service.publishCompactAgentConfig {
-            if calls.total == 1 { key.requestURL = "https://draft.invalid" }
-            return true
-        }
+        let service = HanlinCommittedScriptingServices(modelContext: context, compactConfigStore: store)
+        key.requestURL = "https://draft.invalid"
+        try service.publishCompactAgentConfig()
         let committed = try #require(try store.load())
         #expect(committed.endpoint.host == "committed.invalid" && committed.credentialReference == reference)
         key.key = handle()
-        try await service.publishCompactAgentConfig { true }
+        try service.publishCompactAgentConfig()
         #expect(try store.load()?.credentialReference == reference)
+        #expect(try store.load()?.endpoint.host == "committed.invalid")
         #expect(context.hasChanges && key.requestURL == "https://draft.invalid")
     }
 
@@ -382,9 +379,12 @@ struct HanlinAssistantOpeningTests {
         #expect(index == 0 && cached.first === replacement)
     }
 
-    @Test func externalWriterRotatesEndpointAndHandleTogetherDuringPublication() async throws {
+    @Test func externalWriterRotatesEndpointAndHandleTogetherBetweenPublications() throws {
         let database = try container(), context = database.mainContext
-        let first = handle(), next = handle()
+        let credentials = publicationCredentials(database)
+        defer { removeFixture(credentials) }
+        let first = handle()
+        let next = try credentials.store.stage("synthetic-resolved-value", kind: .model, previousStoredValue: nil)
         let provider = APIKeys(company: "A", key: first, requestURL: "https://first.invalid", isHidden: false)
         context.insert(provider)
         context.insert(row("A"))
@@ -392,28 +392,19 @@ struct HanlinAssistantOpeningTests {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let store = HanlinCompactAgentConfigStore(customURL: url)
-        let calls = Calls()
-        let service = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { handle in
-            calls.record()
-            return handle == next ? "synthetic-resolved-value" : ""
-        }
-        var rotated = false
-        try await service.publishCompactAgentConfig {
-            if !rotated && calls.total == 1 {
-                do {
-                    let writer = ModelContext(database)
-                    writer.autosaveEnabled = false
-                    guard let key = try writer.fetch(FetchDescriptor<APIKeys>()).first else { return false }
-                    key.key = next
-                    key.requestURL = "https://next.invalid"
-                    try writer.save()
-                    rotated = true
-                } catch { Issue.record("Could not rotate fixture"); return false }
-            }
-            return true
-        }
+        let service = HanlinCommittedScriptingServices(modelContext: context, compactConfigStore: store)
+        try service.publishCompactAgentConfig()
+        let before = try #require(try store.load())
+        #expect(before.endpoint.host == "first.invalid" && before.credentialReference == first)
+        let writer = ModelContext(database)
+        writer.autosaveEnabled = false
+        let key = try #require(try writer.fetch(FetchDescriptor<APIKeys>()).first)
+        key.key = next
+        key.requestURL = "https://next.invalid"
+        try writer.save()
+        try service.publishCompactAgentConfig()
         let config = try #require(try store.load())
-        #expect(rotated && calls.total == 2)
+        #expect(config.apiKey.isEmpty)
         #expect(config.endpoint.host == "next.invalid" && config.credentialReference == next)
         let data = try Data(contentsOf: url)
         #expect(data.range(of: Data("synthetic-resolved-value".utf8)) == nil)

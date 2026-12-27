@@ -981,7 +981,7 @@ struct HanlinAgentHomeView: View {
                 // Never create it merely to render a local preview.
                 let provider = self.provider ?? HanlinMiniAppsProvider()
                 self.provider = provider
-                provider.platform.configure(modelContext: modelContext)
+                provider.platform.configure(applicationServices: HanlinCommittedScriptingServices(modelContext: modelContext))
                 let items = try await provider.catalog()
                 try Task.checkCancellation()
                 guard let item = items.first(where: { $0.id.rawValue == profile.home.catalogID }) else {
