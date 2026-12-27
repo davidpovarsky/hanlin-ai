@@ -3,6 +3,10 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, the picker's header names a custom provider
+- The badge beside "Select Model" showed the generated identifier of a provider the person added. It uses `groupTitle` now, as the full list does.
+- Keep both on `groupTitle`, whose test is in `HanlinCoreAIModelSelectionPresentationTests`.
+
 ## 2026-12-27, the first question could freeze the app
 - On a new installation the diagnostics settings were upgraded under a lock. Writing them calls SwiftUI, which waited for the main thread, while the main thread waited for the same lock to draw the chat. Seen on iPad: the composer vanished and nothing was sent.
 - The lock is gone. Never write UserDefaults while holding a lock that drawing code also takes.

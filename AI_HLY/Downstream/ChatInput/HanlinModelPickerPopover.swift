@@ -200,7 +200,9 @@ struct HanlinModelPickerPopover: View {
                 Spacer()
                 if models.indices.contains(selectedModelIndex),
                    let current = models[safe: selectedModelIndex] {
-                    Text(current.company ?? "")
+                    // The same name as in the full list: a custom provider's identifier filled the header.
+                    Text(Self.groupTitle((current.company ?? "").uppercased(), providers: providers))
+                        .lineLimit(1)
                         .font(HanlinTypography.caption2.weight(.medium))
                         .hanlinSecondaryForeground()
                         .padding(.horizontal, 7)
