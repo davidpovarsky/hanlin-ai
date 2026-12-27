@@ -107,6 +107,7 @@ struct APIKeysView: View {
                         }
                     }
                     .buttonStyle(PlainButtonStyle())
+                    .accessibilityIdentifier("hanlin-provider-\(company)")
                     
                     // Toggle 控件：如果当前厂商正在加载，则显示加载动画
                     if loadingCompany == company {

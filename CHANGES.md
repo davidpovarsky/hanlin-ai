@@ -54,6 +54,14 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the number of bars is fixed, the length of a clip is not.
 - **Do not break:** always return one value per bar. Guarded by `HanlinWaveformTests`.
 
+**Identifiers for the provider list**
+- **Before:** the provider link and its rows had no accessibility identifiers.
+- **Now:** `hanlin-providers-link`, and `hanlin-provider-` followed by the company on each row.
+- **Why:** a host can check, in any language, that a page opened from settings reads this SDK's store. SwiftUI
+  merges a `NavigationStack` nested in the host's own stack, and pushed pages then read the host's store.
+- **Do not break:** Asufot's interface tests use both identifiers. `HanlinSettingsView` brings its own
+  `NavigationStack`, so present it without another one around it.
+
 **Test files that did not compile**
 - **Before:** four compiler errors in `HanlinApplicationDisplayedSourceTests`,
   `HanlinApplicationSourceAssociationTests` and `HanlinApplicationSaveObserverTests` stopped every application
