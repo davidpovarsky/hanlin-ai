@@ -50,15 +50,20 @@ struct APIKeysView: View {
             }
     }
 
-    // 获取唯一厂商，并按完整拼音排序
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var providerIDs: (order: HanlinProviderOrder, ids: [PersistentIdentifier])?
+    @State private var keyPresence: HanlinCredentialProbe.Result?
+
+    private var providerOrder: HanlinProviderOrder {
+        HanlinProviderOrder(apiKeys, in: modelContext)
+    }
+
+    private var keyProbe: HanlinCredentialProbe? {
+        scenePhase == .active ? HanlinCredentialProbe(apiKeys, in: modelContext) : nil
+    }
+
     private var sortedCompanies: [(company: String, key: APIKeys)] {
-        let uniqueCompanies = Dictionary(grouping: apiKeys, by: { $0.company })
-            .compactMapValues { $0.first } // 每个厂商只取一条数据
-        return uniqueCompanies.values.sorted { key1, key2 in
-            let pinyin1 = getPinyin(for: getCompanyName(for: key1))
-            let pinyin2 = getPinyin(for: getCompanyName(for: key2))
-            return pinyin1 < pinyin2
-        }.map { ( ($0.company ?? "Unknown"), $0) }
+        HanlinProviderOrder.rows(providerOrder.displayIDs(providerIDs), from: apiKeys, in: modelContext)
     }
     
     var body: some View {
@@ -78,7 +83,7 @@ struct APIKeysView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
-            ForEach(sortedCompanies, id: \.company) { company, key in
+            ForEach(sortedCompanies, id: \.key.persistentModelID) { company, key in
                 HStack {
                     // 按钮部分：只有允许配置 API 的才可点击进入编辑界面
                     Button {
@@ -130,10 +135,19 @@ struct APIKeysView: View {
                         .labelsHidden()
                         .tint(.hanlinHLBlue)
                         // 当 API Key 无效时，不允许通过 Toggle 开启厂商
-                        .disabled(!hasValidAPIKey(for: key))
+                        .disabled(!HanlinCredentialProbe.toggleEnabled(key, result: keyPresence, in: modelContext))
                     }
                 }
             }
+        }
+        .task(id: providerOrder) {
+            let order = providerOrder
+            guard let ids = try? await order.sortedIDs(), !Task.isCancelled else { return }
+            providerIDs = (order, ids)
+        }
+        .task(id: keyProbe) {
+            guard let probe = keyProbe else { keyPresence = nil; return }
+            await probe.observeAvailability { keyPresence = $0 }
         }
         .navigationTitle(String(localized: "模型厂商", bundle: HanlinLocalization.bundle))
         .toolbar {

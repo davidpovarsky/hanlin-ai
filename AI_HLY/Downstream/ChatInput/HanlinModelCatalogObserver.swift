@@ -13,7 +13,7 @@ struct HanlinModelCatalogObserver: View {
         Color.clear
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-            .onChange(of: models.map(\.id)) { _, _ in
+            .onChange(of: HanlinModelCatalogSelection.identities(models)) { _, _ in
                 onChange(models)
             }
     }

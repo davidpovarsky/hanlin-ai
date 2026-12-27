@@ -58,7 +58,9 @@ changing it. Do not undo what is recorded here without the owner's approval.
 **Freezes while the chat, models and providers open**
 - Repeated list scans, provider sorting, catalog decoding and duplicate startup publication could delay opening. Move credential checks for lists and compact configuration publication, provider ordering and response decoding off main. Reuse startup work, defer trace I/O and measure opening with payload-free signposts.
 - Observe saves before publication. Recheck handles after suspension, read committed data for asynchronous publication and preserve choices on failed reads. Wait for pending edits before applying list visibility. Keep main-queue delivery and request-time checks.
-- Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior. The companion view edits are still pending.
+- Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior.
 - Show live providers while sorting. Resolve toggles independently, retry unavailable handles while active and stop on dismissal. A cancelled picker refresh no longer costs five minutes of cooldown.
 - Measure synchronous search credential selection and Home model readiness separately. Preserve active manual priority and resolve the Home default before Send.
 - Regression coverage includes opening, first-launch seeding, save delivery and publication tests. Possible causes of the iPad freezes and crash are addressed; the crash in the models window was not reproduced.
+- The views use this work: `ModelsView` hides models without a key in one background task per list instead of once per visible row, `APISettingView` and `SettingsView` read key presence off main, and `ChatView` no longer fetches models and user details twice. Before, every row that appeared repeated the scan of all models with a Keychain read for each.
+- **Do not break:** a Keychain read that fails must not hide a model or close a provider's switch for good, and searching the model list must not take text ranges from a lowercased copy of the name.

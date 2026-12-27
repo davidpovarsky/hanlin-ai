@@ -408,23 +408,16 @@ struct ChatView: View {
     @Query private var userInfos: [UserInfo]
     
     private func handleOnAppear() {
+        let interval = HanlinOpeningMetrics.begin("ChatHydration")
+        defer { interval.end() }
+        guard !chatRecord.isDeleted else { return }
         hasLoadedModelCatalog = false
         loadHistoryMessages = true
         
         // 直接在主线程内读取 SwiftData 数据（View 已标记 @MainActor）
         let messages: [ChatMessages] = chatRecord.messages ?? []
         
-        do {
-            let fetchDesc = FetchDescriptor<AllModels>(
-                sortBy: [ SortDescriptor(\AllModels.position, order: .forward) ]
-            )
-            self.modelTemp = try context.fetch(fetchDesc)
-        } catch {
-            print("Failed to fetch AllModels:", error)
-            self.modelTemp = []
-        }
-        
-        let feedbackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
+        let feedbackEnabled = userInfos.first?.outPutFeedBack ?? true
         
         // 同步参数设置
         // Reappearance must not overwrite an unsaved or failed original draft,
@@ -444,7 +437,6 @@ struct ChatView: View {
         
         // 对聊天记录和模型数据排序
         let sortedMessages = messages.sorted { $0.timestamp < $1.timestamp }
-        let firstVisibleModelIndex = HanlinDefaultChatPolicy.defaultModelIndex(in: modelTemp) ?? 0
         
         // 根据匹配消息决定加载数量
         let targetCount: Int
@@ -467,11 +459,12 @@ struct ChatView: View {
         if chatRecord.selectedModelID != nil {
             synchronizeModelSelection()
         } else {
+            modelTemp = (try? HanlinApplicationModelAccess(context: context).orderedModels()) ?? []
             selectedModelIndex = chatRecord.useModel ?? -1
             if selectedModelIndex >= 0 && selectedModelIndex < modelTemp.count && modelTemp[selectedModelIndex].isHidden == false {
                 selectModel(at: selectedModelIndex)
             } else {
-                selectedModelIndex = firstVisibleModelIndex
+                selectedModelIndex = HanlinDefaultChatPolicy.defaultModelIndex(in: modelTemp) ?? 0
                 selectModel(at: selectedModelIndex)
             }
         }
@@ -637,7 +630,8 @@ struct ChatView: View {
             },
             readCurrentSelectedModelID: {
                 let models = currentModels.wrappedValue, index = currentModelIndex.wrappedValue
-                return models.indices.contains(index) ? models[index].id : nil
+                return models.indices.contains(index) && models[index].modelContext != nil && !models[index].isDeleted
+                    ? models[index].id : nil
             },
             onInputPreparationFailure: { error in
                 guard currentRegistration.wrappedValue == registration else { return }
@@ -3282,7 +3276,8 @@ struct ChatView: View {
             modelSelectionError = executionSceneUnavailableMessage
             return
         }
-        guard modelTemp.indices.contains(index) else { return }
+        guard modelTemp.indices.contains(index), modelTemp[index].modelContext === context,
+              !modelTemp[index].isDeleted else { return }
         do {
             let access = HanlinApplicationModelAccess(context: context)
             let selection = try access.selectModel(modelTemp[index].id, for: chatRecord, temporary: TemporaryRecord)
