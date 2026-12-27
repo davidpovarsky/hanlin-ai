@@ -4,7 +4,7 @@ Every fix, addition or adjustment, newest first: what it was, what changed, why,
 Search this file for an area before changing it.
 
 ## 2026-12-27, the lowest window holds a whole one-line quotation
-- The one-line quotation of a low window was still cut, seen on iPhone: the window was 240 points high and left 12 for a line that needs about 34. It is 268 now (`HanlinChatPresentationConfiguration.lowHeight`).
+- The one-line quotation of a low window was still cut once a draft was typed, seen on iPhone: the window was 240 points high and left 12 for a line that needs about 34. It is 268 now (`HanlinChatPresentationConfiguration.lowHeight`).
 - Do not lower it without measuring that line again. With a photo waiting too, the line comes first and the photo is reached by scrolling.
 - Test in `lowWindowHoldsAOneLineQuotation`.
 
