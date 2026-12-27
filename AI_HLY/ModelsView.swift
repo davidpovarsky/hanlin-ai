@@ -512,7 +512,9 @@ struct ModelRowView: View {
                         model.isHidden = !newValue
                         saveChanges()
                     } else {
-                        errorMessage = "\(model.displayName ?? "模型") 需要有效的 API Key，请前往设置中添加。"
+                        let fallback = HanlinLocalization.bundle.preferredLocalizations.first == "he"
+                            ? String(localized: "Model", bundle: HanlinLocalization.bundle) : "模型"
+                        errorMessage = String(localized: "\(model.displayName ?? fallback) 需要有效的 API Key，请前往设置中添加。", bundle: HanlinLocalization.bundle)
                         showAPIKeyError = true
                     }
                 }

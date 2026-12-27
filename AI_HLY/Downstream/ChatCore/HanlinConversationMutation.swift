@@ -150,7 +150,7 @@ enum HanlinConversationMutation {
 
     static var originalClearedText: String {
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
-        return currentLanguage.hasPrefix("zh") ? "一切都是崭新的✨" : "Everything is brand new ✨"
+        return currentLanguage.hasPrefix("zh") ? "一切都是崭新的✨" : String(localized: "Everything is brand new ✨", bundle: HanlinLocalization.bundle)
     }
 
     /// Delegates to the existing visible/canonical clear-history transaction and

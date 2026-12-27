@@ -1888,13 +1888,13 @@ struct ChatViewBottom: View {
             let userF = FetchDescriptor<UserInfo>()
             guard let u = try context.fetch(userF).first,
                   let m = u.chooseEmbeddingModel, !m.isEmpty else {
-                knowledgeAlertMessage = "当前没有启用向量模型，请前往“设置-模型-向量模型”中启用向量模型。"
+                knowledgeAlertMessage = String(localized: "当前没有启用向量模型，请前往“设置-模型-向量模型”中启用向量模型。", bundle: HanlinLocalization.bundle)
                 isEmbeddingModelError = true
                 return false
             }
             let kf = FetchDescriptor<KnowledgeChunk>()
             if try context.fetch(kf).isEmpty {
-                knowledgeAlertMessage = "当前没有知识内容或知识内容没有进行向量化，请前往知识背包中添加知识内容并选择模型对其向量化。"
+                knowledgeAlertMessage = String(localized: "当前没有知识内容或知识内容没有进行向量化，请前往知识背包中添加知识内容并选择模型对其向量化。", bundle: HanlinLocalization.bundle)
                 isEmbeddingModelError = false
                 return false
             }

@@ -346,10 +346,10 @@ struct ModelManagementView: View {
             }
         } else {
             switch price {
-            case 0: return "Free"
-            case 1: return "Cheap"
-            case 2: return "Moderate"
-            default: return "Expensive"
+            case 0: return String(localized: "Free", bundle: HanlinLocalization.bundle)
+            case 1: return String(localized: "Cheap", bundle: HanlinLocalization.bundle)
+            case 2: return String(localized: "Moderate", bundle: HanlinLocalization.bundle)
+            default: return String(localized: "Expensive", bundle: HanlinLocalization.bundle)
             }
         }
     }
@@ -399,7 +399,7 @@ struct ModelManagementView: View {
     // MARK: - 添加模型
     private func addModel(_ model: APIModelResponse) async {
         guard let company = apiKey.company else {
-            errorMessage = "添加失败: 无效的厂商"
+            errorMessage = String(localized: "添加失败: 无效的厂商", bundle: HanlinLocalization.bundle)
             showError = true
             return
         }
@@ -429,7 +429,7 @@ struct ModelManagementView: View {
                 )
                 await HanlinExternalAccounts.current(for: modelContext.container)?.share(added)
             } catch {
-                errorMessage = "添加失败: \(error.localizedDescription)"
+                errorMessage = String(localized: "添加失败: \(error.localizedDescription)", bundle: HanlinLocalization.bundle)
                 showError = true
             }
         } else {
@@ -457,7 +457,7 @@ struct ModelManagementView: View {
             do {
                 try modelContext.save()
             } catch {
-                errorMessage = "删除失败: \(error.localizedDescription)"
+                errorMessage = String(localized: "删除失败: \(error.localizedDescription)", bundle: HanlinLocalization.bundle)
                 showError = true
             }
         } else {

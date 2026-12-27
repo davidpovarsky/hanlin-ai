@@ -18,11 +18,11 @@ struct HanlinAppProviderCredentials: Sendable {
         var errorDescription: String? {
             switch self {
             case .staleRecord:
-                "The credential record changed. Reopen its settings before saving."
+                String(localized: "The credential record changed. Reopen its settings before saving.", bundle: HanlinLocalization.bundle)
             case .commitVerificationFailed:
-                "The saved key could not be verified. Reopen these settings before trying again."
+                String(localized: "The saved key could not be verified. Reopen these settings before trying again.", bundle: HanlinLocalization.bundle)
             case .migrationUnavailable:
-                "This key is not eligible for migration. Reopen its settings before trying again."
+                String(localized: "This key is not eligible for migration. Reopen its settings before trying again.", bundle: HanlinLocalization.bundle)
             case .externalAccountRemoved: HanlinExternalAccountText.string("error.accountRemoved")
             case .externalEndpointNotApproved: HanlinExternalAccountText.string("error.endpointNotApproved")
             case .externalSourceUnavailable: HanlinExternalAccountText.string("error.storeUnavailable")

@@ -1086,7 +1086,7 @@ struct ChatView: View {
                         Button(action: {
                             isMultiSelectMode.toggle()
                         }) {
-                            Label(isMultiSelectMode ? "退出编辑模式" : "编辑聊天记录", systemImage: "checkmark.circle")
+                            Label(hanlin: isMultiSelectMode ? "退出编辑模式" : "编辑聊天记录", systemImage: "checkmark.circle")
                         }
                         
                         Button(action: {
@@ -1221,7 +1221,7 @@ struct ChatView: View {
         case .success(let urls):
             if let url = urls.first {
                 guard url.startAccessingSecurityScopedResource() else {
-                    importError = "无法访问所选文件的权限。"
+                    importError = String(localized: "无法访问所选文件的权限。", bundle: HanlinLocalization.bundle)
                     isShowingImportErrorAlert = true
                     return
                 }
@@ -1236,7 +1236,7 @@ struct ChatView: View {
                     else if let simpleMessages = try? JSONDecoder().decode([[String: String]].self, from: data) {
                         importSimpleMessages(simpleMessages: simpleMessages)
                     } else {
-                        importError = "文件格式错误，请检查文件是否为导出时的正确格式。"
+                        importError = String(localized: "文件格式错误，请检查文件是否为导出时的正确格式。", bundle: HanlinLocalization.bundle)
                         isShowingImportErrorAlert = true
                     }
                 } catch {

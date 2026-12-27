@@ -336,7 +336,7 @@ struct SelectEmbeddingModelView: View {
         
         DispatchQueue.main.async {
             guard let user = userInfos.first else {
-                errorMessage = "未找到用户信息"
+                errorMessage = String(localized: "未找到用户信息", bundle: HanlinLocalization.bundle)
                 showError = true
                 loadingModel = nil
                 return
@@ -346,13 +346,13 @@ struct SelectEmbeddingModelView: View {
                 // 检查对应厂商的 APIKeys 配置
                 if let keyRecord = apiKeys.first(where: { $0.company == model.company }) {
                     if keyRecord.resolvedKey?.isEmpty ?? true {
-                        errorMessage = "\(model.displayName) 需要配置 API Key 才能启用。"
+                        errorMessage = String(localized: "\(model.displayName) 需要配置 API Key 才能启用。", bundle: HanlinLocalization.bundle)
                         showError = true
                         loadingModel = nil
                         return
                     }
                 } else {
-                    errorMessage = "\(model.displayName) 需要配置 API Key 才能启用。"
+                    errorMessage = String(localized: "\(model.displayName) 需要配置 API Key 才能启用。", bundle: HanlinLocalization.bundle)
                     showError = true
                     loadingModel = nil
                     return
@@ -368,7 +368,7 @@ struct SelectEmbeddingModelView: View {
             do {
                 try modelContext.save()
             } catch {
-                errorMessage = "保存失败: \(error.localizedDescription)"
+                errorMessage = String(localized: "保存失败: \(error.localizedDescription)", bundle: HanlinLocalization.bundle)
                 showError = true
             }
             loadingModel = nil

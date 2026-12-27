@@ -771,7 +771,7 @@ struct ChatBubbleView: View {
                                     Image(systemName: codeIsCopied ? "checkmark.circle" : "square.on.square")
                                         .font(HanlinTypography.caption)
                                         .foregroundStyle(codeIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : (temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont)))
-                                    Text(codeIsCopied ? "已复制" : "全部复制")
+                                    Text(codeIsCopied ? "已复制" : "全部复制", bundle: HanlinLocalization.bundle)
                                         .font(HanlinTypography.caption)
                                         .foregroundStyle(codeIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : (temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont)))
                                 }
@@ -983,7 +983,7 @@ struct ChatBubbleView: View {
                                 Image(systemName: htmlIsCopied ? "checkmark.circle" : "square.on.square")
                                     .font(HanlinTypography.caption)
                                     .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
-                                Text(htmlIsCopied ? "已复制" : "全部复制")
+                                Text(htmlIsCopied ? "已复制" : "全部复制", bundle: HanlinLocalization.bundle)
                                     .font(HanlinTypography.caption)
                                     .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                             }
@@ -1046,7 +1046,7 @@ struct ChatBubbleView: View {
                                     Image(systemName: htmlIsCopied ? "checkmark.circle" : "square.on.square")
                                         .font(HanlinTypography.caption)
                                         .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
-                                    Text(htmlIsCopied ? "已复制" : "复制代码")
+                                    Text(htmlIsCopied ? "已复制" : "复制代码", bundle: HanlinLocalization.bundle)
                                         .font(HanlinTypography.caption)
                                         .foregroundStyle(htmlIsCopied ? HanlinHostStyle.original(.hanlinHLGreen) : temporaryRecord ? .original(.primary) : .accent(or: .hanlinHLBluefont))
                                 }
@@ -1103,22 +1103,22 @@ struct ChatBubbleView: View {
                             VStack {
                                 if let c = item.carbohydratesGrams {
                                     nutrientRow(icon: "popcorn.fill", tint: .orange,
-                                                label: "碳水", value: c, unit: "g")
+                                                label: String(localized: "碳水", bundle: HanlinLocalization.bundle), value: c, unit: "g")
                                 }
                                 if let f = item.fatGrams {
                                     nutrientRow(icon: "drop.fill", tint: .pink,
-                                                label: "脂肪", value: f, unit: "g")
+                                                label: String(localized: "脂肪", bundle: HanlinLocalization.bundle), value: f, unit: "g")
                                 }
                             }
                             Divider()
                             VStack {
                                 if let p = item.proteinGrams {
                                     nutrientRow(icon: "fish.fill", tint: .blue,
-                                                label: "蛋白质", value: p, unit: "g")
+                                                label: String(localized: "蛋白质", bundle: HanlinLocalization.bundle), value: p, unit: "g")
                                 }
                                 if let e = item.energyKilocalories {
                                     nutrientRow(icon: "flame.fill", tint: .red,
-                                                label: "能量", value: e, unit: "kcal")
+                                                label: String(localized: "能量", bundle: HanlinLocalization.bundle), value: e, unit: "kcal")
                                 }
                             }
                         }
@@ -1698,7 +1698,7 @@ struct ChatBubbleView: View {
             recordToWrite = record
             isKnowledgeWritingSheetPresented = true
         } else {
-            errorMessage = "未找到标题为“\(title)”的知识文档"
+            errorMessage = String(localized: "未找到标题为“\(title)”的知识文档", bundle: HanlinLocalization.bundle)
             showErrorAlert = true
         }
     }
@@ -1712,7 +1712,7 @@ struct ChatBubbleView: View {
             } else {
                 translated = false
                 isTranslating = true
-                translatedText = "翻译中..."
+                translatedText = String(localized: "翻译中...", bundle: HanlinLocalization.bundle)
                 do {
                     let optimizer = SystemOptimizer(context: modelContext)
                     let optimizedMessage = try await optimizer.translatePrompt(inputPrompt: text)
@@ -3362,6 +3362,11 @@ struct AICanvasView: View {
         .hanlinFeedback(.impact, trigger: isImpact)
     }
     
+    // Localize only the displayed labels. The original values also form the model prompt.
+    private func canvasOptionTitle(_ title: String) -> String {
+        String(localized: String.LocalizationValue(title), bundle: HanlinLocalization.bundle)
+    }
+
     @ViewBuilder
     private func readingMenu() -> some View {
         Menu {
@@ -3373,7 +3378,7 @@ struct AICanvasView: View {
                         selectedReadingLevelLabel = (selectedReadingLevelLabel == level.label) ? "" : level.label
                     }
                 } label: {
-                    Label(level.label,
+                    Label(canvasOptionTitle(level.label),
                           systemImage: selectedReadingLevel == level.value ? "checkmark.circle" : "circle")
                 }
             }
@@ -3383,7 +3388,7 @@ struct AICanvasView: View {
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
                     .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 if let sel = readingLevels.first(where: { $0.value == selectedReadingLevel }) {
-                    Text(sel.label)
+                    Text(canvasOptionTitle(sel.label))
                         .font(HanlinTypography.fixed(size: size_16))
                         .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .lineLimit(1)
@@ -3412,7 +3417,7 @@ struct AICanvasView: View {
                         selectedLengthOptionLabel = (selectedLengthOptionLabel == level.label) ? "" : level.label
                     }
                 } label: {
-                    Label(level.label,
+                    Label(canvasOptionTitle(level.label),
                           systemImage: selectedLengthOption == level.value ? "checkmark.circle" : "circle")
                 }
             }
@@ -3422,7 +3427,7 @@ struct AICanvasView: View {
                     .font(HanlinTypography.fixed(size: size_16, weight: .medium))
                     .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                 if let sel = lengthOptions.first(where: { $0.value == selectedLengthOption }) {
-                    Text(sel.label)
+                    Text(canvasOptionTitle(sel.label))
                         .font(HanlinTypography.fixed(size: size_16))
                         .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
                         .lineLimit(1)
@@ -3498,7 +3503,7 @@ struct AICanvasView: View {
 
         // 4. 查 Key
         guard let apiInfo = allApiKeys.first(where: { $0.company == model.company }) else {
-            errorMessage = isChinese ? "无法获取 API Key" : "API Key not found"
+            errorMessage = isChinese ? "无法获取 API Key" : String(localized: "API Key not found", bundle: HanlinLocalization.bundle)
             showErrorAlert = true
             isEditingCanvas = false
             return
@@ -4243,7 +4248,7 @@ struct BottomSheetView: View {
     private func processOCR() {
         Task {
             guard let image = ocrImage else {
-                errorMessage = "请先选择或拍摄一张图片"
+                errorMessage = String(localized: "请先选择或拍摄一张图片", bundle: HanlinLocalization.bundle)
                 showErrorAlert = true
                 isOCR = false
                 return

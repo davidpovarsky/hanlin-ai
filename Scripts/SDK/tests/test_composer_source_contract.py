@@ -59,6 +59,25 @@ class ComposerSourceContractTests(unittest.TestCase):
             self.assertRegex(values["he"]["stringUnit"]["value"], "[א-ת]")
             self.assertRegex(values["en"]["stringUnit"]["value"], "[A-Za-z]")
 
+    def test_hosted_chat_hebrew_and_format_arguments(self):
+        resources = ROOT / "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources"
+        samples = {
+            "Localizable": ["调整采样温度", "退出编辑模式", "确认清空聊天记录", "API Key", "供应商名称",
+                            "模型能力自动探测", "Close action center", "Model", "Turn off %@",
+                            "Sources: %lld", "Thought for %d hr %d min %.1f sec",
+                            "The saved key could not be verified. Reopen these settings before trying again."],
+            "ComposerNativeTools": ["This capability changed. Select it again.",
+                                    "Choose a valid map location and a positive radius."],
+        }
+        for table, keys in samples.items():
+            entries = json.loads(read(resources / (table + ".xcstrings")))["strings"]
+            for key in keys:
+                with self.subTest(table=table, key=key):
+                    value = entries[key]["localizations"]["he"]["stringUnit"]["value"]
+                    self.assertRegex(value, "[א-ת]")
+                    self.assertEqual(re.findall(r"%(?:@|lld|d|\.1f)", key),
+                                     re.findall(r"%(?:@|lld|d|\.1f)", value))
+
     def test_a_language_model_is_never_a_device_model_in_hebrew(self):
         # "דגם" is a product's model; an AI model is "מודל".
         catalog = json.loads(read(ROOT / "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"

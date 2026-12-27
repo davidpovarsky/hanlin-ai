@@ -142,7 +142,10 @@ enum HanlinComposerCapabilities {
             }
             let issues = descriptor.validationIssues(for: attachment)
             guard issues.isEmpty else {
-                throw HanlinComposerCapabilityError.invalid(issues.map(\.message).joined(separator: " "))
+                throw HanlinComposerCapabilityError.invalid(issues.map {
+                    String(localized: String.LocalizationValue($0.message), table: "ComposerNativeTools",
+                           bundle: HanlinLocalization.bundle)
+                }.joined(separator: " "))
             }
         }
     }
