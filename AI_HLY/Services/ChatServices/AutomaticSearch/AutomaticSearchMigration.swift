@@ -32,7 +32,8 @@ enum AutomaticSearchMigration {
     /// 2. Existing install with a valid explicitly chosen manual provider -> preserved untouched.
     /// 3. Explicit manual disable (user configured a key but turned it off) -> preserved as inactive.
     /// 4. Invariant: At most one provider is active at any time.
-    static func reconcileDefaultProvider(in context: ModelContext) {
+    @discardableResult
+    static func reconcileDefaultProvider(in context: ModelContext) -> Bool {
         do {
             let descriptor = FetchDescriptor<SearchKeys>()
             let allKeys = try context.fetch(descriptor)
@@ -48,7 +49,7 @@ enum AutomaticSearchMigration {
             }
             
             let effectiveAutomatic = automaticKeys.first
-            if anyAutomaticUsing {
+            if anyAutomaticUsing, effectiveAutomatic?.isUsing == false {
                 effectiveAutomatic?.isUsing = true
             }
 
@@ -90,9 +91,11 @@ enum AutomaticSearchMigration {
             }
             
             interval.end()
-            try context.save()
+            if context.hasChanges { try context.save() }
+            return true
         } catch {
             print("AutomaticSearchMigration reconciliation failed")
+            return false
         }
     }
 }

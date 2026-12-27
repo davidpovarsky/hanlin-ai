@@ -126,3 +126,25 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Now** — Restore the original runtime. The host publishes synchronously from a fresh committed context. Startup can publish twice and credential reads can block. Route editor and platform setup calls through the same service.
 - **Why** — The locked NodeMobile support ZIP contains RuntimeHostResources.zip. Its MiniApp SDK manifest records the exact source fingerprint, including four prepared documents. Test that value against installation inputs and bind the offline receipt to the ZIP checksum.
 - **Do not break** — Keep archive validation, locks and source coverage intact. Reject obsolete queued publishers, keep draft endpoints out of published settings and export only handles for protected keys.
+
+**Save notifications in the embedded assistant**
+- **Before** — Every SwiftData save in the process scheduled agent work and compact configuration publication.
+- **Now** — On OS 27 and later, check the store and entity of inserted, updated and deleted identifiers.
+  Below OS 27 every save is still delivered because the store lookup is unavailable.
+- **Why** — Saving unrelated host or conversation data does not change these settings.
+- **Do not break** — Deliver uncertain notifications, including invalidations. Keep credential removals,
+  hidden models and changes to ordering, prompts and agent queues visible from any context of the store.
+  Keep main-queue delivery and synchronous publication from committed rows. The exact-count test uses a
+  private notification center so concurrent saves cannot affect it.
+
+**Preload during chat creation and application preparation**
+- **Before** — Checking for the native model and any provider skipped repairs after individual deletions
+  and missed pending edits. Warm scene changes also read the store again.
+- **Now** — First preparation and each chat creation run the full synchronous pass, including the original
+  pending-edit checkpoints. Only changed fields are assigned and clean contexts skip saving. Warm scene
+  changes reuse the existing preparation task without extra preload reads.
+- **Why** — Neither two surviving rows nor save notifications prove that all catalogs and credentials are
+  current. Opening the first chat can still scan the catalogs twice.
+- **Do not break** — Restore missing built-in providers and independently emptied search, tool, prompt
+  and user data. Retry incomplete passes at the next preload. Keep search reconciliation, cleanup and
+  Home selection synchronous and in order.

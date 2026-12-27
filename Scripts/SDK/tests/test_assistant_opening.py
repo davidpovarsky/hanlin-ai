@@ -28,6 +28,11 @@ class AssistantOpeningTests(unittest.TestCase):
         source = section("Services/DataServices/InfoServices.swift", "func getModelList()", "func getTestModel(")
         self.assertNotIn("AllModels(", source[source.index("rawModels.enumerated()"):])
 
+    def test_warm_preparation_only_joins_the_existing_task(self):
+        warm = section("Downstream/SDK/HanlinApplicationLifecycle.swift",
+                       "if let task = applicationLifecycle.preparationTask {", "let task = Task {")
+        self.assertEqual(warm.split("{", 1)[1].split(), ["await", "task.value", "return", "}"])
+
     def test_default_selection_does_not_sort_the_whole_catalog(self):
         source = section("Downstream/ChatCore/HanlinDefaultChatPolicy.swift",
                          "private static func defaultModelIndex", "/// Resolve only")

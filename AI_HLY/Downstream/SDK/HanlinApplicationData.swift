@@ -69,16 +69,15 @@ class AppDataManager: ObservableObject {
         return try ModelContainer(for: schema, configurations: [config])
     }
 
-    // 异步预加载所有数据
     @MainActor func preloadDataIfNeeded() {
-        let interval = HanlinOpeningMetrics.begin("PreloadData")
-        defer { interval.end() }
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             guard !didAttemptRuntimeAcceptanceBootstrap else { return }
             // Claim this context's fixture bootstrap before any reentrant work.
             // Later SDK/lifecycle callers must not reset rows already in use.
             didAttemptRuntimeAcceptanceBootstrap = true
         }
+        let interval = HanlinOpeningMetrics.begin("PreloadData")
+        defer { interval.end() }
         let context = modelContainer.mainContext
         if HanlinNativeA2UIAcceptanceProvider.isEnabled {
             do { try HanlinNativeA2UIAcceptanceProvider.configureIfRequested(context: context) }
@@ -89,7 +88,8 @@ class AppDataManager: ObservableObject {
             AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
             return
         }
-        // 确保模型数据优先加载完成
+        // Save notifications cannot account for pending edits or credential changes.
+        // Each chat needs the original checkpoints and synchronous reconciliation.
         preloadModelDataIfNeeded(context: context)
         preloadAPIKeysIfNeeded(context: context)
         preloadSearchKeysIfNeeded(context: context)
@@ -100,4 +100,3 @@ class AppDataManager: ObservableObject {
         AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
     }
 }
-
