@@ -221,6 +221,7 @@ public actor HanlinChatEngine {
                         continuation.yield(event)
                     }
                 }
+                if let tail = parser.finish() { continuation.yield(tail) }
                 if !tracePending.isEmpty { transportObserver?(.bytes(id: traceID, data: tracePending)) }
                 transportObserver?(.end(id: traceID, error: nil))
                 continuation.finish()

@@ -92,23 +92,21 @@ struct HanlinLocalOutputProjection {
                 onText(afterClose)
             }
         } else {
-            if !prefixStripped {
-                let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
-                    prefixStripped = true
-                    onText(delta)
-                } else {
-                    buffer += deltaContent
-                    if buffer.contains("/>") {
-                        prefixStripped = true
-                        buffer = ""
-                    }
-                }
-            } else {
+            if prefixStripped {
                 onText(delta)
+            } else {
+                // Only this exact local marker is hidden, even when split across tokens.
+                let marker = "<prefix/>"
+                buffer += delta
+                if buffer.hasPrefix(marker) || !marker.hasPrefix(buffer) {
+                    prefixStripped = true
+                    let text = buffer.hasPrefix(marker) ? String(buffer.dropFirst(marker.count)) : buffer
+                    buffer = ""
+                    if !text.isEmpty { onText(text) }
+                }
             }
         }
-        
+
         // 检测累积输出中是否出现停止标记
         if accumulatedOutput.contains("im_end") {
             // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
@@ -119,6 +117,11 @@ struct HanlinLocalOutputProjection {
             return false
         }
         return true
+    }
+
+    mutating func finish() -> String? {
+        defer { buffer = "" }
+        return buffer.isEmpty ? nil : buffer
     }
 }
 
@@ -198,5 +201,6 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
         if let failure { throw failure }
         try Task.checkCancellation()
         try requireCurrent()
+        if let tail = projection.finish() { try onDelta(.text(tail)) }
     }
 }

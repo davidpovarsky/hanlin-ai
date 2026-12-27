@@ -330,6 +330,49 @@ struct HanlinChatCoreTests {
         #expect(foundContent)
     }
 
+    @Test
+    func inlineThinkingAcrossEveryPieceBoundary() throws {
+        let cases = [
+            ("<think>why</think>answer", "answer", "why"),
+            ("a<think>1 < 2</think>b<think>ג</think>ד", "abד", "1 < 2ג"),
+            ("<thing/> and <thinker>", "<thing/> and <thinker>", ""),
+            ("אם 1 < 2 אז כן", "אם 1 < 2 אז כן", ""),
+            ("if a < b { print(a) }", "if a < b { print(a) }", ""),
+            ("end <", "end <", ""),
+            ("<thi", "<thi", ""),
+            ("<think>pending</thi", "", "pending</thi")
+        ]
+        for (input, answer, thought) in cases {
+            var splits = input.indices.map { [String(input[..<$0]), String(input[$0...])] }
+            splits.append(input.map(String.init))
+            for pieces in splits {
+                let parser = HanlinChatStreamParser()
+                var events: [HanlinChatStreamEvent] = []
+                for piece in pieces {
+                    let data = try JSONSerialization.data(withJSONObject: ["choices": [["delta": ["content": piece]]]])
+                    events.append(try #require(parser.parse(line: "data: " + String(decoding: data, as: UTF8.self))))
+                }
+                events.append(try #require(parser.parse(line: "data: [DONE]")))
+                #expect(events.compactMap(\.content).joined() == answer)
+                #expect(events.compactMap(\.reasoning).joined() == thought)
+                #expect(parser.finish() == nil)
+            }
+        }
+    }
+
+    @Test
+    func unfinishedTagWaitsForFinishReasonOrTransportEnd() throws {
+        for boundary in ["stop", "length", "EOF"] {
+            let parser = HanlinChatStreamParser()
+            let first = parser.parse(line: #"data: {"choices":[{"delta":{"content":"answer <"}}]}"#)
+            #expect(first?.content == "answer ")
+            let last = boundary == "EOF" ? parser.finish() :
+                parser.parse(line: #"data: {"choices":[{"finish_reason":"\#(boundary)"}]}"#)
+            #expect(last?.content == "<")
+            #expect(parser.finish() == nil)
+        }
+    }
+
     @Test("HanlinChatStreamParser correctly parses Anthropic SSE events")
     func testAnthropicStreamParsing() {
         let parser = HanlinChatStreamParser(apiType: "anthropic")

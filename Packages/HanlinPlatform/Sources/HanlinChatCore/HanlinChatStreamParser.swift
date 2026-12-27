@@ -8,8 +8,7 @@ import Foundation
 
 public final class HanlinChatStreamParser: @unchecked Sendable {
     private let apiType: String
-    private var inThinkTag: Bool = false
-    private var buffer: String = ""
+    private var thinking = InlineThinking()
     private var anthropicToolBlocks: [Int: (id: String, name: String)] = [:]
     private var anthropicUsageSnapshot: [String: Any] = [:]
 
@@ -26,7 +25,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         let payloadText = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces)
         if payloadText == "[DONE]" {
-            return HanlinChatStreamEvent(isDone: true)
+            return finishing(HanlinChatStreamEvent(isDone: true))
         }
 
         guard let data = payloadText.data(using: .utf8),
@@ -40,7 +39,8 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         case "gemini":
             return parseGemini(json: json)
         default:
-            return parseOpenAI(json: json)
+            let event = parseOpenAI(json: json)
+            return event.finishReason == nil ? event : finishing(event)
         }
     }
 
@@ -97,7 +97,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         // Content (handles potential inline <think>...</think> tags)
         if let rawContent = delta["content"] as? String, !rawContent.isEmpty {
-            let processed = processInlineThinking(rawContent)
+            let processed = thinking.consume(rawContent)
             if let text = processed.content, !text.isEmpty {
                 event.content = text
             }
@@ -293,39 +293,50 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         }
     }
 
-    // MARK: - Helper: Inline <think> tags
+    // A provider can end the transport without a final SSE marker.
+    func finish() -> HanlinChatStreamEvent? {
+        guard !thinking.pending.isEmpty else { return nil }
+        return finishing(HanlinChatStreamEvent())
+    }
 
-    private func processInlineThinking(_ text: String) -> (content: String?, reasoning: String?) {
-        var contentResult = ""
-        var reasoningResult = ""
-
-        buffer += text
-
-        while !buffer.isEmpty {
-            if !inThinkTag {
-                if let openRange = buffer.range(of: "<think>") {
-                    contentResult += String(buffer[..<openRange.lowerBound])
-                    buffer = String(buffer[openRange.upperBound...])
-                    inThinkTag = true
-                } else {
-                    contentResult += buffer
-                    buffer = ""
-                }
+    private func finishing(_ event: HanlinChatStreamEvent) -> HanlinChatStreamEvent {
+        var result = event
+        if !thinking.pending.isEmpty {
+            if thinking.inReasoning {
+                result.reasoning = (result.reasoning ?? "") + thinking.pending
             } else {
-                if let closeRange = buffer.range(of: "</think>") {
-                    reasoningResult += String(buffer[..<closeRange.lowerBound])
-                    buffer = String(buffer[closeRange.upperBound...])
-                    inThinkTag = false
-                } else {
-                    reasoningResult += buffer
-                    buffer = ""
-                }
+                result.content = (result.content ?? "") + thinking.pending
             }
         }
+        thinking = InlineThinking()
+        return result
+    }
+}
 
-        return (
-            contentResult.isEmpty ? nil : contentResult,
-            reasoningResult.isEmpty ? nil : reasoningResult
-        )
+private struct InlineThinking {
+    var inReasoning = false
+    var pending = ""
+
+    mutating func consume(_ piece: String) -> (content: String?, reasoning: String?) {
+        var remaining = (pending + piece)[...]
+        pending = ""
+        var content = "", reasoning = ""
+        while !remaining.isEmpty {
+            let tag = inReasoning ? "</think>" : "<think>"
+            if remaining.hasPrefix(tag) {
+                remaining = remaining.dropFirst(tag.count)
+                inReasoning.toggle()
+            } else if tag.hasPrefix(remaining) {
+                // Only a possible tag suffix waits. An unrelated '<' is text immediately.
+                pending = String(remaining)
+                break
+            } else {
+                let next = remaining.dropFirst().firstIndex(of: "<") ?? remaining.endIndex
+                if inReasoning { reasoning += remaining[..<next] }
+                else { content += remaining[..<next] }
+                remaining = remaining[next...]
+            }
+        }
+        return (content.isEmpty ? nil : content, reasoning.isEmpty ? nil : reasoning)
     }
 }
