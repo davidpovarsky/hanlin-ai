@@ -1,4 +1,5 @@
 """A current package must not conceal a stale SDK source-provenance receipt."""
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -34,6 +35,12 @@ class ManifestReceiptTests(unittest.TestCase):
             p.relative_to(self.root).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns)
             for p in self.root.rglob("*") if p.is_file()
         }
+
+    def test_checked_in_receipt_matches_canonical_sources(self):
+        receipt = json.loads((ROOT / "docs/agent-sdk/unified-package-manifest.json").read_text())
+        for path, digest in receipt["inputs"].items():
+            with self.subTest(path=path):
+                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
 
     def test_semantically_equal_receipt_accepts_different_json_format_without_writes(self):
         self.output.write_text(json.dumps(self.receipt, sort_keys=True))

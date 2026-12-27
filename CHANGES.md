@@ -37,3 +37,9 @@ The integrated bridge had fixed discovery and dispatch cutoffs. Reuse the scoped
 registration and cursor work (6245871c0 through 1767b8a1b) and add a native credential provider
 for the enrolled account. It exchanges only the current account session for the exact device
 audience. Keep original dispatcher, live revocation, pagination and session/scene checks intact.
+
+## 2026-12-27 · SDK pin verification
+
+The integration base recorded an obsolete PresentationSDK manifest digest and source count.
+Regenerate the canonical receipt with Scripts/SDK/generate_manifest.py so consumers can verify the
+bridge pin. Test every recorded input against the checkout. Keep provenance rejection intact.
