@@ -24,6 +24,17 @@ changing it. Do not undo what is recorded here without the owner's approval.
 
 ## 2026-12-27: Opening the embedded assistant
 
+**The app stopped when embedded Node started**
+- **Before:** Node starts for the first tool server, shortly after the assistant opens. This Node build reserves a
+  4 GiB block of address space. In a host app without the Extended Virtual Addressing entitlement an iPad can refuse
+  it, and the engine then stopped the whole app. The simulator does not have that limit.
+- **Now:** `HanlinNodeStart` tries the same reservation first. Without room, tools that need Node report an error and
+  the rest of the app continues.
+- **Why:** an optional engine must not close the app that hosts it.
+- **Do not break:** keep the check before the engine thread starts, with the size V8 reserves including its
+  alignment. It does not replace the entitlement: every host app needs it for Node to work. Guarded by
+  `Scripts/SDK/tests/test_node_address_space.py`.
+
 **Very short voice messages**
 - **Before:** the waveform of an expanded voice message with fewer than 64 audio frames used a range that ended
   before it began. Opening that chat stopped the app.
