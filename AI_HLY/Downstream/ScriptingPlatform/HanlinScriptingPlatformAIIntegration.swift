@@ -36,8 +36,7 @@ final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher
 
     /// The explicit editor save still verifies and publishes synchronously.
     func publishCompactAgentConfig() throws {
-        let reader = committedReader()
-        try commit(keys: candidates(in: reader).filter { $0.preservesCredentialSelection }, in: reader)
+        try commit(keys: candidates(in: modelContext).filter { $0.preservesCredentialSelection }, in: modelContext)
     }
 
     func publishCompactAgentConfig(ifCurrent: @MainActor () -> Bool) async throws {
@@ -69,7 +68,7 @@ final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher
 
     private func candidates(in reader: ModelContext) throws -> [APIKeys] {
         try reader.fetch(FetchDescriptor<APIKeys>()).filter { key in
-            guard !key.isDeleted, !key.isHidden, let company = key.company, !company.isEmpty,
+            guard !key.isDeleted, let company = key.company, !company.isEmpty,
                   company.uppercased() != "LOCAL", let url = key.requestURL,
                   !url.isEmpty, URL(string: url) != nil, let stored = key.storedCredential,
                   !stored.isEmpty, stored.uppercased() != "LOCAL" else { return false }
@@ -81,7 +80,14 @@ final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher
         let models = try reader.fetch(FetchDescriptor<AllModels>())
         var keyByCompany: [String: APIKeys] = [:]
         for key in validKeys {
-            if let company = key.company, keyByCompany[company] == nil { keyByCompany[company] = key }
+            let company = key.company ?? ""
+            if let existing = keyByCompany[company] {
+                if existing.isHidden && !key.isHidden {
+                    keyByCompany[company] = key
+                }
+            } else {
+                keyByCompany[company] = key
+            }
         }
 
         let eligibleModels = models.filter { model in

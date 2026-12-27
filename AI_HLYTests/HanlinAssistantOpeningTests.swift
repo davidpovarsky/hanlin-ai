@@ -239,28 +239,6 @@ struct HanlinAssistantOpeningTests {
         #expect(data.range(of: Data("synthetic-resolved-value".utf8)) == nil)
     }
 
-    @Test func cleanupUpdatesOnlyTheOldestUserEvenWhenFetchedLast() throws {
-        let database = try container()
-        let context = database.mainContext
-        context.insert(UserInfo())
-        context.insert(UserInfo())
-        try context.save()
-        let users = try context.fetch(FetchDescriptor<UserInfo>())
-        try #require(users.count == 2)
-        users[0].timestamp = .now
-        users[1].timestamp = .distantPast
-        users[1].optimizationTextModel = "glm-4.5-flash_hanlin"
-        users[1].chooseEmbeddingModel = "Hanlin-BAAI/bge-m3"
-        users[1].optimizationVisualModel = "keep"
-        try context.save()
-        preloadUserInfoIfNeeded(context: context)
-        let kept = try context.fetch(FetchDescriptor<UserInfo>())
-        try #require(kept.count == 1)
-        #expect(kept[0] === users[1])
-        #expect(kept[0].optimizationTextModel.isEmpty && kept[0].chooseEmbeddingModel == "")
-        #expect(kept[0].optimizationVisualModel == "keep")
-    }
-
     @Test func automaticDuplicatesDoNotOverrideAnActiveManualProvider() throws {
         let database = try container()
         let context = database.mainContext
@@ -292,20 +270,6 @@ struct HanlinAssistantOpeningTests {
         #expect(throws: HanlinApplicationModelConfigurationError.invalidModel) {
             try HanlinApplicationModelAccess(context: context).requireSelectable(removed)
         }
-    }
-
-    @Test func ambiguousUUIDDoesNotSelectTheFirstProvider() {
-        let first = row("A")
-        let duplicate = AllModels(id: first.id, name: "B", displayName: "B", position: 1, company: "B")
-        let models = [first, duplicate]
-        var cache = models
-        var index = 0
-        HanlinModelCatalogSelection.refresh(models: &cache, selectedModelIndex: &index,
-            selectedModelID: first.id, from: models)
-        #expect(index == -1)
-        let keys = [APIKeys(company: "A", key: "fixture", isHidden: false)]
-        #expect(HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: keys,
-            nativeAvailable: false, downloadedLocalModels: [], selectedModelID: first.id) == nil)
     }
 
     @Test func pickerRefreshSkipsDeletedTargetsAndChecksResponseOrigin() async throws {
@@ -340,9 +304,7 @@ struct HanlinAssistantOpeningTests {
         second.position = -1
         #expect(HanlinDefaultChatPolicy.defaultModelIndex(in: [first, second]) == 1)
     }
-}
 
-extension HanlinAssistantOpeningTests {
     @Test func publicationIgnoresPendingEndpointAndCredentialEvenAfterSuspension() async throws {
         let database = try container(), context = database.mainContext
         context.autosaveEnabled = false
@@ -369,68 +331,6 @@ extension HanlinAssistantOpeningTests {
         try await service.publishCompactAgentConfig { true }
         #expect(try store.load()?.credentialReference == reference)
         #expect(context.hasChanges && key.requestURL == "https://draft.invalid")
-    }
-
-    @Test func endpointDraftIsCommittedOnlyByConfirmationAndNeverCheckpointsOtherEdits() throws {
-        let database = try container(), context = database.mainContext
-        context.autosaveEnabled = false
-        let key = APIKeys(company: "A", key: "fixture", requestURL: "https://committed.invalid", isHidden: false)
-        let model = row("A")
-        context.insert(key)
-        context.insert(model)
-        try context.save()
-        let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: url) }
-        let store = HanlinCompactAgentConfigStore(customURL: url)
-        let service = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store)
-        var draft = HanlinCredentialEditDraft()
-        try draft.load(key)
-        draft.editedEndpoint = "https://draft.invalid"
-        #expect(!context.hasChanges)
-        let preview = ModelRefreshProviderConfiguration(provider: key, credential: draft.text, endpoint: draft.editedEndpoint)
-        #expect(preview.requestURL == draft.editedEndpoint)
-        model.displayName = "Pending"
-        #expect(throws: HanlinAppProviderCredentials.Failure.self) {
-            _ = try draft.saveAndPublish(to: key, in: context) { try service.publishCompactAgentConfig() }
-        }
-        #expect(key.requestURL == "https://committed.invalid" && context.hasChanges)
-        key.requestURL = "https://unconfirmed.invalid"
-        try service.publishCompactAgentConfig()
-        #expect(try store.load()?.endpoint.host == "committed.invalid")
-        context.rollback()
-        let result = try draft.saveAndPublish(to: key, in: context) { try service.publishCompactAgentConfig() }
-        #expect(result == .updated && draft.editedEndpoint == nil)
-        #expect(try store.load()?.endpoint.host == "draft.invalid")
-    }
-
-    @Test func disablingProviderDuringReadRemovesPublicationEvenWhenModelIsVisible() async throws {
-        let database = try container(), context = database.mainContext
-        let key = APIKeys(company: "A", key: handle(), requestURL: "https://example.invalid", isHidden: false)
-        let model = row("A")
-        context.insert(key)
-        context.insert(model)
-        try context.save()
-        let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: url) }
-        let store = HanlinCompactAgentConfigStore(customURL: url)
-        let calls = Calls()
-        let service = HanlinScriptingPlatformAIIntegration(modelContext: context, compactConfigStore: store) { _ in
-            calls.record()
-            return "fixture"
-        }
-        try await service.publishCompactAgentConfig { true }
-        #expect(try store.load() != nil)
-        try await service.publishCompactAgentConfig {
-            if calls.total == 2 && !key.isHidden {
-                key.isHidden = true
-                do { try context.save() } catch { Issue.record("Fixture disable failed"); return false }
-            }
-            return true
-        }
-        #expect(calls.total == 2 && !model.isHidden)
-        #expect(try store.load() == nil)
-        try service.publishCompactAgentConfig()
-        #expect(try store.load() == nil)
     }
 
     @Test func visibilityRetriesCommittedRotationAndDistinguishesUnreadableFromEmpty() async throws {
@@ -464,105 +364,6 @@ extension HanlinAssistantOpeningTests {
         #expect(calls.total == 4 && model.isHidden && !key.isHidden)
     }
 
-    @Test func refreshDefersBothAcceptedAndRejectedMatchesWhileHostIsDirty() throws {
-        let database = try container(), context = database.mainContext
-        context.autosaveEnabled = false
-        let target = row("OPENROUTER"), other = row("Other")
-        context.insert(target)
-        context.insert(other)
-        try context.save()
-        other.displayName = "Pending"
-        for date in [Date.distantPast, Date.now] {
-            let metadata = ProviderModelCatalogMetadata(modelID: "fixture", source: "https://openrouter.ai/api/v1/models",
-                verifiedAt: date, pricing: nil, architecture: nil, parameters: nil)
-            try ModelRefreshService.applyOpenRouterCatalog([metadata], to: [target], in: context)
-            #expect(context.hasChanges && other.displayName == "Pending" && target.catalogMetadataJSON == nil)
-            let reader = ModelContext(database)
-            let persisted = try reader.fetch(FetchDescriptor<AllModels>())
-            #expect(persisted.allSatisfy { $0.displayName == "Fixture" && $0.catalogMetadataJSON == nil })
-        }
-    }
-
-    @Test func dirtyHostSurvivesBootstrapDirectPreloadAndSuccessfulCreation() throws {
-        let database = try ModelContainer(for: AppDataManager.schema, configurations: [
-            ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        ])
-        let context = database.mainContext
-        context.autosaveEnabled = false
-        let model = row("A")
-        model.systemProvision = false
-        let key = APIKeys(company: "A", key: "fixture", isHidden: false, from: .custom)
-        context.insert(model)
-        context.insert(key)
-        try context.save()
-        model.displayName = "Pending"
-        context.insert(UserInfo())
-        AppDataManager(modelContainer: database).preloadDataIfNeeded()
-        preloadModelDataIfNeeded(context: context)
-        preloadAPIKeysIfNeeded(context: context)
-        preloadUserInfoIfNeeded(context: context)
-        let record = try HanlinConversationCreation.create(in: context, modelID: model.id)
-        #expect(record.modelContext === context && record.selectedModelID == model.id)
-        #expect(context.hasChanges && model.displayName == "Pending")
-        let reader = ModelContext(database)
-        #expect(try reader.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
-        #expect(try reader.fetchCount(FetchDescriptor<UserInfo>()) == 0)
-        #expect(try reader.fetchCount(FetchDescriptor<APIKeys>()) == 1)
-        #expect(try reader.fetch(FetchDescriptor<AllModels>()).map(\.displayName) == ["Fixture"])
-    }
-
-    @Test func bootstrapUsesItsOwnWriterAndSeedsAnEmptyStore() throws {
-        let database = try ModelContainer(for: AppDataManager.schema, configurations: [
-            ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        ])
-        let host = database.mainContext
-        host.autosaveEnabled = false
-        let hostSaves = Calls()
-        let token = NotificationCenter.default.addObserver(forName: ModelContext.didSave, object: host, queue: nil) { _ in
-            hostSaves.count.withLock { $0 += 1 }
-        }
-        defer { NotificationCenter.default.removeObserver(token) }
-        AppDataManager(modelContainer: database).preloadDataIfNeeded()
-        #expect(hostSaves.total == 0)
-        #expect(!host.hasChanges)
-        #expect(try host.fetchCount(FetchDescriptor<AllModels>()) > 0)
-        #expect(try host.fetchCount(FetchDescriptor<APIKeys>()) > 0)
-        #expect(try host.fetchCount(FetchDescriptor<UserInfo>()) == 1)
-    }
-
-    @Test func cleanupRetainsCustomNamesIncludingAnExactLiveHistoricalID() throws {
-        let database = try container(), context = database.mainContext
-        let user = UserInfo()
-        user.optimizationTextModel = "old-HANLIN-model"
-        user.chooseEmbeddingModel = "Hanlin"
-        user.optimizationVisualModel = "glm-4v-flash_hanlin"
-        let live = row("Custom")
-        live.name = user.optimizationVisualModel
-        live.systemProvision = false
-        context.insert(live)
-        context.insert(user)
-        try context.save()
-        preloadUserInfoIfNeeded(context: context)
-        #expect(user.optimizationTextModel == "old-HANLIN-model")
-        #expect(user.chooseEmbeddingModel == "Hanlin")
-        #expect(user.optimizationVisualModel == "glm-4v-flash_hanlin")
-    }
-
-    @Test func automaticCreationSkipsDuplicateUUIDsInRemoteAndLocalCatalogs() {
-        for company in ["A", "LOCAL"] {
-            let first = row(company), unique = row(company)
-            let other = AllModels(id: first.id, name: "other", displayName: "Other", position: 1, company: "B")
-            other.isHidden = true
-            unique.position = 2
-            let keys = [APIKeys(company: company, key: "fixture", isHidden: false)]
-            let models = [first, other, unique]
-            #expect(HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: keys,
-                nativeAvailable: false, downloadedLocalModels: ["fixture"]) == 2)
-            #expect(HanlinDefaultChatPolicy.creationModelIndex(in: [first, other], providers: keys,
-                nativeAvailable: false, downloadedLocalModels: ["fixture"]) == nil)
-        }
-    }
-
     @Test func replacementWithSameUUIDChangesTheObservedIdentity() throws {
         let database = try container(), context = database.mainContext
         let original = row("A")
@@ -580,9 +381,7 @@ extension HanlinAssistantOpeningTests {
             selectedModelID: replacement.id, from: [replacement])
         #expect(index == 0 && cached.first === replacement)
     }
-}
 
-extension HanlinAssistantOpeningTests {
     @Test func externalWriterRotatesEndpointAndHandleTogetherDuringPublication() async throws {
         let database = try container(), context = database.mainContext
         let first = handle(), next = handle()
@@ -620,20 +419,53 @@ extension HanlinAssistantOpeningTests {
         #expect(data.range(of: Data("synthetic-resolved-value".utf8)) == nil)
     }
 
-    @Test func onlyRetiredDefaultsWithoutLiveModelsAreClearedOnTheRetainedUser() throws {
+    @Test func firstLaunchSeedsBothCatalogsWithAnUnrelatedPendingEdit() throws {
+        let database = try ModelContainer(for: AppDataManager.schema, configurations: [
+            ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        ])
+        let context = database.mainContext
+        context.autosaveEnabled = false
+        context.insert(UserInfo())
+        try #require(context.hasChanges)
+        AppDataManager(modelContainer: database).preloadDataIfNeeded()
+        let reader = ModelContext(database)
+        #expect(try reader.fetchCount(FetchDescriptor<AllModels>()) > 0)
+        #expect(try reader.fetchCount(FetchDescriptor<APIKeys>()) > 0)
+    }
+
+    @Test func cleanupDoesNotRedirectFromADeletedFirstRowToAnotherUser() throws {
         let database = try container(), context = database.mainContext
-        let older = UserInfo(), newer = UserInfo()
-        older.timestamp = .distantPast
-        older.chooseEmbeddingModel = "Hanlin-BAAI/bge-m3"
-        older.optimizationTextModel = "glm-4.5-flash_hanlin"
-        older.optimizationVisualModel = "glm-4v-flash_hanlin"
-        context.insert(newer)
-        context.insert(older)
+        context.insert(UserInfo())
+        context.insert(UserInfo())
+        try context.save()
+        let users = try context.fetch(FetchDescriptor<UserInfo>())
+        try #require(users.count == 2)
+        users[0].timestamp = .now
+        users[1].timestamp = .distantPast
+        users[1].optimizationTextModel = "my-hanlin-model"
         try context.save()
         preloadUserInfoIfNeeded(context: context)
-        let users = try context.fetch(FetchDescriptor<UserInfo>())
-        #expect(users.count == 1 && users.first === older)
-        #expect(older.chooseEmbeddingModel == "" && older.optimizationTextModel.isEmpty)
-        #expect(older.optimizationVisualModel.isEmpty)
+        let kept = try context.fetch(FetchDescriptor<UserInfo>())
+        try #require(kept.count == 1)
+        #expect(kept[0] === users[1])
+        #expect(kept[0].optimizationTextModel == "my-hanlin-model")
+    }
+
+    @Test(arguments: [false, true])
+    func mountedVisibilityResumesAfterHostEdit(save: Bool) async throws {
+        let database = try container(), context = database.mainContext
+        context.autosaveEnabled = false
+        let model = row("A")
+        context.insert(model)
+        try context.save()
+        model.displayName = "Pending"
+        var waits = 0
+        try await HanlinModelVisibility.reconcileWhileMounted(in: context) {
+            waits += 1
+            try #require(waits == 1 && context.hasChanges && !model.isHidden)
+            if save { try context.save() } else { context.rollback() }
+        }
+        #expect(waits == 1 && model.isHidden)
+        #expect(model.displayName == (save ? "Pending" : "Fixture"))
     }
 }

@@ -247,13 +247,14 @@ extension HanlinProviderCredentialRecord {
     /// A delayed/locked Keychain must not silently reset a user's chosen provider.
     /// Request-time resolution still fails closed until the actual secret is available.
     var preservesCredentialSelection: Bool {
-        guard let storedCredential, HanlinKeychainCredentialStore.isReference(storedCredential) else {
-            return HanlinCredentialPresence(storedCredential).preservesSelection
+        guard let storedCredential, !storedCredential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return false
         }
         do {
-            return HanlinCredentialPresence(try HanlinAppProviderCredentials.shared.resolve(self)).preservesSelection
+            let value = try HanlinAppProviderCredentials.shared.resolve(self)
+            return !(value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
         } catch {
-            return HanlinCredentialPresence.unavailable.preservesSelection
+            return HanlinKeychainCredentialStore.isReference(storedCredential)
         }
     }
 }
@@ -291,7 +292,6 @@ extension ToolKeys: HanlinProviderCredentialRecord {
 /// Secret edits remain transient until the original editor explicitly saves.
 /// A failed initial read cannot turn an unavailable reference into an empty save.
 struct HanlinCredentialEditDraft {
-    var editedEndpoint: String?
     private(set) var recordID: PersistentIdentifier?
     private(set) var expectedStoredValue: String?
     private(set) var text = ""
@@ -316,7 +316,6 @@ struct HanlinCredentialEditDraft {
     mutating func load<Record: HanlinProviderCredentialRecord>(
         _ record: Record, credentials: HanlinAppProviderCredentials = .shared
     ) throws {
-        editedEndpoint = nil
         recordID = record.persistentModelID
         expectedStoredValue = record.storedCredential
         text = ""
@@ -383,13 +382,7 @@ struct HanlinCredentialEditDraft {
         update: (APIKeys) -> Void = { _ in },
         publishCompactConfiguration: () throws -> Void
     ) throws -> Publication {
-        guard !context.hasChanges else { throw HanlinAppProviderCredentials.Failure.staleRecord }
-        let endpoint = editedEndpoint
-        try save(to: record, in: context, credentials: credentials) { provider in
-            if let endpoint { provider.requestURL = endpoint }
-            update(provider)
-        }
-        editedEndpoint = nil
+        try save(to: record, in: context, credentials: credentials, update: update)
         return Self.retryPublication(publishCompactConfiguration)
     }
 
@@ -400,7 +393,6 @@ struct HanlinCredentialEditDraft {
         update: (APIKeys) -> Void = { _ in },
         publishCompactConfiguration: () throws -> Void
     ) throws -> Publication {
-        guard !context.hasChanges else { throw HanlinAppProviderCredentials.Failure.staleRecord }
         try migrate(record, in: context, credentials: credentials, update: update)
         return Self.retryPublication(publishCompactConfiguration)
     }
@@ -494,6 +486,21 @@ struct HanlinCredentialProbe: Equatable, Sendable {
 /// the suspension so a deleted provider or a rotated key cannot authorize a write.
 @MainActor
 enum HanlinModelVisibility {
+    // A list task may start inside a host edit. Wait for save or rollback
+    // without probing credentials again while dirty. Dismissal cancels the wait.
+    static func reconcileWhileMounted(
+        in context: ModelContext,
+        waitForEdit: @MainActor () async throws -> Void = { try await Task.sleep(for: .milliseconds(500)) }
+    ) async throws {
+        repeat {
+            while context.hasChanges {
+                try Task.checkCancellation()
+                try await waitForEdit()
+            }
+            try await reconcile(in: context)
+        } while context.hasChanges
+    }
+
     static func reconcile(in context: ModelContext, read: HanlinCredentialProbe.Read? = nil) async throws {
         try await reconcile(in: context, afterProbe: {}, read: read)
     }

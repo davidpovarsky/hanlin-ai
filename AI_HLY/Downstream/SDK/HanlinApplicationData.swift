@@ -79,21 +79,17 @@ class AppDataManager: ObservableObject {
             // Later SDK/lifecycle callers must not reset rows already in use.
             didAttemptRuntimeAcceptanceBootstrap = true
         }
-        let host = modelContainer.mainContext
+        let context = modelContainer.mainContext
         if HanlinNativeA2UIAcceptanceProvider.isEnabled {
-            do { try HanlinNativeA2UIAcceptanceProvider.configureIfRequested(context: host) }
+            do { try HanlinNativeA2UIAcceptanceProvider.configureIfRequested(context: context) }
             catch { fatalError("Native A2UI isolated fixture bootstrap failed") }
             return
         }
         if AgentRuntimeUIAcceptanceProvider.phase2StoreID != nil {
-            AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: host)
+            AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
             return
         }
-        // A pending insertion or relationship may conflict with seeding or orphan
-        // cleanup. Defer the whole pass until the host has finished its transaction.
-        guard !host.hasChanges else { return }
-        let context = ModelContext(modelContainer)
-        context.autosaveEnabled = false
+        // 确保模型数据优先加载完成
         preloadModelDataIfNeeded(context: context)
         preloadAPIKeysIfNeeded(context: context)
         preloadSearchKeysIfNeeded(context: context)
@@ -101,7 +97,7 @@ class AppDataManager: ObservableObject {
         preloadUserInfoIfNeeded(context: context)
         preloadPromptIfNeeded(context: context)
         clearOrphanData(context: context)
-        AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: host)
+        AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
     }
 }
 

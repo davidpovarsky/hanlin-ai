@@ -217,23 +217,17 @@ enum HanlinConversationCreation {
     static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
                        requiresProvider: Bool = true, sourceAssociation: Data? = nil) throws -> ChatRecords {
         try HanlinConversationSourceAssociation.validate(sourceAssociation)
-        // Never include a host draft in the chat insertion transaction.
-        let writer = context.hasChanges ? ModelContext(context.container) : context
-        if writer !== context { writer.autosaveEnabled = false }
-        let record = try makeDetached(in: writer, title: title, modelID: modelID,
+        let record = try makeDetached(in: context, title: title, modelID: modelID,
                                       requiresProvider: requiresProvider)
         record.hostSourceAssociationData = sourceAssociation
-        writer.insert(record)
-        do { try writer.save() }
+        context.insert(record)
+        do { try context.save() }
         catch {
-            writer.delete(record)
+            // Remove only this new insertion; unrelated host edits are not rolled back.
+            context.delete(record)
             throw error
         }
-        if writer === context { return record }
-        guard let attached = context.model(for: record.persistentModelID) as? ChatRecords else {
-            throw HanlinApplicationError.invalidConversation
-        }
-        return attached
+        return record
     }
 
     /// The one original selection/presentation preparation, before persistence.

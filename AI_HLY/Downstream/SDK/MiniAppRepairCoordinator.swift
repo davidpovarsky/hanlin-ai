@@ -14,7 +14,6 @@ final class MiniAppRepairCoordinator {
         let text: String
         let documents: [URL]
         let selectedModelIndex: Int
-        let selectedModelID: UUID?
         let purpose: MiniAppAuthoringTransfer.Purpose
     }
 
@@ -104,7 +103,6 @@ final class MiniAppRepairCoordinator {
             }
             guard let conversationID = record.id,
                   let modelIndex = record.useModel else { throw HanlinApplicationError.invalidConversation }
-            let selectedModelID = record.selectedModelID
             let marker = creation?.submissionMarker ?? "[MiniApp repair \(id.uuidString.lowercased())]"
             if creation != nil, previous.userMessageID != nil {
                 if pending[window] == nil { destinations[window] = conversationID }
@@ -178,7 +176,7 @@ final class MiniAppRepairCoordinator {
             }
             guard claims[id] == claim else { return }
             let request = Pending(id: id, conversationID: conversationID, text: text,
-                documents: [], selectedModelIndex: modelIndex, selectedModelID: selectedModelID, purpose: claim.purpose)
+                documents: [], selectedModelIndex: modelIndex, purpose: claim.purpose)
             if pending[window] == nil {
                 pending[window] = request
                 destinations[window] = conversationID
