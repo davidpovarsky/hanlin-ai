@@ -22,6 +22,15 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
 
+## 2026-12-27: Searching the model picker
+
+- **Before:** after scrolling "All Models", a search kept the old scroll position, so its first results were
+  hidden above the list.
+- **Now:** each change of the search text starts the list at the top.
+- **Why:** it looked as if the search had missed the model.
+- **Do not break:** the search field stays outside the list, or it loses the keyboard on every letter. Guarded by
+  `test_model_search_starts_at_the_top`.
+
 ## 2026-12-27: Opening the embedded assistant
 
 **The app stopped when embedded Node started**

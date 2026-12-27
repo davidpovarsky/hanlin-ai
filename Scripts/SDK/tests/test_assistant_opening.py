@@ -115,6 +115,13 @@ class AssistantOpeningTests(unittest.TestCase):
             self.assertNotIn("platform.configure(modelContext:", source, path)
             self.assertNotIn("HanlinScriptingPlatformAIIntegration(modelContext:", source, path)
 
+    def test_model_search_starts_at_the_top(self):
+        source = (ROOT.parent / "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer"
+                  / "HanlinModelPickerContent.swift").read_text(encoding="utf-8")
+        page = source[source.index("text: $searchText"):]
+        self.assertLess(page.index("ScrollView("), page.index(".id(searchText)"))
+        self.assertLess(page.index(".id(searchText)"), page.index("hanlin-model-picker-all-models-page"))
+
 
 if __name__ == "__main__":
     unittest.main()

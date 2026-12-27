@@ -238,6 +238,8 @@ public struct HanlinModelPickerContent<Row: View>: View {
                 .padding(.horizontal, 8)
                 .padding(.bottom, 10)
             }
+            // New results start at the top, not at the old list's scroll position.
+            .id(searchText)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-model-picker-all-models-page")
