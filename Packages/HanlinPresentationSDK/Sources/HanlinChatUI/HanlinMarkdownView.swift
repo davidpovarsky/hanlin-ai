@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import SwiftStreamingMarkdown
+import HanlinPlatformContracts
 import HanlinPresentationKit
 
 /// The original Hanlin paragraph, code, LaTeX, media and selection renderer.
@@ -19,6 +20,8 @@ public struct HanlinMarkdownView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.hanlinHostSurface) private var hostSurface
+    @Environment(\.hanlinHostColors) private var hostColors
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.hanlinMarkdownConfigurationTransform) private var configurationTransform
     @State private var listener = HanlinMarkdownListener()
     @State private var citationIcons: [URL: Data] = [:]
@@ -88,10 +91,13 @@ public struct HanlinMarkdownView: View {
                 headerBackgroundColor: table.headerBackgroundColor, borderColor: table.borderColor,
                 actionButtonColor: table.actionButtonColor))
         }
-        if hostBodyFont != nil || hostCodeFont != nil {
+        // The renderer's dark link is blue in every host. Its light one stays: a host's
+        // accent can be too pale for text on a light page.
+        let hostLinkColor = colorScheme == .dark ? hostColors.accent : nil
+        if hostBodyFont != nil || hostCodeFont != nil || hostLinkColor != nil {
             let inline = original.inlineStyle
             original = original.withInlineStyle(value: .init(boldTextColor: inline.boldTextColor,
-                linkTextFont: hostBodyFont ?? inline.linkTextFont, linkTextColor: inline.linkTextColor,
+                linkTextFont: hostBodyFont ?? inline.linkTextFont, linkTextColor: hostLinkColor ?? inline.linkTextColor,
                 linkUnderlineStyle: inline.linkUnderlineStyle, codeTextFont: hostCodeFont ?? inline.codeTextFont,
                 codeTextColor: inline.codeTextColor, codeBackgroundColor: inline.codeBackgroundColor,
                 codeUnderlineColor: inline.codeUnderlineColor))

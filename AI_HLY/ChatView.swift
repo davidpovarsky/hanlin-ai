@@ -56,6 +56,7 @@ struct ChatView: View {
     @Environment(\.hanlinHostedModelReady) private var hostedModelReady
     @Environment(\.hanlinSourceOpener) private var sourceOpener
     @Environment(\.hanlinConversationBar) private var conversationBar
+    @Environment(\.hanlinOpenProviders) private var openProviders
     // The mount this screen opened, not a later one of the same chat.
     @State private var hostedMount: HanlinHostedConversation?
     private var currentHostedMount: HanlinHostedConversation? {
@@ -1108,6 +1109,13 @@ struct ChatView: View {
                         }) {
                             Label(hanlin: "清空聊天记录", systemImage: "eraser.line.dashed")
                         }
+                    }
+
+                    if let openProviders {
+                        Button { openProviders.open() } label: {
+                            Label(hanlin: "模型厂商", systemImage: "key")
+                        }
+                        .accessibilityIdentifier("hanlin-open-providers")
                     }
                 } label: {
                     if conversationBar?.combinesOptions == true {
