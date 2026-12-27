@@ -14,6 +14,9 @@ import HanlinMiniAppsBridge
 @main
 struct HanlinMiniAppsApplication: App {
     @UIApplicationDelegateAdaptor(HanlinNotificationApplicationDelegate.self) private var notificationDelegate
+
+    init() { AppOpening.shared.install(.miniApps) }
+
     var body: some Scene {
         WindowGroup(id: "miniapps-root", for: HanlinMiniAppsRootScene.self) { $scene in
             HanlinMiniAppsWindow(requestID: Binding(
@@ -121,6 +124,8 @@ struct HanlinMiniAppsWindow: View {
                 switch bootstrap.phase {
                 case .idle, .preparing:
                     ProgressView("Preparing app storage…")
+                        .onAppear { AppOpening.shared.appIsBusy(true) }
+                        .onDisappear { AppOpening.shared.appIsBusy(false) }
                 case .failed(let error):
                     ContentUnavailableView {
                         Label("App storage unavailable", systemImage: "exclamationmark.triangle")
