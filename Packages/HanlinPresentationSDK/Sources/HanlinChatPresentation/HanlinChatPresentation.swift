@@ -21,6 +21,10 @@ public enum HanlinSheetPlacement: String, CaseIterable, Hashable, Sendable {
 }
 
 public struct HanlinChatPresentationConfiguration {
+    /// The lowest window. It has to hold the bar, the composer and one line of a waiting
+    /// quotation: at 240 only 12 points were left for that line and it was cut.
+    public static let lowHeight: CGFloat = 268
+
     public var policy: HanlinChatPresentationPolicy
     public var sheetAppearance: HanlinSheetAppearance
     /// The side in reading direction. Trailing is where hosts keep the assistant's button.
@@ -40,7 +44,7 @@ public struct HanlinChatPresentationConfiguration {
                 initialMode: HanlinChatPresentationMode = .sheet,
                 sheetAppearance: HanlinSheetAppearance = .clearGlass,
                 placement: HanlinSheetPlacement = .trailing,
-                detents: Set<PresentationDetent> = [.height(240), .medium, .large],
+                detents: Set<PresentationDetent> = [.height(HanlinChatPresentationConfiguration.lowHeight), .medium, .large],
                 initialDetent: PresentationDetent = .medium,
                 backgroundInteraction: PresentationBackgroundInteraction = .enabled(upThrough: .medium),
                 inspectorMinimumWidth: CGFloat = 300,

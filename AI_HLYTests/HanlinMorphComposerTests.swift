@@ -1,4 +1,5 @@
 import CoreGraphics
+import HanlinChatPresentation
 import HanlinPresentationKit
 import Testing
 @testable import AI_Hanlin
@@ -43,6 +44,15 @@ struct HanlinMorphComposerTests {
         #expect(layout(0).accessoryLimit == layout(1000).accessoryLimit)
         #expect(layout(1000).accessoryHeight == layout(1000).accessoryLimit)
         #expect(layout(0).accessoryLimit < 76)
+    }
+
+    @Test("The lowest window has room for a one-line quotation")
+    func lowWindowHoldsAOneLineQuotation() {
+        // Measured on iPhone: the chat's bar and the bottom edge take 94 points of the window.
+        let layout = HanlinMorphGeometry.layout(availableHeight: HanlinChatPresentationConfiguration.lowHeight - 94,
+            accessoryNaturalHeight: 34, capabilitiesHeight: 0, naturalEditorHeight: 38, toolbarHeight: 44,
+            isPanelExpanded: false, isEditorExpanded: false)
+        #expect(layout.accessoryHeight == 34)
     }
 
     @Test("Keyboard resize uses the host viewport once and restores the same local layout")
