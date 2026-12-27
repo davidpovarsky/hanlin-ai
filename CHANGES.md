@@ -3,6 +3,31 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, Hebrew in hosted chat
+- Some menus, setup screens and failures displayed untranslated labels. Added Hebrew in Localizable and ComposerNativeTools, used SDK lookups for existing literals and matched send-time capability errors to the editor.
+- Keep the other locales, formatting arguments and model-facing canvas options unchanged. Files without localization helpers keep their literals.
+- Test in `test_hosted_chat_hebrew_and_format_arguments`.
+
+## 2026-12-27, streamed comparisons and split reasoning tags
+- A broad prefix check discarded comparisons and unknown tags. Split think markers could swallow the answer. The parser now holds only possible marker fragments and flushes them at completion or EOF, including replay.
+- Keep leading-only whitespace trimming, local prefix and stop handling, and separate reasoning from the answer.
+- Tests cover every split, single characters, unknown tags, Hebrew, code and unfinished markers in HanlinChatCore and ProductionProviderConformance.
+
+## 2026-12-27, draft handoff during dismissal
+- Two screens of one mount could save out of order. The incoming composer takes the live text and capabilities and flushes changed text to the row on appearance.
+- Only its draft may save on dismissal, save after the debounce or send. Keep host draft placement and second-screen sending independent of the running turn.
+- Test in `movingBeforeTheDelayedSaveTransfersDraftOwnership`.
+
+## 2026-12-27, unsent photos and files
+- The screen used to own the picks and lost them on a move. The hosted mount now retains the original images and URLs in memory.
+- Keep picker changes and send clears visible on both surfaces. Never carry files into another mount or copy them to disk.
+- Test in `unsentMediaBelongsToTheOpenMount`.
+
+## 2026-12-27, retry during a hosted answer
+- Retry could delete a running answer before the replacement was refused. It now validates a copy and removes the suffix only under the new lease. Single and multi-delete and clear respect the busy state.
+- Keep one writer across surfaces. Stop delegates to the opted-in writer. A refused turn must leave visible and stored rows intact.
+- Test in `retryFromAnotherScreenPreservesTheRunningAnswer`.
+
 ## 2026-12-27: streamed word spacing and Hebrew chat controls
 - **Was:** the first-piece trim had no regression test. Two chat menus and the plus button's VoiceOver label were in English in Hebrew.
 - **Changed:** extracted the existing trim into `APIManager.trimStreamStart` to test it without a network request.

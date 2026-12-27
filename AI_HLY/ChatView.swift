@@ -50,8 +50,6 @@ struct ChatView: View {
     @State private var respondIndex = 0                    // 当前响应请求的索引
     @FocusState private var isInputActive: Bool            // 输入框是否聚焦
     @State private var isObserving = false                 // 是否处于观察模式
-    @State private var isRetry = false                     // 是否为重试请求
-    @State private var retryMessagesOverride: [ChatMessages]?
     @State private var localSessionScopeID = UUID()
     @Environment(\.hanlinHostedSceneID) private var hostedSceneID
     private var sessionScopeID: UUID { hostedSceneID ?? localSessionScopeID }
@@ -75,11 +73,10 @@ struct ChatView: View {
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
 
     // 媒体与附件相关
-    @State private var selectedImages: [UIImage] = []      // 存储选定的图片
+    @State private var draftMedia = HanlinHostedConversation.DraftMedia()
     @State private var showPhotoSourceOptions = false      // 控制图片来源选择框的显示
     @State private var showFastImagePicker = false         // 控制相册选择器的显示
     @State private var showFastCameraPicker = false        // 控制相机选择器的显示
-    @State private var selectedDocumentURLs: [URL] = []    // 存储选定的文档 URL
     @State private var selectedImageSize: String = "square"// 选定的生成画幅
     @State private var imageReversePrompt: String = ""     // 反向提示词
     @State private var audioEngine = AVAudioEngine()
@@ -285,14 +282,18 @@ struct ChatView: View {
         let feedbackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
         
         // 同步参数设置
-        message = chatRecord.input ?? ""
-        composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
-            try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
-        } ?? []
+        if currentHostedMount?.ownsDraft(composerDraft) != true {
+            message = chatRecord.input ?? ""
+            composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
+                try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
+            } ?? []
+        }
         if let mount = currentHostedMount {
             hostedMount = mount
+            mount.claimDraft(composerDraft)
+            draftMedia = mount.draftMedia
             message = mount.openComposer(savedDraft: message,
-                hasAttachments: !composerDraft.capabilityAttachments.isEmpty)
+                hasAttachments: !composerDraft.capabilityAttachments.isEmpty || !draftMedia.images.isEmpty || !draftMedia.documents.isEmpty)
             // SwiftUI may report one screen's appearance twice. The second time reads the
             // row again, before the delayed save, and would find the host's draft missing.
             if message != chatRecord.input ?? "" {
@@ -393,15 +394,16 @@ struct ChatView: View {
         return Self.calculateDynamicBottomPadding(
             measuredComposerHeight: measuredComposerHeight,
             hasURLs: !selectedURLs.isEmpty,
-            hasImages: !selectedImages.isEmpty,
-            hasDocuments: !selectedDocumentURLs.isEmpty,
+            hasImages: !draftMedia.images.isEmpty,
+            hasDocuments: !draftMedia.documents.isEmpty,
             showPhotoSourceOptions: showPhotoSourceOptions,
             hasPrompts: !selectedPrompts.isEmpty
         )
     }
 
     private func makeExternalComposerEndpoint() -> HanlinActiveComposerSessionBridge.Endpoint {
-        HanlinActiveComposerSessionBridge.Endpoint(
+        @Bindable var media = draftMedia
+        return HanlinActiveComposerSessionBridge.Endpoint(
             sessionID: effectiveChatSessionID,
             registrationToken: composerRegistrationToken,
             isReadyToSend: !loadHistoryMessages && !modelTemp.isEmpty,
@@ -424,8 +426,8 @@ struct ChatView: View {
             showMaxMessagesNumSlider: $showMaxMessagesNumSlider,
             maxMessagesNum: $maxMessagesNum,
             message: messageBinding,
-            selectedImages: $selectedImages,
-            selectedDocumentURLs: $selectedDocumentURLs,
+            selectedImages: $media.images,
+            selectedDocumentURLs: $media.documents,
             selectedURLs: $selectedURLs,
             selectedPrompts: $selectedPrompts,
             showPhotoSourceOptions: $showPhotoSourceOptions,
@@ -448,7 +450,10 @@ struct ChatView: View {
             onSelectModel: selectModel,
             onSendUser: { handleMessageSending(ifObservingMode: false) },
             onSendObserve: { handleMessageSending(ifObservingMode: true) },
-            onCancel: handleCancellation,
+            onCancel: {
+                if isResponding || agentSessionOwner.inlineToolIsRunning { handleCancellation() }
+                else { currentTurn?.requestHostedStop() }
+            },
             validateSendAcceptance: { [self] in
                 isResponding || chatTemps.contains(where: { $0.role == "user" })
             },
@@ -477,8 +482,16 @@ struct ChatView: View {
         var presentationProfile: PresentationProfile?
     }
 
+    private var currentTurn: HanlinConversationRunLease? {
+        HanlinConversationRunLease.current(container: context.container, conversationID: effectiveChatSessionID)
+    }
+
+    private var conversationBusy: Bool {
+        isResponding || agentSessionOwner.inlineToolIsRunning || currentTurn != nil
+    }
+
     private var agentBusyBinding: Binding<Bool> {
-        Binding(get: { isResponding || agentSessionOwner.inlineToolIsRunning }, set: { isResponding = $0 })
+        Binding(get: { conversationBusy }, set: { isResponding = $0 })
     }
 
     private var composerBridgeSyncState: ComposerBridgeSyncState {
@@ -486,9 +499,9 @@ struct ChatView: View {
             showScrollToBottomButton: showScrollToBottomButton,
             temporaryRecord: TemporaryRecord,
             respondIndex: respondIndex,
-            isResponding: isResponding || agentSessionOwner.inlineToolIsRunning,
-            selectedImagesCount: selectedImages.count,
-            selectedDocumentURLs: selectedDocumentURLs,
+            isResponding: conversationBusy,
+            selectedImagesCount: draftMedia.images.count,
+            selectedDocumentURLs: draftMedia.documents,
             selectedURLs: selectedURLs,
             selectedPromptsCount: selectedPrompts.count,
             selectedModelIndex: selectedModelIndex,
@@ -836,7 +849,8 @@ struct ChatView: View {
         .background {
             // Observe typing below the transcript. Neither the workspace nor
             // its SwiftData conversation changes for every native keystroke.
-            HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord)
+            HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord,
+                                   canSave: { canWriteDraft })
             HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
@@ -1331,8 +1345,8 @@ struct ChatView: View {
             ifKnowledge: ifKnowledge,
             selectedURLsIsEmpty: selectedURLs.isEmpty,
             selectedPromptsCount: selectedPrompts.count,
-            selectedImagesIsEmpty: selectedImages.isEmpty,
-            selectedDocumentString: selectedDocumentURLs.isEmpty,
+            selectedImagesIsEmpty: draftMedia.images.isEmpty,
+            selectedDocumentString: draftMedia.documents.isEmpty,
             showPhotoSourceOptions: showPhotoSourceOptions,
             isInputActive: isInputActive,
             showModelSuggestions: showModelSuggestions,
@@ -2014,15 +2028,18 @@ struct ChatView: View {
             isLastAssistant: isLastAssistant,
             isLastAssistantGroup: isLastAssistantGroup,
             splitMarker: splitMarker,
-            isResponding: isResponding,
+            isResponding: conversationBusy,
             operationalState: operationalState,
             operationalDescription: operationalDescription,
-            onRetry: (msg.role == "assistant" || msg.role == "error") ? { retryRequest(for: msg) } : nil,
+            onRetry: !conversationBusy && (msg.role == "assistant" || msg.role == "error") ? {
+                handleMessageSending(ifObservingMode: isObserving, retry: msg)
+            } : nil,
             onContinue: msg.role == "assistant" && msg.modelFinishReason == "length" ? {
                 guard !isResponding else { return }
                 handleMessageSending(ifObservingMode: false, continuationText: String(localized: "Continue from where the answer stopped. Preserve the previous answer and do not repeat completed actions or tool calls.", bundle: HanlinLocalization.bundle))
             } : nil,
             onDelete: {
+                guard !conversationBusy else { return }
                 // 如果是助手组消息，删除整组，否则删除单条
                 if msg.role == "assistant" {
                     for gid in groupIDs {
@@ -2136,11 +2153,17 @@ struct ChatView: View {
         }
     }
 
+    private var canWriteDraft: Bool {
+        guard hostedSceneID != nil else { return true }
+        guard let hostedMount else { return false }
+        return (currentHostedMount ?? hostedMount).acceptsDraft(from: hostedMount, draft: composerDraft)
+    }
+
     private func openHistory() {
         // A disappearing/deleted view must not mutate a detached original row.
         guard (try? HanlinConversationMutation.requireOriginal(chatRecord, in: context,
             temporary: TemporaryRecord)) != nil else { return }
-        if let current = currentHostedMount, !current.acceptsDraft(from: hostedMount) { return }
+        guard canWriteDraft else { return }
         // 如果输入框有草稿内容，则优先保存草稿
         if !message.isEmpty {
             chatRecord.infoDescription = "[\(String(localized: "Draft", bundle: HanlinLocalization.bundle))] \(message)"
@@ -2180,7 +2203,10 @@ struct ChatView: View {
     }
     
     private func newConversation() {
-        if isResponding { handleCancellation() }
+        guard !conversationBusy else {
+            showClearChatError = true
+            return
+        }
         let clearedText = HanlinConversationMutation.originalClearedText
         do {
             guard let conversationID = chatRecord.id else { throw HanlinHostError.staleContext }
@@ -2234,8 +2260,9 @@ struct ChatView: View {
     }
 
     // 处理消息发送
-    private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
-        guard !agentSessionOwner.inlineToolIsRunning else { return }
+    private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil,
+                                      retry: ChatMessages? = nil) {
+        guard !conversationBusy else { return }
         guard modelTemp.indices.contains(selectedModelIndex) else {
             modelSelectionError = HanlinConversationControllerError.unavailableModel.localizedDescription
             return
@@ -2254,6 +2281,7 @@ struct ChatView: View {
             modelSelectionError = error.localizedDescription
             return
         }
+        guard canWriteDraft else { return }
         let requestModelName = modelTemp[selectedModelIndex].name ?? "Unknown"
         let requestModelID = modelTemp[selectedModelIndex].id
         let requestModelCompany = modelTemp[selectedModelIndex].company
@@ -2274,15 +2302,22 @@ struct ChatView: View {
         #else
         nativeInteraction = richInteraction
         #endif
-        if nativeInteraction != nil { isRetry = false; isObserving = false; retryMessagesOverride = nil }
+        if nativeInteraction != nil { isObserving = false }
+        // Validate the original question's capabilities without touching live or saved rows.
+        var retryHistory: [ChatMessages]?
+        if let retry {
+            var history = chatTemps
+            guard ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: retry, chatTemps: &history) else { return }
+            retryHistory = history
+        }
 
         let capabilityAttachments: [HanlinCapabilityAttachment]
         let capabilityData: Data?
         do {
             if nativeInteraction != nil || ifObservingMode || continuationText != nil {
                 capabilityAttachments = []
-            } else if isRetry {
-                capabilityAttachments = try (retryMessagesOverride ?? chatTemps)
+            } else if let retryHistory {
+                capabilityAttachments = try retryHistory
                     .last(where: { $0.role == "user" })?.decodedCapabilityAttachments() ?? []
             } else {
                 capabilityAttachments = composerDraft.capabilitySnapshot
@@ -2300,7 +2335,10 @@ struct ChatView: View {
 
         let turnLease: HanlinConversationRunLease
         do {
-            turnLease = try .acquire(container: context.container, conversationID: effectiveChatSessionID)
+            // A revoked mount or a different owner still preparing a run can also refuse the turn.
+            try hostedMount?.attach(agentSessionOwner, sceneID: sessionScopeID)
+            turnLease = try ChatTurnStateOperations.admitTurn(conversationID: effectiveChatSessionID,
+                context: context, chatTemps: &chatTemps, retryHistory: retryHistory)
         } catch { return }
         
         isFeedBack.toggle()
@@ -2311,14 +2349,14 @@ struct ChatView: View {
         
         // 新消息处理
         if !ifObservingMode {
-            if !isRetry {
+            if retry == nil {
                 // 新消息建立
                 userMessage = ChatMessages(
                     role: "user",
                     text: continuationText ?? message,
-                    images: continuationText == nil ? selectedImages : [],
+                    images: continuationText == nil ? draftMedia.images : [],
                     reasoning: "",
-                    documents: continuationText == nil ? selectedDocumentURLs.map { $0.absoluteString } : [],
+                    documents: continuationText == nil ? draftMedia.documents.map { $0.absoluteString } : [],
                     modelName: modelTemp[selectedModelIndex].name,
                     modelDisplayName: modelTemp[selectedModelIndex].displayName,
                     timestamp: Date(),
@@ -2333,7 +2371,7 @@ struct ChatView: View {
                     userMessage?.quotationData = chatRecord.quotationDraftData
                 }
                 // 写入用户发送的信息
-                if let userMessage = userMessage, !isObserving, !isRetry {
+                if let userMessage = userMessage, !isObserving {
                     chatTemps.append(userMessage)
                     context.insert(userMessage)
                 }
@@ -2344,15 +2382,15 @@ struct ChatView: View {
                         chatRecord.capabilityDraftData = nil
                         chatRecord.quotationDraftData = nil
                     }
-                    selectedImages.removeAll()
-                    selectedDocumentURLs = []
+                    draftMedia.images.removeAll()
+                    draftMedia.documents = []
                     isInputActive = false
                 }
             }
         } else {
             message = ""
-            selectedImages.removeAll()
-            selectedDocumentURLs = []
+            draftMedia.images.removeAll()
+            draftMedia.documents = []
         }
         
         // 传递信息初始化
@@ -2363,9 +2401,8 @@ struct ChatView: View {
         autoFollowController.beginRun()
         
         // 传输数据准备
-        let requestHistory = retryMessagesOverride ?? chatTemps
         let messagesToSend = HanlinConversationStreamProjection.requestMessages(
-            from: requestHistory, limit: maxMessagesNum)
+            from: chatTemps, limit: maxMessagesNum)
         
         let thisGroupID = UUID()
         // 创建助手消息占位符，并保存引用以便后续高效更新
@@ -2419,7 +2456,7 @@ struct ChatView: View {
         let turnProjection = HanlinConversationStreamProjection(record: chatRecord, context: context,
             messages: chatTemps, assistant: assistantPlaceholder, coordinator: agentCoordinator, lease: turnLease)
         activeTurnProjection = turnProjection
-        turnLease.onRevoke {
+        turnLease.onRevoke(allowsHostedStop: hostedSceneID != nil) {
             guard activeTurnProjection === turnProjection else { return }
             handleCancellation()
         }
@@ -2591,36 +2628,9 @@ struct ChatView: View {
         respondIndex = 0
         operationalState = ""
         operationalDescription = ""
-        if isRetry {
-            isRetry = false
-        }
         
         apiManager = nil
         isCancelled = false
-    }
-    
-    // 重新请求
-    private func retryRequest(for message: ChatMessages) {
-        let previousMessages = chatTemps
-        guard ChatTurnStateOperations.cleanupTurnForRetry(
-            targetMessage: message,
-            chatTemps: &chatTemps,
-            context: nil
-        ) else { return }
-        let remainingIDs = Set(chatTemps.map(\.id))
-        let removedMessages = previousMessages.filter { !remainingIDs.contains($0.id) }
-        let ctx = context
-        DispatchQueue.main.async {
-            for removed in removedMessages {
-                ctx.delete(removed)
-            }
-            try? ctx.save()
-        }
-
-        retryMessagesOverride = nil
-        isRetry = true
-        handleMessageSending(ifObservingMode: isObserving)
-        isRetry = false
     }
     
     /// Catalog imports/reordering update only the cache and its selected index.
@@ -2916,6 +2926,17 @@ enum ChatTurnStateOperations {
             chatTemps.append(searchMsg)
         }
         return searchMsg
+    }
+
+    static func admitTurn(conversationID: UUID, context: ModelContext, chatTemps: inout [ChatMessages],
+                          retryHistory: [ChatMessages]?) throws -> HanlinConversationRunLease {
+        let lease = try HanlinConversationRunLease.acquire(container: context.container, conversationID: conversationID)
+        if let retryHistory {
+            // The retry only truncates a suffix. Never queue deletion past the lease boundary.
+            for row in chatTemps.dropFirst(retryHistory.count) { context.delete(row) }
+            chatTemps = retryHistory
+        }
+        return lease
     }
 
     @discardableResult

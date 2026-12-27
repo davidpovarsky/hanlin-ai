@@ -878,6 +878,34 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func unsentMediaBelongsToTheOpenMount() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let photo = UIImage(), file = URL(fileURLWithPath: "/draft.pdf")
+        let window = HanlinActiveComposerSessionBridge(), column = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        // Separate bridges prevent the compact dock cache from supplying the answer.
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, window)) {
+            try await eventually { window.activeEndpoint != nil }
+            let first = try #require(window.activeEndpoint)
+            first.selectedImages.wrappedValue = [photo]
+            first.selectedDocumentURLs.wrappedValue = [file]
+            try await withWindow(chat.environment(\.hanlinComposerSessionBridge, column)) {
+                try await eventually { column.activeEndpoint != nil }
+                let second = try #require(column.activeEndpoint)
+                #expect(second.selectedImages.wrappedValue.first === photo)
+                #expect(second.selectedDocumentURLs.wrappedValue == [file])
+                second.selectedImages.wrappedValue = []
+                #expect(mount.draftMedia.images.isEmpty)
+            }
+        }
+        try await mount.revokeAndDrain()
+        let reopened = try open(id)
+        #expect(reopened.draftMedia.documents.isEmpty)
+        try await reopened.revokeAndDrain()
+    }
+
+    @Test
     func closingScreenDoesNotEraseTheNextDraft() async throws {
         defer { try? removeRows() }
         let id = UUID()
@@ -895,6 +923,32 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func movingBeforeTheDelayedSaveTransfersDraftOwnership() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let window = HanlinActiveComposerSessionBridge(), column = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, window)) {
+            try await eventually { window.activeEndpoint != nil }
+            let first = try #require(window.activeEndpoint)
+            first.message.wrappedValue = "last keystroke"
+            try await withWindow(chat.environment(\.hanlinComposerSessionBridge, column)) {
+                try await eventually { column.activeEndpoint != nil }
+                let second = try #require(column.activeEndpoint)
+                #expect(second.currentMessage == "last keystroke")
+                #expect(try application.record(id).input == "last keystroke")
+                second.message.wrappedValue = "newer"
+                try await eventually { try application.record(id).input == "newer" }
+                first.message.wrappedValue = "late callback"
+                try await Task.sleep(for: .milliseconds(650))
+                #expect(try application.record(id).input == "newer")
+            }
+        }
+        #expect(try application.record(id).input == "newer")
+        try await mount.revokeAndDrain()
+    }
+
+    @Test
     func aSecondScreenOfTheSameChatCanSend() async throws {
         defer { try? removeRows() }
         let id = UUID(), mount = try open(id), scene = mount.session.context.sceneID
@@ -905,6 +959,28 @@ struct HanlinHostedConversationTests {
         #expect(throws: HanlinHostError.staleContext) { try mount.attach(second, sceneID: UUID()) }
         try await mount.revokeAndDrain()
         withExtendedLifetime((first, second)) {}
+    }
+
+    @Test
+    func mountedScreenForwardsStopToTheRunningWriter() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let writer = try HanlinConversationRunLease.acquire(container: application.modelContainer, conversationID: id)
+        defer { writer.release() }
+        var stopped = false
+        writer.onRevoke(allowsHostedStop: true) { stopped = true; writer.release() }
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, bridge)) {
+            try await eventually { bridge.activeEndpoint != nil }
+            let endpoint = try #require(bridge.activeEndpoint)
+            #expect(endpoint.isResponding.wrappedValue)
+            endpoint.onCancel()
+            #expect(stopped)
+            #expect(!endpoint.isResponding.wrappedValue)
+            #expect(try rows(id).isEmpty)
+        }
+        try await mount.revokeAndDrain()
     }
 
     @Test

@@ -5,6 +5,7 @@ import HanlinHostContracts
 import HanlinLocalization
 import Observation
 import SwiftData
+import UIKit
 
 /// Owns the original schema, persistence and bootstrap for the embedded UI.
 /// Keep one context alive for all views using the same model container.
@@ -342,8 +343,28 @@ public final class HanlinHostedConversation {
     public private(set) var initialDraftPlacement: InitialDraftPlacement
     /// The same for `initialQuotation`, known as soon as the chat is open.
     public let initialQuotationPlacement: InitialDraftPlacement
+    // Keep the picker results in memory for this mount only. The row stores no media draft.
+    @MainActor @Observable final class DraftMedia {
+        var images: [UIImage] = []
+        var documents: [URL] = []
+    }
+    let draftMedia = DraftMedia()
+
     private var initialDraft: String?
     private var composerHasOpened = false
+    @ObservationIgnored private var currentDraft: HanlinComposerDraft?
+
+    /// The incoming screen may appear before dismissal or the delayed save.
+    /// Copy the live draft so late editor callbacks only affect the old screen.
+    func claimDraft(_ incoming: HanlinComposerDraft) {
+        if let currentDraft, currentDraft !== incoming {
+            incoming.text = currentDraft.text
+            incoming.capabilityAttachments = currentDraft.capabilitySnapshot
+        }
+        currentDraft = incoming
+    }
+
+    func ownsDraft(_ draft: HanlinComposerDraft) -> Bool { currentDraft === draft }
 
     fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
         store: (any HanlinConversationStore)?, initialDraft: String?, initialQuotationPlacement: InitialDraftPlacement,
@@ -388,9 +409,9 @@ public final class HanlinHostedConversation {
 
     /// A closing screen saves its draft late, after a sheet animation. Once this
     /// chat is open again on another screen, that save would erase the new draft.
-    /// Compared by mount, because one window may keep its scene ID for both.
-    func acceptsDraft(from screen: HanlinHostedConversation?) -> Bool {
-        screen === self || !composerHasOpened
+    /// Even on one mount the two screens have distinct composer objects.
+    func acceptsDraft(from screen: HanlinHostedConversation?, draft: HanlinComposerDraft? = nil) -> Bool {
+        screen?.currentDraft === draft && (screen === self || !composerHasOpened)
     }
 
     func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {

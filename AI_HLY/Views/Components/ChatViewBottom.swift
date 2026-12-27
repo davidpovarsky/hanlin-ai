@@ -704,6 +704,7 @@ struct ChatViewBottom: View {
         ZStack(alignment: .bottom) {
             HStack {
                 Button(action: {
+                    guard !isResponding else { return }
                     // 遍历 selectedMessageIDs 删除对应消息
                     for id in selectedMessageIDs {
                         if let index = chatTemps.firstIndex(where: { $0.id == id }) {
