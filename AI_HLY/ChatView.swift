@@ -17,6 +17,17 @@ import UniformTypeIdentifiers
 import HanlinHostContracts
 import HanlinPlatformContracts
 
+/// Sets the tab bar only where the chat is a page of Hanlin's own tabs. Any answer counts as a
+/// preference, `.automatic` too, so inside a host app nothing is set at all.
+struct HanlinChatTabBar: ViewModifier {
+    let isOwned: Bool
+    let visibility: Visibility
+
+    func body(content: Content) -> some View {
+        if isOwned { content.toolbar(visibility, for: .tabBar) } else { content }
+    }
+}
+
 // 聊天界面
 @MainActor
 struct ChatView: View {
@@ -1017,7 +1028,10 @@ struct ChatView: View {
 
     private var lifecycleWorkspace: some View {
         agentConnectedWorkspace
-        .toolbar((horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible, for: .tabBar)
+        .modifier(HanlinChatTabBar(
+            // A host's tab bar is the host's: a book over its tabs hides it while this chat is open.
+            isOwned: conversationLifetime == nil,
+            visibility: (horizontalSizeClass == .compact || isExternalCompactComposerHost) ? .hidden : .visible))
         .background(Color(.systemBackground))
         .safeAreaInset(edge: .top, spacing: 0) {
             if !admitsCurrentExecutionScene {

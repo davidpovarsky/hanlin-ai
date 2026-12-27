@@ -22,6 +22,14 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
 
+## 2026-12-27: An embedded chat leaves the host's tab bar alone
+
+- **Before:** on an iPad the chat asked for the tab bar to be shown, also inside a host app. A host that hides its
+  tabs behind an open book then had two answers for one bar, and the layout could change back and forth.
+- **Now:** the chat sets the tab bar only in Hanlin's own app. With a conversation lifetime, so in a host, it sets nothing.
+- **Why:** the tab bar belongs to the host.
+- **Do not break:** do not answer with `.automatic` in a host: it still counts as a preference.
+
 ## 2026-12-27: The composer no longer rereads every tool while it is drawn
 
 - **Before:** each drawing pass of the message field built the list of tools, skills, mini apps and agents again,
