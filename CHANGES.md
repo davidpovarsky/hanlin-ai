@@ -31,6 +31,13 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the number of bars is fixed, the length of a clip is not.
 - **Do not break:** always return one value per bar. Guarded by `HanlinWaveformTests`.
 
+**One background for the assistant panel**
+- **Before:** the panel's top row had no background of its own, so it showed the inspector's grey above the
+  conversation's system background.
+- **Now:** a host can set `panelBackground`, which is drawn behind the row and the content.
+- **Why:** the row looked like part of another screen.
+- **Do not break:** nil keeps the system material, as existing hosts expect.
+
 **Identifiers for the provider list**
 - **Before:** the provider link and its rows had no accessibility identifiers.
 - **Now:** `hanlin-providers-link`, and `hanlin-provider-` followed by the company on each row.
