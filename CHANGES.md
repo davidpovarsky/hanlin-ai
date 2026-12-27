@@ -1,0 +1,22 @@
+# Changes
+
+Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
+Search this file for an area before changing it.
+
+## 2026-12-26: hosted chat, readable refusals and names
+- **Changed:** a provider's refusal and the app's own errors are said in the reader's language; the "all models" list shows a
+  provider's name, not its raw identifier; the composer stays whole in a low window.
+- **Keep:** a provider's text may repeat part of a key, so it is never shown as it came.
+
+## 2026-12-26: hosted chats can send with the media tools on
+- **Was:** a tool default of 0.1 was written as 0.10000000000000001, and every message was refused.
+- **Changed:** tool schemas keep the number the tool declared (`HanlinToolSchemaData`).
+- **Test:** the default value tests in `AgentSkillsExposureTests`.
+
+## 2026-12-26: a second screen of an open chat can send
+- **Was:** SwiftUI builds a chat's screen twice, and the second was refused, so every question failed.
+- **Keep:** a chat whose request is being prepared is not handed over.
+- **Test:** `aSecondScreenOfTheSameChatCanSend`.
+
+## 2026-12-26: the composer measures its height again when its width changes
+- **Was:** a long draft was cut after the window changed or the chat reopened.
