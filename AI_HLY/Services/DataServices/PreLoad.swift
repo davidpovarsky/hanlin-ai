@@ -162,7 +162,6 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
 }
 
 // MARK: - SearchKeys 预加载（去重时保留最新数据，删除旧数据，最后插入预定义数据）
-@MainActor
 func preloadSearchKeysIfNeeded(context: ModelContext) {
     do {
         // 1. 获取所有 SearchKeys 数据

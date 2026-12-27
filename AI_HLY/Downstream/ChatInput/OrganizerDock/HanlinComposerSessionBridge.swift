@@ -472,42 +472,7 @@ final class HanlinActiveComposerSessionBridge {
     var homeSelectedDocumentURLs: [URL] = []
     var homeSelectedURLs: [String] = []
     var homeSelectedPrompts: [PromptRepo] = []
-    private(set) var hasHomeModelSelection = false
-    var homeSelectedModelIndex: Int = 0 {
-        didSet { hasHomeModelSelection = true }
-    }
-
-    func applyHomeDefault(_ index: Int?) {
-        // A binding write, even reselecting index zero, wins over suspended preparation.
-        guard !hasHomeModelSelection, let index else { return }
-        homeSelectedModelIndex = index
-    }
-
-    func homeReadinessInput(active: Bool, models: [AllModels], providers: [APIKeys],
-                            context: ModelContext) -> HanlinDefaultChatPolicy.WorkspaceInput? {
-        guard active, !hasHomeModelSelection else { return nil }
-        return .init(models: models, providers: providers, context: context)
-    }
-
-    func prepareHomeModel(in models: [AllModels], providers: [APIKeys], context: ModelContext,
-                          read: HanlinCredentialProbe.Read? = nil,
-                          waitForRetry: @MainActor () async throws -> Void = {
-                              try await Task.sleep(for: HanlinCredentialProbe.retryDelay)
-                          }) async {
-        while !hasHomeModelSelection && !Task.isCancelled {
-            do {
-                let index = try await HanlinDefaultChatPolicy.workspaceDefault(
-                    in: models, providers: providers, context: context, read: read)
-                guard !Task.isCancelled else { return }
-                applyHomeDefault(index)
-                return
-            } catch HanlinDefaultChatPolicy.WorkspaceReadinessError.retry {
-                guard !hasHomeModelSelection, !Task.isCancelled else { return }
-                do { try await waitForRetry() } catch { return }
-            } catch { return }
-        }
-    }
-
+    var homeSelectedModelIndex: Int = 0
     var homeIfKnowledge: Bool = false
     var homeIfSearch: Bool = false
     var homeIfToolUse: Bool = true
@@ -996,8 +961,6 @@ final class HanlinActiveComposerSessionBridge {
     @discardableResult
     func beginHomeFirstTurn(
         availableModels: [AllModels],
-        providers: [APIKeys]? = nil,
-        onNoModelReady: () -> Void = {},
         createAuthorizedChat: (UUID) -> ChatRecords?
     ) -> UUID? {
         // 1. Refuse duplicate tap / keyboard Return if a submission is already in flight
@@ -1015,18 +978,6 @@ final class HanlinActiveComposerSessionBridge {
             isResponding: false
         ) else {
             return nil
-        }
-
-        // Tap and Return use the original synchronous policy if the opening task is still pending.
-        if let providers, !hasHomeModelSelection {
-            guard availableModels.allSatisfy({ $0.modelContext != nil && !$0.isDeleted }) else { return nil }
-            let live = providers.filter { $0.modelContext != nil && !$0.isDeleted }
-            guard let index = HanlinDefaultChatPolicy.creationModelIndex(in: availableModels, providers: live) else {
-                // Preserve the original validation alert without submitting a provisional row.
-                if availableModels.first?.isHidden == false { onNoModelReady() }
-                return nil
-            }
-            applyHomeDefault(index)
         }
 
         guard availableModels.indices.contains(homeSelectedModelIndex),

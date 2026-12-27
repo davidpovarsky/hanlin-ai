@@ -56,11 +56,9 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
 
 **Freezes while the chat, models and providers open**
-- Repeated list scans, provider sorting, catalog decoding and duplicate startup publication could delay opening. Move list and compact credential probes, provider ordering and response decoding off main. Reuse startup work, defer trace I/O and measure opening with payload-free signposts.
+- Repeated list scans, provider sorting, catalog decoding and duplicate startup publication could delay opening. Move credential checks for lists and compact configuration publication, provider ordering and response decoding off main. Reuse startup work, defer trace I/O and measure opening with payload-free signposts.
 - Observe saves before publication. Recheck handles after suspension, read committed data for asynchronous publication and preserve choices on failed reads. Wait for pending edits before applying list visibility. Keep main-queue delivery and request-time checks.
 - Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior. The companion view edits are still pending.
-- Protected search reads and compact Home resource checks could block opening. Finish seeding immediately, revalidate search rows after background reads and let explicit Home choices win. Send still checks readiness independently.
 - Show live providers while sorting. Resolve toggles independently, retry unavailable handles while active and stop on dismissal. A cancelled picker refresh no longer costs five minutes of cooldown.
-- Home used to drop early sends and treat an unreadable key as a completed check. Retry while active, respect explicit choices and run the original synchronous check on Send if needed. Never submit a placeholder or bypass authorization.
-- An empty protected manual key could leave automatic search disabled. Keep manual priority immediately, even when locked. Restore automatic only if this check turned it off, confirms an empty or whitespace key and finds the choices unchanged.
+- Measure synchronous search credential selection and Home model readiness separately. Preserve active manual priority and resolve the Home default before Send.
 - Regression coverage includes opening, first-launch seeding, save delivery and publication tests. Possible causes of the iPad freezes and crash are addressed; the crash in the models window was not reproduced.

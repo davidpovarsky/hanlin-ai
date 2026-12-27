@@ -61,6 +61,14 @@ class AssistantOpeningTests(unittest.TestCase):
         self.assertNotIn("allKeys.", source.split("context.delete(duplicate)", 1)[1])
         self.assertIn("!$0.isUsing && $0.preservesCredentialSelection", source)
 
+    def test_search_signpost_covers_both_credential_checks_before_save(self):
+        source = section("Services/ChatServices/AutomaticSearch/AutomaticSearchMigration.swift",
+                         'HanlinOpeningMetrics.begin("SearchCredentialSelection")', "try context.save()")
+        active = source.index("manualKeys.first { $0.isUsing && $0.preservesCredentialSelection")
+        inactive = source.index("!$0.isUsing && $0.preservesCredentialSelection")
+        self.assertLess(active, inactive)
+        self.assertLess(inactive, source.index("interval.end()"))
+
     def test_only_handles_cross_the_keychain_worker_boundary(self):
         source = section("Services/DataServices/HanlinAppProviderCredentials.swift",
                          "struct HanlinCredentialProbe:", "enum HanlinModelVisibility")

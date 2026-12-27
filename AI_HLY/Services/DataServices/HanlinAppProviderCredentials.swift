@@ -468,8 +468,6 @@ struct HanlinCredentialProbe: Equatable, Sendable {
         return current.presence(of: provider, in: context).isNonempty
     }
 
-    var hasReferences: Bool { !references.isEmpty }
-
     var initial: Result { Result(scope: scope, kind: kind, states: [:]) }
 
     private func presence(_ reference: String, read: Read?) -> HanlinCredentialPresence {
@@ -497,11 +495,9 @@ struct HanlinCredentialProbe: Equatable, Sendable {
         return Result(scope: scope, kind: kind, states: states)
     }
 
-    static let retryDelay: Duration = .seconds(5)
-
     /// A blocked Security call must not occupy the cooperative executor or delay sibling rows.
     @MainActor
-    func observeAvailability(read: Read? = nil, retryDelay: Duration = HanlinCredentialProbe.retryDelay,
+    func observeAvailability(read: Read? = nil, retryDelay: Duration = .seconds(5),
                              publish: @MainActor (Result) -> Void) async {
         guard !Task.isCancelled else { return }
         publish(initial)
