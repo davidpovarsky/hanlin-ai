@@ -24,6 +24,13 @@ changing it. Do not undo what is recorded here without the owner's approval.
 
 ## 2026-12-27: Opening the embedded assistant
 
+**Very short voice messages**
+- **Before:** the waveform of an expanded voice message with fewer than 64 audio frames used a range that ended
+  before it began. Opening that chat stopped the app.
+- **Now:** `HanlinWaveform.peaks` gives a flat bar where there is no audio.
+- **Why:** the number of bars is fixed, the length of a clip is not.
+- **Do not break:** always return one value per bar. Guarded by `HanlinWaveformTests`.
+
 **Test files that did not compile**
 - **Before:** four compiler errors in `HanlinApplicationDisplayedSourceTests`,
   `HanlinApplicationSourceAssociationTests` and `HanlinApplicationSaveObserverTests` stopped every application
