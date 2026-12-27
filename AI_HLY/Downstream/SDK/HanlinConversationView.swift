@@ -12,8 +12,14 @@ extension EnvironmentValues {
     @Entry var hanlinHostedSceneID: UUID? = nil
     /// Nil outside a hosted chat, where the application guides model setup.
     @Entry var hanlinHostedModelReady: Bool? = nil
+    /// Opens the providers screen of a hosted chat. Nil in the application, whose settings have it.
+    @Entry var hanlinOpenProviders: HanlinProvidersOpener? = nil
     @Entry var hanlinSourceOpener: HanlinSourceOpener? = nil
     @Entry var hanlinConversationBar: HanlinConversationBar? = nil
+}
+
+struct HanlinProvidersOpener {
+    let open: @MainActor () -> Void
 }
 
 struct HanlinConversationBar {
@@ -162,6 +168,9 @@ private struct HanlinHostedModelReadiness: ViewModifier {
         let ready = HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers) != nil
         content
             .environment(\.hanlinHostedModelReady, ready)
+            // The row below goes away once a model is ready, but a refused key or a
+            // second account still needs the same screen.
+            .environment(\.hanlinOpenProviders, HanlinProvidersOpener { showProviders = true })
             .safeAreaInset(edge: .top, spacing: 0) {
                 if !ready { HanlinConnectModelRow { showProviders = true } }
             }

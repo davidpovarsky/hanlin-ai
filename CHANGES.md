@@ -3,6 +3,15 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, a way from a hosted chat to the providers screen
+- Once an account was connected, a hosted chat had no way to the providers screen, though the text for a refused key sends the reader there. The options menu now has "Model Vendors", opening the same sheet as the "Connect" row.
+- Keep it for hosted chats only: the application has the screen in its settings.
+- No test without a screen: checked on screen only.
+
+## 2026-12-27, links in a dark hosted chat
+- Links in answers were blue on any host's dark colours. They use the host's accent there.
+- Light mode keeps the renderer's colour on purpose: a host's accent can be too pale for text on a light page.
+
 ## 2026-12-27, the picker's header names a custom provider
 - The badge beside "Select Model" showed the generated identifier of a provider the person added. It uses `groupTitle` now, as the full list does.
 - Keep both on `groupTitle`, whose test is in `HanlinCoreAIModelSelectionPresentationTests`.
