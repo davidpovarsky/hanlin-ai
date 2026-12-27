@@ -171,6 +171,11 @@ private final class P09GhostDetectorTool: NativeTool, @unchecked Sendable {
 @Suite("Production Provider Conformance Tests (APIManager Integration)", .serialized)
 struct ProductionProviderConformanceTests {
 
+    @Test func firstStreamedPieceKeepsTheSpaceBeforeTheNextWord() {
+        let first = APIManager.trimStreamStart("\n  שלום ")
+        #expect(first + "עולם" == "שלום עולם")
+    }
+
     private struct ConversationResult {
         var answer: String
         var events: [AgentEvent]

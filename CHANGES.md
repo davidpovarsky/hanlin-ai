@@ -3,6 +3,13 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27: streamed word spacing and Hebrew chat controls
+- **Was:** the first-piece trim had no regression test. Two chat menus and the plus button's VoiceOver label were in English in Hebrew.
+- **Changed:** extracted the existing trim into `APIManager.trimStreamStart` to test it without a network request.
+  Added Hebrew for chat management, model settings and opening the actions menu.
+- **Keep:** trim leading whitespace only. The space before the next word must survive. Keep other languages unchanged.
+- **Test:** `firstStreamedPieceKeepsTheSpaceBeforeTheNextWord`.
+
 ## 2026-12-27: the first two words of an answer keep their space
 - **Was:** the first streamed piece was trimmed at both ends. A provider that sends "word " lost the space, and the first two
   words were joined (seen in Hebrew with a test provider).

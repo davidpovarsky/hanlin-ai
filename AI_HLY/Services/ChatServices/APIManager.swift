@@ -3114,8 +3114,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                     }
                                 } else {
                                     if !prefixStripped {
-                                        // Only the start: a space at the end of the first piece separates it from the next word.
-                                        contentText = String(contentText.drop(while: \.isWhitespace))
+                                        contentText = Self.trimStreamStart(contentText)
                                         if buffer.isEmpty && !contentText.contains("<") && !contentText.isEmpty {
                                             prefixStripped = true
                                             if ifPlanning && planningMessage.isEmpty {
@@ -3371,6 +3370,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
     }
     
+    // A trailing space can be the only separator before the next piece.
+    nonisolated static func trimStreamStart(_ piece: String) -> String {
+        String(piece.drop(while: \.isWhitespace))
+    }
+
     /// 将用户最后提问进行优化后，返回优化后的提示词
     private func ImagePromptTask(updatedMessages: inout [RequestMessage]) async -> String? {
         do {
