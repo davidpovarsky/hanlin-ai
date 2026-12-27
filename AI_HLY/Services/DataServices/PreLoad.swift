@@ -11,10 +11,8 @@ import Foundation
 // MARK: - 模型数据预加载
 @MainActor
 func preloadModelDataIfNeeded(context: ModelContext) {
-    var checkpointEstablished = false
+    guard !context.hasChanges else { return }
     do {
-        if context.hasChanges { try context.save() }
-        checkpointEstablished = true
         let fetchDescriptor = FetchDescriptor<AllModels>()
         let existingData = try context.fetch(fetchDescriptor)
 
@@ -98,7 +96,7 @@ func preloadModelDataIfNeeded(context: ModelContext) {
         print("模型数据同步完成")
         
     } catch {
-        if checkpointEstablished { context.rollback() }
+        context.rollback()
         print("读取/更新/插入模型数据失败")
     }
 }
@@ -106,12 +104,10 @@ func preloadModelDataIfNeeded(context: ModelContext) {
 // MARK: - APIKeys 预加载（以稳定的 company 标识同步预定义数据）
 @MainActor
 func preloadAPIKeysIfNeeded(context: ModelContext) {
-    var checkpointEstablished = false
+    guard !context.hasChanges else { return }
     do {
         // A failed catalog save must not leave partial mutations for a later host
         // save, or roll back host edits that preceded this refresh.
-        if context.hasChanges { try context.save() }
-        checkpointEstablished = true
         let existingData = try context.fetch(FetchDescriptor<APIKeys>())
         let byCompany = Dictionary(grouping: existingData.compactMap { key -> (String, APIKeys)? in
             guard let company = key.company, !company.isEmpty else { return nil }
@@ -155,7 +151,7 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
         try context.save()
         print("API 密钥同步完成")
     } catch {
-        if checkpointEstablished { context.rollback() }
+        context.rollback()
         // SwiftData errors may contain original row values. Do not print secrets.
         print("API 密钥同步失败")
     }
@@ -163,6 +159,7 @@ func preloadAPIKeysIfNeeded(context: ModelContext) {
 
 // MARK: - SearchKeys 预加载（去重时保留最新数据，删除旧数据，最后插入预定义数据）
 func preloadSearchKeysIfNeeded(context: ModelContext) {
+    guard !context.hasChanges else { return }
     do {
         // 1. 获取所有 SearchKeys 数据
         let fetchDescriptor = FetchDescriptor<SearchKeys>()
@@ -261,6 +258,7 @@ func preloadSearchKeysIfNeeded(context: ModelContext) {
 
 // MARK: - ToolKeys 预加载（去重时保留最新数据，删除旧数据，最后插入预定义数据）
 func preloadToolKeysIfNeeded(context: ModelContext) {
+    guard !context.hasChanges else { return }
     do {
         // 1. 获取所有 ToolKeys 数据
         let fetchDescriptor = FetchDescriptor<ToolKeys>()
@@ -361,6 +359,7 @@ func preloadToolKeysIfNeeded(context: ModelContext) {
 
 // MARK: - UserInfo 预加载（保证仅存在一条记录，保留最早数据）
 func preloadUserInfoIfNeeded(context: ModelContext) {
+    guard !context.hasChanges else { return }
     do {
         let fetchDescriptor = FetchDescriptor<UserInfo>()
         let existingData = try context.fetch(fetchDescriptor)
@@ -384,25 +383,22 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
             print("新增默认 UserInfo")
         }
 
-        // 清理含有 hanlin（不区分大小写）的模型配置
+        // Only retired built-in IDs are migration candidates. A host may
+        // still have a working model with precisely the same routing name.
         if let userInfo = kept {
-            // 检测 chooseEmbeddingModel
-            if let embeddingModel = userInfo.chooseEmbeddingModel,
-               embeddingModel.lowercased().contains("hanlin") {
-                userInfo.chooseEmbeddingModel = ""
-                print("清除 chooseEmbeddingModel（含有 hanlin）: \(embeddingModel)")
-            }
-            // 检测 optimizationTextModel
-            if userInfo.optimizationTextModel.lowercased().contains("hanlin") {
-                let oldValue = userInfo.optimizationTextModel
-                userInfo.optimizationTextModel = ""
-                print("清除 optimizationTextModel（含有 hanlin）: \(oldValue)")
-            }
-            // 检测 optimizationVisualModel
-            if userInfo.optimizationVisualModel.lowercased().contains("hanlin") {
-                let oldValue = userInfo.optimizationVisualModel
-                userInfo.optimizationVisualModel = ""
-                print("清除 optimizationVisualModel（含有 hanlin）: \(oldValue)")
+            let retired: Set<String> = [
+                "Hanlin-BAAI/bge-m3", "glm-4-flash_hanlin", "glm-4.5-flash_hanlin",
+                "glm-4v-flash_hanlin", "Qwen/Qwen3-8B_hanlin"
+            ]
+            let choices = [userInfo.chooseEmbeddingModel ?? "", userInfo.optimizationTextModel,
+                           userInfo.optimizationVisualModel]
+            if !retired.isDisjoint(with: choices),
+               context.container.schema.entities.contains(where: { $0.name == "AllModels" }) {
+                let live = try context.fetch(FetchDescriptor<AllModels>()).compactMap(\.name)
+                let obsolete = retired.subtracting(live)
+                if obsolete.contains(choices[0]) { userInfo.chooseEmbeddingModel = "" }
+                if obsolete.contains(choices[1]) { userInfo.optimizationTextModel = "" }
+                if obsolete.contains(choices[2]) { userInfo.optimizationVisualModel = "" }
             }
         }
 
@@ -416,6 +412,7 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
 
 // MARK: - PromptRepo 预加载（仅当数据库为空时插入预置数据）
 func preloadPromptIfNeeded(context: ModelContext) {
+    guard !context.hasChanges else { return }
     do {
         let fetchDescriptor = FetchDescriptor<PromptRepo>()
         let existingPrompts = try context.fetch(fetchDescriptor)
@@ -445,6 +442,7 @@ func preloadPromptIfNeeded(context: ModelContext) {
 
 // MARK: - 清理孤立数据（ChatMessages、ModelsInfo、KnowledgeChunk）
 func clearOrphanData(context: ModelContext) {
+    guard !context.hasChanges else { return }
     // MARK: 1. 清理没有关联 ChatRecords 的 ChatMessages
     let messagesFetchDescriptor = FetchDescriptor<ChatMessages>(
         predicate: #Predicate { chatMessage in

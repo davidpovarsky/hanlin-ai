@@ -981,10 +981,13 @@ final class HanlinActiveComposerSessionBridge {
         }
 
         guard availableModels.indices.contains(homeSelectedModelIndex),
+              !availableModels[homeSelectedModelIndex].isDeleted,
               !availableModels[homeSelectedModelIndex].isHidden else {
             return nil
         }
         let validModelIndex = homeSelectedModelIndex
+        let selectedID = availableModels[validModelIndex].id
+        guard availableModels.filter({ !$0.isDeleted && $0.id == selectedID }).count == 1 else { return nil }
 
         var submission = HanlinPendingFirstTurn(
             submissionID: UUID(),
@@ -1009,10 +1012,12 @@ final class HanlinActiveComposerSessionBridge {
             maxMessagesNum: homeMaxMessagesNum,
             status: .created
         )
+        submission.selectedModelID = selectedID
         submission.capabilityAttachments = homeDraft.capabilitySnapshot
 
         // 3. Invoke canonical new-chat creator once; if it fails, preserve Home draft and attachments
-        guard let createdRecord = createAuthorizedChat(availableModels[validModelIndex].id),
+        guard let createdRecord = createAuthorizedChat(selectedID), !createdRecord.isDeleted,
+              createdRecord.selectedModelID == nil || createdRecord.selectedModelID == selectedID,
               let targetID = createdRecord.id else {
             submission.status = .failed(reason: "New chat creation prerequisite check failed.")
             pendingFirstTurn = submission
@@ -1021,7 +1026,6 @@ final class HanlinActiveComposerSessionBridge {
 
         // The canonical creator resolved the selected stable model ID against
         // its own ordered collection; never overwrite that index from this view.
-        createdRecord.selectedModelID = availableModels[validModelIndex].id
         submission.status = .awaitingEndpoint(targetChatID: targetID)
         pendingFirstTurn = submission
 
@@ -1037,7 +1041,7 @@ final class HanlinActiveComposerSessionBridge {
     /// unsent Home draft. The repair button is the explicit send action.
     @discardableResult
     func beginImportedFirstTurn(submissionID: UUID, text: String, documentURLs: [URL],
-                                targetChatID: UUID, selectedModelIndex: Int) -> Bool {
+                                targetChatID: UUID, selectedModelIndex: Int, selectedModelID: UUID? = nil) -> Bool {
         if completedSubmissionIDs.contains(submissionID) { return true }
         if let current = pendingFirstTurn, current.isPendingHandoff {
             return current.submissionID == submissionID
@@ -1050,6 +1054,7 @@ final class HanlinActiveComposerSessionBridge {
             selectedImageSize: "square", imageReversePrompt: "", temperature: 0.8,
             topP: 0.9, maxTokens: 2048, maxMessagesNum: 20,
             status: .awaitingEndpoint(targetChatID: targetChatID))
+        submission.selectedModelID = selectedModelID
         submission.restoresHomeDraft = false
         submission.preservesConversationSettings = true
         pendingFirstTurn = submission
@@ -1102,6 +1107,15 @@ final class HanlinActiveComposerSessionBridge {
         pendingFirstTurn = pending
     }
 
+    private func firstTurnModelIndex(_ id: UUID, in endpoint: Endpoint) -> Int? {
+        guard !endpoint.chatRecord.isDeleted,
+              endpoint.chatRecord.selectedModelID == nil || endpoint.chatRecord.selectedModelID == id else { return nil }
+        let models = endpoint.modelTemp
+        let matches = models.indices.filter { !models[$0].isDeleted && models[$0].id == id }
+        guard matches.count == 1, let index = matches.first, !models[index].isHidden else { return nil }
+        return index
+    }
+
     private func fulfillPendingFirstTurnIfReady() {
         guard firstTurnInputPreparation == nil,
               let pending = pendingFirstTurn,
@@ -1114,23 +1128,28 @@ final class HanlinActiveComposerSessionBridge {
             return
         }
 
-        // Strict model validation: never silently fall back to an unintended model if the selected index is invalid
-        guard endpoint.modelTemp.indices.contains(pending.selectedModelIndex),
-              !endpoint.modelTemp[pending.selectedModelIndex].isHidden else {
-            if !endpoint.modelTemp.isEmpty {
-                failPendingFirstTurn(reason: "Selected model index \(pending.selectedModelIndex) is unavailable in target chat.")
-            }
+        // Only an index-only legacy import can lack both UUIDs. Freeze its
+        // identity now, before input preparation can suspend.
+        guard !endpoint.modelTemp.isEmpty else { return }
+        guard !endpoint.chatRecord.isDeleted else {
+            failPendingFirstTurn(reason: "Target conversation is unavailable.")
+            return
+        }
+        let legacy = endpoint.modelTemp[safe: pending.selectedModelIndex]
+        guard let pendingModelID = pending.selectedModelID ?? endpoint.chatRecord.selectedModelID
+                ?? legacy.flatMap({ $0.isDeleted ? nil : $0.id }),
+              firstTurnModelIndex(pendingModelID, in: endpoint) != nil else {
+            failPendingFirstTurn(reason: "Selected model is unavailable in target chat.")
             return
         }
 
         guard endpoint.requiresInputCommit else {
-            dispatchPendingFirstTurn(pending, endpoint: endpoint, targetID: targetID)
+            dispatchPendingFirstTurn(pending, modelID: pendingModelID, endpoint: endpoint, targetID: targetID)
             return
         }
         // Keep the original immutable handoff and endpoint token. In particular,
         // do not change the model/profile or overwrite a draft before its old
         // mounted form has finished committing its original input.
-        let pendingModelID = endpoint.modelTemp[pending.selectedModelIndex].id
         let promptWitness = pending.prompts.map(PromptWitness.init)
         let operation: @MainActor () async throws -> Bool
         do {
@@ -1143,8 +1162,7 @@ final class HanlinActiveComposerSessionBridge {
                       currentTarget == targetID,
                       !self.completedSubmissionIDs.contains(pending.submissionID),
                       let mounted = self.activeEndpoint,
-                      mounted.modelTemp.indices.contains(pending.selectedModelIndex),
-                      mounted.modelTemp[pending.selectedModelIndex].id == pendingModelID else {
+                      self.firstTurnModelIndex(pendingModelID, in: mounted) != nil else {
                     throw HanlinComposerInputCommitError.replaced
                 }
                 guard current.prompts.map(PromptWitness.init) == promptWitness else {
@@ -1152,7 +1170,7 @@ final class HanlinActiveComposerSessionBridge {
                 }
             }) { [weak self] in
                 guard let self, let current = self.activeEndpoint else { return false }
-                self.dispatchPendingFirstTurn(pending, endpoint: current, targetID: targetID)
+                self.dispatchPendingFirstTurn(pending, modelID: pendingModelID, endpoint: current, targetID: targetID)
                 return self.completedSubmissionIDs.contains(pending.submissionID)
             }
         } catch {
@@ -1188,23 +1206,30 @@ final class HanlinActiveComposerSessionBridge {
         preparation.task.cancel()
     }
 
-    private func dispatchPendingFirstTurn(_ original: HanlinPendingFirstTurn, endpoint: Endpoint, targetID: UUID) {
+    private func dispatchPendingFirstTurn(_ original: HanlinPendingFirstTurn, modelID: UUID,
+                                          endpoint: Endpoint, targetID: UUID) {
         var pending = original
-        // The catalog can change while input ACKs are in flight. Preserve the
-        // original invalid-model refusal before transferring any payload.
-        guard endpoint.modelTemp.indices.contains(pending.selectedModelIndex),
-              !endpoint.modelTemp[pending.selectedModelIndex].isHidden else {
-            failPendingFirstTurn(reason: "Selected model index \(pending.selectedModelIndex) is unavailable in target chat.")
+        guard let index = firstTurnModelIndex(modelID, in: endpoint) else {
+            failPendingFirstTurn(reason: "Selected model is unavailable in target chat.")
             return
         }
-        // Enter .dispatching state with the endpoint's registrationToken before invoking onSendUser
         pending.status = .dispatching(targetChatID: targetID, registrationToken: endpoint.registrationToken)
         pendingFirstTurn = pending
 
-        // Transfer payload into the mounted ChatView's live bindings once
-        let resolvedModelIndex = pending.selectedModelIndex
-        if endpoint.selectedModelIndex.wrappedValue != resolvedModelIndex {
-            endpoint.onSelectModel(resolvedModelIndex)
+        // A mounted UUID selection is authoritative. Calling the index setter
+        // here would persist a different model if the view has since reordered.
+        if endpoint.chatRecord.selectedModelID == nil && endpoint.selectedModelIndex.wrappedValue != index {
+            endpoint.onSelectModel(index)
+        }
+        guard pendingFirstTurn?.submissionID == pending.submissionID,
+              pendingFirstTurn?.status == pending.status else { return }
+        guard let live = activeEndpoint, live.registrationToken == endpoint.registrationToken,
+              live.sessionID == targetID,
+              let liveIndex = firstTurnModelIndex(modelID, in: live),
+              live.selectedModelIndex.wrappedValue == liveIndex,
+              live.readCurrentSelectedModelID.map({ $0() == modelID }) ?? true else {
+            failPendingFirstTurn(reason: "Selected model changed before send.")
+            return
         }
         endpoint.ifToolUse.wrappedValue = pending.ifToolUse
         if !pending.preservesConversationSettings {

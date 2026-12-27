@@ -36,28 +36,40 @@ final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher
 
     /// The explicit editor save still verifies and publishes synchronously.
     func publishCompactAgentConfig() throws {
-        try commit(keys: candidates().filter { $0.preservesCredentialSelection })
+        let reader = committedReader()
+        try commit(keys: candidates(in: reader).filter { $0.preservesCredentialSelection }, in: reader)
     }
 
     func publishCompactAgentConfig(ifCurrent: @MainActor () -> Bool) async throws {
         let interval = HanlinOpeningMetrics.begin("CompactPublication")
         defer { interval.end() }
         while ifCurrent() {
-            let probe = HanlinCredentialProbe(try candidates(), in: modelContext)
+            let probe = try committedProbe()
             let result = try await probe.resolve(read: readReference)
             guard ifCurrent() else { return }
-            // Re-read live rows after suspension. A concurrent edit may have
-            // replaced a handle, disabled a provider or removed a model.
-            let keys = try candidates()
-            guard probe == HanlinCredentialProbe(keys, in: modelContext) else { continue }
-            try commit(keys: keys.filter { result.presence(of: $0, in: modelContext).preservesSelection })
+            // Never pair an editor's pending URL with a previously committed handle.
+            let reader = committedReader()
+            let keys = try candidates(in: reader)
+            guard probe == HanlinCredentialProbe(keys, in: reader) else { continue }
+            try commit(keys: keys.filter { result.presence(of: $0, in: reader).preservesSelection }, in: reader)
             return
         }
     }
 
-    private func candidates() throws -> [APIKeys] {
-        try modelContext.fetch(FetchDescriptor<APIKeys>()).filter { key in
-            guard !key.isDeleted, let company = key.company, !company.isEmpty,
+    private func committedReader() -> ModelContext {
+        let reader = ModelContext(modelContext.container)
+        reader.autosaveEnabled = false
+        return reader
+    }
+
+    private func committedProbe() throws -> HanlinCredentialProbe {
+        let reader = committedReader()
+        return HanlinCredentialProbe(try candidates(in: reader), in: reader)
+    }
+
+    private func candidates(in reader: ModelContext) throws -> [APIKeys] {
+        try reader.fetch(FetchDescriptor<APIKeys>()).filter { key in
+            guard !key.isDeleted, !key.isHidden, let company = key.company, !company.isEmpty,
                   company.uppercased() != "LOCAL", let url = key.requestURL,
                   !url.isEmpty, URL(string: url) != nil, let stored = key.storedCredential,
                   !stored.isEmpty, stored.uppercased() != "LOCAL" else { return false }
@@ -65,18 +77,11 @@ final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher
         }
     }
 
-    private func commit(keys validKeys: [APIKeys]) throws {
-        let models = try modelContext.fetch(FetchDescriptor<AllModels>())
+    private func commit(keys validKeys: [APIKeys], in reader: ModelContext) throws {
+        let models = try reader.fetch(FetchDescriptor<AllModels>())
         var keyByCompany: [String: APIKeys] = [:]
         for key in validKeys {
-            let company = key.company ?? ""
-            if let existing = keyByCompany[company] {
-                if existing.isHidden && !key.isHidden {
-                    keyByCompany[company] = key
-                }
-            } else {
-                keyByCompany[company] = key
-            }
+            if let company = key.company, keyByCompany[company] == nil { keyByCompany[company] = key }
         }
 
         let eligibleModels = models.filter { model in

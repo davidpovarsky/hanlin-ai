@@ -23,6 +23,15 @@ struct HanlinModelCatalogObserver: View {
 /// remain with HanlinApplicationModelAccess and ChatView.selectModel.
 @MainActor
 enum HanlinModelCatalogSelection {
+    struct Identity: Equatable {
+        let id: UUID
+        let row: PersistentIdentifier
+    }
+
+    static func identities(_ models: [AllModels]) -> [Identity] {
+        models.filter { !$0.isDeleted }.map { Identity(id: $0.id, row: $0.persistentModelID) }
+    }
+
     static func refresh(
         models: inout [AllModels],
         selectedModelIndex: inout Int,

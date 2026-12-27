@@ -35,3 +35,25 @@ struct HanlinApplicationSaveObserverTests {
         observer.cancel()
     }
 }
+
+extension HanlinApplicationSaveObserverTests {
+    @Test func saveDuringRuntimePreparationIsAlreadyObserved() async throws {
+        let center = NotificationCenter()
+        let state = HanlinApplicationLifecycleState()
+        let count = Count()
+        defer { state.saveObserver?.cancel() }
+        await state.observeDuringPreparation(center: center, onSave: {
+            count.value += 1
+            count.onMain = count.onMain && Thread.isMainThread
+        }) {
+            #expect(state.saveObserver != nil)
+            await Task.detached {
+                center.post(name: ModelContext.didSave, object: nil)
+            }.value
+            for _ in 0..<200 where count.value == 0 {
+                try? await Task.sleep(for: .milliseconds(10))
+            }
+            #expect(count.value > 0 && count.onMain)
+        }
+    }
+}

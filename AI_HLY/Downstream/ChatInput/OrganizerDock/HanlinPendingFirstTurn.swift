@@ -49,6 +49,7 @@ struct HanlinPendingFirstTurn: Identifiable, Sendable {
     let maxMessagesNum: Int
 
     var status: Status
+    var selectedModelID: UUID? = nil
     var capabilityAttachments: [HanlinCapabilityAttachment] = []
     var acceptedUserMessageID: UUID? = nil
     var restoresHomeDraft = true

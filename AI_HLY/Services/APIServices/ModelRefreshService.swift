@@ -182,10 +182,10 @@ struct ModelRefreshProviderConfiguration: Sendable {
     let apiKey: String
     let requestURL: String?
 
-    init(provider: APIKeys, credential: String) {
+    init(provider: APIKeys, credential: String, endpoint: String? = nil) {
         company = provider.company ?? ""
         apiKey = credential
-        requestURL = provider.requestURL
+        requestURL = endpoint ?? provider.requestURL
     }
 }
 
@@ -228,6 +228,7 @@ class ModelRefreshService {
     @MainActor
     static func applyOpenRouterCatalog(_ catalog: [ProviderModelCatalogMetadata],
                                        to targets: [AllModels], in context: ModelContext) throws {
+        guard !context.hasChanges else { return }
         // The picker may outlive a deletion during the request. Index only live
         // original rows and keep the exact provenance check in applyCatalogMetadata.
         var byName: [String: [AllModels]] = [:]
@@ -240,13 +241,11 @@ class ModelRefreshService {
                 byName[String(name.dropLast(suffix.count)), default: []].append(model)
             }
         }
-        var matched = false
         for metadata in catalog {
             guard let rows = byName[metadata.modelID] else { continue }
             for model in rows { applyCatalogMetadata(metadata, to: model) }
-            matched = true
         }
-        if matched && context.hasChanges { try context.save() }
+        if context.hasChanges { try context.save() }
     }
 
     private static var isZhLanguage: Bool {

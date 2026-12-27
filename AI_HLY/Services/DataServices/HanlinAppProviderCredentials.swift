@@ -291,6 +291,7 @@ extension ToolKeys: HanlinProviderCredentialRecord {
 /// Secret edits remain transient until the original editor explicitly saves.
 /// A failed initial read cannot turn an unavailable reference into an empty save.
 struct HanlinCredentialEditDraft {
+    var editedEndpoint: String?
     private(set) var recordID: PersistentIdentifier?
     private(set) var expectedStoredValue: String?
     private(set) var text = ""
@@ -315,6 +316,7 @@ struct HanlinCredentialEditDraft {
     mutating func load<Record: HanlinProviderCredentialRecord>(
         _ record: Record, credentials: HanlinAppProviderCredentials = .shared
     ) throws {
+        editedEndpoint = nil
         recordID = record.persistentModelID
         expectedStoredValue = record.storedCredential
         text = ""
@@ -381,7 +383,13 @@ struct HanlinCredentialEditDraft {
         update: (APIKeys) -> Void = { _ in },
         publishCompactConfiguration: () throws -> Void
     ) throws -> Publication {
-        try save(to: record, in: context, credentials: credentials, update: update)
+        guard !context.hasChanges else { throw HanlinAppProviderCredentials.Failure.staleRecord }
+        let endpoint = editedEndpoint
+        try save(to: record, in: context, credentials: credentials) { provider in
+            if let endpoint { provider.requestURL = endpoint }
+            update(provider)
+        }
+        editedEndpoint = nil
         return Self.retryPublication(publishCompactConfiguration)
     }
 
@@ -392,6 +400,7 @@ struct HanlinCredentialEditDraft {
         update: (APIKeys) -> Void = { _ in },
         publishCompactConfiguration: () throws -> Void
     ) throws -> Publication {
+        guard !context.hasChanges else { throw HanlinAppProviderCredentials.Failure.staleRecord }
         try migrate(record, in: context, credentials: credentials, update: update)
         return Self.retryPublication(publishCompactConfiguration)
     }
@@ -470,7 +479,10 @@ struct HanlinCredentialProbe: Equatable, Sendable {
         var states: [String: HanlinCredentialPresence] = [:]
         for reference in references {
             try Task.checkCancellation()
-            do { states[reference] = HanlinCredentialPresence(try reader(reference)) }
+            do {
+                if let value = try reader(reference) { states[reference] = HanlinCredentialPresence(value) }
+                else { states[reference] = .unavailable }
+            }
             catch { states[reference] = .unavailable }
         }
         try Task.checkCancellation()
@@ -483,17 +495,37 @@ struct HanlinCredentialProbe: Equatable, Sendable {
 @MainActor
 enum HanlinModelVisibility {
     static func reconcile(in context: ModelContext, read: HanlinCredentialProbe.Read? = nil) async throws {
+        try await reconcile(in: context, afterProbe: {}, read: read)
+    }
+
+    static func reconcile(in context: ModelContext, afterProbe: @MainActor () throws -> Void,
+                          read: HanlinCredentialProbe.Read?) async throws {
         let interval = HanlinOpeningMetrics.begin("ModelVisibility")
         defer { interval.end() }
-        let probe = HanlinCredentialProbe(try context.fetch(FetchDescriptor<APIKeys>()), in: context)
-        let result = try await probe.resolve(read: read)
         try Task.checkCancellation()
-        let providers = try context.fetch(FetchDescriptor<APIKeys>())
-        guard probe == HanlinCredentialProbe(providers, in: context) else { return }
+        guard !context.hasChanges else { return }
+        var probe = HanlinCredentialProbe(try context.fetch(FetchDescriptor<APIKeys>()), in: context)
         var keep = Set<String?>()
-        for provider in providers where provider.modelContext === context && !provider.isDeleted {
-            let state = result.presence(of: provider, in: context)
-            if state != .empty { keep.insert(provider.company) }
+        while true {
+            let result = try await probe.resolve(read: read)
+            try Task.checkCancellation()
+            try afterProbe()
+            guard !context.hasChanges else { return }
+            // A writer in another context can rotate a handle while the list
+            // stays mounted. Never rely on the host's registered object cache.
+            let reader = ModelContext(context.container)
+            reader.autosaveEnabled = false
+            let providers = try reader.fetch(FetchDescriptor<APIKeys>())
+            let current = HanlinCredentialProbe(providers, in: reader)
+            guard probe == current else {
+                probe = current
+                continue
+            }
+            for provider in providers where !provider.isDeleted {
+                let state = result.presence(of: provider, in: reader)
+                if state != .empty { keep.insert(provider.company) }
+            }
+            break
         }
 
         let models = try context.fetch(FetchDescriptor<AllModels>())

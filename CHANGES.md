@@ -24,25 +24,26 @@ changing it. Do not undo what is recorded here without the owner's approval.
 
 ## 2026-12-27 — Opening the embedded assistant
 
-**Model and provider data for the lists**
-- Previously, appearance could turn an unreadable handle into a persisted hidden model. Provider redraws resolved keys and transformed both names for each comparison.
-- Added an asynchronous presence check per distinct protected handle, scoped by store and credential kind. Only the handle and presence classification survive the read. Model reconciliation rechecks live rows and writes at most one batch in a clean context. Provider ordering transforms each first company label once off the main actor and returns store identities. Claude still needs to connect these helpers to the views.
-- Keep locked or delayed references selected, empty values distinct from read errors, original whitespace rules, duplicate-company handling, local and native eligibility, and request-time verification. Never save another owner's pending edits during reconciliation.
-- Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+**Protect host transactions and user choices**
+- Preload checkpointed host changes, chat insertion saved the shared context, and even rejected metadata could save unrelated edits. Production preload now uses a private writer and defers when the host is dirty. Direct preload helpers and catalog application also defer on pending changes. Chat creation in that case reads committed configuration, saves separately and attaches the new record back to the caller.
+- Duplicate cleanup could touch a discarded user. The substring migration could erase legitimate names on the retained user. Keep the earliest user and clear only retired IDs absent from the live catalog. Preserve live custom models, test fixture bootstraps, original associations, normal orphan cleanup and the host's pending transaction on success and failure.
+- Search reconciliation could reread credentials and inspect deleted rows. Partition rows before deletion and check each manual provider at most once. Preserve active manual choices and automatic fallback. Diagnostics now defer directory creation to the first queued write. Keep persistence errors, credentials and deleted fields out of logs.
 
-**Compact publication and opening measurements**
-- Startup scheduled and explicitly performed the same publication. Activation and saves also resolved handles on the main actor.
-- Explicit bootstrap publication supersedes the queued copy. Overlapping publications share preparation. Protected reads run off the main actor, then current service generation, handles and rows are checked before synchronous publication. Added fixed-name signposts for preparation, foreground handling, preload, chat model readiness, compact publication, presence, ordering and visibility.
-- Preserve main-queue save notification delivery, revocation during suspension, protected reference-only export, legacy compatibility and the editor's synchronous retry path. No credentials or row payloads in logs or signposts.
-- Covered by `HanlinScriptingPlatformCompositionTests`, `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+**Model and provider lists**
+- Appearance could persist hidden models on Keychain failure. Provider redraws resolved secrets and repeatedly transformed names. The new workers probe each distinct handle once per snapshot and transform each first company label once off main. Reconciliation retries when protected handles rotate, checks committed provider state, and writes at most one batch in a clean context.
+- Keep unavailable reads distinct from confirmed empty values. Preserve original whitespace rules, store and credential-kind boundaries, duplicate companies, local and native eligibility and request-time verification. Never retain resolved values for list state. The view integration is pending.
 
-**Catalog, selection and picker**
-- Startup built the entire model catalog twice. Default selection sorted all rows for one result, explicit selection checked unrelated model folders, and the local directory lookup forced the first URL. A legacy cache could read a deleted row's UUID. Ambiguous IDs could select the first match.
-- Number fresh catalog rows in place, find the stable minimum, limit explicit resource checks to the requested identity and use Foundation's application support URL. Remap legacy selections by live object identity and reject ambiguous UUID selections. Reject invalidated models before reading their fields, including on error paths.
-- The picker held rows across a network request and compared every catalog entry with every target. Decode and bind provenance off the main actor, then index still-live original targets by exact name and legacy suffix. Preserve provider and response provenance checks, ordering, original indices, UUID authority and all resource admission checks.
-- Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+**Compact configuration and lifecycle**
+- Startup duplicated publication and installed the save observer after runtime preparation. A save during preparation could be missed. Register before the first publication, preserve main-queue delivery and coalesce overlapping publications. Fixed-name signposts cover lifecycle, bootstrap, readiness, publication, presence, ordering and visibility.
+- Publication could pair an unconfirmed URL with an old credential or include a disabled provider. Synchronous and asynchronous publication now use fresh committed rows and exclude disabled providers. Recheck generation and handles after suspension. Keep URL edits in the credential draft until explicit Save, fail closed on unrelated pending edits and keep publication retry separate from credential mutation. Explicit test and discovery can use the draft once the editor is connected.
+- Preserve locked references, reference-only export for protected records, legacy compatibility and revocation. No row values in signposts.
 
-**Preload and diagnostics**
-- Duplicate user cleanup could mutate a discarded row. Search reconciliation reread active credentials and inspected rows after deletion. Diagnostics initialized a directory synchronously, and preload logs could read deleted fields or print raw persistence errors.
-- Clean only the earliest retained user, partition live search rows before deleting duplicates and inspect each manual row at most once. Defer directory work to the first queued log write and omit deleted fields and error payloads.
-- Preserve manual search choices, automatic fallback rules, orphan cleanup and protected trace writes. Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+**Catalog, selection and first send**
+- Startup built the catalog twice, sorted it for one result, checked unrelated resource folders and forced a directory URL. Number rows in place, use a stable minimum, restrict explicit resource checks to the requested identity and use Foundation's application support URL. Decode OpenRouter metadata off main and index live targets by exact and legacy names. Preserve response provenance and capability checks.
+- A deleted row could be read from cache and a repeated UUID could select the wrong provider. Reject ambiguous automatic and explicit selections, match legacy rows by live object identity and expose persistent identity alongside UUID for observation. Keep the original indices for compatibility.
+- A reorder between submission and registration could change the first send. Carry the chosen UUID through creation, registration, input confirmation and dispatch. Recheck the mounted selection before transferring payload. Never overwrite a conflicting persisted selection. Preserve draft recovery, imported repair ownership and single-send behavior.
+
+**Integration and regression tests**
+- The list, settings, endpoint editor, catalog observer, imported first-turn and chat selection call sites still need the companion view edits. The existing view paths remain active until integration.
+- The rotation fixture previously changed only a pending handle. It now commits the replacement during the generation recheck so publication must read the new handle. The oldest-user fixture now uses two real retired defaults. Separate tests protect unconfirmed edits and custom names. Keep the reread, secret exclusion and retained-user assertions intact.
+- Behavioral coverage is in `HanlinAssistantOpeningTests`, `HanlinApplicationSaveObserverTests`, `HanlinComposerInputCommitTests` and `HanlinScriptingPlatformCompositionTests`. The Python source checks cover structural constraints only. Apple compilation, simulator timing and device diagnosis remain outstanding.

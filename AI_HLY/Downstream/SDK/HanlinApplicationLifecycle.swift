@@ -30,13 +30,21 @@ final class HanlinApplicationLifecycleState {
 }
 
 extension HanlinApplicationLifecycleState {
+    func observeDuringPreparation(center: NotificationCenter = .default,
+                                  onSave: @escaping @MainActor @Sendable () -> Void,
+                                  prepare: @MainActor () async -> Void) async {
+        saveObserver = Self.observeModelSaves(center: center, onSave)
+        await prepare()
+    }
+
     /// SwiftData posts `ModelContext.didSave` on the saving context's own thread, and hosts
     /// save from background actors. Hop to the main queue before running main-actor work;
     /// a closure formed inside a main-actor task would otherwise trap on its isolation check.
     nonisolated static func observeModelSaves(
+        center: NotificationCenter = .default,
         _ onSave: @escaping @MainActor @Sendable () -> Void
     ) -> AnyCancellable {
-        NotificationCenter.default.publisher(for: ModelContext.didSave)
+        center.publisher(for: ModelContext.didSave)
             .receive(on: DispatchQueue.main)
             .sink { _ in MainActor.assumeIsolated { onSave() } }
     }
@@ -67,16 +75,17 @@ extension HanlinApplicationContext {
             applicationLifecycle.systemIntegrationTask = Task { @MainActor in
                 await ChavrusaSystemIntegrationBootstrap.configure()
             }
-            await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
-            await RuntimeLifecycleBridge.prepareApplication()
-            do { try agentTriggers.prepare() }
-            catch { print("Agent trigger recovery unavailable: " + AgentDiagnosticsRedactor.sanitize(error.localizedDescription)) }
-            applicationLifecycle.saveObserver = HanlinApplicationLifecycleState.observeModelSaves { [weak self] in
+            await applicationLifecycle.observeDuringPreparation(onSave: { [weak self] in
                 Task { @MainActor [weak self] in
                     guard let self else { return }
                     self.agentTriggers.savedOriginalData()
                     await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
                 }
+            }) {
+                await HanlinScriptingPlatform.shared.publishCompactAgentConfig()
+                await RuntimeLifecycleBridge.prepareApplication()
+                do { try agentTriggers.prepare() }
+                catch { print("Agent trigger recovery unavailable: " + AgentDiagnosticsRedactor.sanitize(error.localizedDescription)) }
             }
         }
         applicationLifecycle.preparationTask = task

@@ -17,12 +17,19 @@ enum HanlinDefaultChatPolicy {
         defaultModelIndex(in: models, isEligible: { _ in true })
     }
 
+    private static func ambiguousIDs(in models: [AllModels]) -> Set<UUID> {
+        var seen = Set<UUID>(), duplicates = Set<UUID>()
+        for model in models where !seen.insert(model.id).inserted { duplicates.insert(model.id) }
+        return duplicates
+    }
+
     private static func defaultModelIndex(in models: [AllModels],
                                           isEligible: (AllModels) -> Bool) -> Int? {
         // Keep the first original index on ties, including legacy nil positions.
-        models.indices.filter { index in
+        let ambiguous = ambiguousIDs(in: models)
+        return models.indices.filter { index in
             let row = models[index]
-            return !row.isHidden && !HanlinAppleModelCatalogAdapter.isNative(row) && isEligible(row)
+            return !row.isHidden && !ambiguous.contains(row.id) && !HanlinAppleModelCatalogAdapter.isNative(row) && isEligible(row)
         }.min { left, right in
             let lhs = models[left], rhs = models[right]
             let lp = lhs.position ?? Int.max, rp = rhs.position ?? Int.max
@@ -70,10 +77,11 @@ enum HanlinDefaultChatPolicy {
                     || (model.supportsTextGen && readyCoreAIModelIDs.contains(model.id))
             }
         }
+        let ambiguous = ambiguousIDs(in: models)
         let localEnabled = providers.contains { $0.company?.uppercased() == "LOCAL" && !$0.isHidden }
         return models.indices.filter { index in
             let model = models[index]
-            guard !model.isHidden, model.supportsTextGen else { return false }
+            guard !model.isHidden, !ambiguous.contains(model.id), model.supportsTextGen else { return false }
             if HanlinCoreAIModelCatalogAdapter.isNative(model) {
                 return readyCoreAIModelIDs.contains(model.id)
             }
