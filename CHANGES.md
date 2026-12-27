@@ -56,9 +56,15 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
 
 **Freezes while the chat, models and providers open**
-- Repeated list scans, provider sorting, catalog decoding and duplicate startup publication could delay opening. Move credential checks for lists and compact configuration publication, provider ordering and response decoding off main. Reuse startup work, defer trace I/O and measure opening with payload-free signposts.
-- Observe saves before publication. Recheck handles after suspension, read committed data for asynchronous publication and preserve choices on failed reads. Wait for pending edits before applying list visibility. Keep main-queue delivery and request-time checks.
+- Repeated list scans, provider sorting and catalog decoding could delay opening. Move list credential checks, provider ordering and response decoding off main. Defer trace I/O and measure opening with payload-free signposts.
+- Observe saves before publication. Recheck list handles after suspension and preserve choices on failed reads. Wait for pending edits before applying list visibility. Keep main-queue delivery and request-time checks.
 - Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior. The companion view edits are still pending.
 - Show live providers while sorting. Resolve toggles independently, retry unavailable handles while active and stop on dismissal. A cancelled picker refresh no longer costs five minutes of cooldown.
 - Measure synchronous search credential selection and Home model readiness separately. Preserve active manual priority and resolve the Home default before Send.
 - Regression coverage includes opening, first-launch seeding, save delivery and publication tests. Possible causes of the iPad freezes and crash are addressed; the crash in the models window was not reproduced.
+
+**SDK installation with the published NodeMobile host**
+- **Before** — Background compact publication changed two fingerprinted scripting files. The installer rejected the published MiniApp SDK.
+- **Now** — Restore the original runtime. The host publishes synchronously from a fresh committed context. Startup can publish twice and credential reads can block. Route editor and platform setup calls through the same service in the companion view patch.
+- **Why** — The locked NodeMobile support ZIP contains RuntimeHostResources.zip. Its MiniApp SDK manifest records the exact source fingerprint, including four prepared documents. Test that value against installation inputs and bind the offline receipt to the ZIP checksum.
+- **Do not break** — Keep archive validation, locks and source coverage intact. Reject obsolete queued publishers, keep draft endpoints out of published settings and export only handles for protected keys.

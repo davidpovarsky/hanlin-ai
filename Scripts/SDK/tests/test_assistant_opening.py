@@ -50,9 +50,13 @@ class AssistantOpeningTests(unittest.TestCase):
             source = (ROOT / file).read_text()
             self.assertNotRegex(source, r"print\(.*\\\(error\b")
             self.assertNotRegex(source, r"context\.delete\((\w+)\)\s+print\(.*\\\(\1\.")
-        publish = section("Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
-                          "private func commitCompactAgentConfig", "private func processPendingResumeCommands")
+        lifecycle = (ROOT / "Downstream/SDK/HanlinApplicationLifecycle.swift").read_text()
+        self.assertIn("HanlinCommittedScriptingServices(modelContext: modelContainer.mainContext)", lifecycle)
+        publish = lifecycle.split("func publishCompactAgentConfig() throws {", 1)[1]
         self.assertNotRegex(publish, r"logger\.error\(.*\\\(")
+        self.assertRegex(publish, r"catch\s*\{\s*(?://[^\n]*\s*)?throw PublicationError\.failed\s*\}")
+        self.assertNotIn("await ", publish)
+        self.assertIn('HanlinOpeningMetrics.begin("CompactPublication")', publish)
 
     def test_manual_search_key_is_not_probed_again_as_an_inactive_key(self):
         source = section("Services/ChatServices/AutomaticSearch/AutomaticSearchMigration.swift",
@@ -94,7 +98,6 @@ class AssistantOpeningTests(unittest.TestCase):
         self.assertNotIn("\\(", source)
         for file in ["Downstream/SDK/HanlinApplicationData.swift",
                      "Downstream/SDK/HanlinApplicationLifecycle.swift",
-                     "Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift",
                      "Downstream/ChatCore/HanlinDefaultChatPolicy.swift",
                      "Services/DataServices/InfoServices.swift",
                      "Services/DataServices/HanlinAppProviderCredentials.swift"]:
