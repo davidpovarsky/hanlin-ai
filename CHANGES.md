@@ -38,4 +38,6 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior. The companion view edits are still pending.
 - Protected search reads and compact Home resource checks could block opening. Finish seeding immediately, revalidate search rows after background reads and let explicit Home choices win. Send still checks readiness independently.
 - Show live providers while sorting. Resolve toggles independently, retry unavailable handles while active and stop on dismissal. A cancelled picker refresh no longer costs five minutes of cooldown.
+- Home used to drop early sends and treat an unreadable key as a completed check. Retry while active, respect explicit choices and run the original synchronous check on Send if needed. Never submit a placeholder or bypass authorization.
+- An empty protected manual key could leave automatic search disabled. Keep manual priority immediately, even when locked. Restore automatic only if this check turned it off, confirms an empty or whitespace key and finds the choices unchanged.
 - Regression coverage includes opening, first-launch seeding, save delivery and publication tests. The reported iPad failure remains unconfirmed.

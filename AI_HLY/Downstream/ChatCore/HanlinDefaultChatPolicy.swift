@@ -2,6 +2,7 @@ import Foundation
 import SwiftData
 import HanlinAgentCore
 import HanlinChatCore
+import HanlinScriptExtensions
 
 /// The single model/generation policy used when Hanlin creates a conversation
 /// without an existing per-chat selection (including compact extension chat).
@@ -100,6 +101,54 @@ enum HanlinDefaultChatPolicy {
         }
     }
 
+    /// Task identity includes selection inputs, never plaintext or a resolved credential.
+    struct WorkspaceInput: Equatable {
+        private struct Model: Equatable {
+            let row: PersistentIdentifier
+            let id: UUID
+            let company: String?
+            let name: String?
+            let position: Int?
+            let hidden: Bool
+            let text: Bool
+            let coreResource: UUID?
+        }
+
+        private struct Provider: Equatable {
+            let row: PersistentIdentifier
+            let company: String?
+            let handle: String?
+            let presence: HanlinCredentialPresence
+        }
+
+        private let catalog: [Model]
+        private let enabled: [Provider]
+        let probe: HanlinCredentialProbe
+
+        @MainActor
+        init(models: [AllModels], providers: [APIKeys], context: ModelContext) {
+            catalog = models.compactMap { model in
+                guard model.modelContext === context, !model.isDeleted else { return nil }
+                let core = HanlinCoreAIModelCatalogAdapter.isNative(model)
+                    ? (try? HanlinCoreAIModelCatalogAdapter.resourceIdentity(for: model)) : nil
+                return Model(row: model.persistentModelID, id: model.id, company: model.company, name: model.name,
+                             position: model.position, hidden: model.isHidden, text: model.supportsTextGen,
+                             coreResource: core)
+            }
+            let live = providers.filter { $0.modelContext === context && !$0.isDeleted && !$0.isHidden }
+            let credentials = HanlinCredentialProbe(live.filter(HanlinDefaultChatPolicy.isRemoteCandidate), in: context)
+            probe = credentials
+            enabled = live.map { provider in
+                let value = provider.key ?? ""
+                return Provider(row: provider.persistentModelID, company: provider.company,
+                                handle: HanlinKeychainCredentialStore.isReference(value) ? value : nil,
+                                presence: HanlinCredentialPresence(value))
+            }
+        }
+    }
+
+    enum WorkspaceReadinessError: Error { case retry }
+
     /// Home only proposes a default. Conversation creation still validates the selected model from scratch.
     @MainActor
     static func workspaceDefault(in models: [AllModels], providers: [APIKeys], context: ModelContext,
@@ -109,8 +158,7 @@ enum HanlinDefaultChatPolicy {
         let interval = HanlinOpeningMetrics.begin("ChatModelReadiness")
         defer { interval.end() }
         guard models.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else { return nil }
-        let remote = providers.filter { $0.modelContext === context && !$0.isDeleted && isRemoteCandidate($0) }
-        let probe = HanlinCredentialProbe(remote, in: context)
+        let input = WorkspaceInput(models: models, providers: providers, context: context)
         var local = Set<String>()
         var core: [(UUID, UUID)] = []
         for model in models where !model.isHidden {
@@ -121,16 +169,16 @@ enum HanlinDefaultChatPolicy {
                 core.append((model.id, resource))
             }
         }
-        let presence = try await probe.resolve(read: read)
+        let presence = try await input.probe.resolve(read: read)
         let ready = try await workspaceResources(local: local, core: core, downloaded: downloaded)
         try Task.checkCancellation()
         guard models.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else { return nil }
         let live = providers.filter { $0.modelContext === context && !$0.isDeleted }
         let current = live.filter(isRemoteCandidate)
-        guard probe == HanlinCredentialProbe(current, in: context) else { return nil }
         let states = current.map { presence.presence(of: $0, in: context) }
+        guard input == WorkspaceInput(models: models, providers: providers, context: context),
+              !states.contains(.unavailable) else { throw WorkspaceReadinessError.retry }
         let configured = states.contains(.present)
-        guard configured || !states.contains(.unavailable) else { return nil }
         return automaticIndex(in: models, providers: live, remoteConfigured: configured,
             nativeAvailable: ready.native, downloadedLocalModels: ready.local, readyCoreAIModelIDs: ready.core)
     }

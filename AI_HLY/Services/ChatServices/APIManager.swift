@@ -1229,15 +1229,22 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         return 0.5
     }
     
+    // A search may race bootstrap. Keep request-time manual priority independent of the pending save.
+    static func searchProvider(from active: [SearchKeys],
+                               preservesSelection: (SearchKeys) -> Bool = { $0.preservesCredentialSelection }) -> SearchKeys? {
+        active.first { $0.company != AutomaticSearchMigration.automaticCompany && preservesSelection($0) }
+            ?? active.first { $0.company == AutomaticSearchMigration.automaticCompany }
+            ?? AutomaticSearchMigration.pendingAutomatic(for: active.first)
+            ?? active.first
+    }
+
     // 激活的搜索引擎
     private func getActiveSearchEngine() -> (engine: SearchEngine, apiKey: String?, requestURL: String)? {
         guard isSearchEnabled() else { return nil }
         let fetchRequest = FetchDescriptor<SearchKeys>(predicate: #Predicate { $0.isUsing == true })
         do {
             let searchKeys = try context.fetch(fetchRequest)
-            let chosenKey = searchKeys.first(where: { $0.company != "AUTOMATIC_KEYLESS" && $0.preservesCredentialSelection })
-                ?? searchKeys.first(where: { $0.company == "AUTOMATIC_KEYLESS" })
-                ?? searchKeys.first
+            let chosenKey = Self.searchProvider(from: searchKeys)
             if let activeKey = chosenKey,
                let engine = SearchEngine(rawValue: activeKey.company?.uppercased() ?? "Unknown") {
                 return (engine, try providerCredentials.resolve(activeKey), activeKey.requestURL) as? (engine: SearchEngine, apiKey: String?, requestURL: String)
