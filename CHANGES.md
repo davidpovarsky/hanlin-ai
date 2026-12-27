@@ -46,3 +46,12 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - Duplicate user cleanup could mutate a discarded row. Search reconciliation reread active credentials and inspected rows after deletion. Diagnostics initialized a directory synchronously, and preload logs could read deleted fields or print raw persistence errors.
 - Clean only the earliest retained user, partition live search rows before deleting duplicates and inspect each manual row at most once. Defer directory work to the first queued log write and omit deleted fields and error payloads.
 - Preserve manual search choices, automatic fallback rules, orphan cleanup and protected trace writes. Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+
+**Test files that did not compile**
+- **Before:** four compiler errors in `HanlinApplicationDisplayedSourceTests`,
+  `HanlinApplicationSourceAssociationTests` and `HanlinApplicationSaveObserverTests` stopped every application
+  test from being built.
+- **Now:** the missing `try` markers are added, and the off-main check uses `pthread_main_np()`. One combined
+  expectation is split in two. The assertions are the same.
+- **Why:** the tests that guard the read-delivery check and the save observer could not run.
+- **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
