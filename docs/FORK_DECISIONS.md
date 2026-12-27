@@ -145,3 +145,24 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Rejected:** showing the assistant's name there.
 - **If undone:** a capsule without an icon, or in Chinese, comes back in some hosts.
 - **Test:** `HanlinComposerModelCapsuleTests`, `modelCapsulePlaceholdersAreTranslated`, and the source contract above.
+
+### The opening: Navon's wave and the four tiles of the MiniApps app
+
+- **What:** On a full launch Navon draws its wave from right to left, two stars light up, and a greeting for the hour
+  appears. The MiniApps app puts its four tiles in place. 0.85 s and 0.7 s. The MiniApps app's opening stays while the
+  storage is prepared, says so after 1.6 s, and leaves after 6 s at the latest. A tap skips it. With Reduce Motion the
+  finished picture only fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **Launch screens:** Navon's no longer shows the logo, which would jump when the drawing begins. The MiniApps app's is
+  written in its `Info.plist`, because a generated one cannot have a colour.
+- **If undone:** return the logo to Navon's launch storyboard, and `INFOPLIST_KEY_UILaunchScreen_Generation` to the
+  MiniApps target.
+- **Where:** `AI_HLY/AppOpening.swift` (the same file in every iTorah app; also a member of the HanlinMiniApps target),
+  `AI_HLY/AppOpeningArt+Navon.swift`, `HanlinMiniAppsApp/AppOpeningArt+MiniApps.swift`, one line in each app's `init`.
+  The framework has none, so hosts of the SDK are unaffected.
