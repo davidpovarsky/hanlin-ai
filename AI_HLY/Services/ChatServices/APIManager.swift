@@ -3114,7 +3114,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                     }
                                 } else {
                                     if !prefixStripped {
-                                        contentText = contentText.trimmingCharacters(in: .whitespacesAndNewlines)
+                                        // Only the start: a space at the end of the first piece separates it from the next word.
+                                        contentText = String(contentText.drop(while: \.isWhitespace))
                                         if buffer.isEmpty && !contentText.contains("<") && !contentText.isEmpty {
                                             prefixStripped = true
                                             if ifPlanning && planningMessage.isEmpty {

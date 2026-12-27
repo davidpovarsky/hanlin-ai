@@ -3,6 +3,12 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27: the first two words of an answer keep their space
+- **Was:** the first streamed piece was trimmed at both ends. A provider that sends "word " lost the space, and the first two
+  words were joined (seen in Hebrew with a test provider).
+- **Changed:** `APIManager` trims only the start of the first piece.
+- **Test:** none; the code sits inside the network stream.
+
 ## 2026-12-27: the side column no longer opens empty
 - **Was:** on iPad, the first move of a new chat from the window to the side column showed no messages, dropped the unsent
   draft from view, and the next question was sent without the earlier ones. SwiftUI builds a hidden inspector with its host
