@@ -116,6 +116,8 @@ class ChatMessages {
     /// Optional additive storage keeps old conversations readable. Values are
     /// copied at send time; a later draft cannot mutate a historical selection.
     var capabilityAttachmentsData: Data? = nil
+    /// See `quotation`. Optional for lightweight migration.
+    var quotationData: Data? = nil
 
     var capabilityAttachments: [HanlinCapabilityAttachment] {
         (try? decodedCapabilityAttachments()) ?? []

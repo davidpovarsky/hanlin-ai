@@ -33,7 +33,7 @@ class AppDataManager: ObservableObject {
         [ChatMessages.self, ChatSavedExcerpt.self, APIKeys.self, SearchKeys.self,
          AllModels.self, ChatRecords.self, UserInfo.self, PromptRepo.self,
          KnowledgeRecords.self, KnowledgeChunk.self, MemoryArchive.self,
-         TranslationDic.self, ToolKeys.self]
+         TranslationDic.self, ToolKeys.self, HostedImportReceipt.self]
     }
 
     static var schema: Schema { Schema(modelTypes) }

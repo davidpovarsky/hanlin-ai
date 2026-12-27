@@ -172,6 +172,24 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                                 observeDiagnostic: ((String) -> Void)? = nil) -> (count: Int, sixthBottom: CGFloat?, complete: Bool) {
         var count = 0
         var sixthBottom: CGFloat?
+        // While the editor does not scroll, its container is only as high as the box, so
+        // both TextKits leave out the lines that no longer fit (a narrower box, a longer
+        // draft). Count in the measured height, then restore the container's state.
+        let container = textView.textContainer
+        let priorSize = container.size
+        let priorHeightTracking = container.heightTracksTextView
+        let expandsForMeasurement = fittingHeight.map { $0.isFinite && $0 > priorSize.height } ?? false
+        if expandsForMeasurement, let fittingHeight {
+            container.heightTracksTextView = false
+            container.size = CGSize(width: priorSize.width, height: fittingHeight)
+            observeDiagnostic?("native fitting container height \(priorSize.height) -> \(fittingHeight); priorHeightTracking=\(priorHeightTracking)")
+        }
+        defer {
+            if expandsForMeasurement {
+                container.size = priorSize
+                container.heightTracksTextView = priorHeightTracking
+            }
+        }
         if let manager = textView.textLayoutManager {
             observeDiagnostic?("TextKit2")
             guard let content = manager.textContentManager else {
@@ -231,23 +249,6 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             observeDiagnostic?("TextKit1")
             let manager = textView.layoutManager
             let container = textView.textContainer
-            let priorSize = container.size
-            let priorHeightTracking = container.heightTracksTextView
-            let expandsForMeasurement = fittingHeight.map { $0.isFinite && $0 > priorSize.height } ?? false
-            // sizeThatFits can leave the compatibility container at viewport
-            // height after scrolling changes. Give the same native layout enough
-            // measured content space to count its lines, then restore its state.
-            if expandsForMeasurement, let fittingHeight {
-                container.heightTracksTextView = false
-                container.size = CGSize(width: priorSize.width, height: fittingHeight)
-                observeDiagnostic?("native fitting container height \(priorSize.height) -> \(fittingHeight); priorHeightTracking=\(priorHeightTracking)")
-            }
-            defer {
-                if expandsForMeasurement {
-                    container.size = priorSize
-                    container.heightTracksTextView = priorHeightTracking
-                }
-            }
             manager.ensureLayout(for: container)
             let glyphs = manager.glyphRange(for: container)
             guard glyphs.location == 0 else {
@@ -348,6 +349,9 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         textView.onCompositionEnded = { [weak coordinator = context.coordinator] view in
             coordinator?.compositionEnded(in: view)
         }
+        textView.onWidthChanged = { [weak coordinator = context.coordinator] view in
+            coordinator?.widthChanged(in: view)
+        }
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
         textView.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
@@ -400,6 +404,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
 
     public static func dismantleUIView(_ uiView: MultilineInnerTextView, coordinator: Coordinator) {
         uiView.onCompositionEnded = nil
+        uiView.onWidthChanged = nil
         coordinator.detach()
         coordinator.parent.onLifecycleEvent?(uiView, .detached)
     }
@@ -458,6 +463,12 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             updateHeight(in: textView, deferred: true)
         }
 
+        fileprivate func widthChanged(in textView: UITextView) {
+            // Marked text belongs to the input method; its next update measures.
+            guard isAttached, textView.markedTextRange == nil else { return }
+            updateHeight(in: textView, deferred: true)
+        }
+
         private func measurementKey(for textView: UITextView) -> MeasurementKey {
             MeasurementKey(generation: measurementGeneration,
                 width: NativeMultilineTextEditor.effectiveMeasurementWidth(for: textView),
@@ -505,8 +516,13 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             // replacement conversation, or a view already removed from the tree.
             heightUpdateTask = Task { @MainActor [weak self, weak textView] in
                 await Task.yield()
-                guard !Task.isCancelled, let self, let textView, self.isAttached,
-                      self.measurementKey(for: textView) == key else { return }
+                guard !Task.isCancelled, let self, let textView, self.isAttached else { return }
+                guard self.measurementKey(for: textView) == key else {
+                    // The first layout can change the width while this waits. SwiftUI need
+                    // not update again, so a dropped height could leave the box one line high.
+                    self.updateHeight(in: textView, deferred: true)
+                    return
+                }
                 if abs(self.parent.textHeight - height) > 1 { self.parent.textHeight = height }
                 self.heightUpdateTask = nil
             }
@@ -779,6 +795,17 @@ public final class MultilineInnerTextView: UITextView {
     var onPasteFile: ((URL) -> Void)?
     var onSendMessage: (() -> Void)?
     var onCompositionEnded: ((UITextView) -> Void)?
+    var onWidthChanged: ((UITextView) -> Void)?
+    private var lastLaidOutWidth: CGFloat = 0
+
+    // UIKit can resize this view without a SwiftUI update, and the line count
+    // depends on the width. Height changes are ignored: they are our own result.
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        guard abs(bounds.width - lastLaidOutWidth) > 0.5 else { return }
+        lastLaidOutWidth = bounds.width
+        onWidthChanged?(self)
+    }
 
     public override func unmarkText() {
         let wasComposing = markedTextRange != nil

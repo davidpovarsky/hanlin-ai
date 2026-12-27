@@ -150,7 +150,7 @@ enum HanlinConversationMutation {
 
     static var originalClearedText: String {
         let currentLanguage = Locale.preferredLanguages.first ?? "zh-Hans"
-        return currentLanguage.hasPrefix("zh") ? "一切都是崭新的✨" : "Everything is brand new ✨"
+        return currentLanguage.hasPrefix("zh") ? "一切都是崭新的✨" : String(localized: "Everything is brand new ✨", bundle: HanlinLocalization.bundle)
     }
 
     /// Delegates to the existing visible/canonical clear-history transaction and
@@ -262,7 +262,7 @@ enum HanlinConversationAutoMetadata {
         let users = messages.filter { $0.role == "user" }
         guard (1...3).contains(users.count) else { return false }
         let history = users.map {
-            [$0.text, $0.images_text, $0.document_text].compactMap { $0 }.joined(separator: "\n")
+            [$0.quotedText, $0.images_text, $0.document_text].compactMap { $0 }.joined(separator: "\n")
         }.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !history.isEmpty else { return false }
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)

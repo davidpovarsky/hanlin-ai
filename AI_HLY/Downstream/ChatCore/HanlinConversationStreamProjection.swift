@@ -238,18 +238,18 @@ final class HanlinConversationStreamProjection {
                     }
                 } else {
                     if totalSeconds < 60 {
-                        text = String(format: "Thought for %.1f sec", totalSeconds)
+                        text = String(format: String(localized: "Thought for %.1f sec", bundle: HanlinLocalization.bundle), totalSeconds)
                     } else if totalSeconds < 3600 {
                         let minutes = Int(totalSeconds) / 60
                         let seconds = totalSeconds - Double(minutes * 60)
-                        text = String(format: "Thought for %d min %.1f sec", minutes, seconds)
+                        text = String(format: String(localized: "Thought for %d min %.1f sec", bundle: HanlinLocalization.bundle), minutes, seconds)
                     } else {
                         // 支持小时
                         let hours = Int(totalSeconds) / 3600
                         let remainder = Int(totalSeconds) % 3600
                         let minutes = remainder / 60
                         let seconds = Double(remainder % 60)
-                        text = String(format: "Thought for %d hr %d min %.1f sec", hours, minutes, seconds)
+                        text = String(format: String(localized: "Thought for %d hr %d min %.1f sec", bundle: HanlinLocalization.bundle), hours, minutes, seconds)
                     }
                 }
                 if text != groupBeginMessage.reasoningTime, !text.isEmpty {
@@ -285,7 +285,7 @@ final class HanlinConversationStreamProjection {
             if error == "length" {
                 errorMessage = String(localized: "The answer reached the configured output limit. The partial answer is saved. Choose Continue to keep going.", bundle: HanlinLocalization.bundle)
             } else if error == "sensitive" {
-                errorMessage = currentLanguage.hasPrefix("zh") ? "⚠️ 包含敏感内容！" : "⚠️ Contains sensitive content!"
+                errorMessage = currentLanguage.hasPrefix("zh") ? "⚠️ 包含敏感内容！" : String(localized: "⚠️ Contains sensitive content!", bundle: HanlinLocalization.bundle)
             } else {
                 errorMessage = error
             }
@@ -346,7 +346,7 @@ final class HanlinConversationStreamProjection {
             agentCoordinator.fail(AgentSafeError(message: String(localized: "⚠️ 生成内容为空，请重新尝试！", bundle: HanlinLocalization.bundle)))
             groupBeginMessage.agentRun = agentCoordinator.run
             assistantMessage.text = currentLanguage.hasPrefix("zh")
-                ? "⚠️ 生成内容为空，请重新尝试！" : "⚠️ Generated content is empty, please try again!"
+                ? "⚠️ 生成内容为空，请重新尝试！" : String(localized: "⚠️ Generated content is empty, please try again!", bundle: HanlinLocalization.bundle)
             assistantMessage.role = "error"
             assistantMessage.modelName = "system"
             assistantMessage.modelDisplayName = "system"
@@ -386,7 +386,7 @@ final class HanlinConversationStreamProjection {
         guard lease?.isRevoked != true else { return }
         let text = currentLanguage.hasPrefix("zh")
             ? "⚠️ 数据同步失败: \(error.localizedDescription)，本轮问答不会被同步。"
-            : "⚠️ Data synchronization failed: \(error.localizedDescription). This round of Q&A will not be synchronized."
+            : String(localized: "⚠️ Data synchronization failed: \(error.localizedDescription). This round of Q&A will not be synchronized.", bundle: HanlinLocalization.bundle)
         messages.append(ChatMessages(role: "information", text: text,
             modelDisplayName: "system", timestamp: Date(), record: chatRecord))
         operationalState = ""
@@ -400,7 +400,7 @@ final class HanlinConversationStreamProjection {
         agentCoordinator.fail(error)
         groupBeginMessage.agentRun = agentCoordinator.run
         if let row = messages.last(where: { $0.role == "assistant" }) {
-            row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), error.localizedDescription)
+            row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), HanlinHostedText.message(for: error))
             row.role = "error"
             row.modelDisplayName = "system"
         }
@@ -432,10 +432,13 @@ final class HanlinConversationStreamProjection {
         Self.appendCancellation(to: &messages, record: chatRecord, context: context)
     }
 
+    static var interruptedText: String {
+        "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))"
+    }
+
     static func appendCancellation(to messages: inout [ChatMessages], record: ChatRecords, context: ModelContext) {
         guard !record.isDeleted else { return }
-        let information = ChatMessages(role: "information",
-            text: "🛑 \(String(localized: "Response interrupted", bundle: HanlinLocalization.bundle))",
+        let information = ChatMessages(role: "information", text: interruptedText,
             modelName: "system", modelDisplayName: "system", timestamp: Date(), record: record)
         messages.append(information)
         context.insert(information)

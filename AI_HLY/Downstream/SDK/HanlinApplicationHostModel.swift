@@ -90,12 +90,14 @@ final class HanlinApplicationHostModelAdmission {
         let company: Data?
         let endpoint: Data?
         let storedCredential: Data?
+        let externalReference: String?
         let api: Data
         init(_ row: APIKeys) {
             persistentID = row.persistentModelID
             company = row.company.map { Data($0.utf8) }
             endpoint = row.requestURL.map { Data($0.utf8) }
             storedCredential = row.key.map { Data($0.utf8) }
+            externalReference = row.externalCredentialReference
             api = Data(row.apiType.rawValue.utf8)
         }
     }

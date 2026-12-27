@@ -42,6 +42,9 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
                     }
             }
         }
+        // A composer taller than a low window otherwise overflows at both ends and loses
+        // its text field and send button. It overflows upwards, where the quotation is.
+        .frame(minHeight: 0, maxHeight: .infinity, alignment: .bottom)
         .environment(\.hanlinPresentationShell, shell)
         .transformEnvironment(\.font) { font in
             if let bodyFont = appearance.bodyFont { font = bodyFont }

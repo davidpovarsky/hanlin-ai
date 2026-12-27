@@ -208,7 +208,8 @@ struct ModelsView: View {
                     showDeleteAlert = true
                 },
                 showAPIKeyError: $showAPIKeyError,
-                errorMessage: $errorMessage
+                errorMessage: $errorMessage,
+                provider: apiKeys.first { $0.company == model.company }
             )
         }
         .onMove(perform: moveModel)
@@ -391,6 +392,8 @@ struct ModelRowView: View {
     let onDelete: () -> Void
     @Binding var showAPIKeyError: Bool
     @Binding var errorMessage: String
+    /// Given where the list mixes providers, to mark the models of a shared account.
+    var provider: APIKeys? = nil
 
     // 每行自己维护 sheet 展示状态
     @State private var showEditSheet = false
@@ -491,6 +494,7 @@ struct ModelRowView: View {
                         .font(HanlinTypography.caption)
                         .foregroundColor(priceColor(model.catalogPriceTier))
                 }
+                if let provider { HanlinSharedAccountBadge(provider: provider) }
                 if isCoreAI && !HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
                     Text(String(localized: "CoreAI is unavailable on this device.",
                                 table: "CoreAIModelSelection", bundle: HanlinLocalization.bundle))
@@ -508,7 +512,9 @@ struct ModelRowView: View {
                         model.isHidden = !newValue
                         saveChanges()
                     } else {
-                        errorMessage = "\(model.displayName ?? "模型") 需要有效的 API Key，请前往设置中添加。"
+                        let fallback = HanlinLocalization.bundle.preferredLocalizations.first == "he"
+                            ? String(localized: "Model", bundle: HanlinLocalization.bundle) : "模型"
+                        errorMessage = String(localized: "\(model.displayName ?? fallback) 需要有效的 API Key，请前往设置中添加。", bundle: HanlinLocalization.bundle)
                         showAPIKeyError = true
                     }
                 }

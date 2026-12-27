@@ -84,6 +84,61 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   its header, so no test could find them.
 - **Test:** the host's UI tests close the sheet by pulling it down.
 
+### The composer measures again when its width changes
+- **What:** `MultilineInnerTextView` reports a new width after layout, and a height that waited for an older width
+  is measured again instead of dropped.
+- **Why:** UIKit can resize the box without a SwiftUI update. The height then stayed as measured for the old
+  width. In Maayanot 11309 on iPhone the box stayed one line high around a quotation of three lines.
+- **If undone:** text that wraps more after a resize is cut at the edges of the box.
+- **Test:** `NativeMultilineTextEditorHeightTests`. `laterWidthChange` fails on the old code. The opening case
+  passes on both, so it guards the behaviour but does not prove what happened in Maayanot.
+
+## Providers and models
+
+### A provider can use an account from the host's shared store
+- **What:** A host passes `externalCredentials` to `HanlinApplicationConfiguration`. A provider row then keeps only
+  the account's reference, and `HanlinAppProviderCredentials.resolve` reads the key from the host at each request.
+  Without a source nothing changes.
+- **Why:** Owner decision, 2026-12-24: accounts are added once and used by every iTorah app. The SDK kept its keys
+  per app, so its own screens could not show them.
+- **Never another key:** a removed account, an unapproved address or a locked store is an error. The row keeps its
+  reference, because clearing it would let the old private key or another account answer.
+- **A private key stays** in use until the person picks an account or types another key, and is kept after that.
+- **Several accounts of one provider:** one is active at a time, because requests find their provider by
+  `company`. Without a default the person chooses.
+- **Models:** only what changed in the store since the last read is applied, so a model hidden here stays hidden.
+- **Compact extension:** its file carries a key or a Keychain handle of this app. With a shared account it is
+  cleared, and the extension has no assistant until it can read the shared store itself.
+- **Rejected:** copying shared keys into the SDK's Keychain (a removed or changed key would live on); a row for each
+  account (the original request code depends on the built-in `company` names); moving the SDK database to the App
+  Group; a dependency on the shared store's package (hosts outside iTorah have none).
+- **If undone:** rows with a reference lose their key, and accounts must be entered again in each app.
+- **Where:** `HanlinExternalCredentialSource.swift`, `HanlinExternalAccounts.swift`.
+- **Test:** `HanlinExternalCredentialSourceTests`.
+
+### An unreadable shared store is named on the providers screen
+- **What:** `loadFailure` keeps why the last read failed, and `APIKeysView` shows it with "Try again".
+  `accessDenied` (no access at all) and `unavailable` (locked now) have different texts.
+- **Why:** the read at start ignored its error, so a store that could not be opened looked like one without accounts.
+- **Rejected:** clearing the rows after a failure. The account may still exist, and another key could answer.
+- **If undone:** people add the same account again in each app and are not told why it does not appear.
+- **Test:** `aStoreThatCannotBeReadSaysSoAndKeepsTheRows`.
+
+### A key saved in one app is copied to the shared accounts only on request
+- **What:** the provider's settings offer "Copy to the shared accounts". The provider then uses the shared account,
+  and the private key stays and can be chosen again.
+- **Rejected:** copying at start. Other apps would get a key nobody chose to share.
+- **LAN is left out:** its address belongs to one device.
+- **Test:** `copyingAPrivateKeyKeepsIt`.
+
+### A new chat starts with the last model used
+- **What:** Every host remembers it between launches. With shared accounts the store's value is used and updated.
+  When that model or its account is gone, the chat opens without a model and says so.
+- **Why:** Owner decision, 2026-12-24. Choosing the first model instead could charge another account.
+- **Rejected:** keeping it in the database, which synchronizes between devices in the original app.
+- **If undone:** each new chat goes back to the first model in the list.
+- **Test:** `HanlinExternalCredentialSourceTests`.
+
 ## Hosted chats
 
 ### A saved chat belongs to its host, not to the open book
@@ -106,6 +161,30 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   sheet's animation, and erased the new one. For the same reason a closing screen no longer saves once another
   screen of that chat is open.
 - **If undone:** a quotation sometimes vanishes, or replaces what the reader was writing.
+
+- **Saved at once:** the placed draft is written into the row in the same step. SwiftUI may report one screen's
+  appearance twice with no leaving between; the second time reads the row again, and the draft was gone.
+- **Test:** `mountedScreenShowsTheDraftWithoutSendingIt`.
+
+### A quotation is its own part of the message
+- **What:** `initialQuotation` stands in `ChatRecords.quotationDraftData` until it is sent, then in
+  `ChatMessages.quotationData`. `HanlinComposerCapabilities.messageText` and the exports put it before the question.
+- **Why:** Owner decision, 2026-12-25: raw "> text" in the composer looked broken. No reply or quotation component
+  existed here; `ChatSavedExcerpt` is a bookmark of an answer and `PromptCard` is an instruction.
+- **Why written into the row, against the entry above:** the closing screen's late save touches only the text.
+- **Rejected:** recognising "> " in the text. A reader may type it, and the source line has no mark of its own.
+- **Rejected:** a tool attachment: it is refused by models without tools.
+- **If undone:** raw marks in the composer, or a model that does not see what the reader asks about.
+- **Before a release with iCloud storage:** two new optional fields for the CloudKit schema.
+- **Test:** the quotation tests in `HanlinHostedConversationTests`.
+
+### One bar for a chat inside the floating window
+- **What:** `showsHeader: false` removes the panel's header. The chat's bar then shows the host's assistant name
+  (`hanlinConversationBar`), and the host places `hanlinChatPresentationControls` in it.
+- **Why:** Owner decision, 2026-12-25: two bars on two backgrounds. The default keeps the header, for other hosts.
+- **Narrow column:** `combinesOptions` moves the options into the "…" menu. Seven items leave no room for the name.
+- **If undone:** the double header returns; without the controls the side column cannot be closed.
+- **Test:** `testTheColumnCanAlwaysBeClosedFromTheChatsOwnBar`.
 
 ### One Connect action when no model is ready
 - **What:** a hosted chat shows one row with "Connect", which opens the SDK's providers screen. Afterwards the
@@ -166,3 +245,101 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
 - **Where:** `AI_HLY/AppOpening.swift` (the same file in every iTorah app; also a member of the HanlinMiniApps target),
   `AI_HLY/AppOpeningArt+Navon.swift`, `HanlinMiniAppsApp/AppOpeningArt+MiniApps.swift`, one line in each app's `init`.
   The framework has none, so hosts of the SDK are unaffected.
+
+### A host's old chats are imported once, by receipt
+- **What:** `importHostedConversation` turns a host's own chat into a hosted chat. `HostedImportReceipt` (owner,
+  conversation ID) is written in the same save. A receipt without its chat means the reader deleted it.
+- **Why a receipt at import and not a mark at deletion:** a chat can be deleted by several routes, and each would
+  have to remember to leave the mark.
+- **Rejected:** keeping the emptied row as the mark: every lookup by ID would find it. UserDefaults or a file: not in
+  the same save, so a crash between the two brings a deleted chat back.
+- **Rejected:** writing the messages into the canonical model history. It needs runs and receipts that never took
+  place here; the visible messages are already what the next question carries.
+- **Too large:** the limit is that of the canonical history, 4 MiB, and such a chat is reported and not cut.
+- **Unfinished answers** end with the notice of a stopped answer. Nothing is sent.
+- **Tool results** are steps of kind `toolCall`: the activity list hides `result` steps. They are not sent to the model.
+- **Dates** are nudged to be strictly rising and not in the future, because the chat sorts by date alone.
+- **If undone:** deleted chats return at the next launch, or a continued chat is overwritten by its old copy.
+- **Before a release with iCloud storage:** `CD_HostedImportReceipt` is a new record type for the CloudKit schema.
+- **Test:** the import tests in `HanlinHostedConversationTests`.
+
+## 2026-12-25: Conversation errors follow the app's language
+
+- **Problem:** sending without a connected model showed "The selected original model is unavailable in this application
+  context." in a Hebrew app. The text was fixed in `HanlinConversationControllerError`, outside every string table.
+- **Decision:** the three texts of that error are keys of `HostedConversations` and say what can be done.
+- **If undone:** the alert is English again in every language.
+- **Test:** `conversationErrorsAreInHebrew`.
+
+### An answer names a model only when one was recorded
+- **What:** the line above an answer shows the recorded model, with the catalog's name when only its ID was saved.
+  Without a record it shows no name (`HanlinModelDisplayName.answer`).
+- **Why:** answers imported from a host's old chats often have no model. They were headed "Unknown", in English in
+  every language.
+- **Rejected:** naming the model chosen now. It did not write the old answer.
+- **Test:** `HanlinModelDisplayNameTests.anAnswerWithoutARecordedModelHasNoName`.
+
+### The model capsule gives up its own padding before it cuts the name
+- **What:** where the name does not fit, `composerModelCapsuleLabel` uses smaller gaps inside the capsule and a
+  slightly smaller letter. Where it fits, nothing changes.
+- **Why:** owner decision: the model's name and icon are always visible. On a 402-point iPhone the row has no free
+  width left beside the three buttons, and "Claude4.5-Sonnet" was cut a few points short.
+- **Rejected:** smaller buttons (below the 44-point touch size); removing the arrows that say it opens a menu.
+- **Limit:** a longer name is still cut on iPhone.
+
+### A later screen of the same open chat takes over from an idle one
+- **What:** `HanlinHostedConversation.attach` accepts another session owner while the earlier one is idle.
+- **Why:** in Maayanot's sheet SwiftUI built the chat's screen twice. The first owner was still alive, so each
+  question was refused with "The original account, Space, document or scene is no longer current."
+- **Kept:** an owner that is still answering is not replaced, and another scene is still refused.
+- **Rejected:** dropping the check. Two screens could then write one chat at the same time.
+- **Test:** `aSecondScreenOfTheSameChatCanSend`.
+
+- **Correction (2026-12-26):** this was only part of the cause. The box stayed too short after it because the lines
+  were counted wrongly; see "The composer counts lines in the measured height".
+
+### The composer counts lines in the measured height
+- **What:** `visualLineLimit` gives the text container the height from `sizeThatFits` before it counts lines, in TextKit 2
+  as it already did in TextKit 1, and then restores the container.
+- **Why:** an editor that does not scroll has a container only as high as its box. When the text needed one more line than
+  the box had, TextKit 2 left that line out. The count was then "incomplete", and the height fell back to two lines. Measured
+  with the draft from Maayanot (reference, empty line, Genesis 1:3): needed 104 pt, published 60 pt, for every editor
+  width from 180 to 216 pt, and in the hosting composer at every tested width from 300 to 398 pt.
+- **If undone:** a draft present at opening loses its last line whenever the real width is narrower than the 240 pt of the
+  first measurement and one more line is needed.
+- **Rejected:** `invalidateLayout` before counting again. The container stays too low and the result is the same.
+- **Test:** `countsLinesBelowTheBox` and `wholeDraftAtOpening` in `NativeMultilineTextEditorHeightTests` fail without it.
+
+### Tool schemas are written with the number the tool declared
+- **What:** `HanlinToolSchemaData.encode` writes the assistant's tool schemas; a Double is written as its shortest
+  decimal.
+- **Why:** JSONSerialization writes 0.1 as 0.10000000000000001. The hosted session compares schemas as exact
+  decimals, so one media tool with the default 0.1 refused every message in a hosted chat
+  ("HanlinHostSchemaValidation.Failure - 2").
+- **Rejected:** comparing as Double. Two different large integers would then count as equal.
+- **Test:** `HanlinToolSchemaDataTests`.
+
+### What a reader sees when a hosted chat fails
+- **What:** `HanlinHostError` has its text in Hebrew too; an error without a text of its own is shown as one general
+  sentence (`HanlinHostedText.message(for:)`). A provider's refusal of the key, credit, model or rate, and a fault
+  of its service, have texts of ours; other answers of a provider are shown as they came.
+- **Why:** the Hebrew chat showed English sentences and "HanlinHostSchemaValidation.Failure error 2".
+  A refused key was "invalid x-api-key", and some providers repeat a part of the key in that answer.
+- **Rejected:** a string catalogue for `HanlinHostContracts`. The module has no resources and also builds on Linux.
+- **Test:** `everyRefusalHasAHebrewTextWithoutATypeName`, `aSendErrorNeverShowsATypeName`.
+
+### A low window keeps the composer's lower edge
+- **What:** `HanlinChatView` gives its stack the window's height with bottom alignment.
+- **Why:** at the lowest height of a host's sheet (240 pt) a waiting quotation made the composer taller than the
+  window. SwiftUI centred the overflow, so the send button left the screen.
+- **Rejected:** hiding the quotation or raising the window. Both change what the person chose.
+- **Test:** `aComposerTallerThanTheWindowKeepsItsLowerEdge`.
+
+### The side column builds its chat when it opens
+- **What:** `HanlinPresentationModifier` leaves a surface without a chat while it is closed.
+- **Why:** SwiftUI calls `onAppear` of a hidden inspector when the host appears, and not again when it first opens. Measured
+  in a small app with this module: the column appeared 3 s before the window opened, and not at the first move to it.
+- **If undone:** the first move of a new chat to the column shows an empty page without the draft.
+- **Rejected:** fetching the messages again when the relationship is empty, or refilling an empty page later. Both leave a
+  second hidden chat screen alive with an old draft, which it can save over the new one.
+- **Test:** `theSideColumnBuildsItsChatOnlyWhenItOpens`.

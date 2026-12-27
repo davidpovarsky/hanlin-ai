@@ -36,7 +36,8 @@ final class HanlinScriptingPlatformAIIntegration: HanlinScriptingApplicationServ
         let models = try modelContext.fetch(FetchDescriptor<AllModels>())
 
         let validKeys = keys.filter { key in
-            guard let k = key.storedCredential, key.preservesCredentialSelection, k.uppercased() != "LOCAL",
+            guard key.externalCredentialReference != nil || key.storedCredential != nil,
+                  key.preservesCredentialSelection, key.storedCredential?.uppercased() != "LOCAL",
                   let company = key.company, !company.isEmpty, company.uppercased() != "LOCAL",
                   let urlStr = key.requestURL, !urlStr.isEmpty, URL(string: urlStr) != nil else {
                 return false
@@ -70,6 +71,9 @@ final class HanlinScriptingPlatformAIIntegration: HanlinScriptingApplicationServ
 
         guard let selectedModel = HanlinDefaultChatPolicy.defaultModel(in: eligibleModels),
               let selectedKey = keyByCompany[selectedModel.company ?? ""],
+              // This file carries a key or its Keychain handle. A shared account has neither to
+              // give, and the row's unused private key must not be sent in its place.
+              selectedKey.externalCredentialReference == nil,
               let apiKey = selectedKey.key,
               let endpointStr = selectedKey.requestURL,
               let endpoint = URL(string: endpointStr) else {

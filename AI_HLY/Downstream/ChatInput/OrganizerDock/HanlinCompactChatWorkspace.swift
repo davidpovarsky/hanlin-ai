@@ -65,6 +65,7 @@ struct HanlinCompactChatWorkspace: View {
     @State private var showsHistory = false
     @State private var hasInitializedHomeModel = false
     @Query private var apiKeys: [APIKeys]
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
 
     @Namespace private var libraryZoom
@@ -178,7 +179,8 @@ struct HanlinCompactChatWorkspace: View {
             keyboardOwner.setHistoryPresented(showsHistory)
             sessionBridge.expectedActiveSessionID = activeChatID
             if !hasInitializedHomeModel,
-               let defaultIndex = HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys) {
+               let defaultIndex = HanlinConversationCreation.initialModelIndex(
+                   models: allModels, providers: apiKeys, container: modelContext.container) {
                 sessionBridge.homeSelectedModelIndex = defaultIndex
                 hasInitializedHomeModel = true
             }

@@ -1,5 +1,5 @@
 import Foundation
-import HanlinHostContracts
+@testable import HanlinHostContracts
 import HanlinPlatformContracts
 import Testing
 
@@ -22,6 +22,15 @@ import Testing
         let old = HanlinHostCatalog(revision: .init(1), context: context, tools: [tool])
         #expect(throws: HanlinHostError.unsupportedVersion) { try old.validate() }
         try HanlinHostCatalog(apiVersion: .init(major: 1, minor: 1), revision: .init(1), context: context, tools: [tool]).validate()
+    }
+    @Test func everyRefusalHasAHebrewTextWithoutATypeName() {
+        for error in [HanlinHostError.staleContext, .denied, .unknownTool, .invalidArguments, .deadlineExceeded,
+                      .resultMismatch, .outputLimitExceeded, .unsupportedProviderCapability, .storageLimitExceeded] {
+            let text = error.description(language: "he-IL")
+            #expect(text.unicodeScalars.contains { (0x05D0...0x05EA).contains($0.value) })
+            #expect(!text.unicodeScalars.contains { $0.isASCII && $0.properties.isAlphabetic })
+            #expect(error.description(language: "en-US") != text)
+        }
     }
     @Test func decodedNamespacesCannotBypassValidation() throws {
         #expect(throws: HanlinHostError.invalidContext) {

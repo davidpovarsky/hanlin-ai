@@ -171,6 +171,32 @@ private final class P09GhostDetectorTool: NativeTool, @unchecked Sendable {
 @Suite("Production Provider Conformance Tests (APIManager Integration)", .serialized)
 struct ProductionProviderConformanceTests {
 
+    @Test func firstStreamedPieceKeepsTheSpaceBeforeTheNextWord() {
+        let first = APIManager.trimStreamStart("\n  שלום ")
+        #expect(first + "עולם" == "שלום עולם")
+    }
+
+    @Test func streamStartPreservesOrdinaryLessThanSigns() {
+        for input in ["1 < 2", "אם א < ב", "if x < y {}", "<tag/>hello", "<"] {
+            var started = false
+            let output = ["\n ", input, " more"].compactMap { APIManager.streamContent($0, started: &started) }
+            #expect(output.joined() == input + " more")
+        }
+    }
+
+    @Test func localPrefixOnlyConsumesTheExactMarker() {
+        for (pieces, expected) in [(["<pre", "fix/>yes"], "yes"), (["<", "tag/>ok"], "<tag/>ok"),
+                                   (["1 < 2", " yes"], "1 < 2 yes"), (["<"], "<")] {
+            var projection = HanlinLocalOutputProjection(supportsReasoning: false)
+            var answer = ""
+            for piece in pieces {
+                _ = projection.consume(piece, onText: { answer += $0 }, onReasoning: { _ in })
+            }
+            answer += projection.finish() ?? ""
+            #expect(answer == expected)
+        }
+    }
+
     private struct ConversationResult {
         var answer: String
         var events: [AgentEvent]

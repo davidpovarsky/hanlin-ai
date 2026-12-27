@@ -1,6 +1,75 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "The provider is limiting requests right now. You can try again in a little while.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider is limiting requests right now. You can try again in a little while."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הספק מגביל כרגע את מספר הבקשות. אפשר לנסות שוב בעוד זמן קצר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商目前限制请求次数，请稍后重试。"
+          }
+        }
+      }
+    },
+    "The provider's service is not available right now. You can try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider's service is not available right now. You can try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השירות של הספק אינו זמין כרגע. אפשר לנסות שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商的服务暂时不可用，可以重试。"
+          }
+        }
+      }
+    },
+    "This model is not available from the provider. Another model can be chosen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model is not available from the provider. Another model can be chosen."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל הזה אינו זמין אצל הספק. אפשר לבחור מודל אחר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商不提供该模型，可以选择其他模型。"
+          }
+        }
+      }
+    },
     "Chat name": {
       "extractionState": "manual",
       "localizations": {
@@ -20,6 +89,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "对话名称"
+          }
+        }
+      }
+    },
+    "Chat options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat options"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשרויות השיחה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对话选项"
           }
         }
       }
@@ -116,6 +208,29 @@
         }
       }
     },
+    "Remove quotation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove quotation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרת הציטוט"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除引文"
+          }
+        }
+      }
+    },
     "Rename": {
       "extractionState": "manual",
       "localizations": {
@@ -162,6 +277,52 @@
         }
       }
     },
+    "Something went wrong inside the app. You can try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong inside the app. You can try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משהו השתבש בתוך האפליקציה. אפשר לנסות שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用内部出现问题，可以重试。"
+          }
+        }
+      }
+    },
+    "The attached image could not be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The attached image could not be opened."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את התמונה המצורפת."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开所附图片。"
+          }
+        }
+      }
+    },
     "The chat could not be deleted.": {
       "extractionState": "manual",
       "localizations": {
@@ -204,6 +365,121 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法重命名对话。"
+          }
+        }
+      }
+    },
+    "The model returned an empty answer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an empty answer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל החזיר תשובה ריקה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型返回了空的回答。"
+          }
+        }
+      }
+    },
+    "The provider did not accept the key. Check the account on the providers screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider did not accept the key. Check the account on the providers screen."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הספק לא קיבל את המפתח. אפשר לבדוק את החשבון במסך הספקים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商未接受该密钥，请在服务商页面检查账户。"
+          }
+        }
+      }
+    },
+    "The provider's account has no credit left.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider's account has no credit left."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נשארה יתרה בחשבון אצל הספק."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商账户余额不足。"
+          }
+        }
+      }
+    },
+    "The selected model is not available here. Connect a model or choose another one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model is not available here. Connect a model or choose another one."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר אינו זמין כאן. אפשר לחבר מודל או לבחור מודל אחר."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选模型在此不可用。请连接模型或选择其他模型。"
+          }
+        }
+      }
+    },
+    "This model cannot read pictures. Choose a model that can, or send the question without the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model cannot read pictures. Choose a model that can, or send the question without the picture."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל הזה לא קורא תמונות. אפשר לבחור מודל אחר, או לשלוח את השאלה בלי התמונה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此模型无法读取图片。请选择其他模型，或不带图片发送问题。"
           }
         }
       }

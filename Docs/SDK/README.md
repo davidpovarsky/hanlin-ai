@@ -59,7 +59,23 @@ HanlinConversationView(hostedConversation: chat)
 HanlinHostedConversationListView(context: context, namespace: namespace, onOpen: { id in open(id) })
 ```
 
-On closing the screen or changing the document, `try await chat.revokeAndDrain()`; only then can the same chat be opened again. The draft is never sent and never replaces the reader's own; `chat.initialDraftPlacement` says what happened. Set `embeddedHost: true` in the configuration when the host owns its scene lifecycle.
+On closing the screen or changing the document, `try await chat.revokeAndDrain()`; only then can the same chat be opened again. The draft is never sent and never replaces the reader's own; `chat.initialDraftPlacement` says what happened. A passage to ask about goes in `initialQuotation: HanlinQuotation(text:source:)`: the composer and the sent message show it as a quotation, and the model receives it whole. A host that shows the chat in `hanlinChatPresentation` can keep one bar: `showsHeader: false`, `.hanlinConversationBar(assistantName:)`, and `hanlinChatPresentationControls` from the environment in its toolbar. Set `embeddedHost: true` in the configuration when the host owns its scene lifecycle.
+
+### Importing a host's old chats
+
+The host reads its own files and hands over one `HanlinHostedConversationImport` at a time. The SDK never sees or changes the files.
+
+```swift
+for file in oldChats {
+    switch context.importHostedConversation(file.chat, in: namespace) {
+    case .imported, .alreadyImported, .deletedByReader: break
+    case .tooLarge: showReadOnly(file)      // nothing was imported, nothing was cut
+    case .failed(let error): report(file, error)  // safe to try again later
+    }
+}
+```
+
+It is safe to repeat: a chat that was continued is left alone, and one the reader deleted does not return. Open an imported chat without an external `store`. Tool results are shown but never sent to the model. As in every chat, a question carries the most recent messages up to the chat's message limit (20 unless the reader changes it).
 
 ## Evidence and release boundaries
 

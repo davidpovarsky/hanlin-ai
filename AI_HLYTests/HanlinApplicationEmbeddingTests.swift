@@ -1,4 +1,6 @@
+import AISDKProvider
 import Foundation
+import HanlinChatPresentation
 import HanlinHostContracts
 import HanlinLocalization
 import Security
@@ -22,6 +24,21 @@ struct HanlinApplicationEmbeddingTests {
         #expect(rows.first { $0.id == row.id }?.hostedScopeDigest == row.hostedScopeDigest)
         #expect(rows.first { $0.id == fixture.record.id }?.hostedScopeDigest == nil)
         #expect(rows.count == 2)
+    }
+
+    @Test
+    func aSendErrorNeverShowsATypeName() {
+        enum Internal: Error { case first, second }
+        #expect(!HanlinHostedText.message(for: Internal.second).contains("Internal"))
+        #expect(HanlinHostedText.message(for: HanlinHostError.denied) == HanlinHostError.denied.localizedDescription)
+        let offline = URLError(.notConnectedToInternet)
+        #expect(HanlinHostedText.message(for: offline) == offline.localizedDescription)
+        let provider = NSError(domain: "provider", code: 401, userInfo: [NSLocalizedDescriptionKey: "refused"])
+        #expect(HanlinHostedText.message(for: provider) == "refused")
+        let key = APICallError(message: "Incorrect API key provided: made-up", url: "https://example.com", requestBodyValues: nil, statusCode: 401)
+        #expect(!HanlinHostedText.message(for: key).contains("made-up"))
+        let request = APICallError(message: "max_tokens is too large", url: "https://example.com", requestBodyValues: nil, statusCode: 400)
+        #expect(HanlinHostedText.message(for: request) == request.localizedDescription)
     }
 
     private func container() throws -> ModelContainer {
@@ -694,6 +711,16 @@ struct HanlinApplicationEmbeddingTests {
 @MainActor
 @Suite("Hosted conversations")
 struct HanlinHostedConversationTests {
+    /// The model alert was English in a Hebrew app: sending with no model showed a fixed English text.
+    @Test func conversationErrorsAreInHebrew() throws {
+        let path = try #require(HanlinLocalization.bundle.path(forResource: "he", ofType: "lproj"))
+        let hebrew = try #require(Bundle(path: path))
+        for error in [HanlinConversationControllerError.invalidImage, .unavailableModel, .emptyResponse, .modelCannotReadImages] {
+            let text = String(localized: error.messageKey, table: "HostedConversations", bundle: hebrew)
+            #expect(text.unicodeScalars.contains { (0x05D0...0x05EA).contains($0.value) }, "\(text)")
+        }
+    }
+
     private let application: HanlinApplicationContext
     private let host: HanlinConversationNamespace
 
@@ -708,9 +735,10 @@ struct HanlinHostedConversationTests {
     }
 
     private func open(_ id: UUID, in namespace: HanlinConversationNamespace? = nil, book: String = "first",
-                      draft: String? = nil, validate: @escaping @MainActor () throws -> Void = {}) throws -> HanlinHostedConversation {
+                      draft: String? = nil, quotation: HanlinQuotation? = nil,
+                      validate: @escaping @MainActor () throws -> Void = {}) throws -> HanlinHostedConversation {
         try application.openHostedConversation(session: session(id, in: namespace, book: book),
-            initialDraft: draft, validate: validate, services: { _, original in original })
+            initialDraft: draft, initialQuotation: quotation, validate: validate, services: { _, original in original })
     }
 
     private func removeRows() throws {
@@ -718,6 +746,9 @@ struct HanlinHostedConversationTests {
         let owner: Data? = HanlinHostedConversation.ownerDigest(host)
         for row in try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.hostedScopeDigest == owner })) {
             context.delete(row)
+        }
+        for receipt in try context.fetch(FetchDescriptor<HostedImportReceipt>()) where receipt.ownerDigest == owner {
+            context.delete(receipt)
         }
         try context.save()
     }
@@ -847,6 +878,34 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func unsentMediaBelongsToTheOpenMount() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let photo = UIImage(), file = URL(fileURLWithPath: "/draft.pdf")
+        let window = HanlinActiveComposerSessionBridge(), column = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        // Separate bridges prevent the compact dock cache from supplying the answer.
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, window)) {
+            try await eventually { window.activeEndpoint != nil }
+            let first = try #require(window.activeEndpoint)
+            first.selectedImages.wrappedValue = [photo]
+            first.selectedDocumentURLs.wrappedValue = [file]
+            try await withWindow(chat.environment(\.hanlinComposerSessionBridge, column)) {
+                try await eventually { column.activeEndpoint != nil }
+                let second = try #require(column.activeEndpoint)
+                #expect(second.selectedImages.wrappedValue.first === photo)
+                #expect(second.selectedDocumentURLs.wrappedValue == [file])
+                second.selectedImages.wrappedValue = []
+                #expect(mount.draftMedia.images.isEmpty)
+            }
+        }
+        try await mount.revokeAndDrain()
+        let reopened = try open(id)
+        #expect(reopened.draftMedia.documents.isEmpty)
+        try await reopened.revokeAndDrain()
+    }
+
+    @Test
     func closingScreenDoesNotEraseTheNextDraft() async throws {
         defer { try? removeRows() }
         let id = UUID()
@@ -864,18 +923,187 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func drainingBeforeDisappearanceSavesTheClaimedDraft() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try open(id)
+        let draft = HanlinComposerDraft()
+        first.claimDraft(draft)
+        draft.text = first.openComposer(savedDraft: "", hasAttachments: false)
+        let lines = (1...8).map { "שורה \($0)" }.joined(separator: "\n")
+        draft.text = lines
+        try await first.revokeAndDrain()
+
+        let reader = ModelContext(application.modelContainer)
+        let saved = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        #expect(saved.first?.input == lines)
+        let next = try open(id, book: "second")
+        #expect(next.acceptsDraft(from: first, draft: draft))
+        let incoming = HanlinComposerDraft(text: try application.record(id).input ?? "")
+        next.claimDraft(incoming)
+        incoming.text = next.openComposer(savedDraft: incoming.text, hasAttachments: false)
+        #expect(incoming.text == lines)
+        #expect(!next.acceptsDraft(from: first, draft: draft))
+        incoming.text = ""
+        try await next.revokeAndDrain()
+        #expect(try application.record(id).input == "")
+    }
+
+    @Test
+    func retiringTheNextSessionDoesNotRestoreTheOldWriter() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try open(id)
+        let empty = HanlinComposerDraft()
+        first.claimDraft(empty)
+        _ = first.openComposer(savedDraft: "", hasAttachments: false)
+        try await first.revokeAndDrain()
+        #expect(first.acceptsDraft(from: first, draft: empty))
+
+        let next = try open(id)
+        let draft = HanlinComposerDraft()
+        next.claimDraft(draft)
+        _ = next.openComposer(savedDraft: "", hasAttachments: false)
+        draft.text = "newer"
+        try await next.revokeAndDrain()
+        // With no registered mount, canWriteDraft falls back to the screen's own mount.
+        #expect(!first.acceptsDraft(from: first, draft: empty))
+        first.claimDraft(empty)
+        #expect(next.acceptsDraft(from: next, draft: draft))
+        #expect(try application.record(id).input == "newer")
+    }
+
+    @Test
+    func movingBeforeTheDelayedSaveTransfersDraftOwnership() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let window = HanlinActiveComposerSessionBridge(), column = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, window)) {
+            try await eventually { window.activeEndpoint != nil }
+            let first = try #require(window.activeEndpoint)
+            first.message.wrappedValue = "last keystroke"
+            try await withWindow(chat.environment(\.hanlinComposerSessionBridge, column)) {
+                try await eventually { column.activeEndpoint != nil }
+                let second = try #require(column.activeEndpoint)
+                #expect(second.currentMessage == "last keystroke")
+                #expect(try application.record(id).input == "last keystroke")
+                second.message.wrappedValue = "newer"
+                try await eventually { try application.record(id).input == "newer" }
+                first.message.wrappedValue = "late callback"
+                try await Task.sleep(for: .milliseconds(650))
+                #expect(try application.record(id).input == "newer")
+            }
+        }
+        #expect(try application.record(id).input == "newer")
+        try await mount.revokeAndDrain()
+    }
+
+    @Test
+    func aSecondScreenOfTheSameChatCanSend() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id), scene = mount.session.context.sceneID
+        let first = HanlinAppAgentSessionOwner(), second = HanlinAppAgentSessionOwner()
+        try mount.attach(first, sceneID: scene)
+        // Sending attaches again, so this is what refused every question.
+        try mount.attach(second, sceneID: scene)
+        #expect(throws: HanlinHostError.staleContext) { try mount.attach(second, sceneID: UUID()) }
+        try await mount.revokeAndDrain()
+        withExtendedLifetime((first, second)) {}
+    }
+
+    @Test
+    func mountedScreenForwardsStopToTheRunningWriter() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), mount = try open(id)
+        let writer = try HanlinConversationRunLease.acquire(container: application.modelContainer, conversationID: id)
+        defer { writer.release() }
+        var stopped = false
+        writer.onRevoke(allowsHostedStop: true) { stopped = true; writer.release() }
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chat = HanlinConversationView(hostedConversation: mount)
+        try await withWindow(chat.environment(\.hanlinComposerSessionBridge, bridge)) {
+            try await eventually { bridge.activeEndpoint != nil }
+            let endpoint = try #require(bridge.activeEndpoint)
+            #expect(endpoint.isResponding.wrappedValue)
+            endpoint.onCancel()
+            #expect(stopped)
+            #expect(!endpoint.isResponding.wrappedValue)
+            #expect(try rows(id).isEmpty)
+        }
+        try await mount.revokeAndDrain()
+    }
+
+    @Test
     func mountedScreenShowsTheDraftWithoutSendingIt() async throws {
         defer { try? removeRows() }
         let id = UUID(), quotation = "A quotation\n(Source 1:1)"
         let mount = try open(id, draft: quotation)
         try await withWindow(HanlinConversationView(hostedConversation: mount)) {
             // The composer saves what it shows, so the row proves the text reached it.
-            try await eventually { try application.record(id).input == quotation }
-            #expect(mount.initialDraftPlacement == .placed)
+            try await eventually { mount.initialDraftPlacement == .placed }
+            // At once and not with the delayed save: a screen that appears a second time
+            // reads the row again, and the mount gives its draft only once.
+            #expect(try application.record(id).input == quotation)
             #expect(!mount.isActive)
             #expect((try application.record(id).messages ?? []).isEmpty)
         }
         try await mount.revokeAndDrain()
+    }
+
+    @Test
+    func quotationWaitsUnsentAndOutlivesItsScreen() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), quotation = try #require(HanlinQuotation(text: "First line\nSecond line", source: "Source 1:1"))
+        let mount = try open(id, book: "first", quotation: quotation)
+        #expect(mount.initialQuotationPlacement == .placed)
+        #expect(!mount.isActive)
+        #expect((try application.record(id).messages ?? []).isEmpty)
+        #expect(try application.hostedConversationSummaries(in: host).map(\.id) == [id])
+        try await withWindow(HanlinConversationView(hostedConversation: mount)) {
+            try await Task.sleep(for: .seconds(1))
+            #expect(try application.record(id).quotationDraft == quotation)
+            // It is beside the question, not inside its text.
+            #expect((try application.record(id).input ?? "").isEmpty)
+        }
+        try await mount.revokeAndDrain()
+
+        let next = try open(id, book: "second")
+        #expect(next.initialQuotationPlacement == .noDraft)
+        #expect(try application.record(id).quotationDraft == quotation)
+        try await next.revokeAndDrain()
+    }
+
+    @Test
+    func quotationStandsBesideTypedTextButNotOverAnotherQuotation() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try #require(HanlinQuotation(text: "First"))
+        try await open(id).revokeAndDrain()
+        try application.record(id).input = "My own words"
+        let mount = try open(id, quotation: first)
+        #expect(mount.initialQuotationPlacement == .placed)
+        #expect(try application.record(id).input == "My own words")
+        try await mount.revokeAndDrain()
+
+        let again = try open(id, quotation: first)
+        #expect(again.initialQuotationPlacement == .placed)
+        try await again.revokeAndDrain()
+        let other = try open(id, quotation: HanlinQuotation(text: "Second"))
+        #expect(other.initialQuotationPlacement == .keptExistingDraft)
+        #expect(try application.record(id).quotationDraft == first)
+        try await other.revokeAndDrain()
+    }
+
+    @Test
+    func modelReceivesTheWholeQuotationWithItsSource() throws {
+        let quotation = try #require(HanlinQuotation(text: " First line\nSecond line ", source: "Source 1:1"))
+        #expect(HanlinQuotation(text: " \n", source: "Source") == nil)
+        let message = ChatMessages(role: "user", text: "What does it mean?")
+        message.quotationData = try JSONEncoder().encode(quotation)
+        let request = HanlinConversationStreamProjection.requestMessages(from: [message], limit: -1)
+        #expect(request.map(\.text) == ["Source 1:1\n\n> First line\n> Second line\n\nWhat does it mean?"])
+        message.text = ""
+        #expect(HanlinComposerCapabilities.messageText(for: message) == "Source 1:1\n\n> First line\n> Second line")
+        #expect(ChatViewBottom.shouldEnableSend(message: "", selectedImagesCount: 0, selectedDocumentsCount: 0,
+            selectedPromptsCount: 0, hasQuotation: true))
     }
 
     @Test
@@ -982,6 +1210,242 @@ struct HanlinHostedConversationTests {
                     "Chat name", "The chat could not be renamed.", "Delete this chat?", "The chat could not be deleted."] {
             let text = hebrew.localizedString(forKey: key, value: "missing", table: "HostedConversations")
             #expect(text != "missing" && text != key, "\(key)")
+        }
+    }
+
+    // MARK: Importing a host's old chats
+
+    private func oldChat(_ id: UUID = UUID(), title: String? = "Old chat",
+                         _ messages: [HanlinHostedConversationImport.Message]? = nil) -> HanlinHostedConversationImport {
+        let day = Date(timeIntervalSince1970: 1_700_000_000)
+        return .init(conversationID: id, title: title, lastEdited: day.addingTimeInterval(60), messages: messages ?? [
+            .init(id: UUID(), role: .user, text: "First question", date: day),
+            .init(id: UUID(), role: .assistant, text: "First answer", date: day.addingTimeInterval(1))
+        ])
+    }
+
+    private func rows(_ id: UUID) throws -> [ChatMessages] {
+        try (application.record(id).messages ?? []).sorted { $0.timestamp < $1.timestamp }
+    }
+
+    /// What the next question would carry, built by the code that sends it.
+    private func modelContext(_ id: UUID) throws -> [String] {
+        try HanlinConversationStreamProjection.requestMessages(from: rows(id), limit: application.record(id).maxMessagesNum)
+            .filter { $0.role != "information" }.map { $0.role + ": " + $0.text }
+    }
+
+    private func isImported(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .imported = outcome { true } else { false } }
+    private func isUnchanged(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .alreadyImported = outcome { true } else { false } }
+    private func isDeleted(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .deletedByReader = outcome { true } else { false } }
+    private func isFailed(_ outcome: HanlinHostedImportOutcome) -> Bool { if case .failed = outcome { true } else { false } }
+
+    @Test
+    func importedChatOpensWithItsMessagesForTheModel() async throws {
+        defer { try? removeRows() }
+        var chat = oldChat()
+        chat.draft = "Not sent yet"
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+
+        let summary = try #require(application.hostedConversationSummaries(in: host).first)
+        #expect(summary.id == chat.conversationID && summary.title == "Old chat" && summary.lastEdited == chat.lastEdited)
+        #expect(try rows(chat.conversationID).map(\.id) == chat.messages.map(\.id))
+        #expect(try modelContext(chat.conversationID) == ["user: First question", "assistant: First answer"])
+
+        let mount = try open(chat.conversationID)
+        try await withWindow(HanlinConversationView(hostedConversation: mount)) {
+            try await eventually { mount.initialDraftPlacement == .noDraft }
+            try await Task.sleep(for: .seconds(1))
+            // Opening it sends nothing and changes nothing.
+            #expect(!mount.isActive)
+            #expect(try rows(chat.conversationID).count == 2)
+        }
+        try await mount.revokeAndDrain()
+        #expect(try application.record(chat.conversationID).input == "Not sent yet")
+        try await open(chat.conversationID, book: "second").revokeAndDrain()
+    }
+
+    @Test
+    func secondImportChangesNothing() throws {
+        defer { try? removeRows() }
+        let chat = oldChat()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(isUnchanged(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).count == 2)
+
+        // Continued and renamed since; the host's old copy even says something else.
+        try write("A new question", in: chat.conversationID)
+        try application.renameHostedConversation(chat.conversationID, in: host, title: "New name")
+        #expect(isUnchanged(application.importHostedConversation(oldChat(chat.conversationID, title: "Other", []), in: host)))
+        #expect(try rows(chat.conversationID).map(\.text) == ["First question", "First answer", "A new question"])
+        #expect(try application.record(chat.conversationID).name == "New name")
+    }
+
+    @Test
+    func deletedChatDoesNotComeBackInItsNamespace() async throws {
+        defer { try? removeRows() }
+        let chat = oldChat(), other = oldChat()
+        for chat in [chat, other] { #expect(isImported(application.importHostedConversation(chat, in: host))) }
+        try await application.deleteHostedConversation(chat.conversationID, in: host)
+        // Deleted by another route than the hosted list.
+        try application.deleteConversation(other.conversationID)
+        for chat in [chat, other] { #expect(isDeleted(application.importHostedConversation(chat, in: host))) }
+        #expect(try application.hostedConversationSummaries(in: host).isEmpty)
+
+        // Another account never deleted it.
+        let account = try HanlinConversationNamespace(app: host.app, account: "other", workspace: host.workspace, space: host.space)
+        #expect(isImported(application.importHostedConversation(chat, in: account)))
+        // Here it now belongs to that account, and must be neither filled nor judged.
+        #expect(isFailed(application.importHostedConversation(chat, in: host)))
+        try await application.deleteHostedConversation(chat.conversationID, in: account)
+        let digest = HanlinHostedConversation.ownerDigest(account), context = application.modelContainer.mainContext
+        for receipt in try context.fetch(FetchDescriptor<HostedImportReceipt>()) where receipt.ownerDigest == digest { context.delete(receipt) }
+        try context.save()
+    }
+
+    @Test
+    func tooLargeChatIsReportedAndNothingIsKept() throws {
+        defer { try? removeRows() }
+        let limit = HanlinHostedConversationImport.maximumByteCount
+        var chat = oldChat()
+        chat.messages[1].text = ""
+        chat.messages[1].text = String(repeating: "a", count: limit - chat.byteCount + 1)
+        for _ in 0..<2 {
+            guard case .tooLarge(let size, limit) = application.importHostedConversation(chat, in: host) else {
+                Issue.record("Expected a report of the size"); return
+            }
+            #expect(size == limit + 1)
+        }
+        #expect(throws: HanlinApplicationError.self) { try application.record(chat.conversationID) }
+
+        // One byte less is imported whole.
+        chat.messages[1].text.removeLast()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).last?.text?.utf8.count == chat.messages[1].text.utf8.count)
+    }
+
+    @Test
+    func unfinishedAnswerIsShownAsInterrupted() throws {
+        defer { try? removeRows() }
+        let day = Date(timeIntervalSince1970: 1_700_000_000)
+        let cut = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: day),
+            .init(id: UUID(), role: .assistant, text: "Half an ans", date: day, isUnfinished: true)
+        ])
+        let empty = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: day),
+            .init(id: UUID(), role: .assistant, text: "", date: day, isUnfinished: true)
+        ])
+        for chat in [cut, empty] { #expect(isImported(application.importHostedConversation(chat, in: host))) }
+        #expect(try rows(cut.conversationID).map(\.role) == ["user", "assistant", "information"])
+        #expect(try rows(cut.conversationID)[1].agentRun?.status == .cancelled)
+        #expect(try rows(empty.conversationID).map(\.role) == ["user", "information"])
+        #expect(try rows(empty.conversationID).last?.text == HanlinConversationStreamProjection.interruptedText)
+    }
+
+    @Test
+    func badChatDoesNotStopTheOthers() throws {
+        defer { try? removeRows() }
+        let first = oldChat(), last = oldChat(), repeated = UUID(), date = Date.now
+        let bad = oldChat(UUID(), [.init(id: repeated, role: .user, text: "a", date: date),
+                                   .init(id: repeated, role: .user, text: "b", date: date)])
+        let outcomes = [first, bad, oldChat(UUID(), []), last].map { application.importHostedConversation($0, in: host) }
+        #expect(outcomes.map(isImported) == [true, false, false, true])
+        #expect(outcomes.map(isFailed) == [false, true, true, false])
+        #expect(try Set(application.hostedConversationSummaries(in: host).map(\.id)) == [first.conversationID, last.conversationID])
+        #expect(!application.modelContainer.mainContext.hasChanges)
+        // Nothing was remembered about it, so a corrected copy still comes in.
+        #expect(isImported(application.importHostedConversation(oldChat(bad.conversationID), in: host)))
+    }
+
+    @Test
+    func toolResultsAndSourcesAreShownButNotSent() throws {
+        defer { try? removeRows() }
+        let passage = try #require(URL(string: "reader://book/1")), date = Date(timeIntervalSince1970: 1_700_000_000)
+        let chat = oldChat(UUID(), [
+            .init(id: UUID(), role: .user, text: "Question", date: date),
+            .init(id: UUID(), role: .assistant, text: "Answer", date: date, modelName: "Model",
+                  sources: [.init(url: passage, title: "Genesis 1:1")],
+                  toolResults: [.init(title: "search_books", input: "{}", output: "Found in one book"),
+                                .init(title: "open_book", output: "No such book", status: .failed)])
+        ])
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        let answer = try #require(rows(chat.conversationID).last)
+        #expect(answer.resources?.map(\.link) == [passage.absoluteString])
+        #expect(answer.modelDisplayName == "Model")
+        let run = try #require(answer.agentRun)
+        // The list the reader sees, not only what is stored.
+        let shown = AgentActivityComposer.compose(run).activities
+        #expect(shown.contains { $0.outputPreview?.contains("Found in one book") == true && $0.status == .completed })
+        #expect(shown.contains { $0.outputPreview?.contains("No such book") == true && $0.status == .failed })
+        #expect(run.approvals.isEmpty && run.transcriptItems.isEmpty)
+        #expect(try !modelContext(chat.conversationID).joined().contains("Found in one book"))
+    }
+
+    @Test
+    func importedMessagesKeepTheirOrderAndStayBeforeNewOnes() throws {
+        defer { try? removeRows() }
+        // Equal dates, one that goes back, and one from a clock that was ahead.
+        let day = Date(timeIntervalSince1970: 1_700_000_000), ahead = Date.now.addingTimeInterval(86_400)
+        let dates = [day, day, day.addingTimeInterval(-60), ahead, ahead]
+        let chat = oldChat(UUID(), dates.enumerated().map { index, date in
+            .init(id: UUID(), role: index.isMultiple(of: 2) ? .user : .assistant, text: "\(index)", date: date)
+        })
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        try write("new", in: chat.conversationID)
+        #expect(try rows(chat.conversationID).map(\.text) == ["0", "1", "2", "3", "4", "new"])
+    }
+
+    @Test
+    func storeFromBeforeTheImportStillOpens() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "hanlin-import-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "Chat.store")
+        func container(_ schema: Schema) throws -> ModelContainer {
+            try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)])
+        }
+        func seed() throws {
+            let old = try container(Schema(AppDataManager.modelTypes.filter { $0 != HostedImportReceipt.self }))
+            old.mainContext.insert(ChatRecords(name: "Existing", type: "chat"))
+            try old.mainContext.save()
+        }
+        try seed()
+        let current = try container(AppDataManager.schema)
+        #expect(try current.mainContext.fetch(FetchDescriptor<ChatRecords>()).map(\.name) == ["Existing"])
+        #expect(try current.mainContext.fetchCount(FetchDescriptor<HostedImportReceipt>()) == 0)
+    }
+
+    @Test
+    func chatOpenedBeforeTheImportIsFilledOnceItIsClosed() async throws {
+        defer { try? removeRows() }
+        let chat = oldChat()
+        let mount = try open(chat.conversationID)
+        #expect(isFailed(application.importHostedConversation(chat, in: host)))
+        try await mount.revokeAndDrain()
+        #expect(isImported(application.importHostedConversation(chat, in: host)))
+        #expect(try rows(chat.conversationID).count == 2)
+    }
+
+    // MARK: Window and side column
+
+    /// SwiftUI also builds the content of a hidden inspector. A chat built there read its messages and
+    /// draft while the chat was new, and the column later showed that empty page.
+    @Test(.enabled("the side column needs an iPad") { await UIDevice.current.userInterfaceIdiom == .pad })
+    func theSideColumnBuildsItsChatOnlyWhenItOpens() async throws {
+        let controller = HanlinChatPresentationController()
+        var built: [HanlinChatPresentationMode] = []
+        let host = Color.clear.hanlinChatPresentation(controller: controller) { mode in
+            Color.clear.onAppear { built.append(mode) }
+        }
+        try await withWindow(host) {
+            try await Task.sleep(for: .seconds(1))
+            controller.present(.sheet)
+            try await eventually { built.contains(.sheet) }
+            try await Task.sleep(for: .seconds(1))
+            #expect(!built.contains(.inspector))
+            controller.switchTo(.inspector)
+            try await eventually { built.contains(.inspector) }
+            #expect(controller.mode == .inspector)
         }
     }
 

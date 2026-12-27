@@ -128,6 +128,7 @@ enum HanlinLegacyConversationExporter {
                 "audioData": row.audioData, "routeInfoData": row.routeInfoData,
                 "mailMessageData": row.mailMessageData,
                 "capabilityAttachmentsData": row.capabilityAttachmentsData,
+                "quotationData": row.quotationData,
                 "presentationSnapshotData": row.presentationSnapshotData
             ].compactMapValues { $0 }, originalScalars: .init(
                 role: row.role, text: row.text, translatedText: row.translatedText,
@@ -149,6 +150,7 @@ enum HanlinLegacyConversationExporter {
             metadataWasManuallyEdited: original.metadataWasManuallyEdited,
             icon: original.icon, color: original.color,
             capabilityDraftData: original.capabilityDraftData,
+            quotationDraftData: original.quotationDraftData,
             agentCreationDraftData: original.agentCreationDraftData,
             presentationAssignmentData: original.presentationAssignmentData,
             agentChildStorageGeneration: original.agentChildStorageGeneration)
@@ -189,6 +191,7 @@ private struct HanlinLegacyConversationMetadata: Codable, Sendable {
     let icon: String?
     let color: String?
     let capabilityDraftData: Data?
+    let quotationDraftData: Data?
     let agentCreationDraftData: Data?
     let presentationAssignmentData: Data?
     let agentChildStorageGeneration: UUID?

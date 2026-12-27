@@ -21,9 +21,25 @@ public struct CanvasData: Codable, Hashable, Sendable {
     public var index: Int? = 0
 }
 
+/// Says that a host's old chat was imported once. It outlives the chat itself:
+/// a receipt without its chat means the reader deleted it, by any route.
+@Model
+class HostedImportReceipt {
+    var ownerDigest: Data = Data()
+    var conversationID: UUID = UUID()
+    var importedAt: Date = Date()
+
+    init(ownerDigest: Data, conversationID: UUID) {
+        self.ownerDigest = ownerDigest
+        self.conversationID = conversationID
+    }
+}
+
 @Model
 class ChatRecords {
     var capabilityDraftData: Data? = nil
+    /// See `quotationDraft`. Optional for lightweight migration.
+    var quotationDraftData: Data? = nil
     /// A new agent remains an editable draft on its original authoring conversation until explicitly saved.
     var agentCreationDraftData: Data? = nil
     /// Conversation-specific versioned presentation. Nil keeps the original default.
@@ -40,6 +56,8 @@ class ChatRecords {
     var icon: String?                 // 存储图标名称
     var color: String?                // 颜色的名称
     var input: String? = ""           // 正在输入
+    // Remember the last composer even after its mount leaves the registry.
+    @Transient var hostedDraftOwnerID: UUID? = nil
     var useModel: Int? = -1           // Legacy catalog index, retained for existing stores.
     /// Stable original model identity. Nil preserves the legacy selection until its next write.
     var selectedModelID: UUID? = nil

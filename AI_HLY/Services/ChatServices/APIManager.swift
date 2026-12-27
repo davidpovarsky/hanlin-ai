@@ -239,6 +239,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         let providerID = configuration.persistentModelID
         let storedValue = configuration.key.map { Data($0.utf8) }
+        let externalReference = configuration.externalCredentialReference
         let endpoint = configuration.requestURL.map { Data($0.utf8) }
         let apiType = configuration.apiType.rawValue
         return { [weak self] _ in
@@ -251,6 +252,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                       current.modelContext === self.context, !current.isDeleted,
                       current.persistentModelID == providerID, current.company == model.provider,
                       current.key.map({ Data($0.utf8) }) == storedValue,
+                      current.externalCredentialReference == externalReference,
                       current.requestURL.map({ Data($0.utf8) }) == endpoint, current.apiType.rawValue == apiType else {
                     throw HanlinHostError.staleContext
                 }
@@ -261,6 +263,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 guard let durable = try reader.fetch(FetchDescriptor<APIKeys>())
                     .first(where: { $0.persistentModelID == providerID }),
                       durable.company == model.provider, durable.key.map({ Data($0.utf8) }) == storedValue,
+                      durable.externalCredentialReference == externalReference,
                       durable.requestURL.map({ Data($0.utf8) }) == endpoint, durable.apiType.rawValue == apiType,
                       try self.providerCredentials.matches(credential, for: current) else {
                     throw HanlinHostError.staleContext
@@ -1011,11 +1014,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
     
     // MARK: - 数据库查询相关
     // 查询模型密钥
-    private func getAPIKey(for company: String) -> String? {
+    private func getAPIKey(for company: String, destination: URL? = nil) -> String? {
         let predicate = #Predicate<APIKeys> { $0.company == company }
         let fetchDescriptor = FetchDescriptor<APIKeys>(predicate: predicate)
         guard let record = try? context.fetch(fetchDescriptor).first else { return nil }
-        return try? providerCredentials.resolve(record)
+        return try? providerCredentials.resolve(record, destination: destination)
     }
     
     // 查询模型请求地址
@@ -1771,12 +1774,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     // 输出状态：等待模型响应
                     continuation.yield(StreamData(operationalState: isChinese ? "等待模型响应" : "Waiting for model response"))
                     
-                    // 定义累积输出的变量，用于检测停止标记（例如 chatML 模板中的 "<|im_end|>"）
-                    var accumulatedOutput = ""
-                    let reasoningFlag = "</think>"
-                    var isReasoning = modelInfo.supportsReasoning
-                    var prefixStripped = false
-                    var buffer = ""
+                    var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)
                     // 调用流式接口逐 token 返回结果
                     await LocalLLMStreamingAdapter.consume(driver: driver, prompt: currentInput) { delta in
                             
@@ -1787,51 +1785,16 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                 return false
                             }
                             
-                            accumulatedOutput += delta
-                            
-                            if isReasoning {
-                                continuation.yield(StreamData(reasoning: delta))
-                                if accumulatedOutput.contains(reasoningFlag) {
-                                    isReasoning = false
-                                    let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
-                                    continuation.yield(StreamData(content: afterClose))
-                                }
-                            } else {
-                                if !prefixStripped {
-                                    let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                                    if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
-                                        prefixStripped = true
-                                        continuation.yield(StreamData(content: delta))
-                                    } else {
-                                        buffer += deltaContent
-                                        if buffer.contains("/>") {
-                                            prefixStripped = true
-                                            buffer = ""
-                                        }
-                                    }
-                                } else {
-                                    continuation.yield(StreamData(content: delta))
-                                }
-                            }
-                            
-                            // 检测累积输出中是否出现停止标记
-                            if accumulatedOutput.contains("im_end") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            if accumulatedOutput.contains("im_start") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            return true
+                            return projection.consume(delta,
+                                onText: { continuation.yield(StreamData(content: $0)) },
+                                onReasoning: { continuation.yield(StreamData(reasoning: $0)) })
                     }
+                    if let tail = projection.finish() { continuation.yield(StreamData(content: tail)) }
 
                     if let recorder = self.agentDiagnosticsRecorder, let diagnosticsRoundID {
                         await recorder.recordStreamEvent(
                             roundID: diagnosticsRoundID,
-                            visibleContent: accumulatedOutput,
+                            visibleContent: projection.accumulatedOutput,
                             visibleReasoningSummary: nil
                         )
                         await recorder.finishRound(
@@ -2291,7 +2254,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
         
         // 3. 根据模型的所属厂商，从数据库中查询 APIKey 记录
-        guard let key = getAPIKey(for: selectedModel.company) else {
+        // This request has its own address, so a shared account must be approved for that one.
+        guard let key = getAPIKey(for: selectedModel.company, destination: URL(string: selectedModel.requestURL)) else {
             throw NSError(domain: "EmbeddingAPI", code: -3, userInfo: [NSLocalizedDescriptionKey: "无效的 API Key"])
         }
         
@@ -3006,15 +2970,10 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     
                     // 定义变量保存所有分片累计的 tool_calls
                     var accumulatedToolCalls: [[String: Any]] = []
-                    var prefixStripped = false
-                    var buffer = ""
+                    var contentStarted = false
                     self.toolMessage = ""
                     self.toolMessageReasoning = ""
                     var tempOperationalState = ""
-                    // Inline reasoning tags are normalized by HanlinChatStreamParser.
-                    var zhipuReasoning = false
-                    var zhipuInThink = false      // 当前是否在 <think>…</think> 区间内
-                    var zhipuBuffer = ""          // 用于拼接片段
                     var audioB64 = ""
                     var planning = ""
                     
@@ -3084,63 +3043,18 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                 }
                             }
                             
-                            if var contentText = delta["content"] as? String {
-                                if zhipuReasoning {
-                                    contentText = contentText.trimmingCharacters(in: .whitespacesAndNewlines)
-                                    zhipuBuffer += contentText
-                                    if !zhipuInThink {
-                                        if zhipuBuffer.contains("<think>") {
-                                            zhipuInThink = true
-                                            let afterOpen = zhipuBuffer.components(separatedBy: "<think>").last ?? ""
-                                            responseData.reasoning = afterOpen
-                                            self.toolMessageReasoning?.append(afterOpen)
-                                            zhipuBuffer = ""
-                                        }
-                                    } else {
-                                        if zhipuBuffer.contains("</think>") {
-                                            let afterClose = zhipuBuffer.components(separatedBy: "</think>").last ?? ""
-                                            responseData.content = afterClose
-                                            zhipuInThink = false
-                                            zhipuReasoning = false
-                                            zhipuBuffer = ""
-                                        } else {
-                                            responseData.reasoning = contentText
-                                            self.toolMessageReasoning?.append(contentText)
-                                        }
-                                    }
+                            // HanlinChatStreamParser has already separated inline reasoning.
+                            if let piece = event.content, let contentText = Self.streamContent(piece, started: &contentStarted) {
+                                if ifPlanning && planningMessage.isEmpty {
+                                    responseData.reasoning = (responseData.reasoning ?? "") + contentText
+                                    self.toolMessageReasoning?.append(contentText)
+                                    planning.append(contentText)
                                 } else {
-                                    if !prefixStripped {
-                                        contentText = contentText.trimmingCharacters(in: .whitespacesAndNewlines)
-                                        if buffer.isEmpty && !contentText.contains("<") && !contentText.isEmpty {
-                                            prefixStripped = true
-                                            if ifPlanning && planningMessage.isEmpty {
-                                                responseData.reasoning = contentText
-                                                self.toolMessageReasoning?.append(contentText)
-                                                planning.append(contentText)
-                                            } else {
-                                                responseData.content = contentText
-                                                self.toolMessage?.append(contentText)
-                                            }
-                                        } else {
-                                            buffer += contentText
-                                            if buffer.contains("/>") {
-                                                prefixStripped = true
-                                                buffer = ""
-                                            }
-                                        }
-                                    } else {
-                                        if ifPlanning && planningMessage.isEmpty {
-                                            responseData.reasoning = contentText
-                                            self.toolMessageReasoning?.append(contentText)
-                                            planning.append(contentText)
-                                        } else {
-                                            responseData.content = contentText
-                                            self.toolMessage?.append(contentText)
-                                        }
-                                    }
+                                    responseData.content = contentText
+                                    self.toolMessage?.append(contentText)
                                 }
                             }
-                            
+
                             // 如果流里带了音频分片及转录文本
                             if let audioDelta = delta["audio"] as? [String: Any] {
                                 if let chunk = audioDelta["data"] as? String {
@@ -3366,6 +3280,18 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         }
     }
     
+    nonisolated static func streamContent(_ piece: String, started: inout Bool) -> String? {
+        let content = started ? piece : trimStreamStart(piece)
+        guard !content.isEmpty else { return nil }
+        started = true
+        return content
+    }
+
+    // A trailing space can be the only separator before the next piece.
+    nonisolated static func trimStreamStart(_ piece: String) -> String {
+        String(piece.drop(while: \.isWhitespace))
+    }
+
     /// 将用户最后提问进行优化后，返回优化后的提示词
     private func ImagePromptTask(updatedMessages: inout [RequestMessage]) async -> String? {
         do {
@@ -4063,6 +3989,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             try bindDataAccess(request: agentSDKRequest,
                 model: .init(provider: modelInfo.company ?? "Unknown", modelID: modelInfo.name ?? modelName))
         }
+        HanlinLastUsedModel.current(for: context.container)?.record(modelInfo)
 
         let recorder = await AgentDiagnosticsRecorder.start(
             runID: runID,

@@ -10,6 +10,7 @@ struct HanlinDraftPersistence: View {
     let draft: HanlinComposerDraft
     let record: ChatRecords
     let temporary: Bool
+    let canSave: @MainActor () -> Bool
     @Environment(\.modelContext) private var context
 
     private struct SaveKey: Equatable {
@@ -32,7 +33,7 @@ struct HanlinDraftPersistence: View {
                 let conversationID = record.id
                 do { try await Task.sleep(for: .milliseconds(500)) }
                 catch { return }
-                guard !Task.isCancelled,
+                guard !Task.isCancelled, canSave(),
                       record.modelContext === context,
                       record.id == conversationID,
                       draft.snapshot.revision == snapshot.revision,

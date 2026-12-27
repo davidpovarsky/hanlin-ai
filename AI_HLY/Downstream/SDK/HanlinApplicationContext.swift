@@ -5,6 +5,7 @@ import HanlinHostContracts
 import HanlinLocalization
 import Observation
 import SwiftData
+import UIKit
 
 /// Owns the original schema, persistence and bootstrap for the embedded UI.
 /// Keep one context alive for all views using the same model container.
@@ -14,6 +15,7 @@ public final class HanlinApplicationContext {
     public let modelContainer: ModelContainer
     let dataManager: AppDataManager
     let applicationLifecycle = HanlinApplicationLifecycleState()
+    let providerState: HanlinProviderState
     private(set) var hostedConversations: [UUID: HanlinHostedConversation] = [:]
 
     /// Present the original ChatView with authority issued by an embedding
@@ -28,9 +30,13 @@ public final class HanlinApplicationContext {
     /// `initialDraft` waits in the composer for the reader to send. It is never
     /// sent by itself and never replaces a draft that is already there; see
     /// `HanlinHostedConversation.initialDraftPlacement`.
+    ///
+    /// `initialQuotation` waits there too, beside whatever the reader has typed.
+    /// Only another quotation that is still unsent is kept instead of it.
     public func openHostedConversation(session: HanlinHostSession,
         store: (any HanlinConversationStore)? = nil,
         initialDraft: String? = nil,
+        initialQuotation: HanlinQuotation? = nil,
         messageAction: HanlinHostedMessageAction? = nil,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) throws -> HanlinHostedConversation {
@@ -43,7 +49,9 @@ public final class HanlinApplicationContext {
         let existing = try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
         guard existing.count <= 1 else { throw HanlinApplicationError.duplicateConversation(id) }
         try validate()
+        let originalRow: ChatRecords
         if let record = existing.first {
+            originalRow = record
             // Never adopt another host's row merely because its UUID matches.
             guard record.hostedScopeDigest == digest else { throw HanlinHostError.staleContext }
             // Not identity: the model's history lives in one place. Opening it
@@ -59,13 +67,14 @@ public final class HanlinApplicationContext {
             }
         } else {
             do {
-                _ = try HanlinConversationCreation.create(in: context, conversationID: id,
+                originalRow = try HanlinConversationCreation.create(in: context, conversationID: id,
                     hostedScopeDigest: digest, hostedHistoryIsExternal: store != nil)
             } catch HanlinApplicationError.noChatModelReady {
                 // An empty catalog must still admit the original composer and
                 // picker. Provider readiness is checked again by the real send.
                 let row = ChatRecords(id: id, name: HanlinConversationCreation.defaultTitle,
                     type: "chat", lastEdited: Date(), useModel: -1)
+                originalRow = row
                 row.hostedScopeDigest = digest
                 row.hostedHistoryIsExternal = store != nil
                 context.insert(row)
@@ -75,10 +84,22 @@ public final class HanlinApplicationContext {
         }
         try validate()
         guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
-        let mount = HanlinHostedConversation(application: self, session: session, store: store,
-            initialDraft: initialDraft, messageAction: messageAction, validate: validate, services: services)
+        let quotationPlacement = try placeQuotation(initialQuotation, in: id)
+        let mount = HanlinHostedConversation(application: self, session: session, originalRow: originalRow, store: store,
+            initialDraft: initialDraft, initialQuotationPlacement: quotationPlacement, messageAction: messageAction, validate: validate, services: services)
         hostedConversations[id] = mount
         return mount
+    }
+
+    private func placeQuotation(_ quotation: HanlinQuotation?, in id: UUID) throws
+        -> HanlinHostedConversation.InitialDraftPlacement {
+        guard let quotation else { return .noDraft }
+        let row = try record(id)
+        if let unsent = row.quotationDraft { return unsent == quotation ? .placed : .keptExistingDraft }
+        row.quotationDraft = quotation
+        do { try modelContainer.mainContext.save() }
+        catch { row.quotationDraft = nil; throw error }
+        return .placed
     }
 
     fileprivate func retire(_ mount: HanlinHostedConversation) {
@@ -104,12 +125,17 @@ public final class HanlinApplicationContext {
         self.configuration = configuration
         self.modelContainer = container
         self.dataManager = AppDataManager(modelContainer: container)
+        self.providerState = HanlinProviderState(configuration: configuration, container: container)
         try HanlinApplicationContextRegistry.register(self)
-        HanlinApplicationCredentialRegistry.shared.register(container, credentials: configuration.credentials)
         // Opt-in simulator fixtures must finish their original reset/seed
         // before this context can be mounted by a scene or embedded SDK view.
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             dataManager.preloadDataIfNeeded()
+        }
+        if let externalAccounts = providerState.externalAccounts {
+            // The accounts attach to the built-in provider rows, so those come first.
+            dataManager.preloadDataIfNeeded()
+            externalAccounts.start()
         }
     }
 
@@ -196,8 +222,19 @@ enum HanlinConversationCreation {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
-        let selectedIndex: Int
-        if requiresProvider {
+        let selectedIndex: Int?
+        var unavailableModelID: UUID?
+        let lastUsed = requiresProvider && modelID == nil
+            ? HanlinLastUsedModel.current(for: context.container)?.resolve() ?? .neverUsed : .neverUsed
+        if case .unavailable(let id) = lastUsed {
+            // The chat opens without a model and says why, instead of using another account.
+            // The identifier must be saved: a chat without one falls back to the first model.
+            selectedIndex = nil
+            unavailableModelID = id
+        } else if case .model(let id) = lastUsed {
+            selectedIndex = HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers, selectedModelID: id)
+            if selectedIndex == nil { unavailableModelID = id }
+        } else if requiresProvider {
             guard let index = HanlinDefaultChatPolicy.creationModelIndex(
                 in: models, providers: providers, selectedModelID: modelID) else { throw HanlinApplicationError.noChatModelReady }
             selectedIndex = index
@@ -211,12 +248,12 @@ enum HanlinConversationCreation {
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
         let record = ChatRecords(id: conversationID, name: hasCustomTitle ? suppliedTitle : defaultTitle,
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
-        record.selectedModelID = models[selectedIndex].id
+        record.selectedModelID = selectedIndex.map { models[$0].id } ?? unavailableModelID
         record.hostedScopeDigest = hostedScopeDigest
         record.hostedHistoryIsExternal = hostedHistoryIsExternal
         record.metadataWasManuallyEdited = hasCustomTitle
         try HanlinAgentPresentation.applyToNewConversation(record,
-            profile: models[selectedIndex].agentProfileSnapshot(), context: context)
+            profile: selectedIndex.flatMap { try models[$0].agentProfileSnapshot() }, context: context)
         context.insert(record)
         do { try context.save() }
         catch {
@@ -224,7 +261,20 @@ enum HanlinConversationCreation {
             context.delete(record)
             throw error
         }
+        if modelID != nil, let selectedIndex {
+            HanlinLastUsedModel.current(for: context.container)?.record(models[selectedIndex])
+        }
         return record
+    }
+
+    /// The model a new chat shows before its first message, by the same rule. -1 is none.
+    static func initialModelIndex(models: [AllModels], providers: [APIKeys], container: ModelContainer) -> Int? {
+        switch HanlinLastUsedModel.current(for: container)?.resolve() ?? .neverUsed {
+        case .unavailable: -1
+        case .model(let id):
+            HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers, selectedModelID: id) ?? -1
+        case .neverUsed: HanlinDefaultChatPolicy.creationModelIndex(in: models, providers: providers)
+        }
     }
 }
 
@@ -294,21 +344,49 @@ public final class HanlinHostedConversation {
     /// False after `revoke()`, or after this chat was deleted from its history.
     public var isOpen: Bool { !revoked }
     public private(set) var initialDraftPlacement: InitialDraftPlacement
+    /// The same for `initialQuotation`, known as soon as the chat is open.
+    public let initialQuotationPlacement: InitialDraftPlacement
+    // Keep the picker results in memory for this mount only. The row stores no media draft.
+    @MainActor @Observable final class DraftMedia {
+        var images: [UIImage] = []
+        var documents: [URL] = []
+    }
+    let draftMedia = DraftMedia()
+
+    private let originalRow: ChatRecords
     private var initialDraft: String?
     private var composerHasOpened = false
+    @ObservationIgnored private var currentDraft: HanlinComposerDraft?
 
-    fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
-        store: (any HanlinConversationStore)?, initialDraft: String?, messageAction: HanlinHostedMessageAction?,
+    /// The incoming screen may appear before dismissal or the delayed save.
+    /// Copy the live draft so late editor callbacks only affect the old screen.
+    func claimDraft(_ incoming: HanlinComposerDraft) {
+        guard !revoked else { return }
+        if let currentDraft, currentDraft !== incoming {
+            incoming.text = currentDraft.text
+            incoming.capabilityAttachments = currentDraft.capabilitySnapshot
+        }
+        currentDraft = incoming
+        originalRow.hostedDraftOwnerID = incoming.snapshot.ownerID
+    }
+
+    func ownsDraft(_ draft: HanlinComposerDraft) -> Bool { currentDraft === draft }
+
+    fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession, originalRow: ChatRecords,
+        store: (any HanlinConversationStore)?, initialDraft: String?, initialQuotationPlacement: InitialDraftPlacement,
+        messageAction: HanlinHostedMessageAction?,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) {
         self.application = application
         self.session = session
+        self.originalRow = originalRow
         self.store = store
         let draft = initialDraft.flatMap {
             $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0
         }
         self.initialDraft = draft
         self.initialDraftPlacement = draft == nil ? .noDraft : .waiting
+        self.initialQuotationPlacement = initialQuotationPlacement
         self.messageAction = messageAction
         self.check = validate
         self.services = services
@@ -338,14 +416,20 @@ public final class HanlinHostedConversation {
 
     /// A closing screen saves its draft late, after a sheet animation. Once this
     /// chat is open again on another screen, that save would erase the new draft.
-    /// Compared by mount, because one window may keep its scene ID for both.
-    func acceptsDraft(from screen: HanlinHostedConversation?) -> Bool {
-        screen === self || !composerHasOpened
+    /// Even on one mount the two screens have distinct composer objects.
+    func acceptsDraft(from screen: HanlinHostedConversation?, draft: HanlinComposerDraft? = nil) -> Bool {
+        guard let screen, screen.originalRow === originalRow, screen.currentDraft === draft,
+              screen === self || !composerHasOpened else { return false }
+        return originalRow.hostedDraftOwnerID == draft?.snapshot.ownerID
     }
 
     func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {
         try validate()
-        guard session.context.sceneID == sceneID, owner == nil || owner === candidate else {
+        // SwiftUI may build the same screen twice, for example in a sheet, and the first one's
+        // owner can outlive it. Refusing the second left a chat that could not send at all.
+        // An owner that is still answering keeps the chat.
+        guard session.context.sceneID == sceneID,
+              owner == nil || owner === candidate || owner?.holdsHostedChat == false else {
             throw HanlinHostError.staleContext
         }
         owner = candidate
@@ -357,8 +441,23 @@ public final class HanlinHostedConversation {
         HanlinConversationRunLease.revoke(container: application.modelContainer, conversationID: session.conversationID)
         drain = Task { @MainActor [self, owner] in
             defer { self.application.retire(self) }
-            try await owner?.invalidateAndDrain()
+            do { try await owner?.invalidateAndDrain() }
+            catch {
+                try? saveClosingDraft()
+                throw error
+            }
+            try saveClosingDraft()
         }
+    }
+
+    // The next session can read this row before the outgoing screen's onDisappear.
+    private func saveClosingDraft() throws {
+        guard let draft = currentDraft, acceptsDraft(from: self, draft: draft) else { return }
+        let context = application.modelContainer.mainContext
+        try HanlinConversationMutation.requireOriginal(originalRow, in: context)
+        guard originalRow.id == session.conversationID, originalRow.input != draft.text else { return }
+        originalRow.input = draft.text
+        try context.save()
     }
 
     public func revokeAndDrain() async throws {

@@ -1,17 +1,18 @@
 import Foundation
 import HanlinHostContracts
 import SwiftData
+import Observation
 
 /// One application entry point may own a conversation turn at a time. The
 /// original UI and the headless facade acquire this before inserting rows.
 /// Destructive original-row mutations revoke both active turns and idle owners.
 @MainActor
 final class HanlinConversationRunLease {
-    private struct Key: Hashable {
+    fileprivate struct Key: Hashable {
         let container: ObjectIdentifier
         let conversationID: UUID
     }
-    private final class Entry {
+    fileprivate final class Entry {
         weak var lease: HanlinConversationRunLease?
         init(_ lease: HanlinConversationRunLease) { self.lease = lease }
     }
@@ -29,7 +30,16 @@ final class HanlinConversationRunLease {
             self.conversationID = conversationID
         }
     }
-    private static var active: [Key: Entry] = [:]
+    // A replacement screen observes the original turn without acquiring it.
+    @Observable @MainActor fileprivate final class Registry {
+        var active: [Key: Entry] = [:]
+    }
+    private static let registry = Registry()
+
+    static func current(container: ModelContainer, conversationID: UUID) -> HanlinConversationRunLease? {
+        registry.active[Key(container: ObjectIdentifier(container), conversationID: conversationID)]?.lease
+    }
+
     private static var owners: [ObjectIdentifier: OwnerRegistration] = [:]
     private let key: Key
     private let token = UUID()
@@ -40,9 +50,9 @@ final class HanlinConversationRunLease {
 
     static func acquire(container: ModelContainer, conversationID: UUID) throws -> HanlinConversationRunLease {
         let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
-        guard active[key]?.lease == nil else { throw HanlinHostError.duplicateInvocation }
+        guard registry.active[key]?.lease == nil else { throw HanlinHostError.duplicateInvocation }
         let lease = HanlinConversationRunLease(key: key)
-        active[key] = Entry(lease)
+        registry.active[key] = Entry(lease)
         return lease
     }
 
@@ -67,8 +77,17 @@ final class HanlinConversationRunLease {
         return registration
     }
 
-    func onRevoke(_ action: @escaping @MainActor () -> Void) {
+    private var allowsHostedStop = false
+
+    func requestHostedStop() {
+        // Let the writer finish its normal cancellation projection before releasing.
+        guard allowsHostedStop, !isRevoked else { return }
+        onRevocation?()
+    }
+
+    func onRevoke(allowsHostedStop: Bool = false, _ action: @escaping @MainActor () -> Void) {
         guard !isRevoked else { action(); return }
+        self.allowsHostedStop = allowsHostedStop
         onRevocation = action
     }
 
@@ -76,7 +95,7 @@ final class HanlinConversationRunLease {
     /// cleanup. A late release or completion cannot act on a new owner's token.
     static func revoke(container: ModelContainer, conversationID: UUID) {
         let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
-        let lease = active.removeValue(forKey: key)?.lease
+        let lease = registry.active.removeValue(forKey: key)?.lease
         lease?.isRevoked = true
         let matching = owners.filter {
             $0.value.container === container && $0.value.conversationID == conversationID
@@ -103,7 +122,7 @@ final class HanlinConversationRunLease {
 
     func release() {
         onRevocation = nil
-        guard Self.active[key]?.lease?.token == token else { return }
-        Self.active.removeValue(forKey: key)
+        guard Self.registry.active[key]?.lease?.token == token else { return }
+        Self.registry.active.removeValue(forKey: key)
     }
 }

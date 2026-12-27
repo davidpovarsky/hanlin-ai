@@ -77,7 +77,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ דורש מפתח API חוקי, אנא הגדר תחילה את המפתח."
+            "value": "כדי להשתמש ב-%@ צריך להזין קודם מפתח API תקין."
           }
         }
       }
@@ -93,7 +93,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "יש להגדיר את %@ עם מפתח API כדי להפעיל אותו."
+            "value": "להפעלת %@ נדרש מפתח API."
           }
         }
       }
@@ -370,7 +370,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld characters"
+            "value": "%lld תווים"
           }
         }
       }
@@ -697,7 +697,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "API Key"
+            "value": "מפתח API"
           }
         }
       }
@@ -5731,7 +5731,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "HTML Code"
+            "value": "קוד HTML"
           }
         }
       }
@@ -8703,6 +8703,16 @@
         }
       }
     },
+    "Open action center": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת תפריט הפעולות"
+          }
+        }
+      }
+    },
     "Open activity": {
       "localizations": {
         "en": {
@@ -9841,7 +9851,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Python Code"
+            "value": "קוד Python"
           }
         }
       }
@@ -12591,6 +12601,144 @@
         }
       }
     },
+    "Key settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות המפתח"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密钥设置"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישור"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "Move this key to Keychain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move this key to Keychain"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העברת המפתח למחזיק המפתחות"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将此密钥移至钥匙串"
+          }
+        }
+      }
+    },
+    "Retry extension update": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry extension update"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיון נוסף לעדכון התוסף"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试更新扩展"
+          }
+        }
+      }
+    },
+    "The key was saved, but the translation extension could not be updated. Retry the extension update or close these settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key was saved, but the translation extension could not be updated. Retry the extension update or close these settings."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח נשמר, אבל תוסף התרגום לא עודכן. אפשר לנסות שוב לעדכן את התוסף או לסגור את ההגדרות."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密钥已保存，但无法更新翻译扩展。请重试更新扩展，或关闭这些设置。"
+          }
+        }
+      }
+    },
+    "The key could not be saved or verified. Reopen its settings and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key could not be saved or verified. Reopen its settings and try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לשמור או לאמת את המפתח. אפשר לפתוח שוב את הגדרות המפתח ולנסות שוב."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存或验证密钥。请重新打开其设置并重试。"
+          }
+        }
+      }
+    },
     "Select Model": {
       "extractionState": "manual",
       "localizations": {
@@ -12603,7 +12751,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחר מודל"
+            "value": "בחירת מודל"
           }
         },
         "zh-Hans": {
@@ -17636,7 +17784,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "LAN"
+            "value": "רשת מקומית"
           }
         }
       }
@@ -17682,7 +17830,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local"
+            "value": "מקומי"
           }
         }
       }
@@ -18096,7 +18244,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown"
+            "value": "לא ידוע"
           }
         }
       }
@@ -18257,7 +18405,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "🚀 **שילוב דגמים נרחב**  \\nמשלב בצורה חלקה למעלה מ-100 דגמי AI מ-20 ספקים מובילים, כולל Qwen, DeepSeek, ZhipuAI, Doubao, OpenAI, Gemini, xAI ועוד. תואם למנועי חיפוש בינה מלאכותית כמו Perplexity, EXA AI ו- Tavily - גישה חד פעמית ליכולות אינטליגנטיות מגוונות, מה שהופך AI באמת בהישג יד!\\n\\n💾 **תמיכה בדוגמניות מקומיות**  \\nתומך באופן מלא בדגמים מקומיים מבוססי GGUF ובשילוב LM Studio LAN. תיהנו מיכולות בינה מלאכותית עוצמתיות ללא גישה לאינטרנט, בכל זמן ובכל מקום - היכנסו בקלות לעידן של AI לא מקוון.\\n\\n🧠 **פרדיגמה חדשה של שיתוף פעולה בינה מלאכותית**  \\nהצגת תכונות \"צ'אט קבוצתי רב-מודלים\" ו\"לחצן התבוננות\" עבור זרימות עבודה משותפות של AI. שלב את החוזקות של דגמי מומחים מרובים, עם ספריות בקשות הניתנות להתאמה אישית לגישה מיידית - שיתוף הפעולה מעולם לא היה כה חכם ויעיל.\\n\\n🔗 **אינטראקציה בכל התרחישים**  \\nמיועד לטקסט, הבנת תמונה וחיפוש באינטרנט. תומך בהעלאת תמונות וקבצים מקומיים לאינטראקציה מולטי-מודאלית. תוך שילוב כלים כמו מפות, זיכרון ולוחות שנה, AI משתלבת במלואה בחיי היומיום הדיגיטליים שלך.\\n\\n🔍 **מנוע חיפוש מוטען**  \\nמשולב עם מספר ספקי חיפוש, הכולל אופטימיזציה של שאלות מודעות להקשר, שאילתות דו לשוניות והנחיות מבוססות תמונה. נתח קישורי אינטרנט, בנה מאגרי ידע אישיים וגשר על פערי מידע בקלות.\\n\\n👀 **רכזת בינה חזותית**  \\nממשק אינטראקציה תמונה אופטימלית עם זום פי 50, היפוך מצלמה, פנס, אור קדמי ועוד. מבין את כוונת התמונה, מגיב במהירות לשאלות המשך ותומך בפקודות מהירות מותאמות אישית - מביא את הראייה המופעלת על ידי בינה מלאכותית ישירות לקצות אצבעותיך.\\n\\n⚡ **כלי שירות מיידי**  \\nמציע תרגום, ליטוש וסיכום בזמן אמת. תומך ב-19 שפות, 12 צלילי כתיבה, 9 סגנונות עיצוב ו-3 אפשרויות אורך. עבד בקלות טקסטים ארוכים או תוכן אינטרנט - ניקוי אוטומטי הופך את זרימת העבודה שלך לחלקה ללא מאמץ.\\n\\n🎛️ **פרמטרים הניתנים להתאמה אישית**  \\nכוונן פרמטרים הליבה כמו טמפרטורת הדגימה, אורך התגובה המקסימלי ועומק ההקשר. הגדר פרופילי רקע למשתמש, ייבוא/ייצא היסטוריית צ'אט - מה שהופך תצורות מתקדמות לפשוטות וידידותיות למשתמש."
+            "value": "🚀 **שילוב מודלים נרחב**  \\nמשלב בצורה חלקה למעלה מ-100 מודלי AI מ-20 ספקים מובילים, כולל Qwen, DeepSeek, ZhipuAI, Doubao, OpenAI, Gemini, xAI ועוד. תואם למנועי חיפוש בינה מלאכותית כמו Perplexity, EXA AI ו- Tavily - גישה חד פעמית ליכולות אינטליגנטיות מגוונות, מה שהופך AI באמת בהישג יד!\\n\\n💾 **תמיכה במודלים מקומיים**  \\nתומך באופן מלא במודלים מקומיים מבוססי GGUF ובשילוב LM Studio LAN. תיהנו מיכולות בינה מלאכותית עוצמתיות ללא גישה לאינטרנט, בכל זמן ובכל מקום - היכנסו בקלות לעידן של AI לא מקוון.\\n\\n🧠 **פרדיגמה חדשה של שיתוף פעולה בינה מלאכותית**  \\nהצגת תכונות \"צ'אט קבוצתי רב-מודלים\" ו\"לחצן התבוננות\" עבור זרימות עבודה משותפות של AI. שלב את החוזקות של מודלים מומחים מרובים, עם ספריות בקשות הניתנות להתאמה אישית לגישה מיידית - שיתוף הפעולה מעולם לא היה כה חכם ויעיל.\\n\\n🔗 **אינטראקציה בכל התרחישים**  \\nמיועד לטקסט, הבנת תמונה וחיפוש באינטרנט. תומך בהעלאת תמונות וקבצים מקומיים לאינטראקציה מולטי-מודאלית. תוך שילוב כלים כמו מפות, זיכרון ולוחות שנה, AI משתלבת במלואה בחיי היומיום הדיגיטליים שלך.\\n\\n🔍 **מנוע חיפוש מוטען**  \\nמשולב עם מספר ספקי חיפוש, הכולל אופטימיזציה של שאלות מודעות להקשר, שאילתות דו לשוניות והנחיות מבוססות תמונה. נתח קישורי אינטרנט, בנה מאגרי ידע אישיים וגשר על פערי מידע בקלות.\\n\\n👀 **רכזת בינה חזותית**  \\nממשק אינטראקציה תמונה אופטימלית עם זום פי 50, היפוך מצלמה, פנס, אור קדמי ועוד. מבין את כוונת התמונה, מגיב במהירות לשאלות המשך ותומך בפקודות מהירות מותאמות אישית - מביא את הראייה המופעלת על ידי בינה מלאכותית ישירות לקצות אצבעותיך.\\n\\n⚡ **כלי שירות מיידי**  \\nמציע תרגום, ליטוש וסיכום בזמן אמת. תומך ב-19 שפות, 12 צלילי כתיבה, 9 סגנונות עיצוב ו-3 אפשרויות אורך. עבד בקלות טקסטים ארוכים או תוכן אינטרנט - ניקוי אוטומטי הופך את זרימת העבודה שלך לחלקה ללא מאמץ.\\n\\n🎛️ **פרמטרים הניתנים להתאמה אישית**  \\nכוונן פרמטרים הליבה כמו טמפרטורת הדגימה, אורך התגובה המקסימלי ועומק ההקשר. הגדר פרופילי רקע למשתמש, ייבוא/ייצא היסטוריית צ'אט - מה שהופך תצורות מתקדמות לפשוטות וידידותיות למשתמש."
           }
         }
       }
@@ -19367,7 +19515,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "⚠️ אין דגם רב-מודאלי זמין, אנא הוסף תחילה דגם המותאם לראייה בהגדרות."
+            "value": "⚠️ אין מודל זמין שמבין תמונות. אפשר להוסיף מודל כזה בהגדרות."
           }
         }
       }
@@ -19415,7 +19563,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "⚠️ התוכן שנוצר ריק, אנא נסה שוב!"
+            "value": "⚠️ לא התקבלה תשובה. אפשר לנסות שוב."
           }
         }
       }
@@ -19447,7 +19595,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "⚠️ אורך הפלט מגיע לאורך הפלט המקסימלי של הדגם! ניתן לאפס את אורך הפלט בפרמטרים של הדגם בפינה הימנית העליונה."
+            "value": "⚠️ התשובה הגיעה לאורך המרבי של המודל. אפשר לשנות את האורך בהגדרות המודל שבראש המסך."
           }
         }
       }
@@ -19575,7 +19723,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "העלה קובץ דגם מקומי (.gguf)"
+            "value": "העלאת קובץ של מודל מקומי (.gguf)"
           }
         }
       }
@@ -19607,7 +19755,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unsettled"
+            "value": "ללא הגדרה"
           }
         }
       }
@@ -19719,7 +19867,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Default Prompt Words"
+            "value": "שימוש בהנחיית ברירת המחדל"
           }
         }
       }
@@ -19751,7 +19899,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "For example: https://api.example.com/v1/chat/completions"
+            "value": "לדוגמה https://api.example.com/v1/chat/completions"
           }
         }
       }
@@ -19767,7 +19915,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supplier Name"
+            "value": "שם הספק"
           }
         }
       }
@@ -19815,7 +19963,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save Image"
+            "value": "שמירת התמונה"
           }
         }
       }
@@ -19831,7 +19979,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save Failed"
+            "value": "השמירה נכשלה"
           }
         }
       }
@@ -19982,7 +20130,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free"
+            "value": "חינם"
           }
         }
       }
@@ -20021,7 +20169,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy all"
+            "value": "העתקת הכול"
           }
         }
       }
@@ -20037,7 +20185,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close"
+            "value": "סגירה"
           }
         }
       }
@@ -20172,7 +20320,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Write to Health"
+            "value": "שמירה ביישום בריאות"
           }
         }
       }
@@ -20284,7 +20432,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete Translation"
+            "value": "מחיקת התרגום"
           }
         }
       }
@@ -20300,7 +20448,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete Information"
+            "value": "מחיקת חומר המקור"
           }
         }
       }
@@ -20380,7 +20528,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feature Support"
+            "value": "יכולות נתמכות"
           }
         }
       }
@@ -20892,7 +21040,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Location: %@"
+            "value": "מיקום: %@"
           }
         }
       }
@@ -20956,7 +21104,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note: %@"
+            "value": "הערה: %@"
           }
         }
       }
@@ -20988,7 +21136,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy code"
+            "value": "העתקת הקוד"
           }
         }
       }
@@ -21020,7 +21168,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Image"
+            "value": "העתקת התמונה"
           }
         }
       }
@@ -21212,7 +21360,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import Chat History"
+            "value": "ייבוא היסטוריית השיחה"
           }
         }
       }
@@ -21228,7 +21376,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importing Chat History Instructions"
+            "value": "הנחיות לייבוא היסטוריית השיחה"
           }
         }
       }
@@ -21244,7 +21392,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import Error"
+            "value": "שגיאה בייבוא"
           }
         }
       }
@@ -21260,7 +21408,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Export Chat History"
+            "value": "ייצוא היסטוריית השיחה"
           }
         }
       }
@@ -21308,7 +21456,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied"
+            "value": "הועתק"
           }
         }
       }
@@ -21404,7 +21552,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Written to Health"
+            "value": "נשמר ביישום בריאות"
           }
         }
       }
@@ -21420,7 +21568,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saved to Backpack"
+            "value": "נשמר בתיק הידע"
           }
         }
       }
@@ -21468,7 +21616,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "It is recommended to access its open platform to obtain the API key."
+            "value": "מומלץ לקבל מפתח API באתר המפתחים של הספק."
           }
         }
       }
@@ -21484,7 +21632,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "It is recommended to access its open platform to obtain the API key."
+            "value": "מומלץ לקבל מפתח API באתר המפתחים של הספק."
           }
         }
       }
@@ -21578,7 +21726,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current:"
+            "value": "ערך נוכחי:"
           }
         }
       }
@@ -21649,7 +21797,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thinking"
+            "value": "חשיבה"
           }
         }
       }
@@ -21665,7 +21813,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controllable Thinking Mode"
+            "value": "שליטה במצב החשיבה"
           }
         }
       }
@@ -21848,7 +21996,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take Photos"
+            "value": "צילום תמונה"
           }
         }
       }
@@ -21864,7 +22012,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הדרכה: אין כרגע ספקי דגמים גדולים מופעלים. לחץ על \"דגם\" למטה ולאחר מכן על \"מפתח דגם\" כדי להגדיר את מפתח הדגם הגדול ואת הסטטוס המופעל של הספק."
+            "value": "אין כרגע ספק פעיל. כדי להפעיל אחד, פותחים למטה את \"מודלים\" ואז את \"מפתחות\", מזינים מפתח ומפעילים את הספק."
           }
         }
       }
@@ -21992,7 +22140,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prompt Settings"
+            "value": "הגדרות ההנחיה"
           }
         }
       }
@@ -22216,7 +22364,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Tool Usage"
+            "value": "שימוש בכלים"
           }
         }
       }
@@ -22232,7 +22380,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Text Generation"
+            "value": "יצירת טקסט"
           }
         }
       }
@@ -22248,7 +22396,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Deep Thinking"
+            "value": "חשיבה מעמיקה"
           }
         }
       }
@@ -22264,7 +22412,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Visual Understanding"
+            "value": "הבנת תמונות"
           }
         }
       }
@@ -22280,7 +22428,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Document Text"
+            "value": "טקסט הקובץ"
           }
         }
       }
@@ -22296,7 +22444,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שגיאה בפורמט הקובץ. אנא בדוק אם הקובץ בפורמט הנכון לייצוא."
+            "value": "פורמט הקובץ אינו תואם לפורמט הייצוא."
           }
         }
       }
@@ -22312,7 +22460,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text"
+            "value": "טקסט"
           }
         }
       }
@@ -22440,7 +22588,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Custom Supplier"
+            "value": "הוספת ספק מותאם אישית"
           }
         }
       }
@@ -22584,7 +22732,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to Enable Vendor"
+            "value": "לא ניתן להפעיל את הספק"
           }
         }
       }
@@ -22616,7 +22764,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן לגשת להרשאות עבור הקובץ שנבחר."
+            "value": "אין הרשאה לגשת לקובץ שנבחר."
           }
         }
       }
@@ -22852,7 +23000,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "No models available. Please go to the models interface to enable a model."
+            "value": "אין עדיין מודל זמין. אפשר להפעיל מודל במסך המודלים."
           }
         }
       }
@@ -23040,7 +23188,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum Response Length"
+            "value": "אורך תשובה מרבי"
           }
         }
       }
@@ -23174,7 +23322,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "דגם לא ידוע"
+            "value": "מודל לא ידוע"
           }
         }
       }
@@ -23238,7 +23386,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "המודל המקומי עדיין בשלב הבדיקה ואינו תומך כרגע בפונקציות חזותיות, וייתכנו בעיות בפלט שיתוקנו ויוטבו בהמשך. אם אתה צריך למחוק אותו לאחר ההורדה, אתה יכול לעשות זאת ישירות מרשימת הדגמים, וגם הקבצים המקומיים יימחקו. קבצי המודל מגיעים מקהילת Mo Tower או Hugging Face, ותוכנה זו אינה לוקחת אחריות על תוצאות הפלט של הדגמים. אנא הורד באופן סביר בהתבסס על ביצועי המכשיר שלך; חריגה מהקיבולת של המכשיר שלך עלולה לגרום לקריסות או להקפאה."
+            "value": "המודל המקומי עדיין בשלב הבדיקה ואינו תומך כרגע בפונקציות חזותיות, וייתכנו בעיות בפלט שיתוקנו ויוטבו בהמשך. אם אתה צריך למחוק אותו לאחר ההורדה, אתה יכול לעשות זאת ישירות מרשימת המודלים, וגם הקבצים המקומיים יימחקו. קבצי המודל מגיעים מקהילת Mo Tower או Hugging Face, ותוכנה זו אינה לוקחת אחריות על תוצאות הפלט של המודלים. אנא הורד באופן סביר בהתבסס על ביצועי המכשיר שלך; חריגה מהקיבולת של המכשיר שלך עלולה לגרום לקריסות או להקפאה."
           }
         }
       }
@@ -23350,7 +23498,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read Information"
+            "value": "הצגת חומר המקור"
           }
         }
       }
@@ -23526,7 +23674,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שם הדגם כבר קיים, אנא שנה את השם ונסה שוב."
+            "value": "כבר יש מודל בשם הזה. צריך לבחור שם אחר ולנסות שוב."
           }
         }
       }
@@ -23622,7 +23770,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic Model Capability Detection"
+            "value": "זיהוי אוטומטי של יכולות המודל"
           }
         }
       }
@@ -23654,7 +23802,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מה צריך לשים לב לגבי דגמים?"
+            "value": "למה כדאי לשים לב לגבי מודלים?"
           }
         }
       }
@@ -23750,7 +23898,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Translating..."
+            "value": "התרגום מתבצע…"
           }
         }
       }
@@ -23766,7 +23914,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fetching model list..."
+            "value": "רשימת המודלים בטעינה…"
           }
         }
       }
@@ -23782,7 +23930,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requesting..."
+            "value": "הבקשה נשלחת…"
           }
         }
       }
@@ -23798,7 +23946,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "This operation will clear the current canvas content and cannot be undone."
+            "value": "כל תוכן הקנבס יימחק. אי אפשר לבטל את המחיקה."
           }
         }
       }
@@ -23830,7 +23978,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note: API fees may be incurred during automatic model capability detection."
+            "value": "שימו לב: בדיקה אוטומטית של יכולות המודל עשויה לעלות כסף."
           }
         }
       }
@@ -23862,7 +24010,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Failed"
+            "value": "הבדיקה נכשלה"
           }
         }
       }
@@ -23878,7 +24026,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Model"
+            "value": "בדיקת המודל"
           }
         }
       }
@@ -23894,7 +24042,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test Passed"
+            "value": "הבדיקה הצליחה"
           }
         }
       }
@@ -23926,7 +24074,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Message Quantity Limit"
+            "value": "מספר הודעות מרבי"
           }
         }
       }
@@ -23990,7 +24138,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add"
+            "value": "הוספה"
           }
         }
       }
@@ -24070,7 +24218,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a custom API provider that uses an API service compatible with the OpenAI format."
+            "value": "הוספת ספק מותאם אישית עם ממשק API תואם ל־OpenAI"
           }
         }
       }
@@ -24086,7 +24234,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear All"
+            "value": "ניקוי"
           }
         }
       }
@@ -24118,7 +24266,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear Chat History"
+            "value": "ניקוי היסטוריית השיחה"
           }
         }
       }
@@ -24230,7 +24378,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לחץ על השם או המקש כדי להגדיר את מפתח היצרן, והפעל את מתג היצרן כדי להשתמש בדגם היצרן."
+            "value": "כדי להתחבר, בוחרים ספק, מזינים את המפתח שלו ומפעילים את המתג."
           }
         }
       }
@@ -24326,7 +24474,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate Image"
+            "value": "יצירת תמונות"
           }
         }
       }
@@ -24342,7 +24490,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate Speech"
+            "value": "יצירת קול"
           }
         }
       }
@@ -24460,7 +24608,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עקב הצורך בהעתקת קבצי דגם, לאחר ההעלאה, תראה את הדגם המקומי שהועלה במאגר רק לאחר המתנה של זמן מה בהתאם לגודל הדגם שהועלה."
+            "value": "קובץ המודל מועתק אחרי ההעלאה, ולכן המודל המקומי יופיע ברשימה רק אחרי זמן מה, לפי גודלו."
           }
         }
       }
@@ -24476,7 +24624,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Canvas %@"
+            "value": "קנבס %@"
           }
         }
       }
@@ -24492,7 +24640,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מאה חוקרי בינה מלאכותית עומדים מנגד, ממתינים לפקודתך. בתור שומר החותם הקיסרי בעידן המודיעין, אתה תהיה עד לאסטרטגיות הגדולות שהציג קבינט המחשבה בתוך הגאות הגואה ביותר של כוח חישוב במאה ה-21. ואתה, החלוץ המצופה ביותר במהפכה הטכנולוגית של המאה הנוכחית, מוזמן באהבה על ידי האקדמיה לבינה מלאכותית לסקור את החוכמה של מאה דגמים. בחגיגה קוגניטיבית חסרת תקדים זו, הרשו לנו לחבר פרק חדש ששייך לכם בעידן הדיגיטלי!"
+            "value": "מאה חוקרי בינה מלאכותית עומדים מנגד, ממתינים לפקודתך. בתור שומר החותם הקיסרי בעידן המודיעין, אתה תהיה עד לאסטרטגיות הגדולות שהציג קבינט המחשבה בתוך הגאות הגואה ביותר של כוח חישוב במאה ה-21. ואתה, החלוץ המצופה ביותר במהפכה הטכנולוגית של המאה הנוכחית, מוזמן באהבה על ידי האקדמיה לבינה מלאכותית לסקור את החוכמה של מאה מודלים. בחגיגה קוגניטיבית חסרת תקדים זו, הרשו לנו לחבר פרק חדש ששייך לכם בעידן הדיגיטלי!"
           }
         }
       }
@@ -24508,7 +24656,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camera Selection"
+            "value": "בחירה מהגלריה"
           }
         }
       }
@@ -24636,7 +24784,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "האם אתה בטוח שאתה רוצה למחוק את הדגם הזה?"
+            "value": "למחוק את המודל הזה?"
           }
         }
       }
@@ -24716,7 +24864,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirm Clearing Chat History"
+            "value": "לנקות את היסטוריית השיחה?"
           }
         }
       }
@@ -24828,7 +24976,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "System Message Settings"
+            "value": "הגדרות הודעת המערכת"
           }
         }
       }
@@ -24883,7 +25031,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Approx. %lld tokens"
+            "value": "כ־%lld טוקנים"
           }
         }
       }
@@ -24899,7 +25047,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plain Text"
+            "value": "טקסט רגיל"
           }
         }
       }
@@ -24947,7 +25095,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue"
+            "value": "המשך"
           }
         }
       }
@@ -24979,7 +25127,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit System Role Message"
+            "value": "עריכת הודעת המערכת"
           }
         }
       }
@@ -25139,7 +25287,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Model"
+            "value": "עריכת המודל"
           }
         }
       }
@@ -25155,7 +25303,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Model Name"
+            "value": "עריכת שם המודל"
           }
         }
       }
@@ -25219,7 +25367,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Chat History"
+            "value": "עריכת היסטוריית השיחה"
           }
         }
       }
@@ -25379,7 +25527,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Translating..."
+            "value": "התרגום מתבצע…"
           }
         }
       }
@@ -25395,7 +25543,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Translation Content"
+            "value": "תרגום התוכן"
           }
         }
       }
@@ -25411,7 +25559,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Translation Failed"
+            "value": "התרגום נכשל"
           }
         }
       }
@@ -25443,7 +25591,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chat Record Management"
+            "value": "ניהול השיחות"
           }
         }
       }
@@ -25523,7 +25671,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic model capability detection"
+            "value": "זיהוי אוטומטי של יכולות המודל"
           }
         }
       }
@@ -25571,7 +25719,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Custom System Message"
+            "value": "הודעת מערכת מותאמת אישית"
           }
         }
       }
@@ -25619,7 +25767,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nutrition Card"
+            "value": "ערכים תזונתיים"
           }
         }
       }
@@ -25635,7 +25783,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete /v1/chat/completions"
+            "value": "השלמת הכתובת עם ‎/v1/chat/completions"
           }
         }
       }
@@ -25971,7 +26119,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אפשר את פונקציית החיפוש כדי לאפשר לדגמים להביא תוכן אינטרנט במהלך צ'אטים, ולשפר את איכות התגובה; הגדרות מותאמות אישית מאזנות את הצרכים שלך ועלויות האחזור שלך."
+            "value": "החיפוש מאפשר למודלים להביא תוכן מהאינטרנט במהלך השיחה ולשפר את התשובות. ההגדרות מאזנות בין הצורך לבין עלות החיפוש."
           }
         }
       }
@@ -26035,7 +26183,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set System Message"
+            "value": "הגדרת הודעת המערכת"
           }
         }
       }
@@ -26051,7 +26199,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not Supported"
+            "value": "הספק אינו תומך בכך כרגע"
           }
         }
       }
@@ -26083,7 +26231,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speech"
+            "value": "קול"
           }
         }
       }
@@ -26147,7 +26295,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generated by %@"
+            "value": "הקול נוצר באמצעות %@"
           }
         }
       }
@@ -26232,7 +26380,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note"
+            "value": "הסבר"
           }
         }
       }
@@ -26376,7 +26524,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Request URLs"
+            "value": "כתובת הבקשה (URL)"
           }
         }
       }
@@ -26456,7 +26604,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please enter the supplier name."
+            "value": "שם הספק"
           }
         }
       }
@@ -26584,7 +26732,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please enter the request URLs"
+            "value": "כתובת הבקשה"
           }
         }
       }
@@ -26623,7 +26771,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adjust Model Parameters"
+            "value": "הגדרות המודל"
           }
         }
       }
@@ -26639,7 +26787,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adjust Cumulative Probability"
+            "value": "הסתברות מצטברת"
           }
         }
       }
@@ -26655,7 +26803,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adjust Sampling Temperature"
+            "value": "טמפרטורת הדגימה"
           }
         }
       }
@@ -26806,7 +26954,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Input Tools"
+            "value": "כלי קלט"
           }
         }
       }
@@ -26918,7 +27066,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exit Edit Mode"
+            "value": "יציאה ממצב עריכה"
           }
         }
       }
@@ -26950,7 +27098,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select OCR Image Source"
+            "value": "בחירת מקור התמונה לזיהוי טקסט"
           }
         }
       }
@@ -27014,7 +27162,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select Export Format"
+            "value": "בחירת פורמט לייצוא"
           }
         }
       }
@@ -27078,7 +27226,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select System Prompts"
+            "value": "בחירת הנחיית מערכת"
           }
         }
       }
@@ -27276,7 +27424,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error"
+            "value": "שגיאה"
           }
         }
       }
@@ -27363,7 +27511,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verification Failed"
+            "value": "האימות נכשל"
           }
         }
       }
@@ -27441,7 +27589,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default System Message"
+            "value": "הודעת המערכת המוגדרת כברירת מחדל"
           }
         }
       }
@@ -27640,6 +27788,787 @@
           "stringUnit": {
             "state": "translated",
             "value": "מיומנויות"
+          }
+        }
+      }
+    },
+    "Sources": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקורות"
+          }
+        }
+      }
+    },
+    "Standard conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה רגילה"
+          }
+        }
+      }
+    },
+    "Research conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחת מחקר"
+          }
+        }
+      }
+    },
+    "Conversation presentation": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תצוגת השיחה"
+          }
+        }
+      }
+    },
+    "Some rich content could not be restored.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מהתוכן העשיר לא שוחזר."
+          }
+        }
+      }
+    },
+    "Form submitted": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטופס נשלח"
+          }
+        }
+      }
+    },
+    "Unable to clear chat history": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לנקות את היסטוריית השיחה"
+          }
+        }
+      }
+    },
+    "The conversation was not cleared. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה לא נוקתה. אפשר לנסות שוב."
+          }
+        }
+      }
+    },
+    "Search & Knowledge": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש וידע"
+          }
+        }
+      }
+    },
+    "Thinking & Planning": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשיבה ותכנון"
+          }
+        }
+      }
+    },
+    "Creative & Audio": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירה ושמע"
+          }
+        }
+      }
+    },
+    "Image Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות תמונה"
+          }
+        }
+      }
+    },
+    "Could not update capability": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון היכולת נכשל"
+          }
+        }
+      }
+    },
+    "Turn off tool use in this chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כיבוי השימוש בכלים בשיחה זו"
+          }
+        }
+      }
+    },
+    "Change model to disable image generation": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החלפת מודל כדי לכבות יצירת תמונות"
+          }
+        }
+      }
+    },
+    "Turn off %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כיבוי %@"
+          }
+        }
+      }
+    },
+    "MCP selection could not be updated.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון בחירת שרתי MCP נכשל."
+          }
+        }
+      }
+    },
+    "Close action center": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירת תפריט הפעולות"
+          }
+        }
+      }
+    },
+    "Agent Skills": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיומנויות סוכן"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירה"
+          }
+        }
+      }
+    },
+    "优化提示词": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיפור ההנחיה"
+          }
+        }
+      }
+    },
+    "插入": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספה"
+          }
+        }
+      }
+    },
+    "Sources: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מקורות: %lld"
+          }
+        }
+      }
+    },
+    "Some shared items couldn’t be read. Their original files were kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא חלק מהפריטים ששותפו. הקבצים המקוריים נשמרו."
+          }
+        }
+      }
+    },
+    "Shared file": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קובץ משותף"
+          }
+        }
+      }
+    },
+    "This item could not be loaded from the source app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לטעון את הפריט מהיישום המקורי."
+          }
+        }
+      }
+    },
+    "Earlier Shared Items": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריטים ששותפו בעבר"
+          }
+        }
+      }
+    },
+    "An earlier file link may no longer be available. The original record was kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ייתכן שהקישור הישן לקובץ כבר לא זמין. הרשומה המקורית נשמרה."
+          }
+        }
+      }
+    },
+    "Model": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל"
+          }
+        }
+      }
+    },
+    "碳水": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פחמימות"
+          }
+        }
+      }
+    },
+    "脂肪": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שומן"
+          }
+        }
+      }
+    },
+    "蛋白质": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלבון"
+          }
+        }
+      }
+    },
+    "能量": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אנרגיה"
+          }
+        }
+      }
+    },
+    "未找到标题为“%@”的知识文档": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצא מסמך בשם ״%@״ בתיק הידע"
+          }
+        }
+      }
+    },
+    "Starter Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמת היכרות"
+          }
+        }
+      }
+    },
+    "Beginner Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמת מתחילים"
+          }
+        }
+      }
+    },
+    "Basic Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמה בסיסית"
+          }
+        }
+      }
+    },
+    "Standard Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמה רגילה"
+          }
+        }
+      }
+    },
+    "Advanced Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמה מתקדמת"
+          }
+        }
+      }
+    },
+    "Academic Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמה אקדמית"
+          }
+        }
+      }
+    },
+    "Expert Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רמת מומחים"
+          }
+        }
+      }
+    },
+    "One Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורה אחת"
+          }
+        }
+      }
+    },
+    "Brief Style": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקצרה"
+          }
+        }
+      }
+    },
+    "Concise Style": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בתמצית"
+          }
+        }
+      }
+    },
+    "Moderate Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אורך בינוני"
+          }
+        }
+      }
+    },
+    "Expanded Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בהרחבה"
+          }
+        }
+      }
+    },
+    "Detailed Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בפירוט"
+          }
+        }
+      }
+    },
+    "Full Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסה מלאה"
+          }
+        }
+      }
+    },
+    "API Key not found": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצא מפתח API"
+          }
+        }
+      }
+    },
+    "请先选择或拍摄一张图片": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תחילה יש לבחור תמונה או לצלם תמונה חדשה"
+          }
+        }
+      }
+    },
+    "当前没有启用向量模型，请前往“设置-模型-向量模型”中启用向量模型。": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין מודל הטמעה פעיל. אפשר להפעיל מודל בהגדרות תחת מודלים ובחירה במודלי הטמעה."
+          }
+        }
+      }
+    },
+    "当前没有知识内容或知识内容没有进行向量化，请前往知识背包中添加知识内容并选择模型对其向量化。": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תוכן מוכן לחיפוש. אפשר להוסיף תוכן לתיק הידע ולבחור מודל הטמעה."
+          }
+        }
+      }
+    },
+    "未找到用户信息": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נמצאו פרטי המשתמש"
+          }
+        }
+      }
+    },
+    "Cheap": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זול"
+          }
+        }
+      }
+    },
+    "Moderate": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיר בינוני"
+          }
+        }
+      }
+    },
+    "Expensive": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יקר"
+          }
+        }
+      }
+    },
+    "添加失败: 无效的厂商": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוספה נכשלה כי הספק אינו תקין"
+          }
+        }
+      }
+    },
+    "添加失败: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההוספה נכשלה: %@"
+          }
+        }
+      }
+    },
+    "删除失败: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המחיקה נכשלה: %@"
+          }
+        }
+      }
+    },
+    "%@ 需要有效的 API Key，请前往设置中添加。": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להפעלת %@ נדרש מפתח API תקין. אפשר להוסיף מפתח בהגדרות."
+          }
+        }
+      }
+    },
+    "The credential record changed. Reopen its settings before saving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי המפתח השתנו. יש לפתוח שוב את ההגדרות לפני השמירה."
+          }
+        }
+      }
+    },
+    "The saved key could not be verified. Reopen these settings before trying again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אימות המפתח השמור נכשל. אפשר לפתוח שוב את ההגדרות ולנסות שנית."
+          }
+        }
+      }
+    },
+    "This key is not eligible for migration. Reopen its settings before trying again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אי אפשר להעביר את המפתח הזה. אפשר לפתוח שוב את ההגדרות ולנסות שנית."
+          }
+        }
+      }
+    },
+    "Thought for %.1f sec": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך החשיבה: %.1f שניות"
+          }
+        }
+      }
+    },
+    "Thought for %d min %.1f sec": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך החשיבה: %d דקות ו־%.1f שניות"
+          }
+        }
+      }
+    },
+    "Thought for %d hr %d min %.1f sec": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משך החשיבה: %d שעות, %d דקות ו־%.1f שניות"
+          }
+        }
+      }
+    },
+    "⚠️ Contains sensitive content!": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ התשובה כוללת תוכן רגיש"
+          }
+        }
+      }
+    },
+    "⚠️ Generated content is empty, please try again!": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ לא התקבלה תשובה. אפשר לנסות שוב."
+          }
+        }
+      }
+    },
+    "⚠️ Data synchronization failed: %@. This round of Q&A will not be synchronized.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ הסנכרון נכשל: %@. השאלה והתשובה לא יסונכרנו."
+          }
+        }
+      }
+    },
+    "Everything is brand new ✨": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה נוקתה ✨"
+          }
+        }
+      }
+    },
+    "自定义供应商": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספק מותאם אישית"
           }
         }
       }

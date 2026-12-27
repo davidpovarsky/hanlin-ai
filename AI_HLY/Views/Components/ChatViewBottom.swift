@@ -391,11 +391,12 @@ struct ChatViewBottom: View {
         selectedDocumentsCount: Int,
         selectedPromptsCount: Int,
         selectedCapabilitiesCount: Int = 0,
+        hasQuotation: Bool = false,
         isResponding: Bool = false
     ) -> Bool {
         guard !isResponding else { return false }
         let hasText = !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        return hasText || selectedImagesCount > 0 || selectedDocumentsCount > 0 || selectedPromptsCount > 0 || selectedCapabilitiesCount > 0
+        return hasText || hasQuotation || selectedImagesCount > 0 || selectedDocumentsCount > 0 || selectedPromptsCount > 0 || selectedCapabilitiesCount > 0
     }
 
     @ScaledMetric(relativeTo: .body) var size_16: CGFloat = 16
@@ -703,6 +704,7 @@ struct ChatViewBottom: View {
         ZStack(alignment: .bottom) {
             HStack {
                 Button(action: {
+                    guard !isResponding else { return }
                     // 遍历 selectedMessageIDs 删除对应消息
                     for id in selectedMessageIDs {
                         if let index = chatTemps.firstIndex(where: { $0.id == id }) {
@@ -850,7 +852,8 @@ struct ChatViewBottom: View {
     }
 
     private var hasComposerAccessories: Bool {
-        !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
+        chatRecord.quotationDraftData != nil
+            || !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
             || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty
             || !capabilityConfigurationsAreValid || !filteredCapabilitySuggestions.isEmpty
             || (showModelSuggestions && !filteredModels.isEmpty)
@@ -979,6 +982,7 @@ struct ChatViewBottom: View {
 
     private var attachmentOverheadHeightEstimate: CGFloat {
         var overhead: CGFloat = 0
+        if chatRecord.quotationDraftData != nil { overhead += 76 }
         if !selectedImages.isEmpty { overhead += 108 }
         if !selectedDocumentURLs.isEmpty { overhead += 58 }
         if !selectedURLs.isEmpty { overhead += 48 }
@@ -1070,6 +1074,14 @@ struct ChatViewBottom: View {
     // downstream composer host can position them without copying their state.
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
+            if let quotation = chatRecord.quotationDraft {
+                HanlinQuotationView(quotation: quotation) {
+                    chatRecord.quotationDraft = nil
+                    do { try context.save() } catch { print("Failed to remove the quotation: \(error)") }
+                }
+                .padding(.top, 12)
+                .padding(.horizontal, 12)
+            }
             imagePreviewSection
             documentPreviewSection
             linkPreviewSection
@@ -1507,6 +1519,7 @@ struct ChatViewBottom: View {
                         selectedDocumentsCount: selectedDocumentURLs.count,
                         selectedPromptsCount: selectedPrompts.count,
                         selectedCapabilitiesCount: attachedCapabilities.count,
+                        hasQuotation: chatRecord.quotationDraftData != nil,
                         isResponding: isResponding
                     ) && capabilityConfigurationsAreValid { onSendUser() }
                 },
@@ -1740,6 +1753,7 @@ struct ChatViewBottom: View {
                         || !selectedDocumentURLs.isEmpty
                         || !selectedPrompts.isEmpty
                         || !attachedCapabilities.isEmpty
+                        || chatRecord.quotationDraftData != nil
                         || !message.isEmpty {
                 let sendEnabled = Self.shouldEnableSend(
                     message: message,
@@ -1747,6 +1761,7 @@ struct ChatViewBottom: View {
                     selectedDocumentsCount: selectedDocumentURLs.count,
                     selectedPromptsCount: selectedPrompts.count,
                     selectedCapabilitiesCount: attachedCapabilities.count,
+                    hasQuotation: chatRecord.quotationDraftData != nil,
                     isResponding: isResponding
                 ) && capabilityConfigurationsAreValid
                 Button(action: onSendUser) {
@@ -1779,10 +1794,20 @@ struct ChatViewBottom: View {
     }
 
     /// Always the chosen model's own name and icon, never the assistant's name (owner decision).
-    @ViewBuilder
+    /// The buttons beside it need their touch size, so on iPhone a name such as "Claude4.5-Sonnet"
+    /// was cut a few points short. The capsule then gives up its own padding first.
     private func composerModelCapsuleLabel(isOpen: Bool, accent: Color) -> some View {
+        ViewThatFits(in: .horizontal) {
+            composerModelCapsule(isOpen: isOpen, accent: accent, spacing: 5, padding: 7, smallestScale: 0.8)
+            composerModelCapsule(isOpen: isOpen, accent: accent, spacing: 3, padding: 4, smallestScale: 0.75)
+        }
+    }
+
+    @ViewBuilder
+    private func composerModelCapsule(isOpen: Bool, accent: Color, spacing: CGFloat, padding: CGFloat,
+                                      smallestScale: CGFloat) -> some View {
         let model = modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil
-        HStack(spacing: 5) {
+        HStack(spacing: spacing) {
             if let model {
                 // The fixed frame keeps the icon at every width; only the name truncates.
                 switch HanlinComposerModelCapsule.icon(for: model) {
@@ -1803,7 +1828,7 @@ struct ChatViewBottom: View {
                     .foregroundStyle(accent)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(smallestScale)
                     .frame(maxWidth: 132, alignment: .leading)
             } else {
                 Image(systemName: "cpu")
@@ -1814,13 +1839,13 @@ struct ChatViewBottom: View {
                     .hanlinSecondaryForeground()
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(smallestScale)
             }
             Image(systemName: "chevron.up.chevron.down")
                 .font(HanlinTypography.fixed(size: 9, weight: .bold))
                 .foregroundStyle(accent.opacity(0.75))
         }
-        .padding(.horizontal, 7)
+        .padding(.horizontal, padding)
         .padding(.vertical, 5)
         .frame(minHeight: 28)
         .background(
@@ -1863,13 +1888,13 @@ struct ChatViewBottom: View {
             let userF = FetchDescriptor<UserInfo>()
             guard let u = try context.fetch(userF).first,
                   let m = u.chooseEmbeddingModel, !m.isEmpty else {
-                knowledgeAlertMessage = "当前没有启用向量模型，请前往“设置-模型-向量模型”中启用向量模型。"
+                knowledgeAlertMessage = String(localized: "当前没有启用向量模型，请前往“设置-模型-向量模型”中启用向量模型。", bundle: HanlinLocalization.bundle)
                 isEmbeddingModelError = true
                 return false
             }
             let kf = FetchDescriptor<KnowledgeChunk>()
             if try context.fetch(kf).isEmpty {
-                knowledgeAlertMessage = "当前没有知识内容或知识内容没有进行向量化，请前往知识背包中添加知识内容并选择模型对其向量化。"
+                knowledgeAlertMessage = String(localized: "当前没有知识内容或知识内容没有进行向量化，请前往知识背包中添加知识内容并选择模型对其向量化。", bundle: HanlinLocalization.bundle)
                 isEmbeddingModelError = false
                 return false
             }

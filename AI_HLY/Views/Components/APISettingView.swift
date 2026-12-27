@@ -77,6 +77,7 @@ struct APIKeysView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
+            HanlinSharedAccountsFailureSection()
             ForEach(sortedCompanies, id: \.company) { company, key in
                 HStack {
                     // 按钮部分：只有允许配置 API 的才可点击进入编辑界面
@@ -105,7 +106,10 @@ struct APIKeysView: View {
                             }
 
                             // 使用重载函数自动处理自定义供应商名称
-                            Text(getCompanyName(for: key))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(getCompanyName(for: key))
+                                HanlinSharedAccountBadge(provider: key)
+                            }
                             Spacer()
                             if isAPISettingAllowed(for: key) {
                                 Image(systemName: "key")
@@ -188,6 +192,38 @@ private struct EditKeyContent: View {
     @State private var inquiryResult: Double? = nil
     @State private var showModelManagement = false
     @State private var selectedTestModelName: String = ""
+    // Nil is the key of this app; otherwise the reference of a shared account.
+    @State private var accountReference: String?
+    @State private var savesToSharedAccounts = true
+    @State private var isSavingSharedAccount = false
+
+    private var sharedAccounts: HanlinExternalAccounts? { .current(for: modelContext.container) }
+    private var availableAccounts: [HanlinExternalAccount] { sharedAccounts?.accounts(forProvider: key.company) ?? [] }
+    private var canSave: Bool {
+        guard credentialDraft.isReadyToSave, !isSavingSharedAccount else { return false }
+        if let accountReference { return sharedAccounts?.account(accountReference) != nil }
+        // Leaving a shared account needs a key to use instead.
+        return key.externalCredentialReference == nil || key.hasPrivateCredential || credentialDraft.hasCredentialReplacement
+    }
+
+    /// The shared store takes protected addresses only, and LAN is an address of this device.
+    private var canShare: Bool {
+        sharedAccounts?.source.canAddAccounts == true && key.company != "LAN"
+            && key.credentialEndpoint?.scheme?.lowercased() == "https"
+    }
+
+    /// A key saved here earlier is copied only by this action, never by itself.
+    private var canCopyToSharedAccounts: Bool {
+        canShare && key.externalCredentialReference == nil && key.hasPrivateCredential && !key.isBuiltInCredentialMarker
+            && credentialDraft.loaded && !credentialDraft.hasCredentialReplacement && !credentialDraft.text.isEmpty
+    }
+
+    /// The key for a test or a model list, read when it is needed.
+    private func requestCredential() throws -> String {
+        guard let accountReference else { return credentialDraft.text }
+        return try HanlinAppProviderCredentials.shared.externalCredential(accountReference,
+            endpoint: key.credentialEndpoint, container: modelContext.container)
+    }
 
     private var isZh: Bool {
         Locale.preferredLanguages.first?.hasPrefix("zh") ?? true
@@ -283,12 +319,41 @@ private struct EditKeyContent: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
                 Section(header: Text("API Key", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
-                    SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: Binding(
-                        get: { credentialDraft.text },
-                        set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
-                    ))
-                    ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
-                        saveOrRetryCompactPublication(migrate: true)
+                    if !availableAccounts.isEmpty || key.externalCredentialReference != nil {
+                        Picker(HanlinExternalAccountText.string("account.picker"), selection: $accountReference) {
+                            Text(HanlinExternalAccountText.string("account.thisApp")).tag(String?.none)
+                            ForEach(availableAccounts) { account in
+                                Text(verbatim: account.displayName).tag(Optional(account.reference))
+                            }
+                            if let reference = key.externalCredentialReference, sharedAccounts?.account(reference) == nil {
+                                Text(HanlinExternalAccountText.string("account.removed")).tag(Optional(reference))
+                            }
+                        }
+                    }
+                    if accountReference != nil {
+                        Text(HanlinExternalAccountText.string("account.notice"))
+                            .font(HanlinTypography.footnote)
+                            .hanlinSecondaryForeground()
+                    } else {
+                        SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: Binding(
+                            get: { credentialDraft.text },
+                            set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
+                        ))
+                        if canShare, credentialDraft.hasCredentialReplacement {
+                            Toggle(HanlinExternalAccountText.string("account.share"), isOn: $savesToSharedAccounts)
+                        }
+                        if canCopyToSharedAccounts, let sharedAccounts, let endpoint = key.credentialEndpoint {
+                            Button(HanlinExternalAccountText.string("account.copy")) {
+                                saveToSharedAccounts(sharedAccounts, endpoint: endpoint)
+                            }
+                            .disabled(isSavingSharedAccount)
+                            Text(HanlinExternalAccountText.string("account.copyNotice"))
+                                .font(HanlinTypography.footnote)
+                                .hanlinSecondaryForeground()
+                        }
+                        ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
+                            saveOrRetryCompactPublication(migrate: true)
+                        }
                     }
                 }
                 // 自定义供应商或LAN供应商显示请求地址设置
@@ -395,14 +460,15 @@ private struct EditKeyContent: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(compactPublicationNeedsRetry ? String(localized: "Retry extension update", bundle: HanlinLocalization.bundle) : String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                        saveOrRetryCompactPublication()
+                        save()
                     }
-                    .disabled(!credentialDraft.isReadyToSave)
+                    .disabled(!canSave)
                 }
             }
             .credentialSaveAlert($credentialError)
             .onAppear {
                 if credentialDraft.recordID != key.persistentModelID {
+                    accountReference = key.externalCredentialReference
                     do { try credentialDraft.load(key) }
                     catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
                 }
@@ -416,8 +482,53 @@ private struct EditKeyContent: View {
                 }
             }
             .sheet(isPresented: $showModelManagement) {
-                ModelManagementView(apiKey: key, configurationOverride: .init(provider: key, credential: credentialDraft.text))
+                // Without an override the list reads the saved shared account at each request.
+                ModelManagementView(apiKey: key, configurationOverride: accountReference == nil
+                    ? .init(provider: key, credential: credentialDraft.text) : nil)
             }
+    }
+
+    private func save() {
+        do {
+            if let accountReference {
+                guard accountReference != key.externalCredentialReference else { return saveOrRetryCompactPublication() }
+                try sharedAccounts?.use(accountReference, for: key)
+                publishAfterAccountChange()
+            } else if canShare, savesToSharedAccounts, credentialDraft.hasCredentialReplacement,
+                      let sharedAccounts, let endpoint = key.credentialEndpoint {
+                saveToSharedAccounts(sharedAccounts, endpoint: endpoint)
+            } else if key.externalCredentialReference != nil, !credentialDraft.hasCredentialReplacement {
+                try sharedAccounts?.use(nil, for: key)
+                publishAfterAccountChange()
+            } else {
+                saveOrRetryCompactPublication()
+            }
+        } catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
+    }
+
+    /// The private key of this row, if it has one, stays where it is.
+    private func saveToSharedAccounts(_ sharedAccounts: HanlinExternalAccounts, endpoint: URL) {
+        let draft = HanlinExternalAccountDraft(provider: key.company, displayName: getCompanyName(for: key),
+            endpoint: endpoint, api: .init(rawValue: key.apiType.rawValue) ?? .openAI,
+            secret: credentialDraft.text.trimmingCharacters(in: .whitespacesAndNewlines))
+        isSavingSharedAccount = true
+        Task {
+            defer { isSavingSharedAccount = false }
+            do {
+                try await sharedAccounts.add(draft, for: key)
+                publishAfterAccountChange()
+            } catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
+        }
+    }
+
+    /// The account is saved already, so only the extension's file may still need a retry.
+    private func publishAfterAccountChange() {
+        do {
+            try credentialDraft.load(key)
+            accountReference = key.externalCredentialReference
+            compactPublicationNeedsRetry = true
+            saveOrRetryCompactPublication()
+        } catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
     }
     
     private func saveOrRetryCompactPublication(migrate: Bool = false) {
@@ -474,6 +585,14 @@ private struct EditKeyContent: View {
         isTesting = true
         testResult = nil
         testErrorMessage = nil
+        let credential: String
+        do { credential = try requestCredential() }
+        catch {
+            testResult = false
+            testErrorMessage = HanlinAppProviderCredentials.userMessage(for: error)
+            isTesting = false
+            return
+        }
         
         // 使用选中的模型，如果没有选中则使用第一个可用模型
         let modelToTest = selectedTestModelName.isEmpty 
@@ -482,7 +601,7 @@ private struct EditKeyContent: View {
         
         Task {
             let result = await testAIAPIWithModel(
-                apiKey: credentialDraft.text,
+                apiKey: credential,
                 requestURL: key.requestURL ?? "",
                 company: key.company ?? "",
                 modelName: modelToTest
@@ -499,8 +618,7 @@ private struct EditKeyContent: View {
         inquiryResult = nil
         Task {
             defer { isInquiring = false }
-            let token = credentialDraft.text
-            guard let company = key.company?.uppercased(), !token.isEmpty else { return }
+            guard let token = try? requestCredential(), let company = key.company?.uppercased(), !token.isEmpty else { return }
             do {
                 switch company {
                 case "DEEPSEEK":
@@ -609,6 +727,9 @@ struct AddCustomProviderForm: View {
     @State private var providerName: String = ""
     @State private var apiKey: String = ""
     @State private var requestURL: String = ""
+    // A provider is added once for all apps, so this starts on where the host allows it.
+    @State private var savesToSharedAccounts = true
+    @State private var isSavingSharedAccount = false
     @State private var showValidationError = false
     @State private var validationMessage = ""
 
@@ -636,7 +757,12 @@ struct AddCustomProviderForm: View {
 
             Section(header: Text("API Key", bundle: HanlinLocalization.bundle).hanlinHostSecondaryText()) {
                 SecureField(String(localized: "请输入 API 密钥", bundle: HanlinLocalization.bundle), text: $apiKey)
-                ProviderCredentialStorageNotice(canMigrate: false, performMigration: {})
+                if canShare {
+                    Toggle(HanlinExternalAccountText.string("account.share"), isOn: $savesToSharedAccounts)
+                }
+                if !canShare || !savesToSharedAccounts {
+                    ProviderCredentialStorageNotice(canMigrate: false, performMigration: {})
+                }
             }
 
             Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle)).hanlinHostSecondaryText()) {
@@ -676,7 +802,7 @@ struct AddCustomProviderForm: View {
                 Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
                     saveCustomProvider()
                 }
-                .disabled(!isFormValid)
+                .disabled(!isFormValid || isSavingSharedAccount)
             }
         }
         .alert(String(localized: "验证失败", bundle: HanlinLocalization.bundle), isPresented: $showValidationError) {
@@ -684,6 +810,12 @@ struct AddCustomProviderForm: View {
         } message: {
             Text(validationMessage)
         }
+    }
+
+    private var sharedAccounts: HanlinExternalAccounts? { .current(for: modelContext.container) }
+    /// The shared store takes protected addresses only; a local server stays in this app.
+    private var canShare: Bool {
+        sharedAccounts?.source.canAddAccounts == true && !requestURL.lowercased().hasPrefix("http://")
     }
 
     private var isFormValid: Bool {
@@ -736,6 +868,27 @@ struct AddCustomProviderForm: View {
         guard trimmedURL.hasPrefix("http://") || trimmedURL.hasPrefix("https://") else {
                 validationMessage = String(localized: "请求地址必须以 http:// 或 https:// 开头", bundle: HanlinLocalization.bundle)
             showValidationError = true
+            return
+        }
+
+        if canShare, savesToSharedAccounts, let sharedAccounts {
+            guard let endpoint = URL(string: trimmedURL), endpoint.host != nil else {
+                validationMessage = HanlinApplicationModelConfigurationError.invalidEndpoint.localizedDescription
+                showValidationError = true
+                return
+            }
+            isSavingSharedAccount = true
+            Task {
+                defer { isSavingSharedAccount = false }
+                do {
+                    try await sharedAccounts.add(.init(provider: nil, displayName: trimmedName,
+                        endpoint: endpoint, api: .openAI, secret: trimmedKey))
+                    isPresented = false
+                } catch {
+                    validationMessage = HanlinAppProviderCredentials.userMessage(for: error)
+                    showValidationError = true
+                }
+            }
             return
         }
 
@@ -2184,6 +2337,57 @@ private struct ProviderCredentialStorageNotice: View {
             if canMigrate {
                 Button(String(localized: "Move this key to Keychain", bundle: HanlinLocalization.bundle), action: performMigration)
             }
+        }
+    }
+}
+
+/// Says why the shared accounts are missing from the list. Empty when they were read.
+private struct HanlinSharedAccountsFailureSection: View {
+    @Environment(\.modelContext) private var modelContext
+
+    var body: some View {
+        if let accounts = HanlinExternalAccounts.current(for: modelContext.container),
+           let message = accounts.loadFailure?.errorDescription {
+            Section {
+                Label {
+                    Text(verbatim: message)
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle")
+                        .foregroundStyle(Color.hanlinHLOrange)
+                }
+                .font(HanlinTypography.footnote)
+                .accessibilityIdentifier("hanlin-shared-accounts-failure")
+                Button(HanlinExternalAccountText.string("list.retry")) {
+                    // The result shows here: the message goes away or stays.
+                    Task { try? await accounts.refresh() }
+                }
+            }
+        }
+    }
+}
+
+/// Marks a provider that uses a shared account, with the account's name. Empty otherwise.
+struct HanlinSharedAccountBadge: View {
+    let provider: APIKeys
+    @Environment(\.modelContext) private var modelContext
+
+    var body: some View {
+        if let reference = provider.externalCredentialReference {
+            let accounts = HanlinExternalAccounts.current(for: modelContext.container)
+            Label {
+                if let account = accounts?.account(reference) {
+                    Text(verbatim: account.displayName)
+                } else if accounts?.isLoaded == true {
+                    Text(HanlinExternalAccountText.string("account.removed"))
+                } else {
+                    Text(HanlinExternalAccountText.string("account.shared"))
+                }
+            } icon: {
+                Image(systemName: "person.2")
+                    .accessibilityLabel(HanlinExternalAccountText.string("account.shared"))
+            }
+            .font(HanlinTypography.caption)
+            .hanlinSecondaryForeground(or: .secondary)
         }
     }
 }

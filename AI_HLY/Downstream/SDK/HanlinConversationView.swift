@@ -1,3 +1,4 @@
+import AISDKProvider
 import HanlinLocalization
 import Foundation
 import HanlinHostContracts
@@ -11,6 +12,12 @@ extension EnvironmentValues {
     /// Nil outside a hosted chat, where the application guides model setup.
     @Entry var hanlinHostedModelReady: Bool? = nil
     @Entry var hanlinSourceOpener: HanlinSourceOpener? = nil
+    @Entry var hanlinConversationBar: HanlinConversationBar? = nil
+}
+
+struct HanlinConversationBar {
+    let assistantName: String
+    let combinesOptions: Bool
 }
 
 /// A link or source the reader tapped in a chat. A plain link has only its URL.
@@ -61,6 +68,16 @@ public extension View {
     @MainActor
     func hanlinOpenSource(_ handler: @escaping @MainActor (HanlinTappedSource) -> Bool) -> some View {
         modifier(HanlinSourceHandlerModifier(handler: handler))
+    }
+
+    /// Lets the chat's own bar be the host's only one. The assistant's name heads it, and
+    /// the chat's title stands under it once the chat has a real one. The host adds its
+    /// buttons with an ordinary `toolbar` around the conversation.
+    ///
+    /// - Parameter combinesOptions: moves the model and history options into the "…" menu,
+    ///   for a narrow column where a further button would leave no room for the name.
+    func hanlinConversationBar(assistantName: String, combinesOptions: Bool = false) -> some View {
+        environment(\.hanlinConversationBar, .init(assistantName: assistantName, combinesOptions: combinesOptions))
     }
 }
 
@@ -203,6 +220,33 @@ private struct HanlinConnectModelRow: View {
 enum HanlinHostedText {
     static func string(_ key: String.LocalizationValue) -> String {
         String(localized: key, table: "HostedConversations", bundle: HanlinLocalization.bundle)
+    }
+
+    /// Foundation describes a Swift error that has no text of its own by its type and number,
+    /// such as "HanlinHostSchemaValidation.Failure error 2", which tells a reader nothing.
+    static func message(for error: any Error) -> String {
+        if let text = providerRefusal(error) { return text }
+        if let text = (error as? any LocalizedError)?.errorDescription { return text }
+        // Errors of the system, such as no connection, have a localized text.
+        if error is any CustomNSError || type(of: error) is NSError.Type { return error.localizedDescription }
+        return string("Something went wrong inside the app. You can try again.")
+    }
+
+    /// Providers answer in English, and some repeat a part of the key they refused.
+    private static func providerRefusal(_ error: any Error) -> String? {
+        guard let call = error as? APICallError else {
+            // A request that was tried more than once arrives inside another error.
+            return (error as? any AISDKError)?.cause.flatMap(providerRefusal)
+        }
+        switch call.statusCode {
+        case 401?, 403?: return string("The provider did not accept the key. Check the account on the providers screen.")
+        case 402?: return string("The provider's account has no credit left.")
+        case 404?: return string("This model is not available from the provider. Another model can be chosen.")
+        case 429?: return string("The provider is limiting requests right now. You can try again in a little while.")
+        case let code? where code >= 500: return string("The provider's service is not available right now. You can try again.")
+        // Any other answer is about the request itself, and only the provider can explain it.
+        default: return nil
+        }
     }
 }
 

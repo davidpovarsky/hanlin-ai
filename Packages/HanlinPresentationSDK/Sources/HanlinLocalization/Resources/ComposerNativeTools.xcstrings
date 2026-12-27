@@ -318,6 +318,314 @@
           }
         }
       }
+    },
+    "This capability changed. Select it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היכולת השתנתה. יש לבחור אותה מחדש."
+          }
+        }
+      }
+    },
+    "The selected action is no longer available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה שנבחרה כבר לא זמינה."
+          }
+        }
+      }
+    },
+    "The configuration version changed. Select it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת ההגדרות השתנתה. יש לבחור מחדש."
+          }
+        }
+      }
+    },
+    "This capability does not accept composer configuration.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אי אפשר להגדיר את היכולת הזו בשורת הכתיבה."
+          }
+        }
+      }
+    },
+    "Unsupported composer configuration version.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסת ההגדרות של שורת הכתיבה אינה נתמכת."
+          }
+        }
+      }
+    },
+    "At least one configuration panel is required.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש לפחות לוח הגדרות אחד."
+          }
+        }
+      }
+    },
+    "Panel identifiers must be nonempty and unique.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכל לוח נדרש מזהה ייחודי שאינו ריק."
+          }
+        }
+      }
+    },
+    "A configuration panel needs a title.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חסרה כותרת ללוח ההגדרות."
+          }
+        }
+      }
+    },
+    "A configuration panel needs fields or a host view.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לוח ההגדרות צריך לכלול שדות או תצוגה מהיישום."
+          }
+        }
+      }
+    },
+    "The custom view identifier must be nonempty.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חסר מזהה לתצוגה המותאמת אישית."
+          }
+        }
+      }
+    },
+    "Configuration field keys must be nonempty and unique across panels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכל שדה נדרש מפתח ייחודי בכל הלוחות."
+          }
+        }
+      }
+    },
+    "A configuration field needs a title.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חסרה כותרת לשדה בהגדרות."
+          }
+        }
+      }
+    },
+    "Configuration bounds must be finite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גבולות הטווח חייבים להיות מספרים סופיים."
+          }
+        }
+      }
+    },
+    "Configuration bounds must be ordered.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגבול התחתון גדול מהגבול העליון."
+          }
+        }
+      }
+    },
+    "A selection field needs catalog options.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חסרות אפשרויות לבחירה מהרשימה."
+          }
+        }
+      }
+    },
+    "Option identifiers must be nonempty and unique, with a title.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכל אפשרות נדרשים מזהה ייחודי וכותרת."
+          }
+        }
+      }
+    },
+    "Composer configuration must be an object.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבנה ההגדרות של שורת הכתיבה אינו תקין."
+          }
+        }
+      }
+    },
+    "This configuration field is not declared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השדה הזה לא הוגדר."
+          }
+        }
+      }
+    },
+    "Enter text.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש טקסט."
+          }
+        }
+      }
+    },
+    "Choose on or off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור בין פעיל לכבוי."
+          }
+        }
+      }
+    },
+    "Choose an available option.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור אפשרות זמינה."
+          }
+        }
+      }
+    },
+    "Choose catalog options.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור אפשרויות מהרשימה."
+          }
+        }
+      }
+    },
+    "Choose at least one option.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור לפחות אפשרות אחת."
+          }
+        }
+      }
+    },
+    "The selection contains an unavailable or duplicate option.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחת האפשרויות שנבחרו כפולה או לא זמינה."
+          }
+        }
+      }
+    },
+    "Choose a valid map location and a positive radius.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרשים מיקום תקין במפה ורדיוס גדול מאפס."
+          }
+        }
+      }
+    },
+    "The radius is below the allowed minimum.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרדיוס קטן מהמינימום המותר."
+          }
+        }
+      }
+    },
+    "The radius is above the allowed maximum.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרדיוס גדול מהמקסימום המותר."
+          }
+        }
+      }
+    },
+    "The location contains an undeclared field.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרטי המיקום כוללים שדה שלא הוגדר."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

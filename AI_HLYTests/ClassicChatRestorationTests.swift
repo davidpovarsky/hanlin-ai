@@ -164,6 +164,49 @@ struct ClassicChatRestorationTests {
         #expect(evidenceAcc.items.count == 2)
     }
 
+    @Test
+    func retryFromAnotherScreenPreservesTheRunningAnswer() throws {
+        let container = try makeInMemoryContainer()
+        let context = container.mainContext
+        let id = UUID()
+        let record = ChatRecords(id: id, name: "Retry", type: "chat")
+        context.insert(record)
+        let question = ChatMessages(role: "user", text: "Question", record: record)
+        let answer = ChatMessages(role: "assistant", text: "Partial answer", record: record)
+        context.insert(question)
+        context.insert(answer)
+        try context.save()
+        var rows = [question, answer]
+        var history = rows
+        #expect(ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: answer, chatTemps: &history))
+        let writer = try HanlinConversationRunLease.acquire(container: container, conversationID: id)
+        defer { writer.release() }
+        let observed = try #require(HanlinConversationRunLease.current(container: container, conversationID: id))
+        #expect(observed === writer)
+        #expect(throws: (any Error).self) {
+            try ChatTurnStateOperations.admitTurn(conversationID: id, context: context,
+                chatTemps: &rows, retryHistory: history)
+        }
+        #expect(rows.map(\.id) == [question.id, answer.id])
+        #expect(!context.hasChanges)
+        #expect(try context.fetchCount(FetchDescriptor<ChatMessages>()) == 2)
+
+        var stops = 0
+        writer.onRevoke { stops += 1 }
+        observed.requestHostedStop()
+        #expect(stops == 0)
+        writer.onRevoke(allowsHostedStop: true) { stops += 1; writer.release() }
+        observed.requestHostedStop()
+        #expect(stops == 1)
+        #expect(HanlinConversationRunLease.current(container: container, conversationID: id) == nil)
+        let replacement = try ChatTurnStateOperations.admitTurn(conversationID: id, context: context,
+            chatTemps: &rows, retryHistory: history)
+        defer { replacement.release() }
+        #expect(rows.map(\.id) == [question.id])
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<ChatMessages>()) == 1)
+    }
+
     // MARK: - 3. retryReplacesFailedAssistantGroupWithoutDuplicateBubbles
 
     @Test("3. Retry cleans up failed assistant, search, error, and info rows for the retried turn without duplicate bubbles")
@@ -2000,5 +2043,17 @@ struct ClassicChatRestorationTests {
 
         #expect(legacyMessage.toolContent == "[calculator]\nResult: 42")
         #expect(legacyMessage.toolName == "calculator")
+    }
+
+    // Upstream asks a separate vision model to describe the picture. A hosted chat has none, and the reader got a Chinese database error.
+    @Test("A picture sent without a vision model is refused in plain words")
+    func pictureWithoutAVisionModelIsRefusedInPlainWords() async throws {
+        let container = try makeInMemoryContainer()
+        container.mainContext.insert(UserInfo())
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).image { _ in }
+        do {
+            _ = try await SystemOptimizer(context: container.mainContext).supportPhoto(inputImage: image)
+            Issue.record("The picture was accepted")
+        } catch HanlinConversationControllerError.modelCannotReadImages {}
     }
 }
