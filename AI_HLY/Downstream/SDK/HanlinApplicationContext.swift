@@ -49,7 +49,9 @@ public final class HanlinApplicationContext {
         let existing = try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
         guard existing.count <= 1 else { throw HanlinApplicationError.duplicateConversation(id) }
         try validate()
+        let originalRow: ChatRecords
         if let record = existing.first {
+            originalRow = record
             // Never adopt another host's row merely because its UUID matches.
             guard record.hostedScopeDigest == digest else { throw HanlinHostError.staleContext }
             // Not identity: the model's history lives in one place. Opening it
@@ -65,13 +67,14 @@ public final class HanlinApplicationContext {
             }
         } else {
             do {
-                _ = try HanlinConversationCreation.create(in: context, conversationID: id,
+                originalRow = try HanlinConversationCreation.create(in: context, conversationID: id,
                     hostedScopeDigest: digest, hostedHistoryIsExternal: store != nil)
             } catch HanlinApplicationError.noChatModelReady {
                 // An empty catalog must still admit the original composer and
                 // picker. Provider readiness is checked again by the real send.
                 let row = ChatRecords(id: id, name: HanlinConversationCreation.defaultTitle,
                     type: "chat", lastEdited: Date(), useModel: -1)
+                originalRow = row
                 row.hostedScopeDigest = digest
                 row.hostedHistoryIsExternal = store != nil
                 context.insert(row)
@@ -82,7 +85,7 @@ public final class HanlinApplicationContext {
         try validate()
         guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
         let quotationPlacement = try placeQuotation(initialQuotation, in: id)
-        let mount = HanlinHostedConversation(application: self, session: session, store: store,
+        let mount = HanlinHostedConversation(application: self, session: session, originalRow: originalRow, store: store,
             initialDraft: initialDraft, initialQuotationPlacement: quotationPlacement, messageAction: messageAction, validate: validate, services: services)
         hostedConversations[id] = mount
         return mount
@@ -350,6 +353,7 @@ public final class HanlinHostedConversation {
     }
     let draftMedia = DraftMedia()
 
+    private let originalRow: ChatRecords
     private var initialDraft: String?
     private var composerHasOpened = false
     @ObservationIgnored private var currentDraft: HanlinComposerDraft?
@@ -357,22 +361,25 @@ public final class HanlinHostedConversation {
     /// The incoming screen may appear before dismissal or the delayed save.
     /// Copy the live draft so late editor callbacks only affect the old screen.
     func claimDraft(_ incoming: HanlinComposerDraft) {
+        guard !revoked else { return }
         if let currentDraft, currentDraft !== incoming {
             incoming.text = currentDraft.text
             incoming.capabilityAttachments = currentDraft.capabilitySnapshot
         }
         currentDraft = incoming
+        originalRow.hostedDraftOwnerID = incoming.snapshot.ownerID
     }
 
     func ownsDraft(_ draft: HanlinComposerDraft) -> Bool { currentDraft === draft }
 
-    fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
+    fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession, originalRow: ChatRecords,
         store: (any HanlinConversationStore)?, initialDraft: String?, initialQuotationPlacement: InitialDraftPlacement,
         messageAction: HanlinHostedMessageAction?,
         validate: @escaping @MainActor () throws -> Void,
         services: @escaping HanlinApplicationHostServicesFactory) {
         self.application = application
         self.session = session
+        self.originalRow = originalRow
         self.store = store
         let draft = initialDraft.flatMap {
             $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0
@@ -411,7 +418,9 @@ public final class HanlinHostedConversation {
     /// chat is open again on another screen, that save would erase the new draft.
     /// Even on one mount the two screens have distinct composer objects.
     func acceptsDraft(from screen: HanlinHostedConversation?, draft: HanlinComposerDraft? = nil) -> Bool {
-        screen?.currentDraft === draft && (screen === self || !composerHasOpened)
+        guard let screen, screen.originalRow === originalRow, screen.currentDraft === draft,
+              screen === self || !composerHasOpened else { return false }
+        return originalRow.hostedDraftOwnerID == draft?.snapshot.ownerID
     }
 
     func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {
@@ -432,8 +441,23 @@ public final class HanlinHostedConversation {
         HanlinConversationRunLease.revoke(container: application.modelContainer, conversationID: session.conversationID)
         drain = Task { @MainActor [self, owner] in
             defer { self.application.retire(self) }
-            try await owner?.invalidateAndDrain()
+            do { try await owner?.invalidateAndDrain() }
+            catch {
+                try? saveClosingDraft()
+                throw error
+            }
+            try saveClosingDraft()
         }
+    }
+
+    // The next session can read this row before the outgoing screen's onDisappear.
+    private func saveClosingDraft() throws {
+        guard let draft = currentDraft, acceptsDraft(from: self, draft: draft) else { return }
+        let context = application.modelContainer.mainContext
+        try HanlinConversationMutation.requireOriginal(originalRow, in: context)
+        guard originalRow.id == session.conversationID, originalRow.input != draft.text else { return }
+        originalRow.input = draft.text
+        try context.save()
     }
 
     public func revokeAndDrain() async throws {

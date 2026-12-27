@@ -56,6 +56,8 @@ class ChatRecords {
     var icon: String?                 // 存储图标名称
     var color: String?                // 颜色的名称
     var input: String? = ""           // 正在输入
+    // Remember the last composer even after its mount leaves the registry.
+    @Transient var hostedDraftOwnerID: UUID? = nil
     var useModel: Int? = -1           // Legacy catalog index, retained for existing stores.
     /// Stable original model identity. Nil preserves the legacy selection until its next write.
     var selectedModelID: UUID? = nil

@@ -854,6 +854,8 @@ struct ChatView: View {
             HanlinModelCatalogObserver(onChange: refreshModelCatalog)
         }
         .onAppear {
+            // A late appearance of the closing screen must not claim a replacement session.
+            guard hostedMount?.isOpen != false else { return }
             #if HANLIN_A2UI_POC
             if a2uiPresentation == nil { a2uiPresentation = HanlinA2UIAppPresentation() }
             agentSessionOwner.presentation = a2uiPresentation

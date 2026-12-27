@@ -3,6 +3,11 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, closing a hosted chat before its draft saves
+- A new session could open before the previous screen saved its last edits. Draining now saves the claimed text, including an intentional clear, to the original row before releasing the chat.
+- Keep the last composer ID in memory on that row so an older screen cannot overwrite the next draft after both sessions close. A late appearance cannot take over a new session.
+- Tests in `drainingBeforeDisappearanceSavesTheClaimedDraft` and `retiringTheNextSessionDoesNotRestoreTheOldWriter`.
+
 ## 2026-12-27, a picture sent to a model that cannot read it
 - The question failed with an untranslated Chinese database error, because a hosted chat has no separate vision model. It now says that this model cannot read pictures and what to do.
 - Keep the description by a vision model when one is set. The question and the picture stay in the chat for a retry.

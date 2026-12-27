@@ -923,6 +923,55 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func drainingBeforeDisappearanceSavesTheClaimedDraft() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try open(id)
+        let draft = HanlinComposerDraft()
+        first.claimDraft(draft)
+        draft.text = first.openComposer(savedDraft: "", hasAttachments: false)
+        let lines = (1...8).map { "שורה \($0)" }.joined(separator: "\n")
+        draft.text = lines
+        try await first.revokeAndDrain()
+
+        let reader = ModelContext(application.modelContainer)
+        let saved = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        #expect(saved.first?.input == lines)
+        let next = try open(id, book: "second")
+        #expect(next.acceptsDraft(from: first, draft: draft))
+        let incoming = HanlinComposerDraft(text: try application.record(id).input ?? "")
+        next.claimDraft(incoming)
+        incoming.text = next.openComposer(savedDraft: incoming.text, hasAttachments: false)
+        #expect(incoming.text == lines)
+        #expect(!next.acceptsDraft(from: first, draft: draft))
+        incoming.text = ""
+        try await next.revokeAndDrain()
+        #expect(try application.record(id).input == "")
+    }
+
+    @Test
+    func retiringTheNextSessionDoesNotRestoreTheOldWriter() async throws {
+        defer { try? removeRows() }
+        let id = UUID(), first = try open(id)
+        let empty = HanlinComposerDraft()
+        first.claimDraft(empty)
+        _ = first.openComposer(savedDraft: "", hasAttachments: false)
+        try await first.revokeAndDrain()
+        #expect(first.acceptsDraft(from: first, draft: empty))
+
+        let next = try open(id)
+        let draft = HanlinComposerDraft()
+        next.claimDraft(draft)
+        _ = next.openComposer(savedDraft: "", hasAttachments: false)
+        draft.text = "newer"
+        try await next.revokeAndDrain()
+        // With no registered mount, canWriteDraft falls back to the screen's own mount.
+        #expect(!first.acceptsDraft(from: first, draft: empty))
+        first.claimDraft(empty)
+        #expect(next.acceptsDraft(from: next, draft: draft))
+        #expect(try application.record(id).input == "newer")
+    }
+
+    @Test
     func movingBeforeTheDelayedSaveTransfersDraftOwnership() async throws {
         defer { try? removeRows() }
         let id = UUID(), mount = try open(id)
