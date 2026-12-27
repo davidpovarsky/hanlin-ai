@@ -50,3 +50,8 @@ The server exposed only /mcp, used opaque names and assumed a local namespace ac
 the iTorah identity. Expose registered product routes and aliases, match exact account-authorized
 device grants and use collision-safe catalog names. Keep per-request introspection, authorization
 before dispatch and result delivery, original action IDs, pagination and legacy Lorvex Cloud.
+
+## 2026-12-27 · Live device enrollment
+Introspection already guarded dispatch and result delivery, but a caching intermediary
+could return an earlier enrollment. Explicitly bypass caching on every check. Preserve
+the live authority lookup on queued and in-flight calls and the existing grant checks.

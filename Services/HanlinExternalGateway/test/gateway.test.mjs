@@ -798,3 +798,20 @@ test('two devices with different effects under one alias have distinct names', a
   assert.equal(new Set(tools.map(tool => tool.name)).size, 3);
   assert.equal(tools.filter(tool => tool.name.startsWith('machberet__document.read__')).length, 2);
 });
+
+test('device enrollment is read live at each grant check, including after revocation', async () => {
+  let enabled = true;
+  const verify = createIntrospectionVerifier({
+    issuer, resource, introspectionURL: issuer + '/introspect',
+    clientID: 'fixture', clientSecret: randomUUID(),
+    fetchImpl: async (_url, params) => {
+      assert.equal(params.cache, 'no-store');
+      assert.equal(params.headers['cache-control'], 'no-cache, no-store');
+      return Response.json(enabled ? claims() : { active: false });
+    }
+  });
+  const access = randomUUID();
+  assert.equal((await verify(access)).subject, 'user-a');
+  enabled = false;
+  await assert.rejects(verify(access), { code: 'invalid_token' });
+});

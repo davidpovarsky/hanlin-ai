@@ -22,8 +22,8 @@ export function createIntrospectionVerifier({ issuer, resource, introspectionURL
     let response;
     try {
       response = await fetchImpl(endpoint, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
-        headers: { authorization, 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+        method: 'POST', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
+        headers: { authorization, 'cache-control': 'no-cache, no-store', 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
         body: new URLSearchParams({ token, token_type_hint: 'access_token' })
       });
     } catch { fail('authorization_unavailable', 503); }
