@@ -36,29 +36,21 @@ struct APIKeysView: View {
     // 新增自定义供应商状态
     @State private var showAddCustomProvider = false
     
-    // 按完整拼音排序 APIKeys（过滤掉 LOCAL、HANLIN、HANLIN_OPEN 类型）
-    private var sortedApiKeys: [APIKeys] {
-        apiKeys
-            .filter {
-                let company = ($0.company ?? "").uppercased()
-                return company != "LOCAL" && company != "HANLIN" && company != "HANLIN_OPEN"
-            }
-            .sorted { key1, key2 in
-                let pinyin1 = getPinyin(for: getCompanyName(for: key1))
-                let pinyin2 = getPinyin(for: getCompanyName(for: key2))
-                return pinyin1 < pinyin2
-            }
+    // The names are ordered and the keys are checked off the main actor. Neither waits for the other.
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var providerIDs: [PersistentIdentifier] = []
+    @State private var keyPresence: HanlinCredentialProbe.Result?
+
+    private var providerOrder: HanlinProviderOrder {
+        HanlinProviderOrder(apiKeys, in: modelContext)
     }
 
-    // 获取唯一厂商，并按完整拼音排序
+    private var keyProbe: HanlinCredentialProbe? {
+        scenePhase == .active ? HanlinCredentialProbe(apiKeys, in: modelContext) : nil
+    }
+
     private var sortedCompanies: [(company: String, key: APIKeys)] {
-        let uniqueCompanies = Dictionary(grouping: apiKeys, by: { $0.company })
-            .compactMapValues { $0.first } // 每个厂商只取一条数据
-        return uniqueCompanies.values.sorted { key1, key2 in
-            let pinyin1 = getPinyin(for: getCompanyName(for: key1))
-            let pinyin2 = getPinyin(for: getCompanyName(for: key2))
-            return pinyin1 < pinyin2
-        }.map { ( ($0.company ?? "Unknown"), $0) }
+        HanlinProviderOrder.rows(providerIDs, from: apiKeys, in: modelContext)
     }
     
     var body: some View {
@@ -78,7 +70,7 @@ struct APIKeysView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
-            ForEach(sortedCompanies, id: \.company) { company, key in
+            ForEach(sortedCompanies, id: \.key.persistentModelID) { company, key in
                 HStack {
                     // 按钮部分：只有允许配置 API 的才可点击进入编辑界面
                     Button {
@@ -129,10 +121,18 @@ struct APIKeysView: View {
                         .labelsHidden()
                         .tint(.hanlinHLBlue)
                         // 当 API Key 无效时，不允许通过 Toggle 开启厂商
-                        .disabled(!hasValidAPIKey(for: key))
+                        .disabled(keyPresence?.presence(of: key, in: modelContext).isNonempty != true)
                     }
                 }
             }
+        }
+        .task(id: providerOrder) {
+            guard let ids = try? await providerOrder.sortedIDs(), !Task.isCancelled else { return }
+            providerIDs = ids
+        }
+        .task(id: keyProbe) {
+            guard let keyProbe, let result = try? await keyProbe.resolve(), !Task.isCancelled else { return }
+            keyPresence = result
         }
         .navigationTitle(String(localized: "模型厂商", bundle: HanlinLocalization.bundle))
         .toolbar {
@@ -524,6 +524,7 @@ extension APIKeysView {
     // MARK: - 厂商隐藏/显示处理
     /// 处理厂商开关逻辑，并增加加载状态
     private func toggleVendor(key: APIKeys, company: String, newValue: Bool) {
+        guard key.modelContext === modelContext, !key.isDeleted else { return }
         loadingCompany = company
         if !newValue {
             // 关闭厂商
@@ -555,14 +556,6 @@ extension APIKeysView {
                 print("保存失败: \(error.localizedDescription)")
             }
         }
-    }
-    
-    /// 将文本转换为拼音（大写），用于排序
-    private func getPinyin(for text: String) -> String {
-        let mutableString = NSMutableString(string: text) as CFMutableString
-        CFStringTransform(mutableString, nil, kCFStringTransformToLatin, false)
-        CFStringTransform(mutableString, nil, kCFStringTransformStripDiacritics, false)
-        return (mutableString as String).uppercased()
     }
     
     /// 更新 AllModels 与 ModelsInfo 数据库中该厂商的所有模型的 isHidden 状态

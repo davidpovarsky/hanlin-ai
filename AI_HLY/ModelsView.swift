@@ -45,8 +45,10 @@ struct ModelsView: View {
     // MARK: - 筛选与排序
     var filteredModels: [AllModels] {
         // 1. 根据 API Key 可见性筛选
-        let visibleCompanies = Set(apiKeys.filter { !$0.isHidden }.compactMap { $0.company })
+        // A row deleted elsewhere can stay in the query for one update. Reading its fields traps.
+        let visibleCompanies = Set(apiKeys.filter { isLive($0) && !$0.isHidden }.compactMap { $0.company })
         var filtered = models.filter { model in
+            guard isLive(model) else { return false }
             if HanlinCoreAIModelCatalogAdapter.isNative(model) { return true }
             if let company = model.company {
                 return visibleCompanies.contains(company)
@@ -91,6 +93,13 @@ struct ModelsView: View {
             VStack {
                 List {
                     modelsListSection
+                }
+                // Once per appearance of the list. On the rows it ran again for every row that scrolled in,
+                // and each run read the Keychain for every model on the main actor.
+                .task {
+                    do { try await HanlinModelVisibility.reconcile(in: context) }
+                    catch is CancellationError {}
+                    catch { print("Model visibility refresh failed") }
                 }
             }
             .navigationTitle(selectedIdentity.lowercased() == "agent" ? String(localized: "智能体", bundle: HanlinLocalization.bundle) : String(localized: "模型", bundle: HanlinLocalization.bundle))
@@ -196,7 +205,7 @@ struct ModelsView: View {
     
     // MARK: - 模型列表区块
     private var modelsListSection: some View {
-        ForEach(filteredModels, id: \.id) { model in
+        ForEach(filteredModels, id: \.persistentModelID) { model in
             ModelRowView(
                 model: model,
                 size_30: size_30,
@@ -214,9 +223,6 @@ struct ModelsView: View {
             )
         }
         .onMove(perform: moveModel)
-        .onAppear {
-            initializeModelStates()
-        }
         .alert(String(localized: "API Key 缺失", bundle: HanlinLocalization.bundle), isPresented: $showAPIKeyError) {
             Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: {
@@ -243,15 +249,14 @@ struct ModelsView: View {
         
         // 如果搜索词不为空，则循环查找并高亮
         if !trimmedSearch.isEmpty {
-            let lowerDisplayName = displayName.lowercased()
-            let lowerSearch = trimmedSearch.lowercased()
-            
+            // Search the displayed text itself. Lowercasing can change its length, and an index of
+            // the lowercased copy may not exist here.
             // 从头到尾循环查找所有匹配区间
-            var startIndex = lowerDisplayName.startIndex
-            while let range = lowerDisplayName.range(
-                of: lowerSearch,
+            var startIndex = displayName.startIndex
+            while let range = displayName.range(
+                of: trimmedSearch,
                 options: .caseInsensitive,
-                range: startIndex..<lowerDisplayName.endIndex
+                range: startIndex..<displayName.endIndex
             ) {
                 // 将 String.Range 转成 NSRange，再映射到 AttributedString
                 let nsRange = NSRange(range, in: displayName)
@@ -272,18 +277,6 @@ struct ModelsView: View {
     }
     
     // MARK: - 数据更新方法
-    private func initializeModelStates() {
-        var hasChanges = false
-        for model in models {
-            let hasKey = hasValidAPIKey(for: model)
-            if !hasKey && !model.isHidden {
-                model.isHidden = true
-                hasChanges = true
-            }
-        }
-        if hasChanges { saveChanges() }
-    }
-    
     private func moveModel(from source: IndexSet, to destination: Int) {
         var reorderedModels = filteredModels
         reorderedModels.move(fromOffsets: source, toOffset: destination)
@@ -330,14 +323,21 @@ struct ModelsView: View {
     
     // MARK: - 辅助方法
     private func hasValidAPIKey(for model: AllModels) -> Bool {
-        if HanlinCoreAIModelCatalogAdapter.isNative(model) {
+        guard isLive(model) else { return false }
+        if HanlinCoreAIModelCatalogAdapter.isNative(model) || HanlinAppleModelCatalogAdapter.isNative(model) {
             // Credential-free visibility only; the producer owns runtime/resource admission.
             return true
         }
         if model.company?.uppercased() == "LOCAL" {
             return true // 本地模型无需 API Key
         }
-        return apiKeys.contains { $0.company == model.company && !($0.resolvedKey?.isEmpty ?? true) }
+        return apiKeys.contains {
+            isLive($0) && $0.company == model.company && !($0.resolvedKey?.isEmpty ?? true)
+        }
+    }
+
+    private func isLive(_ row: some PersistentModel) -> Bool {
+        row.modelContext === context && !row.isDeleted
     }
     
     private func priceText(for price: Int16) -> String {

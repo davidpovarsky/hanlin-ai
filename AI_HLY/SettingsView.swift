@@ -27,15 +27,27 @@ struct SettingsView: View {
     @Query var apiKeys: [APIKeys]
     @Query var searchKeys: [SearchKeys]
     @Query var userInfos: [UserInfo]
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var modelPresence: HanlinCredentialProbe.Result?
+    @State private var searchPresence: HanlinCredentialProbe.Result?
+
+    private func isLive(_ row: some PersistentModel) -> Bool {
+        row.modelContext === modelContext && !row.isDeleted
+    }
     
     var body: some View {
         
-        let noAPIKeys = apiKeys
-            .filter { $0.company != "LOCAL" }
-            .allSatisfy { $0.isHidden || ($0.resolvedKey?.isEmpty ?? true) }
-        
-        let noSearchKeys = !searchKeys.contains {
-            $0.isUsing && ($0.company == "AUTOMATIC_KEYLESS" || !($0.resolvedKey?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true))
+        // The keys are checked off the main actor. No warning shows until the answer is in.
+        let enabled = apiKeys.filter { isLive($0) && $0.company != "LOCAL" && !$0.isHidden }
+        let active = searchKeys.filter { isLive($0) && $0.isUsing }
+        let modelProbe = scenePhase == .active ? HanlinCredentialProbe(enabled, in: modelContext) : nil
+        let searchProbe = scenePhase == .active ? HanlinCredentialProbe(active, in: modelContext) : nil
+        let noAPIKeys = modelPresence != nil && !enabled.contains {
+            modelPresence?.presence(of: $0, in: modelContext).isNonempty == true
+        }
+        let noSearchKeys = searchPresence != nil && !active.contains {
+            $0.company == "AUTOMATIC_KEYLESS" || searchPresence?.presence(of: $0, in: modelContext) == .present
         }
 
         // 检测是否缺少优化模型
@@ -290,6 +302,14 @@ struct SettingsView: View {
                 }
             }
             .sheet(isPresented: $showsModels) { ModelsView(isPresentedInSheet: true) }
+            .task(id: modelProbe) {
+                guard let modelProbe, let result = try? await modelProbe.resolve(), !Task.isCancelled else { return }
+                modelPresence = result
+            }
+            .task(id: searchProbe) {
+                guard let searchProbe, let result = try? await searchProbe.resolve(), !Task.isCancelled else { return }
+                searchPresence = result
+            }
             .onAppear {
                 nativeAssistantToolGroups = NativeToolCatalog.shared.settingsGroups()
                 NativeToolTraceLogger.shared.log(
