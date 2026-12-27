@@ -1,11 +1,14 @@
+import { deviceProduct, permits, products } from './products.mjs';
 import { randomUUID } from 'node:crypto';
 import { GatewayError, boundedString, canonical, digest, fail, isObject, revision, strictKeys, uuid } from './errors.mjs';
-import { SCOPES, requireScope, sameAccount } from './auth.mjs';
+import { SCOPES, requireScope, sameAccount, sameGrant } from './auth.mjs';
 
 const EFFECTS = new Set(['notDispatched', 'confirmedNoEffect', 'confirmedCommitted', 'uncertain']);
 const iso = milliseconds => new Date(milliseconds).toISOString();
 const descriptorIdentity = tool => canonical([tool.logicalToolID, tool.alias, tool.inputSchema, tool.readOnly, tool.requiresSelection ?? false]);
-const toolName = (route, tool) => 'hanlin_' + digest([route.session.context.namespace.app, tool.logicalToolID]).slice(0, 24) + '_' + digest(descriptorIdentity(tool)).slice(0, 8);
+const baseName = (route, tool, principal) => route.product ?
+  (principal.product ? '' : products[route.product] + '__') + tool.alias :
+  'hanlin_' + digest([route.session.context.namespace.app, tool.logicalToolID]).slice(0, 24) + '_' + digest(descriptorIdentity(tool)).slice(0, 8);
 const responseError = (code, effectState = 'notDispatched') => ({ isError: true, content: [{ type: 'text', text: code }], structuredContent: { error: code, effectState } });
 
 function validateContext(context) {
@@ -58,7 +61,8 @@ export class DeviceBroker {
     boundedString(body.deviceID); boundedString(body.deviceName); boundedString(body.appName);
     strictKeys(body.session, ['id', 'conversationID', 'context'], ['id', 'conversationID', 'context']);
     uuid(body.session.id); uuid(body.session.conversationID); validateContext(body.session.context); revision(body.capabilityRevision);
-    if (body.deviceID !== principal.deviceID || body.session.context.namespace.app !== principal.appID || body.session.context.namespace.account !== principal.accountID) fail('device_scope_mismatch', 403);
+    const product = deviceProduct(principal, body);
+    if (body.deviceID !== principal.deviceID) fail('device_scope_mismatch', 403);
     if ((body.allowsSelection !== undefined && typeof body.allowsSelection !== 'boolean') || (body.allowsWrites !== undefined && typeof body.allowsWrites !== 'boolean')) fail('invalid_opt_in', 400);
     if (body.session.context.selectionReferences.length && body.allowsSelection !== true) fail('selection_not_authorized', 403);
     if (body.catalogSize !== undefined && (!Number.isSafeInteger(body.catalogSize) || body.catalogSize <= 0 ||
@@ -71,7 +75,7 @@ export class DeviceBroker {
     // be explicitly revoked or expire; a retry cannot hijack a live scene.
     if ([...this.routes.values()].some(route => sameAccount(principal, route.principal) && route.deviceID === body.deviceID && uuid(route.session.context.sceneID) === uuid(body.session.context.sceneID))) fail('scene_already_registered', 409);
     const routeID = randomUUID();
-    const route = { ...structuredClone(body), allowsSelection: body.allowsSelection === true, allowsWrites: body.allowsWrites === true, routeID, principal, leaseExpiresAt: Math.min(this.clock() + this.leaseMs, principal.expiresAt), queue: [], poll: undefined, clients: new Map() };
+    const route = { ...structuredClone(body), product, allowsSelection: body.allowsSelection === true, allowsWrites: body.allowsWrites === true, routeID, principal, leaseExpiresAt: Math.min(this.clock() + this.leaseMs, principal.expiresAt), queue: [], poll: undefined, clients: new Map() };
     route.catalogBytes = Buffer.byteLength(JSON.stringify(body.tools));
     this.checkCatalogCapacity(route.catalogBytes);
     if (body.catalogSize !== undefined) route.pendingCatalog = index;
@@ -114,7 +118,7 @@ export class DeviceBroker {
     this.sweep();
     const route = this.routes.get(routeID);
     if (!route || (route.pendingCatalog && !allowPending)) fail('device_offline', 409);
-    if (!sameAccount(principal, route.principal) || principal.deviceID !== route.deviceID || principal.appID !== route.session.context.namespace.app || uuid(body.sessionID) !== uuid(route.session.id)) fail('route_not_found', 404);
+    if (!sameGrant(principal, route.principal) || principal.deviceID !== route.deviceID || principal.appID !== route.principal.appID || uuid(body.sessionID) !== uuid(route.session.id)) fail('route_not_found', 404);
     return route;
   }
 
@@ -191,11 +195,30 @@ export class DeviceBroker {
 
   visibleRoutes(principal) {
     requireScope(principal, SCOPES.read, this.clock); this.sweep();
-    return [...this.routes.values()].filter(route => !route.pendingCatalog && sameAccount(principal, route.principal));
+    return [...this.routes.values()].filter(route => !route.pendingCatalog && sameAccount(principal, route.principal) && permits(principal, route));
+  }
+
+  // Two installed versions may expose one alias with incompatible schemas or effects.
+  // Only identical descriptors share a name. Never dispatch a write via a read descriptor.
+  names(principal, routes) {
+    const identities = new Map();
+    for (const route of routes) for (const tool of this.availableTools(route, principal)) {
+      const name = baseName(route, tool, principal);
+      if (!identities.has(name)) identities.set(name, new Set());
+      identities.get(name).add(descriptorIdentity(tool));
+    }
+    return (route, tool) => {
+      const name = baseName(route, tool, principal);
+      if (identities.get(name)?.size > 1 || ['hanlin_list_routes', 'hanlin_get_receipt'].includes(name)) {
+        return name + '__' + digest(descriptorIdentity(tool)).slice(0, 16);
+      }
+      return name;
+    };
   }
 
   listRoutes(principal) {
-    return this.visibleRoutes(principal).map(route => ({ routeID: route.routeID, appName: route.appName, appID: route.session.context.namespace.app, deviceName: route.deviceName, deviceID: route.deviceID, sceneID: route.session.context.sceneID, capabilityRevision: route.capabilityRevision, leaseExpiresAt: iso(route.leaseExpiresAt), allowsSelection: route.allowsSelection, allowsWrites: route.allowsWrites && principal.scopes.includes(SCOPES.write), tools: this.availableTools(route, principal).map(tool => ({ name: toolName(route, tool), alias: tool.alias, logicalToolID: tool.logicalToolID })) }));
+    const routes = this.visibleRoutes(principal), toolName = this.names(principal, routes);
+    return routes.map(route => ({ routeID: route.routeID, appName: route.appName, appID: route.session.context.namespace.app, deviceName: route.deviceName, deviceID: route.deviceID, sceneID: route.session.context.sceneID, capabilityRevision: route.capabilityRevision, leaseExpiresAt: iso(route.leaseExpiresAt), allowsSelection: route.allowsSelection, allowsWrites: route.allowsWrites && principal.scopes.includes(SCOPES.write), tools: this.availableTools(route, principal).map(tool => ({ name: toolName(route, tool), alias: tool.alias, logicalToolID: tool.logicalToolID })) }));
   }
 
   availableTools(route, principal) {
@@ -204,7 +227,8 @@ export class DeviceBroker {
 
   catalog(principal) {
     const result = new Map();
-    for (const route of this.visibleRoutes(principal)) for (const tool of this.availableTools(route, principal)) {
+    const routes = this.visibleRoutes(principal), toolName = this.names(principal, routes);
+    for (const route of routes) for (const tool of this.availableTools(route, principal)) {
       const name = toolName(route, tool);
       if (result.has(name)) continue;
       result.set(name, {
@@ -224,7 +248,8 @@ export class DeviceBroker {
     const routeID = uuid(envelope.routeID), requestID = uuid(envelope.requestID);
     if (!isObject(envelope.arguments) || typeof argumentsJSON !== 'string' || Buffer.byteLength(argumentsJSON) > 131072) fail('invalid_arguments', 400);
     if (envelope.expectedRevision != null) boundedString(envelope.expectedRevision, 512);
-    const route = this.visibleRoutes(principal).find(item => item.routeID === routeID);
+    const routes = this.visibleRoutes(principal), toolName = this.names(principal, routes);
+    const route = routes.find(item => item.routeID === routeID);
     if (!route) fail('device_offline', 409, { guidance: 'Open the app, then choose its current device and scene.' });
     const tool = route.tools.find(item => toolName(route, item) === name);
     if (!tool) fail('unknown_tool', 404);
@@ -241,7 +266,7 @@ export class DeviceBroker {
     if (this.requests.has(requestID) && this.requests.get(requestID).key !== key) fail('duplicate_request', 409);
     this.ledger.reserve(key, fingerprint, !tool.readOnly);
     const deadline = Math.min(this.clock() + this.callMs, route.leaseExpiresAt, principal.expiresAt);
-    const record = { key, requestID, routeID: route.routeID, sessionID: route.session.id, principal, devicePrincipal: route.principal, deviceID: route.deviceID, appID: route.session.context.namespace.app, context: route.session.context, isWrite: !tool.readOnly, delivered: false, settled: false, createdAt: this.clock(), deadline, authorize };
+    const record = { key, requestID, routeID: route.routeID, sessionID: route.session.id, principal, devicePrincipal: route.principal, deviceID: route.deviceID, appID: route.principal.appID, context: route.session.context, isWrite: !tool.readOnly, delivered: false, settled: false, createdAt: this.clock(), deadline, authorize };
     const promise = new Promise(resolve => { record.resolve = resolve; });
     this.requests.set(requestID, record);
     record.timer = setTimeout(() => this.finish(record, 'deadline_exceeded'), Math.max(1, deadline - this.clock()));
@@ -258,7 +283,7 @@ export class DeviceBroker {
     requireScope(principal, SCOPES.device, this.clock);
     strictKeys(body, ['routeID', 'sessionID', 'requestID', 'result'], ['routeID', 'sessionID', 'requestID', 'result']);
     const record = this.requests.get(uuid(body.requestID));
-    if (!record || !sameAccount(principal, record.devicePrincipal) || principal.deviceID !== record.deviceID || principal.appID !== record.appID || uuid(body.routeID) !== record.routeID || uuid(body.sessionID) !== uuid(record.sessionID) || !record.delivered) fail('request_not_found', 404);
+    if (!record || !sameGrant(principal, record.devicePrincipal) || principal.deviceID !== record.deviceID || principal.appID !== record.appID || uuid(body.routeID) !== record.routeID || uuid(body.sessionID) !== uuid(record.sessionID) || !record.delivered) fail('request_not_found', 404);
     strictKeys(body.result, ['effectState', 'content', 'structuredContent', 'isError', 'reconciliationReference'], ['effectState', 'content']);
     const result = body.result;
     if (!EFFECTS.has(result.effectState) || !Array.isArray(result.content) || result.content.length > 16 || (result.isError !== undefined && typeof result.isError !== 'boolean') || Buffer.byteLength(JSON.stringify(result)) > 262144) fail('invalid_result', 400);

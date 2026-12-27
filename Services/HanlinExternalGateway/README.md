@@ -265,3 +265,26 @@ Primary sources used: [MCP 2026-07-28](https://modelcontextprotocol.io/specifica
 [official TypeScript SDK v2](https://ts.sdk.modelcontextprotocol.io/v2/), and the
 inspected published declarations and source of pinned server 2.4.0. Actual client
 compatibility must still be demonstrated.
+
+## Account-backed product routes
+
+With iTorah's registered hosts, set `HANLIN_PRODUCTS=maayanot,vreader,pinkha,tachlit,notebook`
+on both services. The issuer ends in /oauth/hanlin. Each product uses its own sibling OAuth issuer,
+introspection URL and audience. Keep the public origin https://mcp.itorah.pp.ua. Set the trusted reverse
+proxy to route these resources, their protected-resource metadata, and /v1/devices/* to this process.
+
+| OAuth service | Public path | Combined prefix |
+| --- | --- | --- |
+| maayanot | /maayanot | maayanot__ |
+| vreader | /asufot | asufot__ |
+| pinkha | /ktavim | ktavim__ |
+| tachlit | /tachlit | tachlit__ |
+| notebook | /machberet | machberet__ |
+
+The native gateway also accepts /<service>, /mcp/<service> and /mcp/<slug>. Keep the independent
+/lorvex cloud service, /shortcuts and all other existing paths on their current backends. /mcp
+uses one account grant. MCP tool discovery includes the two existing route/receipt helper tools.
+An enrolled device and the external client must match the issuer's exact host_grants row. Namespace
+account is the local app's account, distinct from the iTorah identity. Route IDs and request IDs
+continue to be mandatory for native calls. When multiple live hosts have incompatible schemas or
+effects for a single alias, use the disambiguated name published by hanlin_list_routes.

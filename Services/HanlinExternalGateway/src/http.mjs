@@ -1,8 +1,9 @@
+import { productRoutes } from './products.mjs';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { ProtocolError, ProtocolErrorCode, McpServer, createMcpHandler, fromJsonSchema } from '@modelcontextprotocol/server';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/server/validators/ajv';
-import { SCOPES, authResponse, bearerToken, requireScope, sameAccount } from './auth.mjs';
+import { SCOPES, authResponse, bearerToken, requireScope, sameGrant } from './auth.mjs';
 import { digest, GatewayError, fail, parseWireJSON } from './errors.mjs';
 
 const maxBodyBytes = 524288;
@@ -112,7 +113,7 @@ async function readBody(request) {
   catch { fail('invalid_utf8', 400); }
 }
 
-export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allowedOrigins = [], clock = Date.now, requestsPerMinute = 120, ipRequestsPerMinute = 600, allowLoopback = false }) {
+export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, productVerifiers = {}, allowedOrigins = [], clock = Date.now, requestsPerMinute = 120, ipRequestsPerMinute = 600, allowLoopback = false }) {
   const base = new URL(publicURL);
   const authorizationServer = new URL(issuer);
   if (base.pathname !== '/' || base.search || base.hash || base.username || base.password || authorizationServer.username || authorizationServer.password || authorizationServer.search || authorizationServer.hash) throw new Error('Invalid gateway origin/issuer');
@@ -120,6 +121,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
   if (typeof verifyToken !== 'function') throw new Error('OAuth verifier required');
   const resource = new URL('/mcp', base).href;
   const resourceMetadataURL = new URL('/.well-known/oauth-protected-resource/mcp', base).href;
+  const paths = productRoutes(base, productVerifiers);
   const origins = new Set([base.origin, ...allowedOrigins]);
   for (const origin of origins) { const parsed = new URL(origin); if (parsed.origin !== origin || parsed.protocol !== 'https:') { if (!(allowLoopback && parsed.origin === base.origin)) throw new Error('Exact HTTPS origin allowlist required'); } }
   const tokenLimiter = new Limiter(requestsPerMinute, clock), ipLimiter = new Limiter(ipRequestsPerMinute, clock);
@@ -152,7 +154,15 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
     const { method, toolName } = authInfo.extra;
     const needsCatalog = method === 'tools/list' ||
       (method === 'tools/call' && toolName !== 'hanlin_list_routes' && toolName !== 'hanlin_get_receipt');
-    for (const tool of needsCatalog ? broker.catalog(principal) : []) {
+    const catalog = needsCatalog ? broker.catalog(principal) : [];
+    if (principal.hostGrants && needsCatalog && method === 'tools/call' &&
+        !catalog.some(tool => tool.name === toolName) && /^[A-Za-z0-9_.-]+$/.test(toolName)) {
+      register(toolName, { description: 'Unavailable host', inputSchema: { type: 'object' } }, async () => ({
+        isError: true, content: [{ type: 'text', text: 'not available' }],
+        structuredContent: { error: 'device_offline', effectState: 'notDispatched' }
+      }));
+    }
+    for (const tool of catalog) {
       if (method === 'tools/list') {
         listed.push(tool);
         continue;
@@ -163,10 +173,10 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
           // The originating grant must still authorize dispatch when the device
           // polls, as well as delivery of the eventual private response.
           const authorize = async () => {
-            const current = await verifyToken(authInfo.token);
+            const current = await authInfo.extra.verify(authInfo.token);
             requireScope(current, SCOPES.read, clock);
             if (!tool.annotations.readOnlyHint) requireScope(current, SCOPES.write, clock);
-            if (!sameAccount(principal, current) || principal.clientID !== current.clientID) fail('invalid_token', 401);
+            if (!sameGrant(principal, current)) fail('invalid_token', 401);
           };
           const result = await broker.invoke(principal, tool.name, args, authInfo.extra.argumentsJSON, context.mcpReq.signal, authorize);
           await authorize();
@@ -181,6 +191,9 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
 
   async function handle(request, { remoteAddress = 'internal' } = {}) {
     const url = new URL(request.url);
+    const product = paths.get(url.pathname);
+    const metadataURL = product?.metadata ?? resourceMetadataURL;
+    const isMCP = !!product || url.pathname === '/mcp';
     try {
       // No forwarded header is trusted. The loopback reverse proxy must preserve
       // the configured public Host; browser origins are explicit and exact.
@@ -189,19 +202,29 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       if (origin !== null && !origins.has(origin)) fail('invalid_origin', 403);
       if (url.search) fail('query_parameters_not_supported', 400);
       ipLimiter.take(remoteAddress);
+      const prefix = '/.well-known/oauth-protected-resource';
+      const discovery = url.pathname.startsWith(prefix) && paths.get(url.pathname.slice(prefix.length));
+      if (request.method === 'GET' && discovery) {
+        return json({ resource: discovery.resource, authorization_servers: [discovery.issuer],
+          scopes_supported: connectorScopes, bearer_methods_supported: ['header'] });
+      }
       if (request.method === 'GET' && ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'].includes(url.pathname)) {
         return json({ resource, authorization_servers: [issuer], scopes_supported: connectorScopes, bearer_methods_supported: ['header'], resource_name: 'Hanlin × iTorah native tools' });
       }
       if (request.method === 'GET' && url.pathname === '/health') return json({ status: 'ok', wireVersion: 1 });
       if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
-      if (!['/mcp', '/v1/devices/register', '/v1/devices/catalog', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
+      if (!product && !['/mcp', '/v1/devices/register', '/v1/devices/catalog', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
       const token = bearerToken(request.headers);
-      const principal = await verifyToken(token);
+      const verify = product?.verify ?? verifyToken;
+      const checked = await verify(token);
+      if (paths.size && !checked.hostGrants) fail('invalid_token', 401);
+      if (product && checked.hostGrants.some(row => row.service !== product.key)) fail('invalid_token', 401);
+      const principal = product ? { ...checked, product: product.key } : checked;
       tokenLimiter.take(JSON.stringify([principal.tenantID, principal.subject, principal.clientID]));
       const rawBody = await readBody(request), { value, argumentJSON } = parseWireJSON(rawBody);
-      if (url.pathname === '/mcp') {
+      if (isMCP) {
         requireScope(principal, SCOPES.read, clock);
-        const result = await mcp.fetch(new Request(request.url, { method: request.method, headers: request.headers, body: rawBody, signal: request.signal }), { parsedBody: value, authInfo: { token, clientId: principal.clientID, scopes: principal.scopes, expiresAt: Math.floor(principal.expiresAt / 1000), resource: new URL(resource), resourceMetadataUrl: resourceMetadataURL, extra: { principal, argumentsJSON: argumentJSON, method: value?.method, toolName: value?.params?.name } } });
+        const result = await mcp.fetch(new Request(request.url, { method: request.method, headers: request.headers, body: rawBody, signal: request.signal }), { parsedBody: value, authInfo: { token, clientId: principal.clientID, scopes: principal.scopes, expiresAt: Math.floor(principal.expiresAt / 1000), resource: new URL(product?.resource ?? resource), resourceMetadataUrl: metadataURL, extra: { principal, verify, argumentsJSON: argumentJSON, method: value?.method, toolName: value?.params?.name } } });
         const headers = new Headers(result.headers);
         headers.set('cache-control', 'no-store'); headers.set('referrer-policy', 'no-referrer'); headers.set('x-content-type-options', 'nosniff');
         return new Response(result.body, { status: result.status, headers });
@@ -214,7 +237,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
           const authorizeDevice = async () => {
             const current = await verifyToken(token);
             requireScope(current, SCOPES.device, clock);
-            if (!sameAccount(principal, current) || principal.deviceID !== current.deviceID || principal.appID !== current.appID) fail('invalid_token', 401);
+            if (!sameGrant(principal, current) || principal.deviceID !== current.deviceID || principal.appID !== current.appID) fail('invalid_token', 401);
             return current;
           };
           // Device revalidation belongs inside the broker's delivery fence.
@@ -227,8 +250,8 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       }
     } catch (error) {
       if (error instanceof GatewayError && ['invalid_token', 'insufficient_scope'].includes(error.code)) {
-        const initialScope = url.pathname === '/mcp' ? connectorScopes.join(' ') : undefined;
-        const auth = authResponse(error, resourceMetadataURL, initialScope);
+        const initialScope = isMCP ? connectorScopes.join(' ') : undefined;
+        const auth = authResponse(error, metadataURL, initialScope);
         return json(auth.body, auth.status, auth.headers);
       }
       return json({ error: error instanceof GatewayError ? error.code : 'gateway_error', ...(error instanceof GatewayError && error.details ? { details: error.details } : {}) }, error instanceof GatewayError ? error.status : 500, error?.status === 429 ? { 'Retry-After': '60' } : {});

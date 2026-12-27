@@ -1,4 +1,4 @@
-import { GatewayError, boundedString, fail } from './errors.mjs';
+import { GatewayError, boundedString, fail, canonical } from './errors.mjs';
 
 export const SCOPES = Object.freeze({ device: 'hanlin.device', read: 'hanlin.tools.read', write: 'hanlin.tools.write' });
 
@@ -56,6 +56,10 @@ export function validatePrincipal(info, { issuer, resource, clock = Date.now }) 
       clientID: boundedString(info.client_id), clientName: boundedString(info.client_name ?? info.client_id),
       scopes, expiresAt: info.exp * 1000
     };
+    if (info.host_grants !== undefined) {
+      if (!Array.isArray(info.host_grants) || !info.host_grants.length) fail('invalid_token', 401);
+      principal.hostGrants = info.host_grants;
+    }
     if (scopes.includes(SCOPES.device)) {
       principal.deviceID = boundedString(info.device_id);
       principal.appID = boundedString(info.app_id);
@@ -84,4 +88,9 @@ export function authResponse(error, resourceMetadataURL, initialScope) {
   const code = error instanceof GatewayError ? error.code : 'authorization_unavailable';
   const scope = error.details?.requiredScope ?? (status === 401 ? initialScope : undefined);
   return { status, body: { error: code }, headers: status === 401 || status === 403 ? { 'WWW-Authenticate': `Bearer resource_metadata="${resourceMetadataURL}", error="${status === 403 ? 'insufficient_scope' : 'invalid_token'}"${scope ? `, scope="${scope}"` : ''}` } : {} };
+}
+
+export function sameGrant(a, b) {
+  return sameAccount(a, b) && a.clientID === b.clientID &&
+    canonical(a.hostGrants) === canonical(b.hostGrants);
 }

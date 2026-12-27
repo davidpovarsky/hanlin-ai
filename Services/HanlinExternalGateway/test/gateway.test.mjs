@@ -743,3 +743,58 @@ test('one account can use available scenes beyond eight while respecting shared 
   assert.equal(overflow.status, 429);
   assert.equal(overflow.value.error, 'route_capacity');
 });
+
+test('product aliases, prefixed aggregate, exact host grants and stale calls', async t => {
+  const device = registration();
+  const context = device.session.context;
+  const grant = { service: 'notebook', app_id: 'approved.bundle', device_id: device.deviceID,
+    namespace: context.namespace, scene_id: context.sceneID, generation: context.generation };
+  const verify = async () => validatePrincipal(claims({ host_grants: [grant] }), { issuer, resource });
+  const f = await fixture(t, { http: { productVerifiers: { notebook: { issuer, verify } } } });
+  for (const alias of ['/machberet', '/notebook', '/mcp/notebook']) {
+    const meta = await f.req('/.well-known/oauth-protected-resource' + alias, { method: 'GET' });
+    assert.equal(meta.value.resource, publicURL + '/machberet');
+    assert.match((await f.req(alias, { token: null })).headers['www-authenticate'], /machberet/);
+  }
+  assert.equal((await f.rpc('tools/list')).status, 401);
+  Object.assign(f.tokens.get('device'), { app_id: grant.app_id, host_grants: [grant] });
+  Object.assign(f.tokens.get('client'), { host_grants: [grant] });
+  const wrong = structuredClone(device);
+  wrong.session.context.namespace.workspace = 'other';
+  assert.equal((await f.req('/v1/devices/register', { token: 'device', body: wrong })).status, 403);
+  const route = await f.register(device);
+  const rpc = (path, method, params) => f.req(path, {
+    body: { jsonrpc: '2.0', id: randomUUID(), method, params },
+    headers: { 'MCP-Protocol-Version': '2025-11-25' }
+  });
+  for (const alias of ['/machberet', '/notebook', '/mcp/notebook']) {
+    const list = await rpc(alias, 'tools/list', {});
+    assert.deepEqual(list.value.result.tools.slice(2).map(t => t.name), ['document.read', 'document.edit']);
+  }
+  assert.deepEqual((await names(f)).slice(2).map(t => t.name), ['machberet__document.read', 'machberet__document.edit']);
+  f.tokens.get('client').host_grants = [{ ...grant, generation: randomUUID() }];
+  assert.equal((await names(f)).length, 2);
+  const stale = await rpc('/mcp', 'tools/call', { name: 'machberet__document.read',
+    arguments: { routeID: route.routeID, requestID: randomUUID(), arguments: {} } });
+  assert.equal(stale.value.result.isError, true);
+  assert.equal(stale.value.result.content[0].text, 'not available');
+});
+
+test('two devices with different effects under one alias have distinct names', async t => {
+  const first = registration(), second = registration();
+  second.tools[0].readOnly = false;
+  const f = await fixture(t);
+  const grants = [first, second].map(({ session: { context } }) => ({
+    service: 'notebook', app_id: 'notebook', device_id: first.deviceID,
+    namespace: context.namespace, scene_id: context.sceneID, generation: context.generation
+  }));
+  f.tokens.get('client').host_grants = grants;
+  for (const [i, device] of [first, second].entries()) {
+    f.tokens.get('device').host_grants = [grants[i]];
+    await f.register(device);
+  }
+  const tools = (await names(f)).slice(2);
+  assert.equal(tools.length, 3);
+  assert.equal(new Set(tools.map(tool => tool.name)).size, 3);
+  assert.equal(tools.filter(tool => tool.name.startsWith('machberet__document.read__')).length, 2);
+});

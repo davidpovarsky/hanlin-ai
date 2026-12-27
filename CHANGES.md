@@ -43,3 +43,10 @@ audience. Keep original dispatcher, live revocation, pagination and session/scen
 The integration base recorded an obsolete PresentationSDK manifest digest and source count.
 Regenerate the canonical receipt with Scripts/SDK/generate_manifest.py so consumers can verify the
 bridge pin. Test every recorded input against the checkout. Keep provenance rejection intact.
+
+## 2026-12-27 · Product routes on the existing gateway
+
+The server exposed only /mcp, used opaque names and assumed a local namespace account equalled
+the iTorah identity. Expose registered product routes and aliases, match exact account-authorized
+device grants and use collision-safe catalog names. Keep per-request introspection, authorization
+before dispatch and result delivery, original action IDs, pagination and legacy Lorvex Cloud.
