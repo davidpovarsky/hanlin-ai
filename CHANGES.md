@@ -38,6 +38,13 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the row looked like part of another screen.
 - **Do not break:** nil keeps the system material, as existing hosts expect.
 
+**Message after saving the user details**
+- **Before:** the success and failure messages shared one flag. A successful save showed "Save Failed", and a
+  real failure showed nothing.
+- **Now:** the failure message uses `showToastError`, which the save already set.
+- **Why:** the details were stored, but the reader was told they were not.
+- **Do not break:** every alert in a view needs its own flag. Guarded by `test_alert_bindings.py`.
+
 **Identifiers for the provider list**
 - **Before:** the provider link and its rows had no accessibility identifiers.
 - **Now:** `hanlin-providers-link`, and `hanlin-provider-` followed by the company on each row.
