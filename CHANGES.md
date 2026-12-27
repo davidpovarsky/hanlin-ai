@@ -3,6 +3,11 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, the first question could freeze the app
+- On a new installation the diagnostics settings were upgraded under a lock. Writing them calls SwiftUI, which waited for the main thread, while the main thread waited for the same lock to draw the chat. Seen on iPad: the composer vanished and nothing was sent.
+- The lock is gone. Never write UserDefaults while holding a lock that drawing code also takes.
+- Test in `anotherThreadCanReadTheSettingsWhileTheirUpgradeIsAnnounced`.
+
 ## 2026-12-27, a waiting quotation in a low window
 - At the smallest window height the quotation card was cut through its text. When there is no room for the card it is now one line: the place, the passage and the remove button.
 - Keep the choice tied to `accessoryLimit`, which does not depend on the card's height. Tied to the measured height it would switch back and forth.

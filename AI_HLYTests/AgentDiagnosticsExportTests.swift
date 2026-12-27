@@ -89,6 +89,31 @@ struct AgentDiagnosticsExportTests {
         #expect(AgentDiagnosticsConfiguration.retentionLimit(in: defaults) == 10)
     }
 
+    @Test
+    func anotherThreadCanReadTheSettingsWhileTheirUpgradeIsAnnounced() throws {
+        let suite = "agent-diagnostics-lock-" + UUID().uuidString
+        nonisolated(unsafe) let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        nonisolated(unsafe) var announced = false
+        nonisolated(unsafe) var couldRead = false
+        // SwiftUI listens like this, on the writing thread, and waits there for the main thread.
+        let token = NotificationCenter.default.addObserver(
+            forName: UserDefaults.didChangeNotification, object: defaults, queue: nil) { _ in
+            guard !announced else { return }
+            announced = true
+            let done = DispatchSemaphore(value: 0)
+            Thread.detachNewThread {
+                _ = AgentDiagnosticsConfiguration.retentionLimit(in: defaults)
+                done.signal()
+            }
+            couldRead = done.wait(timeout: .now() + 10) == .success
+        }
+        defer { NotificationCenter.default.removeObserver(token) }
+        #expect(AgentDiagnosticsConfiguration.retentionLimit(in: defaults) == 0)
+        #expect(announced)
+        #expect(couldRead)
+    }
+
     private func fixtureDirectory() throws -> URL {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)

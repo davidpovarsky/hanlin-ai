@@ -13,11 +13,11 @@ enum AgentDiagnosticsConfiguration {
     static let retentionKey = "agentDiagnosticsRetention"
     static let automaticCaptureMigrationKey = "agentDiagnosticsAutomaticCaptureMigrationV1"
     static let automaticRetentionMigrationKey = "agentDiagnosticsUserManagedRetentionV1"
-    private static let migrationLock = NSLock()
+    // No lock here. A change of UserDefaults calls SwiftUI, which waits for the main thread, and the
+    // main thread reads these values while it draws: with a lock, the first question froze the app.
+    // Both upgrades write fixed values, so running one twice at the first launch does no harm.
 
     static var level: AgentDiagnosticsLevel {
-        migrationLock.lock()
-        defer { migrationLock.unlock() }
         let defaults = UserDefaults.standard
         if !defaults.bool(forKey: automaticCaptureMigrationKey) {
             defaults.set(AgentDiagnosticsLevel.fullLocalDebug.rawValue, forKey: levelKey)
@@ -32,8 +32,6 @@ enum AgentDiagnosticsConfiguration {
     }
 
     static func retentionLimit(in defaults: UserDefaults) -> Int {
-        migrationLock.lock()
-        defer { migrationLock.unlock() }
         // The former default silently removed sessions after 50. Upgrade once
         // to user-managed retention; a subsequent explicit choice is respected.
         if !defaults.bool(forKey: automaticRetentionMigrationKey) {
