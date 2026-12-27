@@ -29,6 +29,9 @@ public struct HanlinChatPresentationConfiguration {
     public var inspectorMinimumWidth: CGFloat
     public var inspectorIdealWidth: CGFloat
     public var inspectorMaximumWidth: CGFloat
+    /// Drawn behind the whole panel, so its top row looks like the content under it. Nil keeps the
+    /// system's inspector or sheet material there.
+    public var panelBackground: Color?
 
     public init(modes: Set<HanlinChatPresentationMode> = [.sheet, .inspector],
                 initialMode: HanlinChatPresentationMode = .sheet,
@@ -39,9 +42,11 @@ public struct HanlinChatPresentationConfiguration {
                 backgroundInteraction: PresentationBackgroundInteraction = .enabled(upThrough: .medium),
                 inspectorMinimumWidth: CGFloat = 300,
                 inspectorIdealWidth: CGFloat = 420,
-                inspectorMaximumWidth: CGFloat = 650) {
+                inspectorMaximumWidth: CGFloat = 650,
+                panelBackground: Color? = nil) {
         self.policy = .init(modes: modes, initialMode: initialMode)
         self.sheetAppearance = sheetAppearance
+        self.panelBackground = panelBackground
         self.placement = placement
         let valid = detents.isEmpty ? Set([PresentationDetent.medium, .large]) : detents
         // Always admit the requested initial detent so the selection is legal.
@@ -283,6 +288,9 @@ private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifie
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                if let background = controller.configuration.panelBackground { background.ignoresSafeArea() }
+            }
             // A structural identifier must not replace the controls' own AX IDs.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier(mode == .sheet ? "hanlin-native-sheet" : "hanlin-native-inspector")

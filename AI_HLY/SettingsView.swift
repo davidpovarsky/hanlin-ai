@@ -99,6 +99,7 @@ struct SettingsView: View {
                     NavigationLink(destination: APIKeysView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "模型厂商", bundle: HanlinLocalization.bundle), systemImage: "key.2.on.ring")
                     }
+                    .accessibilityIdentifier("hanlin-providers-link")
                     NavigationLink(destination: SelectEmbeddingModelView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "向量模型", bundle: HanlinLocalization.bundle), systemImage: "compass.drawing")
                     }

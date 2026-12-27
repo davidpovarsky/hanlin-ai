@@ -4812,6 +4812,19 @@ struct SystemMessageSettingsView: View {
     }
 }
 
+/// The loudest sample behind each bar of a voice message's waveform.
+enum HanlinWaveform {
+    static func peaks(_ frames: UnsafeBufferPointer<Float>, bars: Int) -> [Float] {
+        let chunk = max(1, frames.count / max(1, bars))
+        return (0..<bars).map { bar in
+            let start = bar * chunk
+            // A clip with fewer frames than bars has nothing behind the last bars.
+            guard start < frames.count else { return 0 }
+            return frames[start..<min(start + chunk, frames.count)].reduce(0) { max($0, abs($1)) }
+        }
+    }
+}
+
 
 /// 语音消息播放及波形展示组件（包含静态波形采样与播放进度）
 struct AudioMessageView: View {
@@ -4997,24 +5010,8 @@ struct AudioMessageView: View {
               buffer.frameLength > 0 else {
             return []
         }
-        let channelData = floatChannelData[0]
-        let frameCount = Int(buffer.frameLength)
-        let chunkSize = max(1, frameCount / samples)
-
-        // 构造 UnsafeBufferPointer 方便切片
-        let ptr = UnsafeBufferPointer(start: channelData, count: frameCount)
-
-        // 分段取峰值
-        var amps: [Float] = []
-        amps.reserveCapacity(samples)
-        for i in 0..<samples {
-            let start = i * chunkSize
-            let end = min(start + chunkSize, frameCount)
-            let slice = ptr[start..<end]
-            let maxVal = slice.max(by: { abs($0) < abs($1) }) ?? 0
-            amps.append(abs(maxVal))
-        }
-        return amps
+        return HanlinWaveform.peaks(
+            UnsafeBufferPointer(start: floatChannelData[0], count: Int(buffer.frameLength)), bars: samples)
     }
 
     // 静态波形视图

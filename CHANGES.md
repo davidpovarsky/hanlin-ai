@@ -22,6 +22,30 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
 
+## 2026-12-27: Opening the embedded assistant
+
+**Very short voice messages**
+- **Before:** the waveform of an expanded voice message with fewer than 64 audio frames used a range that ended
+  before it began. Opening that chat stopped the app.
+- **Now:** `HanlinWaveform.peaks` gives a flat bar where there is no audio.
+- **Why:** the number of bars is fixed, the length of a clip is not.
+- **Do not break:** always return one value per bar. Guarded by `HanlinWaveformTests`.
+
+**One background for the assistant panel**
+- **Before:** the panel's top row had no background of its own, so it showed the inspector's grey above the
+  conversation's system background.
+- **Now:** a host can set `panelBackground`, which is drawn behind the row and the content.
+- **Why:** the row looked like part of another screen.
+- **Do not break:** nil keeps the system material, as existing hosts expect.
+
+**Identifiers for the provider list**
+- **Before:** the provider link and its rows had no accessibility identifiers.
+- **Now:** `hanlin-providers-link`, and `hanlin-provider-` followed by the company on each row.
+- **Why:** a host can check, in any language, that a page opened from settings reads this SDK's store. SwiftUI
+  merges a `NavigationStack` nested in the host's own stack, and pushed pages then read the host's store.
+- **Do not break:** Asufot's interface tests use both identifiers. `HanlinSettingsView` brings its own
+  `NavigationStack`, so present it without another one around it.
+
 **Test files that did not compile**
 - **Before:** four compiler errors in `HanlinApplicationDisplayedSourceTests`,
   `HanlinApplicationSourceAssociationTests` and `HanlinApplicationSaveObserverTests` stopped every application
@@ -31,8 +55,7 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the tests that guard the read-delivery check and the save observer could not run.
 - **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
 
-## 2026-12-27 — Opening the embedded assistant
-
+**Freezes while the chat, models and providers open**
 - Repeated list scans, provider sorting, catalog decoding and duplicate startup publication could delay opening. Move list and compact credential probes, provider ordering and response decoding off main. Reuse startup work, defer trace I/O and measure opening with payload-free signposts.
 - Observe saves before publication. Recheck handles after suspension, read committed data for asynchronous publication and preserve choices on failed reads. Wait for pending edits before applying list visibility. Keep main-queue delivery and request-time checks.
 - Guard deleted rows, catalog replacements and unsafe indices. Keep the original seeding, transactions, cleanup targets and send behavior. The companion view edits are still pending.
@@ -40,4 +63,4 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - Show live providers while sorting. Resolve toggles independently, retry unavailable handles while active and stop on dismissal. A cancelled picker refresh no longer costs five minutes of cooldown.
 - Home used to drop early sends and treat an unreadable key as a completed check. Retry while active, respect explicit choices and run the original synchronous check on Send if needed. Never submit a placeholder or bypass authorization.
 - An empty protected manual key could leave automatic search disabled. Keep manual priority immediately, even when locked. Restore automatic only if this check turned it off, confirms an empty or whitespace key and finds the choices unchanged.
-- Regression coverage includes opening, first-launch seeding, save delivery and publication tests. The reported iPad failure remains unconfirmed.
+- Regression coverage includes opening, first-launch seeding, save delivery and publication tests. Possible causes of the iPad freezes and crash are addressed; the crash in the models window was not reproduced.
