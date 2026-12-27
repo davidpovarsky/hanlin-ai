@@ -48,9 +48,10 @@ struct HanlinMorphComposerTests {
 
     @Test("The lowest window has room for a one-line quotation")
     func lowWindowHoldsAOneLineQuotation() {
-        // Measured on iPhone: the chat's bar and the bottom edge take 94 points of the window.
-        let layout = HanlinMorphGeometry.layout(availableHeight: HanlinChatPresentationConfiguration.lowHeight - 94,
-            accessoryNaturalHeight: 34, capabilitiesHeight: 0, naturalEditorHeight: 38, toolbarHeight: 44,
+        // Measured on iPhone: the chat's bar takes 72 points of the window, and an editor with
+        // a draft is 60 high. Without a draft the line fitted already at 240.
+        let layout = HanlinMorphGeometry.layout(availableHeight: HanlinChatPresentationConfiguration.lowHeight - 72,
+            accessoryNaturalHeight: 34, capabilitiesHeight: 0, naturalEditorHeight: 60, toolbarHeight: 44,
             isPanelExpanded: false, isEditorExpanded: false)
         #expect(layout.accessoryHeight == 34)
     }
