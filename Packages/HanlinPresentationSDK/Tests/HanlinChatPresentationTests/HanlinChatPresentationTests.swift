@@ -68,6 +68,24 @@ final class HanlinChatPresentationTests: XCTestCase {
         XCTAssertEqual(state.mode, .sheet)
     }
 
+    func testASurfaceHoldsTheChatOnlyFromOpeningToTheEndOfItsDismissal() {
+        var state = HanlinChatPresentationState()
+        XCTAssertFalse(state.needsContent(.sheet))
+        state.open(.sheet)
+        XCTAssertTrue(state.needsContent(.sheet))
+        XCTAssertFalse(state.needsContent(.inspector))
+        state.request(.inspector)
+        XCTAssertTrue(state.needsContent(.sheet))
+        XCTAssertFalse(state.needsContent(.inspector))
+        state.finishDismissal(.sheet)
+        XCTAssertFalse(state.needsContent(.sheet))
+        XCTAssertTrue(state.needsContent(.inspector))
+        state.close()
+        XCTAssertTrue(state.needsContent(.inspector))
+        state.finishDismissal(.inspector)
+        XCTAssertFalse(state.needsContent(.inspector))
+    }
+
     func testCancellationAndNativeDismissal() {
         var state = HanlinChatPresentationState()
         state.open()

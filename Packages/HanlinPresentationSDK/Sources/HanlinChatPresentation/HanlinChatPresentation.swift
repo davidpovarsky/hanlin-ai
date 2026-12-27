@@ -339,9 +339,15 @@ private struct HanlinPresentationModifier<Chat: View>: ViewModifier {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
             }
-            chat(mode)
-                .environment(\.hanlinChatPresentationControls, controls.isEmpty ? nil : controls)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // SwiftUI builds a hidden inspector together with its host. A chat built there read its
+            // messages and draft before anything was written, and later showed that empty page.
+            Group {
+                if controller.state.needsContent(mode) {
+                    chat(mode)
+                        .environment(\.hanlinChatPresentationControls, controls.isEmpty ? nil : controls)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Without a container the identifier below replaces those of the header's buttons.

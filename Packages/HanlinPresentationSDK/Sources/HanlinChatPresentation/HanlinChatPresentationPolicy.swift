@@ -91,6 +91,15 @@ public struct HanlinChatPresentationState: Equatable, Sendable {
         phase == .presented(mode)
     }
 
+    /// True from the moment a surface opens until its dismissal has finished, so the chat
+    /// stays drawn while the surface slides away.
+    func needsContent(_ mode: HanlinChatPresentationMode) -> Bool {
+        switch phase {
+        case let .presented(current), let .dismissing(current, _): current == mode
+        case .closed: false
+        }
+    }
+
     @discardableResult
     public mutating func configure(_ policy: HanlinChatPresentationPolicy) -> Bool {
         guard phase == .closed else { return false }

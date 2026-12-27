@@ -313,3 +313,12 @@ you change it. Each entry gives: what, why, what breaks if it is undone, where, 
   window. SwiftUI centred the overflow, so the send button left the screen.
 - **Rejected:** hiding the quotation or raising the window. Both change what the person chose.
 - **Test:** `aComposerTallerThanTheWindowKeepsItsLowerEdge`.
+
+### The side column builds its chat when it opens
+- **What:** `HanlinPresentationModifier` leaves a surface without a chat while it is closed.
+- **Why:** SwiftUI calls `onAppear` of a hidden inspector when the host appears, and not again when it first opens. Measured
+  in a small app with this module: the column appeared 3 s before the window opened, and not at the first move to it.
+- **If undone:** the first move of a new chat to the column shows an empty page without the draft.
+- **Rejected:** fetching the messages again when the relationship is empty, or refilling an empty page later. Both leave a
+  second hidden chat screen alive with an old draft, which it can save over the new one.
+- **Test:** `theSideColumnBuildsItsChatOnlyWhenItOpens`.

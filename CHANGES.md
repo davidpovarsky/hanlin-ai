@@ -3,6 +3,14 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27: the side column no longer opens empty
+- **Was:** on iPad, the first move of a new chat from the window to the side column showed no messages, dropped the unsent
+  draft from view, and the next question was sent without the earlier ones. SwiftUI builds a hidden inspector with its host
+  and reports its appearance then, not when it opens. The chat in it had read an empty conversation.
+- **Changed:** `hanlinChatPresentation` builds the chat of a surface only from its opening to the end of its dismissal.
+- **Keep:** the content must stay until the dismissal has finished, or the surface slides away empty.
+- **Test:** `theSideColumnBuildsItsChatOnlyWhenItOpens` (iPad), `testASurfaceHoldsTheChatOnlyFromOpeningToTheEndOfItsDismissal`.
+
 ## 2026-12-26: hosted chat, readable refusals and names
 - **Changed:** a provider's refusal and the app's own errors are said in the reader's language; the "all models" list shows a
   provider's name, not its raw identifier; the composer stays whole in a low window.

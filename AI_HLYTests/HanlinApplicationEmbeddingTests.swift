@@ -1,5 +1,6 @@
 import AISDKProvider
 import Foundation
+import HanlinChatPresentation
 import HanlinHostContracts
 import HanlinLocalization
 import Security
@@ -1298,6 +1299,29 @@ struct HanlinHostedConversationTests {
         try await mount.revokeAndDrain()
         #expect(isImported(application.importHostedConversation(chat, in: host)))
         #expect(try rows(chat.conversationID).count == 2)
+    }
+
+    // MARK: Window and side column
+
+    /// SwiftUI also builds the content of a hidden inspector. A chat built there read its messages and
+    /// draft while the chat was new, and the column later showed that empty page.
+    @Test(.enabled("the side column needs an iPad") { await UIDevice.current.userInterfaceIdiom == .pad })
+    func theSideColumnBuildsItsChatOnlyWhenItOpens() async throws {
+        let controller = HanlinChatPresentationController()
+        var built: [HanlinChatPresentationMode] = []
+        let host = Color.clear.hanlinChatPresentation(controller: controller) { mode in
+            Color.clear.onAppear { built.append(mode) }
+        }
+        try await withWindow(host) {
+            try await Task.sleep(for: .seconds(1))
+            controller.present(.sheet)
+            try await eventually { built.contains(.sheet) }
+            try await Task.sleep(for: .seconds(1))
+            #expect(!built.contains(.inspector))
+            controller.switchTo(.inspector)
+            try await eventually { built.contains(.inspector) }
+            #expect(controller.mode == .inspector)
+        }
     }
 
     // MARK: Mounting
