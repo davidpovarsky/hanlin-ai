@@ -29,6 +29,12 @@ Construct the context once and retain it for all windows/views that share the
 original application. The embedding host chooses the namespace and credentials;
 the package does not assume Hanlin's application group or CloudKit entitlement.
 
+On iOS the host's app target needs the
+`com.apple.developer.kernel.extended-virtual-addressing` entitlement, on its App
+ID and in its profile too. `prepareApplication()` starts the embedded Node, whose
+V8 reserves about 8 GB of address space at once. Without the entitlement iOS can
+refuse that; the Node runtime then reports an error and stays off.
+
 ```swift
 import AI_Hanlin
 import SwiftUI
