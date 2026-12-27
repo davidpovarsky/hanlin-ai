@@ -22,7 +22,8 @@ struct HanlinApplicationSaveObserverTests {
             count.onMain = count.onMain && Thread.isMainThread
         }
         let postedOffMain = await Task.detached { () -> Bool in
-            let offMain = !Thread.isMainThread
+            // Thread.isMainThread is unavailable in async code; this asks the same question of the current thread.
+            let offMain = pthread_main_np() == 0
             NotificationCenter.default.post(name: ModelContext.didSave, object: nil)
             return offMain
         }.value

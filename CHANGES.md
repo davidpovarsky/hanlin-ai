@@ -21,3 +21,14 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the published package fingerprints them, and the installer rejects it when one is missing.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
+
+## 2026-12-27: Opening the embedded assistant
+
+**Test files that did not compile**
+- **Before:** four compiler errors in `HanlinApplicationDisplayedSourceTests`,
+  `HanlinApplicationSourceAssociationTests` and `HanlinApplicationSaveObserverTests` stopped every application
+  test from being built.
+- **Now:** the missing `try` markers are added, and the off-main check uses `pthread_main_np()`. One combined
+  expectation is split in two. The assertions are the same.
+- **Why:** the tests that guard the read-delivery check and the save observer could not run.
+- **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
