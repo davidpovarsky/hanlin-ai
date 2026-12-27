@@ -1,15 +1,84 @@
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
-import { McpServer, createMcpHandler, fromJsonSchema } from '@modelcontextprotocol/server';
+import { ProtocolError, ProtocolErrorCode, McpServer, createMcpHandler, fromJsonSchema } from '@modelcontextprotocol/server';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/server/validators/ajv';
 import { SCOPES, authResponse, bearerToken, requireScope, sameAccount } from './auth.mjs';
-import { GatewayError, fail, parseWireJSON } from './errors.mjs';
+import { digest, GatewayError, fail, parseWireJSON } from './errors.mjs';
 
 const maxBodyBytes = 524288;
+const connectorScopes = [SCOPES.read, SCOPES.write];
 const objectSchema = properties => ({ type: 'object', additionalProperties: false, properties, required: Object.keys(properties) });
 const toolResult = value => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value });
 const errorResult = error => ({ isError: true, content: [{ type: 'text', text: error instanceof GatewayError ? error.code : 'gateway_error' }], structuredContent: { error: error instanceof GatewayError ? error.code : 'gateway_error', ...(error instanceof GatewayError && error.details ? error.details : {}) } });
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', ...headers } });
+
+// Stateless discovery. A cursor identifies a position in this exact authorized
+// snapshot. Every request rebuilds it from the currently live native routes.
+function listPage(tools, principal, cursor) {
+  const snapshot = digest([principal.tenantID, principal.accountID, principal.subject,
+    principal.clientID, [...principal.scopes].sort(), tools]);
+  let start = 0;
+  if (cursor !== undefined) {
+    const index = Number(cursor.split('.')[0]);
+    if (!Number.isSafeInteger(index) || index <= 0 || index >= tools.length || cursor !== `${index}.${snapshot}`) {
+      throw new ProtocolError(ProtocolErrorCode.InvalidParams, 'Catalog changed or invalid cursor. Restart tools/list.');
+    }
+    start = index;
+  }
+  let bytes = 0;
+  let end = start;
+  // Leave space for JSON-RPC framing and the cursor. Registration already
+  // bounds each individual schema and description below the page budget.
+  while (end < tools.length) {
+    const size = Buffer.byteLength(JSON.stringify(tools[end])) + 1;
+    if (bytes + size > maxBodyBytes - 1024) break;
+    bytes += size;
+    end++;
+  }
+  if (end === start && end < tools.length) throw new ProtocolError(ProtocolErrorCode.InternalError, 'Tool exceeds page size');
+  return { tools: tools.slice(start, end), ...(end < tools.length ? { nextCursor: `${end}.${snapshot}` } : {}) };
+}
+
+// Each route contributes one position per authorized tool, or one for an empty
+// scene. A heartbeat renews a lease without changing the discovery snapshot.
+function routePage(routes, principal, cursor) {
+  const snapshot = digest([principal.tenantID, principal.accountID, principal.subject,
+    principal.clientID, [...principal.scopes].sort(),
+    routes.map(({ leaseExpiresAt, ...route }) => route)]);
+  let skip = 0;
+  if (cursor !== undefined) {
+    skip = Number(cursor.split('.')[0]);
+    if (!Number.isSafeInteger(skip) || skip <= 0 || cursor !== `${skip}.${snapshot}`) {
+      fail('invalid_route_cursor');
+    }
+  }
+
+  // toolResult includes structured JSON and its escaped text equivalent.
+  // Each byte can appear at most three times across those representations.
+  let remaining = Math.floor((maxBodyBytes - 1024) / 3);
+  const page = [];
+  let offset = skip;
+  for (const route of routes) {
+    const count = Math.max(1, route.tools.length);
+    if (skip >= count) {
+      skip -= count;
+      continue;
+    }
+    const part = { ...route, tools: [] };
+    remaining -= Buffer.byteLength(JSON.stringify(part)) + 1;
+    for (let i = skip; i < count; i++) {
+      const tool = route.tools[i];
+      if (tool) remaining -= Buffer.byteLength(JSON.stringify(tool)) + 1;
+      if (remaining < 0) return { routes: page, nextCursor: `${offset}.${snapshot}` };
+      if (i === skip) page.push(part);
+      if (tool) part.tools.push(tool);
+      offset++;
+    }
+    skip = 0;
+  }
+  if (cursor !== undefined && !page.length) fail('invalid_route_cursor');
+  return { routes: page };
+}
 
 class Limiter {
   constructor(limit, clock) { this.limit = limit; this.clock = clock; this.entries = new Map(); }
@@ -59,18 +128,37 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
     const principal = authInfo?.extra?.principal;
     requireScope(principal, SCOPES.read, clock);
     const server = new McpServer({ name: 'hanlin-external-gateway', version: '0.1.0' }, { instructions: 'Select an explicit live route using hanlin_list_routes. A live route is not permission to read selected text or mutate documents. Native permissions and confirmations remain authoritative. If offline, ask the user to open the app. Do not automatically retry uncertain writes; use hanlin_get_receipt and the original app.' });
-    server.registerTool('hanlin_list_routes', {
-      title: 'Available Hanlin and iTorah windows', description: 'List only live app windows in this authenticated account; choose the exact route for every native tool call.',
-      inputSchema: fromJsonSchema(objectSchema({}), schemaValidator),
+    const listed = [];
+    function register(name, descriptor, handler) {
+      listed.push({ ...descriptor, name });
+      server.registerTool(name, { ...descriptor, inputSchema: fromJsonSchema(descriptor.inputSchema, schemaValidator) }, handler);
+    }
+    register('hanlin_list_routes', {
+      title: 'Available Hanlin and iTorah windows', description: 'List only live app windows in this authenticated account; follow nextCursor until absent and combine tools by routeID. Restart on invalid_route_cursor.',
+      inputSchema: { type: 'object', additionalProperties: false, properties: {
+        cursor: { type: 'string', description: 'Omit for the first page. Then supply the previous nextCursor.' }
+      } },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-    }, async () => toolResult({ routes: broker.listRoutes(principal) }));
-    server.registerTool('hanlin_get_receipt', {
+    }, async ({ cursor }) => {
+      try { return toolResult(routePage(broker.listRoutes(principal), principal, cursor)); }
+      catch (error) { return errorResult(error); }
+    });
+    register('hanlin_get_receipt', {
       title: 'Reconcile an earlier native operation', description: 'Read metadata of this client’s original request. Does not repeat an operation or return document contents.',
-      inputSchema: fromJsonSchema(objectSchema({ requestID: { type: 'string', format: 'uuid' } }), schemaValidator),
+      inputSchema: objectSchema({ requestID: { type: 'string', format: 'uuid' } }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     }, async ({ requestID }) => { try { return toolResult(broker.receipt(principal, requestID)); } catch (error) { return errorResult(error); } });
-    for (const tool of broker.catalog(principal)) {
-      server.registerTool(tool.name, { ...tool, inputSchema: fromJsonSchema(tool.inputSchema, schemaValidator) }, async (args, context) => {
+    // Route pages and receipts do not require constructing every native schema.
+    const { method, toolName } = authInfo.extra;
+    const needsCatalog = method === 'tools/list' ||
+      (method === 'tools/call' && toolName !== 'hanlin_list_routes' && toolName !== 'hanlin_get_receipt');
+    for (const tool of needsCatalog ? broker.catalog(principal) : []) {
+      if (method === 'tools/list') {
+        listed.push(tool);
+        continue;
+      }
+      if (tool.name !== toolName) continue;
+      register(tool.name, tool, async (args, context) => {
         try {
           // The originating grant must still authorize dispatch when the device
           // polls, as well as delivery of the eventual private response.
@@ -87,6 +175,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
         catch (error) { return errorResult(error); }
       });
     }
+    server.server.setRequestHandler('tools/list', request => listPage(listed, principal, request.params?.cursor));
     return server;
   }, { legacy: 'stateless', responseMode: 'auto', maxRequestBodySize: maxBodyBytes, maxSubscriptions: 0, keepAliveMs: 0 });
 
@@ -101,24 +190,25 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       if (url.search) fail('query_parameters_not_supported', 400);
       ipLimiter.take(remoteAddress);
       if (request.method === 'GET' && ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'].includes(url.pathname)) {
-        return json({ resource, authorization_servers: [issuer], scopes_supported: Object.values(SCOPES), bearer_methods_supported: ['header'], resource_name: 'Hanlin × iTorah native tools' });
+        return json({ resource, authorization_servers: [issuer], scopes_supported: connectorScopes, bearer_methods_supported: ['header'], resource_name: 'Hanlin × iTorah native tools' });
       }
       if (request.method === 'GET' && url.pathname === '/health') return json({ status: 'ok', wireVersion: 1 });
       if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
-      if (!['/mcp', '/v1/devices/register', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
+      if (!['/mcp', '/v1/devices/register', '/v1/devices/catalog', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
       const token = bearerToken(request.headers);
       const principal = await verifyToken(token);
       tokenLimiter.take(JSON.stringify([principal.tenantID, principal.subject, principal.clientID]));
       const rawBody = await readBody(request), { value, argumentJSON } = parseWireJSON(rawBody);
       if (url.pathname === '/mcp') {
         requireScope(principal, SCOPES.read, clock);
-        const result = await mcp.fetch(new Request(request.url, { method: request.method, headers: request.headers, body: rawBody, signal: request.signal }), { parsedBody: value, authInfo: { token, clientId: principal.clientID, scopes: principal.scopes, expiresAt: Math.floor(principal.expiresAt / 1000), resource: new URL(resource), resourceMetadataUrl: resourceMetadataURL, extra: { principal, argumentsJSON: argumentJSON } } });
+        const result = await mcp.fetch(new Request(request.url, { method: request.method, headers: request.headers, body: rawBody, signal: request.signal }), { parsedBody: value, authInfo: { token, clientId: principal.clientID, scopes: principal.scopes, expiresAt: Math.floor(principal.expiresAt / 1000), resource: new URL(resource), resourceMetadataUrl: resourceMetadataURL, extra: { principal, argumentsJSON: argumentJSON, method: value?.method, toolName: value?.params?.name } } });
         const headers = new Headers(result.headers);
         headers.set('cache-control', 'no-store'); headers.set('referrer-policy', 'no-referrer'); headers.set('x-content-type-options', 'nosniff');
         return new Response(result.body, { status: result.status, headers });
       }
       switch (url.pathname) {
         case '/v1/devices/register': return json(broker.register(principal, value));
+        case '/v1/devices/catalog': return json(broker.appendCatalog(principal, value));
         case '/v1/devices/heartbeat': return json(broker.heartbeat(principal, value));
         case '/v1/devices/poll': {
           const authorizeDevice = async () => {
@@ -137,7 +227,9 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       }
     } catch (error) {
       if (error instanceof GatewayError && ['invalid_token', 'insufficient_scope'].includes(error.code)) {
-        const auth = authResponse(error, resourceMetadataURL); return json(auth.body, auth.status, auth.headers);
+        const initialScope = url.pathname === '/mcp' ? connectorScopes.join(' ') : undefined;
+        const auth = authResponse(error, resourceMetadataURL, initialScope);
+        return json(auth.body, auth.status, auth.headers);
       }
       return json({ error: error instanceof GatewayError ? error.code : 'gateway_error', ...(error instanceof GatewayError && error.details ? { details: error.details } : {}) }, error instanceof GatewayError ? error.status : 500, error?.status === 429 ? { 'Retry-After': '60' } : {});
     }

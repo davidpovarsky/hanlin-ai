@@ -111,16 +111,11 @@ public actor HanlinExternalBridgeClient {
                 bridgeSessionID = activation.session.id
                 let (registration, tools, catalog) = try await bridge.prepare(activation, device: device)
                 guard isCurrent(token) else { await bridge.suspend(expectedSessionID: activation.session.id); return }
-                let lease = try await transport.post("/v1/devices/register", body: registration, as: HanlinBridgeLease.self)
+                let lease = try await register(registration, activation: activation, catalog: catalog, token: token)
                 guard isCurrent(token) else {
                     await revokeRemote(id: lease.routeID, session: activation.session.id)
                     await bridge.suspend(expectedSessionID: activation.session.id)
                     return
-                }
-                try await bridge.admit(activation, catalog: catalog, lease: lease)
-                guard isCurrent(token) else { await bridge.suspend(expectedSessionID: activation.session.id); return }
-                guard (1 ... 15).contains(lease.heartbeatIntervalSeconds) else {
-                    throw HanlinExternalBridgeError.invalidResponse
                 }
                 route = (lease.routeID, activation.session.id)
                 snapshot.phase = .connected
@@ -294,6 +289,66 @@ public actor HanlinExternalBridgeClient {
         if let previousSessionID { await bridge.suspend(expectedSessionID: previousSessionID) }
         if let previous { await revokeRemote(id: previous.id, session: previous.session) }
         return stoppedAt
+    }
+
+    private struct CatalogAcknowledgement: Decodable, Sendable {
+        let accepted: Bool
+        let offset: Int
+        let complete: Bool
+    }
+
+    private func register(_ registration: HanlinJSONValue, activation: HanlinExternalActivation,
+                          catalog: HanlinHostCatalog, token: UUID) async throws -> HanlinBridgeLease {
+        guard case .object(var header) = registration, case .array(let tools)? = header["tools"] else {
+            throw HanlinExternalBridgeError.invalidEnvelope
+        }
+        // Keep the original single POST for wire-v1 catalogs that fit.
+        let staged = ((try? registration.canonicalJSONData().count) ?? Int.max) > HanlinBridgeWire.maximumBytes
+        if staged {
+            header["tools"] = .array([])
+            header["catalogSize"] = .integer(Int64(tools.count))
+        }
+        let lease = try await transport.post("/v1/devices/register", body: .object(header), as: HanlinBridgeLease.self)
+        let sessionID = activation.session.id
+        do {
+            guard (1 ... 15).contains(lease.heartbeatIntervalSeconds), lease.wireVersion == 1,
+                  !lease.routeID.isEmpty, lease.routeID.utf8.count <= 128 else {
+                throw HanlinExternalBridgeError.invalidResponse
+            }
+            if staged {
+                var offset = 0
+                while offset < tools.count {
+                    guard isCurrent(token) else { throw CancellationError() }
+                    var page = HanlinBridgeWire.route(lease.routeID, sessionID: sessionID)
+                    page["offset"] = .integer(Int64(offset))
+                    var end = offset
+                    var bytes = 0
+                    // Reserve framing space for the route, session, offset and JSON keys.
+                    while end < tools.count {
+                        let size = try tools[end].canonicalJSONData().count + 1
+                        guard bytes + size <= HanlinBridgeWire.maximumBytes - 1024 else { break }
+                        bytes += size
+                        end += 1
+                    }
+                    guard end > offset else { throw HanlinExternalBridgeError.invalidEnvelope }
+                    page["tools"] = .array(Array(tools[offset..<end]))
+                    try await bridge.validatePendingCatalog(activation, catalog: catalog)
+                    guard isCurrent(token), lease.leaseExpiresAt > .now else { throw HanlinExternalBridgeError.staleRoute }
+                    let ack = try await transport.post("/v1/devices/catalog", body: .object(page), as: CatalogAcknowledgement.self)
+                    guard ack.accepted, ack.offset == end, ack.complete == (end == tools.count) else {
+                        throw HanlinExternalBridgeError.invalidResponse
+                    }
+                    offset = end
+                }
+                try await bridge.validatePendingCatalog(activation, catalog: catalog)
+            }
+            guard isCurrent(token) else { throw CancellationError() }
+            try await bridge.admit(activation, catalog: catalog, lease: lease)
+            return lease
+        } catch {
+            await revokeRemote(id: lease.routeID, session: sessionID)
+            throw error
+        }
     }
 
     private func revokeRemote(id: String, session: UUID) async {

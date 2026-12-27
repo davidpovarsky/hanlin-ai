@@ -43,6 +43,28 @@ struct HanlinBridgeSecurityRaceTests {
         #expect(receipts.first?.effectState == .confirmedCommitted)
     }
 
+    @Test func activeAdmissionRecoversAfterCompletionAndCancellation() async throws {
+        let f = try await BridgeFixture.make(writes: true)
+        let gates = (0..<64).map { _ in BridgeTestBarrier() }
+        await f.host.pauseExecutions(gates)
+        var tasks: [Task<HanlinJSONValue, Error>] = []
+        for gate in gates {
+            tasks.append(Task { try await f.bridge.execute(f.request()) })
+            await gate.waitUntilEntered()
+        }
+        await #expect(throws: HanlinExternalBridgeError.invalidEnvelope) {
+            _ = try await f.bridge.execute(f.request())
+        }
+        tasks[0].cancel()
+        await gates[0].release()
+        _ = await tasks[0].result
+        _ = try await f.bridge.execute(f.request(alias: "bridge_edit", revision: "r1"))
+        for gate in gates.dropFirst() { await gate.release() }
+        for task in tasks.dropFirst() { _ = try await task.value }
+        #expect(await f.host.executionCount == 65)
+        #expect(await f.host.writeCount == 1)
+    }
+
     @Test func concurrentConflictingRequestCannotEnterOriginalHostTwice() async throws {
         let f = try await BridgeFixture.make(writes: true)
         let firstCatalog = BridgeTestBarrier(), secondCatalog = BridgeTestBarrier()

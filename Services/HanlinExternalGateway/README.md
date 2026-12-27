@@ -53,6 +53,9 @@ resource server; it does not issue tokens or implement an account/password store
 Protected Resource Metadata is available at
 `/.well-known/oauth-protected-resource/mcp` (root alias also supported) and names
 the configured issuer. The resource/audience is exactly `<public-origin>/mcp`.
+Metadata and the initial `/mcp` challenge advertise the connector read and write
+scopes for a single consent screen. Native device registration uses a separate
+scope outside the public MCP discovery and authorization flow.
 
 ### Required introspection response
 
@@ -173,7 +176,12 @@ requiring reconciliation, even if a malformed caller labels it successful.
 ## MCP routing and replay semantics
 
 `hanlin_list_routes` lists authorized active app/device/scene routes, without
-selected text or document bodies. Each native tool is exposed with a deterministic
+selected text or document bodies. Call with `{}` for the first page. Small results retain
+the original `{ routes }` shape. While `nextCursor` is present, pass it as `cursor`
+on the next call and concatenate tool lists for each `routeID`. A large scene may
+span pages. Lease renewal does not invalidate the cursor. If the authorized route
+set or permissions change, discard partial results and restart on
+`invalid_route_cursor`. Each native tool is exposed with a deterministic
 MCP name derived from app, logical tool identity and schema revision. The wrapper
 requires **routeID**, **requestID**, and native **arguments**, plus optional
 **expectedRevision**. There is never an arbitrary default device or scene.
@@ -216,10 +224,25 @@ own business-level reconciliation.
 - Closed receipt metadata is retained for seven days, capped at 50,000 records.
   Active reservations are never evicted to admit new writes. Capacity failure
   rejects new work. Routes are ephemeral; restart makes old routes offline.
-- At most 100 live routes, eight per account, 64 tools per route, 1,000 in-memory
+- The native bridge limits simultaneous dispatch to 64 operations, independently
+  of completed work. It keeps the last 64 completed envelopes for immediate
+  replay and one UUID per older request until suspension. Retired IDs require
+  reconciliation against the original host or gateway ledger and cannot dispatch
+  again. Suspension discards the activation's replay state.
+- Single-request device registration remains supported. If a catalog exceeds
+  one wire envelope, register with empty tools and a positive catalogSize.
+  POST ordered pages to /v1/devices/catalog with routeID, sessionID, offset and
+  tools. Each response has accepted, offset (the next position) and complete.
+  Only the final page publishes the route. Reject stale offsets without appending,
+  revoke interrupted uploads, and start a fresh registration after failure.
+  Pending routes expire on the original lease. The shared serialized catalog
+  budget equals maxRoutes times 512 KiB across pending and active routes.
+- At most 100 live routes by default across accounts, 1,000 in-memory
   invocation metadata records. Completed in-memory metadata expires after five
   minutes. Default input limit is 512 KiB, arguments 128 KiB, native result 256 KiB,
-  and catalog projection 512 KiB. Private payloads remain transient only.
+  and each tools/list page 512 KiB including a framing allowance. Follow
+  nextCursor until absent. An invalid or stale cursor requires a fresh list
+  from the beginning. Each page rechecks the caller and current catalog. Private payloads remain transient only.
 - Per-account/client and per-socket rate limits apply. The service is loopback
   behind the approved TLS proxy, so configure the proxy's public connection/IP
   limits as well; forwarded headers do not grant authority.

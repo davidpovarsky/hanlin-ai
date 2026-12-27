@@ -79,7 +79,12 @@ actor BridgeTestHost: HanlinHostIntegration {
     private(set) var lastOrigin: HanlinExecutionOrigin?
     private(set) var lastGrantCount = -1
 
-    init(context: HanlinHostContext) { current = context }
+    private let extraReadAliases: [String]
+
+    init(context: HanlinHostContext, extraReadAliases: [String] = []) {
+        current = context
+        self.extraReadAliases = extraReadAliases
+    }
     func setMode(_ mode: Mode) { self.mode = mode }
     func changeCatalog() { revision += 1 }
     func replaceContext(_ context: HanlinHostContext) { current = context }
@@ -101,7 +106,8 @@ actor BridgeTestHost: HanlinHostIntegration {
             await barrier.pause()
         }
         return .init(revision: .init(revision), context: current,
-              tools: try [tool("bridge_read", write: false), tool("bridge_edit", write: true)])
+              tools: try [tool("bridge_read", write: false), tool("bridge_edit", write: true)]
+                + extraReadAliases.map { try tool($0, write: false) })
     }
     private func tool(_ alias: String, write: Bool) throws -> HanlinHostTool {
         let logical = HanlinLogicalToolID(providerInstanceID: try .init(validating: "bridge.fixture"),

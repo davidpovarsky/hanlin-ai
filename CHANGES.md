@@ -30,3 +30,10 @@ changing it. Do not undo what is recorded here without the owner's approval.
   expectation is split in two. The assertions are the same.
 - **Why:** the tests that guard the read-delivery check and the save observer could not run.
 - **Do not break:** the save observer test must still prove that the notification is posted off the main thread.
+
+## 2026-12-27 · External host catalogs and iTorah account credentials
+
+The integrated bridge had fixed discovery and dispatch cutoffs. Reuse the scoped cov05 catalog,
+registration and cursor work (6245871c0 through 1767b8a1b) and add a native credential provider
+for the enrolled account. It exchanges only the current account session for the exact device
+audience. Keep original dispatcher, live revocation, pagination and session/scene checks intact.
