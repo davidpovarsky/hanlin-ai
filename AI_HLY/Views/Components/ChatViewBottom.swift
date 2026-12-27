@@ -287,6 +287,7 @@ struct ChatViewBottom: View {
 
     @Binding var message: String
     @Binding var selectedImages: [UIImage]
+    @Binding var photoLoadFailed: Bool
     @Binding var selectedDocumentURLs: [URL]
     @Binding var selectedURLs: [String]
     @Binding var selectedPrompts: [PromptRepo]
@@ -340,6 +341,7 @@ struct ChatViewBottom: View {
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
     @State private var showImagePicker = false
+    @State private var photoPickerActive = false
     @State private var showCameraPicker = false
     @State private var showDocumentPicker = false
     @State private var showShareInbox = false
@@ -490,9 +492,12 @@ struct ChatViewBottom: View {
             ImagePicker(selectedImages: $selectedImages, sourceType: .camera, maxImageNumber: 5)
                 .background(.black)
         }
-        .sheet(isPresented: $showImagePicker) {
-            ImagePicker(selectedImages: $selectedImages, sourceType: .photoLibrary, maxImageNumber: 5)
-                .ignoresSafeArea()
+        .sheet(isPresented: $showImagePicker, onDismiss: { photoPickerActive = false }) {
+            ImagePicker(selectedImages: $selectedImages, sourceType: .photoLibrary, maxImageNumber: 5) { [failed = $photoLoadFailed] in
+                failed.wrappedValue = true
+            }
+            .ignoresSafeArea()
+            .onAppear { photoPickerActive = true }
         }
         .sheet(isPresented: $showDocumentPicker) {
             DocumentPicker(selectedDocumentURLs: $selectedDocumentURLs)
@@ -969,13 +974,20 @@ struct ChatViewBottom: View {
         .onChange(of: popupCoordinator.dockState.mode) { _, mode in
             popupCoordinator.syncFromDockModeChange(mode)
         }
-        .alert(String(localized: "Could not update capability", bundle: HanlinLocalization.bundle), isPresented: Binding(
-            get: { capabilityUpdateError != nil },
-            set: { if !$0 { capabilityUpdateError = nil } }
+        .alert(photoLoadFailed ? String(localized: "Photos", bundle: HanlinLocalization.bundle)
+               : String(localized: "Could not update capability", bundle: HanlinLocalization.bundle), isPresented: Binding(
+            // A fast failure may arrive while the picker sheet is still dismissing.
+            get: { !photoPickerActive && (photoLoadFailed || capabilityUpdateError != nil) },
+            set: { presented in
+                guard !presented else { return }
+                if photoLoadFailed { photoLoadFailed = false }
+                else { capabilityUpdateError = nil }
+            }
         )) {
-            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) { capabilityUpdateError = nil }
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: {
-            Text(capabilityUpdateError ?? "")
+            Text(photoLoadFailed ? HanlinConversationControllerError.invalidImage.localizedDescription
+                 : capabilityUpdateError ?? "")
         }
     }
 

@@ -112,6 +112,7 @@ final class HanlinActiveComposerSessionBridge {
 
         var message: Binding<String>
         var selectedImages: Binding<[UIImage]>
+        var photoLoadFailed: Binding<Bool> = .constant(false)
         var selectedDocumentURLs: Binding<[URL]>
         var selectedURLs: Binding<[String]>
         var selectedPrompts: Binding<[PromptRepo]>
@@ -219,6 +220,7 @@ final class HanlinActiveComposerSessionBridge {
         set { homeDraft.text = newValue }
     }
     var homeSelectedImages: [UIImage] = []
+    var homePhotoLoadFailed = false
     var homeSelectedDocumentURLs: [URL] = []
     var homeSelectedURLs: [String] = []
     var homeSelectedPrompts: [PromptRepo] = []

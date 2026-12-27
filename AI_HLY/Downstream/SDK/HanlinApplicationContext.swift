@@ -349,6 +349,7 @@ public final class HanlinHostedConversation {
     // Keep the picker results in memory for this mount only. The row stores no media draft.
     @MainActor @Observable final class DraftMedia {
         var images: [UIImage] = []
+        var photoLoadFailed = false
         var documents: [URL] = []
     }
     let draftMedia = DraftMedia()

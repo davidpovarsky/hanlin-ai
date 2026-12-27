@@ -35,6 +35,7 @@ struct HanlinMountedComposerContent: View {
             maxMessagesNum: endpoint.maxMessagesNum,
             message: endpoint.message,
             selectedImages: endpoint.selectedImages,
+            photoLoadFailed: endpoint.photoLoadFailed,
             selectedDocumentURLs: endpoint.selectedDocumentURLs,
             selectedURLs: endpoint.selectedURLs,
             selectedPrompts: endpoint.selectedPrompts,

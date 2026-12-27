@@ -886,6 +886,30 @@ struct HanlinHostedConversationTests {
     }
 
     @Test
+    func photoDeliveryOutlivesPickerDismissal() async throws {
+        @Bindable var media = HanlinHostedConversation.DraftMedia()
+        let original = UIImage()
+        media.images = [original]
+        let picker = ImagePicker(selectedImages: $media.images, sourceType: .photoLibrary, maxImageNumber: 5) {
+            media.photoLoadFailed = true
+        }
+        let data = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).pngData { _ in }
+
+        // Drop the last external reference before the main actor can deliver the result.
+        picker.makeCoordinator().didLoadPhoto(data)
+        try await eventually { media.images.count == 2 }
+        #expect(!media.photoLoadFailed)
+
+        for failed in [nil, Data()] as [Data?] {
+            media.photoLoadFailed = false
+            picker.makeCoordinator().didLoadPhoto(failed)
+            try await eventually { media.photoLoadFailed }
+            #expect(media.images.count == 2)
+            #expect(media.images.first === original)
+        }
+    }
+
+    @Test
     func unsentMediaBelongsToTheOpenMount() async throws {
         defer { try? removeRows() }
         let id = UUID(), mount = try open(id)

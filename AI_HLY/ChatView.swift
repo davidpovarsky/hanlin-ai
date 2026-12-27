@@ -428,6 +428,7 @@ struct ChatView: View {
             maxMessagesNum: $maxMessagesNum,
             message: messageBinding,
             selectedImages: $media.images,
+            photoLoadFailed: $media.photoLoadFailed,
             selectedDocumentURLs: $media.documents,
             selectedURLs: $selectedURLs,
             selectedPrompts: $selectedPrompts,

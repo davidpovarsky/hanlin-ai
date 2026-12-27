@@ -3,6 +3,11 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, a photo lost after confirming the picker
+- A dismissed picker's coordinator could disappear between the provider callback and the main actor's append. Keep the original draft binding alive through delivery, even when the chat changes surface.
+- Unsupported, missing or unreadable photo data now uses the composer's localized alert after dismissal. Keep successful picks, leave cancellation quiet and never route a late result to another mount.
+- Screenless regression in `photoDeliveryOutlivesPickerDismissal`.
+
 ## 2026-12-27, the lowest window holds a whole one-line quotation
 - The one-line quotation of a low window was still cut once a draft was typed, seen on iPhone: the window was 240 points high and left 12 for a line that needs about 34. It is 268 now (`HanlinChatPresentationConfiguration.lowHeight`).
 - Do not lower it without measuring that line again. With a photo waiting too, the line comes first and the photo is reached by scrolling.

@@ -530,6 +530,7 @@ struct HanlinCompactChatWorkspace: View {
             maxMessagesNum: endpoint?.maxMessagesNum ?? $sessionBridge.homeMaxMessagesNum,
             message: endpoint?.message ?? $sessionBridge.homeMessage,
             selectedImages: endpoint?.selectedImages ?? $sessionBridge.homeSelectedImages,
+            photoLoadFailed: endpoint?.photoLoadFailed ?? $sessionBridge.homePhotoLoadFailed,
             selectedDocumentURLs: endpoint?.selectedDocumentURLs ?? $sessionBridge.homeSelectedDocumentURLs,
             selectedURLs: endpoint?.selectedURLs ?? $sessionBridge.homeSelectedURLs,
             selectedPrompts: endpoint?.selectedPrompts ?? $sessionBridge.homeSelectedPrompts,

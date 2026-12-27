@@ -14,6 +14,7 @@ struct ImagePicker: UIViewControllerRepresentable {
     @Binding var selectedImages: [UIImage] // 存储选定的图片
     var sourceType: UIImagePickerController.SourceType // 选择是相册还是相机
     var maxImageNumber: Int
+    var onPhotoLoadFailure: @MainActor () -> Void = {}
 
     func makeCoordinator() -> Coordinator {
         return Coordinator(self)
@@ -56,14 +57,24 @@ struct ImagePicker: UIViewControllerRepresentable {
             picker.dismiss(animated: true)
             
             for result in results {
-                if result.itemProvider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
-                    result.itemProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
-                        guard let data else { return }
-                        Task { @MainActor [weak self] in
-                            if let image = UIImage(data: data) { self?.parent.selectedImages.append(image) }
-                        }
-                    }
+                guard result.itemProvider.hasItemConformingToTypeIdentifier(UTType.image.identifier) else {
+                    parent.onPhotoLoadFailure()
+                    continue
                 }
+                result.itemProvider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, error in
+                    self.didLoadPhoto(error == nil ? data : nil)
+                }
+            }
+        }
+
+        nonisolated func didLoadPhoto(_ data: Data?) {
+            // Dismissal can release the coordinator before the main actor runs. Keep the original binding alive.
+            Task { @MainActor in
+                guard let data, let image = UIImage(data: data) else {
+                    parent.onPhotoLoadFailure()
+                    return
+                }
+                parent.selectedImages.append(image)
             }
         }
 
