@@ -165,7 +165,7 @@ public enum HanlinConversationUpdate: Sendable {
 }
 
 public enum HanlinConversationControllerError: LocalizedError {
-    case invalidImage, unavailableModel, emptyResponse
+    case invalidImage, unavailableModel, emptyResponse, modelCannotReadImages
 
     // Alerts show this text to the reader, so it has to follow the language of the app.
     var messageKey: String.LocalizationValue {
@@ -173,6 +173,7 @@ public enum HanlinConversationControllerError: LocalizedError {
         case .invalidImage: "The attached image could not be opened."
         case .unavailableModel: "The selected model is not available here. Connect a model or choose another one."
         case .emptyResponse: "The model returned an empty answer."
+        case .modelCannotReadImages: "This model cannot read pictures. Choose a model that can, or send the question without the picture."
         }
     }
 

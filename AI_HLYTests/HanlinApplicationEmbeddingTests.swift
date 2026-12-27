@@ -715,7 +715,7 @@ struct HanlinHostedConversationTests {
     @Test func conversationErrorsAreInHebrew() throws {
         let path = try #require(HanlinLocalization.bundle.path(forResource: "he", ofType: "lproj"))
         let hebrew = try #require(Bundle(path: path))
-        for error in [HanlinConversationControllerError.invalidImage, .unavailableModel, .emptyResponse] {
+        for error in [HanlinConversationControllerError.invalidImage, .unavailableModel, .emptyResponse, .modelCannotReadImages] {
             let text = String(localized: error.messageKey, table: "HostedConversations", bundle: hebrew)
             #expect(text.unicodeScalars.contains { (0x05D0...0x05EA).contains($0.value) }, "\(text)")
         }

@@ -460,6 +460,29 @@
           }
         }
       }
+    },
+    "This model cannot read pictures. Choose a model that can, or send the question without the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model cannot read pictures. Choose a model that can, or send the question without the picture."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל הזה לא קורא תמונות. אפשר לבחור מודל אחר, או לשלוח את השאלה בלי התמונה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此模型无法读取图片。请选择其他模型，或不带图片发送问题。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

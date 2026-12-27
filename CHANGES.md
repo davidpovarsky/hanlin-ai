@@ -3,6 +3,11 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, a picture sent to a model that cannot read it
+- The question failed with an untranslated Chinese database error, because a hosted chat has no separate vision model. It now says that this model cannot read pictures and what to do.
+- Keep the description by a vision model when one is set. The question and the picture stay in the chat for a retry.
+- Test: `pictureWithoutAVisionModelIsRefusedInPlainWords`.
+
 ## 2026-12-27, Hebrew in hosted chat
 - Some menus, setup screens and failures displayed untranslated labels. Added Hebrew in Localizable and ComposerNativeTools, used SDK lookups for existing literals and matched send-time capability errors to the editor.
 - Keep the other locales, formatting arguments and model-facing canvas options unchanged. Files without localization helpers keep their literals.

@@ -39,6 +39,9 @@ class SystemOptimizer {
         guard let modelEntry = try context.fetch(modelFetch).first,
               let modelCompany = modelEntry.company else {
             print("[SystemOptimizer] 错误：未能找到模型 \(optimizationModelName)")
+            // A picture sent to a model without vision ends here when no vision helper is set, as in a hosted chat.
+            // The reader sees this text, so it says what to do and names no internal setting.
+            if isVisual { throw HanlinConversationControllerError.modelCannotReadImages }
             throw NSError(domain: "ModelNotFound", code: -1,
                           userInfo: [NSLocalizedDescriptionKey: "未能从数据库中获取模型信息: \(optimizationModelName)"])
         }

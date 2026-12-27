@@ -2044,4 +2044,16 @@ struct ClassicChatRestorationTests {
         #expect(legacyMessage.toolContent == "[calculator]\nResult: 42")
         #expect(legacyMessage.toolName == "calculator")
     }
+
+    // Upstream asks a separate vision model to describe the picture. A hosted chat has none, and the reader got a Chinese database error.
+    @Test("A picture sent without a vision model is refused in plain words")
+    func pictureWithoutAVisionModelIsRefusedInPlainWords() async throws {
+        let container = try makeInMemoryContainer()
+        container.mainContext.insert(UserInfo())
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).image { _ in }
+        do {
+            _ = try await SystemOptimizer(context: container.mainContext).supportPhoto(inputImage: image)
+            Issue.record("The picture was accepted")
+        } catch HanlinConversationControllerError.modelCannotReadImages {}
+    }
 }
