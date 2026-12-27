@@ -4,8 +4,23 @@
 #include <atomic>
 #include <cstdlib>
 #include <cstring>
+#include <sys/mman.h>
 
 static std::atomic_bool gNodeEngineExited(false);
+
+// This Node build uses V8 pointer compression. V8 reserves a 4 GiB cage aligned
+// to 4 GiB, by mapping almost 8 GiB and trimming it, and aborts the whole app
+// when that fails. Try the same mapping first, so the caller gets an error.
+static bool canReserveEngineAddressSpace() {
+    const size_t cageWithAlignment = static_cast<size_t>(8) << 30;
+    void *probe = mmap(nullptr, cageWithAlignment, PROT_NONE,
+                       MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+    if (probe == MAP_FAILED) {
+        return false;
+    }
+    munmap(probe, cageWithAlignment);
+    return true;
+}
 
 @interface HanlinNodeEngine : NSObject
 + (void)runArguments:(NSArray<NSString *> *)arguments;
@@ -78,6 +93,11 @@ int HanlinNodeStart(const char *argumentsJSON) {
             started.store(false);
             return -3;
         }
+    }
+
+    if (!canReserveEngineAddressSpace()) {
+        started.store(false);
+        return 2;
     }
 
     NSThread *thread = [[NSThread alloc] initWithBlock:^{

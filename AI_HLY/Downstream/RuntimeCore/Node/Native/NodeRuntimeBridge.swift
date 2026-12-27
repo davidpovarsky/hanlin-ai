@@ -15,12 +15,15 @@ enum NodeRuntimeBridge {
             throw MCPError.runtimeUnavailable("Could not encode Node launch arguments.")
         }
         let result = json.withCString(HanlinNodeStart)
-        guard result == 0 else {
-            throw MCPError.runtimeUnavailable(
-                result == 1
-                    ? "Embedded Node has already been started in this process; a second launch is not supported."
-                    : "NodeMobile rejected launch arguments (\(result))."
-            )
+        switch result {
+        case 0:
+            return
+        case 1:
+            throw MCPError.runtimeUnavailable("Embedded Node has already been started in this process; a second launch is not supported.")
+        case 2:
+            throw MCPError.runtimeUnavailable("Not enough address space to start embedded Node. The app needs the Extended Virtual Addressing entitlement.")
+        default:
+            throw MCPError.runtimeUnavailable("NodeMobile rejected launch arguments (\(result)).")
         }
     }
 }
