@@ -2,8 +2,23 @@ import Combine
 import Foundation
 import HanlinExpoRuntime
 import HanlinHostContracts
+import os
 import SwiftData
 import SwiftUI
+
+/// Static interval names only. Never include provider, account or conversation data.
+enum HanlinOpeningMetrics {
+    private static let signposter = OSSignposter(subsystem: "com.hanlin.ai", category: "AssistantOpening")
+
+    struct Interval {
+        let end: () -> Void
+    }
+
+    static func begin(_ name: StaticString) -> Interval {
+        let state = signposter.beginInterval(name, id: signposter.makeSignpostID())
+        return Interval { signposter.endInterval(name, state) }
+    }
+}
 
 @MainActor
 final class HanlinApplicationLifecycleState {
@@ -31,6 +46,8 @@ extension HanlinApplicationContext {
     /// Starts the existing runtimes once and prepares this context's original stores.
     /// Both an embedded view and the full Scene use this same bootstrap.
     public func prepareApplication() async {
+        let interval = HanlinOpeningMetrics.begin("PrepareApplication")
+        defer { interval.end() }
         if let task = applicationLifecycle.preparationTask {
             await task.value
             return
@@ -68,6 +85,8 @@ extension HanlinApplicationContext {
 
     /// For hosts managing their own lifecycle. Embedded SDK views call this automatically.
     public func handleScenePhase(_ phase: ScenePhase) async {
+        let interval = HanlinOpeningMetrics.begin("HandleScenePhase")
+        defer { interval.end() }
         guard !HanlinNativeA2UIAcceptanceProvider.isEnabled else { return }
         await prepareApplication()
         await RuntimeLifecycleBridge.handleScenePhase(phase)

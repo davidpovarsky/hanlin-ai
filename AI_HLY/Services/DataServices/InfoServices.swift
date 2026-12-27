@@ -215,32 +215,10 @@ func getModelList() -> [AllModels] {
         AllModels(name: "qwen3-max_repeat_iflow", displayName: "Qwen3-Max(iFlow)", identity: "model", position: 106, company: "IFLOW", price: 3, isHidden: true, supportsSearch: true, supportsReasoning: true, supportsToolUse: true),
     ]
     
-    // 2. 用 enumerated() 给它们重新加上正确的 position 值
-    let models = rawModels.enumerated().map { (index, model) in
-        // 重新构造一个 AllModels，把 position 修改为 index
-        AllModels(
-            name: model.name,
-            displayName: model.displayName,
-            identity: model.identity,
-            position: index,
-            company: model.company,
-            price: model.price,
-            isHidden: model.isHidden,
-            supportsSearch: model.supportsSearch,
-            supportsTextGen: model.supportsTextGen,
-            supportsMultimodal: model.supportsMultimodal,
-            supportsReasoning: model.supportsReasoning,
-            supportReasoningChange: model.supportReasoningChange,
-            supportsImageGen: model.supportsImageGen,
-            supportsVoiceGen: model.supportsVoiceGen,
-            supportsToolUse: model.supportsToolUse,
-            systemProvision: model.systemProvision,
-            icon: model.icon ?? "",
-            briefDescription: model.briefDescription ?? "",
-            characterDesign: model.characterDesign ?? ""
-        )
-    }
-    return models
+    // These are fresh, detached rows. Numbering them in place avoids a
+    // second SwiftData allocation and UUID generation for every catalog entry.
+    for (index, model) in rawModels.enumerated() { model.position = index }
+    return rawModels
 }
 
 func getTestModel(for company: String) -> String {
@@ -1455,4 +1433,56 @@ func extractTimeRange(from raw: String) -> (clean: String, start: Date, end: Dat
         startDate ?? defaultStart,
         endDate
     )
+}
+
+/// Snapshot only the first row per routing identity, including the original
+/// nil group. A literal "Unknown" is a different group despite its display name.
+struct HanlinProviderOrder: Equatable, Sendable {
+    private struct Entry: Equatable, Sendable {
+        let id: PersistentIdentifier
+        let label: String
+    }
+
+    private let entries: [Entry]
+
+    @MainActor
+    init(_ providers: [APIKeys], in context: ModelContext) {
+        var seen = Set<String?>()
+        entries = providers.compactMap { provider in
+            guard provider.modelContext === context, !provider.isDeleted,
+                  seen.insert(provider.company).inserted else { return nil }
+            return Entry(id: provider.persistentModelID, label: getCompanyName(for: provider))
+        }
+    }
+
+    @concurrent
+    func sortedIDs(transform: @Sendable (String) -> String = Self.pinyin) async throws -> [PersistentIdentifier] {
+        let interval = HanlinOpeningMetrics.begin("ProviderOrdering")
+        defer { interval.end() }
+        let decorated = try entries.map { entry in
+            try Task.checkCancellation()
+            return (id: entry.id, sortKey: transform(entry.label))
+        }
+        return decorated.sorted { $0.sortKey < $1.sortKey }.map(\.id)
+    }
+
+    private static func pinyin(_ text: String) -> String {
+        let mutable = NSMutableString(string: text) as CFMutableString
+        CFStringTransform(mutable, nil, kCFStringTransformToLatin, false)
+        CFStringTransform(mutable, nil, kCFStringTransformStripDiacritics, false)
+        return (mutable as String).uppercased()
+    }
+
+    @MainActor
+    static func rows(_ ids: [PersistentIdentifier], from providers: [APIKeys], in context: ModelContext)
+        -> [(company: String, key: APIKeys)] {
+        var current: [PersistentIdentifier: APIKeys] = [:]
+        for provider in providers where provider.modelContext === context && !provider.isDeleted {
+            current[provider.persistentModelID] = provider
+        }
+        return ids.compactMap { id in
+            guard let key = current[id] else { return nil }
+            return (key.company ?? "Unknown", key)
+        }
+    }
 }

@@ -29,13 +29,18 @@ enum HanlinModelCatalogSelection {
         selectedModelID: UUID?,
         from catalog: [AllModels]
     ) {
-        // Capture the old row before replacing/reordering the array. A saved
-        // UUID always wins, including when it no longer exists in the catalog.
-        let previousID = selectedModelID ?? (models.indices.contains(selectedModelIndex)
-            ? models[selectedModelIndex].id : nil)
-        let nextIndex = previousID.flatMap { id in
-            catalog.firstIndex(where: { $0.id == id })
-        } ?? -1
+        // An invalidated SwiftData row can no longer answer even an id getter.
+        // Match the cached object in the new query before reading any properties.
+        let nextIndex: Int
+        if let selectedModelID {
+            let matches = catalog.indices.filter { catalog[$0].id == selectedModelID }
+            nextIndex = matches.count == 1 ? (matches.first ?? -1) : -1
+        } else if models.indices.contains(selectedModelIndex) {
+            let previous = models[selectedModelIndex]
+            nextIndex = catalog.firstIndex { $0 === previous } ?? -1
+        } else {
+            nextIndex = -1
+        }
         models = catalog
         selectedModelIndex = nextIndex
     }

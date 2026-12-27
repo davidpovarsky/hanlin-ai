@@ -247,14 +247,13 @@ extension HanlinProviderCredentialRecord {
     /// A delayed/locked Keychain must not silently reset a user's chosen provider.
     /// Request-time resolution still fails closed until the actual secret is available.
     var preservesCredentialSelection: Bool {
-        guard let storedCredential, !storedCredential.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return false
+        guard let storedCredential, HanlinKeychainCredentialStore.isReference(storedCredential) else {
+            return HanlinCredentialPresence(storedCredential).preservesSelection
         }
         do {
-            let value = try HanlinAppProviderCredentials.shared.resolve(self)
-            return !(value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+            return HanlinCredentialPresence(try HanlinAppProviderCredentials.shared.resolve(self)).preservesSelection
         } catch {
-            return HanlinKeychainCredentialStore.isReference(storedCredential)
+            return HanlinCredentialPresence.unavailable.preservesSelection
         }
     }
 }
@@ -406,6 +405,115 @@ struct HanlinCredentialEditDraft {
             return .updated
         } catch {
             return .needsRetry
+        }
+    }
+}
+
+/// List eligibility and selection preservation intentionally have different
+/// whitespace and error policies. Neither is permission to make a request.
+enum HanlinCredentialPresence: Sendable, Equatable {
+    case empty, whitespace, present, unavailable
+
+    init(_ value: String?) {
+        guard let value, !value.isEmpty else { self = .empty; return }
+        self = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .whitespace : .present
+    }
+
+    var isNonempty: Bool { self == .present || self == .whitespace }
+    var preservesSelection: Bool { self == .present || self == .unavailable }
+}
+
+/// Only immutable handles leave SwiftData. Legacy plaintext is classified in
+/// place and the worker discards each resolved payload before the next read.
+struct HanlinCredentialProbe: Equatable, Sendable {
+    typealias Read = @Sendable (String) throws -> String?
+    private let scope: HanlinApplicationCredentials
+    private let kind: HanlinKeychainCredentialStore.Kind
+    private let references: Set<String>
+
+    @MainActor
+    init<Record: HanlinProviderCredentialRecord>(_ providers: [Record], in context: ModelContext) {
+        kind = Record.credentialKind
+        scope = HanlinApplicationCredentialRegistry.shared.credentials(for: context.container)
+        references = Set(providers.compactMap { provider in
+            guard provider.modelContext === context, !provider.isDeleted,
+                  let value = provider.storedCredential, HanlinKeychainCredentialStore.isReference(value) else { return nil }
+            return value
+        })
+    }
+
+    struct Result: Sendable {
+        fileprivate let scope: HanlinApplicationCredentials
+        fileprivate let kind: HanlinKeychainCredentialStore.Kind
+        fileprivate let states: [String: HanlinCredentialPresence]
+
+        @MainActor
+        func presence<Record: HanlinProviderCredentialRecord>(of provider: Record, in context: ModelContext)
+            -> HanlinCredentialPresence {
+            guard kind == Record.credentialKind else { return .unavailable }
+            guard provider.modelContext === context, !provider.isDeleted else { return .unavailable }
+            guard let value = provider.storedCredential, HanlinKeychainCredentialStore.isReference(value) else {
+                return HanlinCredentialPresence(provider.storedCredential)
+            }
+            guard scope == HanlinApplicationCredentialRegistry.shared.credentials(for: context.container)
+            else { return .unavailable }
+            return states[value] ?? .unavailable
+        }
+    }
+
+    @concurrent
+    func resolve(read: Read? = nil) async throws -> Result {
+        let interval = HanlinOpeningMetrics.begin("CredentialPresence")
+        defer { interval.end() }
+        let store = scope.store
+        let reader: Read = read ?? { @Sendable reference in try store.resolve(reference, kind: self.kind) }
+        var states: [String: HanlinCredentialPresence] = [:]
+        for reference in references {
+            try Task.checkCancellation()
+            do { states[reference] = HanlinCredentialPresence(try reader(reference)) }
+            catch { states[reference] = .unavailable }
+        }
+        try Task.checkCancellation()
+        return Result(scope: scope, kind: kind, states: states)
+    }
+}
+
+/// One reconciliation per list task, outside body evaluation. Fetch again after
+/// the suspension so a deleted provider or a rotated key cannot authorize a write.
+@MainActor
+enum HanlinModelVisibility {
+    static func reconcile(in context: ModelContext, read: HanlinCredentialProbe.Read? = nil) async throws {
+        let interval = HanlinOpeningMetrics.begin("ModelVisibility")
+        defer { interval.end() }
+        let probe = HanlinCredentialProbe(try context.fetch(FetchDescriptor<APIKeys>()), in: context)
+        let result = try await probe.resolve(read: read)
+        try Task.checkCancellation()
+        let providers = try context.fetch(FetchDescriptor<APIKeys>())
+        guard probe == HanlinCredentialProbe(providers, in: context) else { return }
+        var keep = Set<String?>()
+        for provider in providers where provider.modelContext === context && !provider.isDeleted {
+            let state = result.presence(of: provider, in: context)
+            if state != .empty { keep.insert(provider.company) }
+        }
+
+        let models = try context.fetch(FetchDescriptor<AllModels>())
+        var changed: [AllModels] = []
+        for model in models where model.modelContext === context && !model.isDeleted && !model.isHidden {
+            guard !HanlinCoreAIModelCatalogAdapter.isNative(model),
+                  !HanlinAppleModelCatalogAdapter.isNative(model),
+                  model.company?.uppercased() != "LOCAL", !keep.contains(model.company) else { continue }
+            changed.append(model)
+        }
+        // Never checkpoint a host draft or roll it back for a list refresh.
+        guard !changed.isEmpty, !context.hasChanges else { return }
+        try Task.checkCancellation()
+        for model in changed { model.isHidden = true }
+        do { try context.save() }
+        catch {
+            for model in changed where model.modelContext === context && !model.isDeleted {
+                model.isHidden = false
+            }
+            throw error
         }
     }
 }

@@ -17,9 +17,7 @@ final class NativeToolTraceLogger: @unchecked Sendable {
         self.fileManager = fileManager
         self.encoder = JSONEncoder()
         self.encoder.dateEncodingStrategy = .iso8601
-        queue.sync {
-            self.prepareDirectoryAndFile()
-        }
+        // The first write prepares its directory on the serial logging queue.
     }
 
     func log(

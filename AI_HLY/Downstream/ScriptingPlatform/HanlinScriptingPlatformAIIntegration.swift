@@ -6,11 +6,15 @@ import SwiftData
 /// AI-target composition. MiniApps compiles the runtime without this file or
 /// its model, default-policy and credential dependencies.
 @MainActor
-final class HanlinScriptingPlatformAIIntegration: HanlinScriptingApplicationServices {
+final class HanlinScriptingPlatformAIIntegration: HanlinPreparedCompactPublisher {
     private let modelContext: ModelContext
     private let compactConfigStore: HanlinCompactAgentConfigStore?
 
-    init(modelContext: ModelContext, compactConfigStore: HanlinCompactAgentConfigStore? = nil) {
+    private let readReference: HanlinCredentialProbe.Read?
+
+    init(modelContext: ModelContext, compactConfigStore: HanlinCompactAgentConfigStore? = nil,
+         readReference: HanlinCredentialProbe.Read? = nil) {
+        self.readReference = readReference
         self.modelContext = modelContext
         self.compactConfigStore = compactConfigStore
     }
@@ -30,19 +34,39 @@ final class HanlinScriptingPlatformAIIntegration: HanlinScriptingApplicationServ
         try await HanlinScriptingAssistantProviderAdapter(context: modelContext).load(request)
     }
 
+    /// The explicit editor save still verifies and publishes synchronously.
     func publishCompactAgentConfig() throws {
-        let keys = try modelContext.fetch(FetchDescriptor<APIKeys>())
-        let models = try modelContext.fetch(FetchDescriptor<AllModels>())
+        try commit(keys: candidates().filter { $0.preservesCredentialSelection })
+    }
 
-        let validKeys = keys.filter { key in
-            guard let k = key.storedCredential, key.preservesCredentialSelection, k.uppercased() != "LOCAL",
-                  let company = key.company, !company.isEmpty, company.uppercased() != "LOCAL",
-                  let urlStr = key.requestURL, !urlStr.isEmpty, URL(string: urlStr) != nil else {
-                return false
-            }
+    func publishCompactAgentConfig(ifCurrent: @MainActor () -> Bool) async throws {
+        let interval = HanlinOpeningMetrics.begin("CompactPublication")
+        defer { interval.end() }
+        while ifCurrent() {
+            let probe = HanlinCredentialProbe(try candidates(), in: modelContext)
+            let result = try await probe.resolve(read: readReference)
+            guard ifCurrent() else { return }
+            // Re-read live rows after suspension. A concurrent edit may have
+            // replaced a handle, disabled a provider or removed a model.
+            let keys = try candidates()
+            guard probe == HanlinCredentialProbe(keys, in: modelContext) else { continue }
+            try commit(keys: keys.filter { result.presence(of: $0, in: modelContext).preservesSelection })
+            return
+        }
+    }
+
+    private func candidates() throws -> [APIKeys] {
+        try modelContext.fetch(FetchDescriptor<APIKeys>()).filter { key in
+            guard !key.isDeleted, let company = key.company, !company.isEmpty,
+                  company.uppercased() != "LOCAL", let url = key.requestURL,
+                  !url.isEmpty, URL(string: url) != nil, let stored = key.storedCredential,
+                  !stored.isEmpty, stored.uppercased() != "LOCAL" else { return false }
             return true
         }
+    }
 
+    private func commit(keys validKeys: [APIKeys]) throws {
+        let models = try modelContext.fetch(FetchDescriptor<AllModels>())
         var keyByCompany: [String: APIKeys] = [:]
         for key in validKeys {
             let company = key.company ?? ""

@@ -91,7 +91,6 @@ func preloadModelDataIfNeeded(context: ModelContext) {
         // 仅删除前面标记的无效系统数据
         for model in modelsToDelete {
             context.delete(model)
-            print("删除无效系统模型：\(model.name ?? "Unknown")")
         }
         
         try context.save()
@@ -206,7 +205,6 @@ func preloadSearchKeysIfNeeded(context: ModelContext) {
         // 2. 删除重复数据
         for record in keysToDelete {
             context.delete(record)
-            print("删除旧 SearchKey：\(record.name ?? "Unknown")")
         }
         
         // 3. 删除数据库中存在但预定义数据中不存在的记录
@@ -256,7 +254,7 @@ func preloadSearchKeysIfNeeded(context: ModelContext) {
         try context.save()
         print("SearchKeys 同步完成")
     } catch {
-        print("SearchKeys 同步失败：\(error)")
+        print("SearchKeys 同步失败")
     }
 }
 
@@ -306,7 +304,6 @@ func preloadToolKeysIfNeeded(context: ModelContext) {
         // 3. 删除重复数据
         for tool in keysToDelete {
             context.delete(tool)
-            print("删除旧 ToolKey: \(tool.name)")
         }
         
         // 4. 获取预定义数据并删除数据库中存在但预定义数据中不存在的数据
@@ -358,7 +355,7 @@ func preloadToolKeysIfNeeded(context: ModelContext) {
         try context.save()
         print("ToolKeys 同步完成")
     } catch {
-        print("ToolKeys 同步失败: \(error)")
+        print("ToolKeys 同步失败")
     }
 }
 
@@ -368,17 +365,10 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
         let fetchDescriptor = FetchDescriptor<UserInfo>()
         let existingData = try context.fetch(fetchDescriptor)
 
-        if existingData.count > 1 {
-            print("发现多个 UserInfo，执行去重...")
-            // 将数据按时间从早到晚排序
-            let sortedData = existingData.sorted { $0.timestamp < $1.timestamp }
-
-            // 默认保留最早创建的那一条记录
-            let kept = sortedData.first
-
-            for info in sortedData where info != kept {
-                context.delete(info)
-            }
+        // Fetch order is unspecified. Cleanup must use the retained row too.
+        let kept = existingData.min { $0.timestamp < $1.timestamp }
+        if let kept {
+            for info in existingData where info !== kept { context.delete(info) }
         }
 
         // 如果数据库中没有 UserInfo，则插入默认值
@@ -395,7 +385,7 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
         }
 
         // 清理含有 hanlin（不区分大小写）的模型配置
-        if let userInfo = existingData.first {
+        if let userInfo = kept {
             // 检测 chooseEmbeddingModel
             if let embeddingModel = userInfo.chooseEmbeddingModel,
                embeddingModel.lowercased().contains("hanlin") {
@@ -420,7 +410,7 @@ func preloadUserInfoIfNeeded(context: ModelContext) {
         print("UserInfo 同步完成")
 
     } catch {
-        print("UserInfo 同步失败：\(error)")
+        print("UserInfo 同步失败")
     }
 }
 
@@ -449,7 +439,7 @@ func preloadPromptIfNeeded(context: ModelContext) {
         print("PromptRepo 已插入预置数据")
 
     } catch {
-        print("PromptRepo 预加载失败：\(error)")
+        print("PromptRepo 预加载失败")
     }
 }
 
@@ -465,7 +455,6 @@ func clearOrphanData(context: ModelContext) {
     let orphanMessages = (try? context.fetch(messagesFetchDescriptor)) ?? []
     for message in orphanMessages {
         context.delete(message)
-        print("删除孤立的 ChatMessage: \(message.id)")
     }
     print("孤立的 ChatMessages 清理完成")
 
@@ -478,7 +467,6 @@ func clearOrphanData(context: ModelContext) {
     let orphanChunks = (try? context.fetch(chunkFetchDescriptor)) ?? []
     for chunk in orphanChunks {
         context.delete(chunk)
-        print("删除孤立的 KnowledgeChunk: \(chunk.id)")
     }
     print("孤立的 KnowledgeChunk 清理完成")
 
@@ -487,6 +475,6 @@ func clearOrphanData(context: ModelContext) {
         try context.save()
         print("孤立数据清理保存成功")
     } catch {
-        print("保存孤立数据清理结果失败：\(error)")
+        print("保存孤立数据清理结果失败")
     }
 }

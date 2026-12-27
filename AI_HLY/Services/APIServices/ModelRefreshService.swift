@@ -200,22 +200,53 @@ class ModelRefreshService {
         guard !targets.isEmpty, targets.contains(where: { $0.catalogMetadata?.isFresh != true }) else { return }
         lastCatalogAttempt = Date()
         do {
-            let url = URL(string: "https://openrouter.ai/api/v1/models?output_modalities=all")!
+            guard let url = URL(string: "https://openrouter.ai/api/v1/models?output_modalities=all") else { return }
             var request = URLRequest(url: url)
             request.timeoutInterval = 15
             let (data, response) = try await URLSession.shared.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
-            let entries = try JSONDecoder().decode(OpenAIModelsResponse.self, from: data).data
-            for var entry in entries {
-                entry.bindCatalogSource(requestURL: url, responseURL: response.url)
-                if let metadata = entry.catalogMetadata {
-                    for model in targets { applyCatalogMetadata(metadata, to: model) }
-                }
-            }
-            try context.save()
+            let catalog = try await decodeOpenRouterCatalog(data, requestURL: url, responseURL: response.url)
+            try Task.checkCancellation()
+            try applyOpenRouterCatalog(catalog, to: targets, in: context)
         } catch {
             NativeToolTraceLogger.shared.log("ModelCatalogRefreshFailed", ["errorCode": (error as NSError).code])
         }
+    }
+
+    @concurrent
+    static func decodeOpenRouterCatalog(_ data: Data, requestURL: URL, responseURL: URL?) async throws
+        -> [ProviderModelCatalogMetadata] {
+        let entries = try JSONDecoder().decode(OpenAIModelsResponse.self, from: data).data
+        return try entries.compactMap { original in
+            try Task.checkCancellation()
+            var entry = original
+            entry.bindCatalogSource(requestURL: requestURL, responseURL: responseURL)
+            return entry.catalogMetadata
+        }
+    }
+
+    @MainActor
+    static func applyOpenRouterCatalog(_ catalog: [ProviderModelCatalogMetadata],
+                                       to targets: [AllModels], in context: ModelContext) throws {
+        // The picker may outlive a deletion during the request. Index only live
+        // original rows and keep the exact provenance check in applyCatalogMetadata.
+        var byName: [String: [AllModels]] = [:]
+        for model in targets where model.modelContext === context && !model.isDeleted {
+            guard let company = model.company, company.uppercased() == "OPENROUTER",
+                  let name = model.name else { continue }
+            byName[name, default: []].append(model)
+            let suffix = "_repeat_" + company
+            if name.hasSuffix(suffix) {
+                byName[String(name.dropLast(suffix.count)), default: []].append(model)
+            }
+        }
+        var matched = false
+        for metadata in catalog {
+            guard let rows = byName[metadata.modelID] else { continue }
+            for model in rows { applyCatalogMetadata(metadata, to: model) }
+            matched = true
+        }
+        if matched && context.hasChanges { try context.save() }
     }
 
     private static var isZhLanguage: Bool {

@@ -9,7 +9,7 @@ import SwiftData
 
 func getModelDirectory() -> URL {
     let fileManager = FileManager.default
-    let appSupportDir = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+    let appSupportDir = URL.applicationSupportDirectory
     let modelDir = appSupportDir.appendingPathComponent("LocalModels")
 
     if !fileManager.fileExists(atPath: modelDir.path) {

@@ -71,6 +71,8 @@ class AppDataManager: ObservableObject {
 
     // 异步预加载所有数据
     @MainActor func preloadDataIfNeeded() {
+        let interval = HanlinOpeningMetrics.begin("PreloadData")
+        defer { interval.end() }
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             guard !didAttemptRuntimeAcceptanceBootstrap else { return }
             // Claim this context's fixture bootstrap before any reentrant work.

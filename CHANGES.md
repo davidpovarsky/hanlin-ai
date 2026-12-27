@@ -21,3 +21,28 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Why:** the published package fingerprints them, and the installer rejects it when one is missing.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
+
+## 2026-12-27 — Opening the embedded assistant
+
+**Model and provider data for the lists**
+- Previously, appearance could turn an unreadable handle into a persisted hidden model. Provider redraws resolved keys and transformed both names for each comparison.
+- Added an asynchronous presence check per distinct protected handle, scoped by store and credential kind. Only the handle and presence classification survive the read. Model reconciliation rechecks live rows and writes at most one batch in a clean context. Provider ordering transforms each first company label once off the main actor and returns store identities. Claude still needs to connect these helpers to the views.
+- Keep locked or delayed references selected, empty values distinct from read errors, original whitespace rules, duplicate-company handling, local and native eligibility, and request-time verification. Never save another owner's pending edits during reconciliation.
+- Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+
+**Compact publication and opening measurements**
+- Startup scheduled and explicitly performed the same publication. Activation and saves also resolved handles on the main actor.
+- Explicit bootstrap publication supersedes the queued copy. Overlapping publications share preparation. Protected reads run off the main actor, then current service generation, handles and rows are checked before synchronous publication. Added fixed-name signposts for preparation, foreground handling, preload, chat model readiness, compact publication, presence, ordering and visibility.
+- Preserve main-queue save notification delivery, revocation during suspension, protected reference-only export, legacy compatibility and the editor's synchronous retry path. No credentials or row payloads in logs or signposts.
+- Covered by `HanlinScriptingPlatformCompositionTests`, `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+
+**Catalog, selection and picker**
+- Startup built the entire model catalog twice. Default selection sorted all rows for one result, explicit selection checked unrelated model folders, and the local directory lookup forced the first URL. A legacy cache could read a deleted row's UUID. Ambiguous IDs could select the first match.
+- Number fresh catalog rows in place, find the stable minimum, limit explicit resource checks to the requested identity and use Foundation's application support URL. Remap legacy selections by live object identity and reject ambiguous UUID selections. Reject invalidated models before reading their fields, including on error paths.
+- The picker held rows across a network request and compared every catalog entry with every target. Decode and bind provenance off the main actor, then index still-live original targets by exact name and legacy suffix. Preserve provider and response provenance checks, ordering, original indices, UUID authority and all resource admission checks.
+- Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.
+
+**Preload and diagnostics**
+- Duplicate user cleanup could mutate a discarded row. Search reconciliation reread active credentials and inspected rows after deletion. Diagnostics initialized a directory synchronously, and preload logs could read deleted fields or print raw persistence errors.
+- Clean only the earliest retained user, partition live search rows before deleting duplicates and inspect each manual row at most once. Defer directory work to the first queued log write and omit deleted fields and error payloads.
+- Preserve manual search choices, automatic fallback rules, orphan cleanup and protected trace writes. Covered by `HanlinAssistantOpeningTests` and `test_assistant_opening.py`.

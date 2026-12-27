@@ -342,8 +342,11 @@ struct HanlinApplicationModelAccess {
     /// The same readiness boundary serves the original picker, mounted chat and
     /// public SDK. Credential resolution remains with the original transport.
     func requireSelectable(_ row: AllModels, allowingHidden: Bool = false) throws {
-        guard !row.isDeleted, row.modelContext?.container === context.container,
-              allowingHidden || !row.isHidden,
+        guard row.modelContext?.container === context.container, !row.isDeleted else {
+            // Even the UUID getter may fault once the backing row is gone.
+            throw HanlinApplicationModelConfigurationError.invalidModel
+        }
+        guard allowingHidden || !row.isHidden,
               !(row.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw HanlinApplicationModelConfigurationError.modelUnavailable(row.id)
         }

@@ -39,6 +39,7 @@ enum AutomaticSearchMigration {
             
             // Deduplicate if multiple automatic keys exist
             let automaticKeys = allKeys.filter { $0.company == automaticCompany }
+            let manualKeys = allKeys.filter { $0.company != automaticCompany }
             let anyAutomaticUsing = automaticKeys.contains { $0.isUsing }
             if automaticKeys.count > 1 {
                 for duplicate in automaticKeys.dropFirst() {
@@ -50,17 +51,10 @@ enum AutomaticSearchMigration {
             if anyAutomaticUsing {
                 effectiveAutomatic?.isUsing = true
             }
-            let manualKeys = allKeys.filter { $0.company != automaticCompany }
-            
-            // Check manual providers
-            let activeManual = manualKeys.first { key in
-                key.isUsing && key.preservesCredentialSelection
-            }
-            
-            let hasConfiguredManualKeys = manualKeys.contains { key in
-                key.preservesCredentialSelection
-            }
-            
+
+            // Check active rows first. Only inactive rows still need a read
+            // when none of the active credentials is configured.
+            let activeManual = manualKeys.first { $0.isUsing && $0.preservesCredentialSelection }
             if let activeManual = activeManual {
                 // User has an explicitly active configured manual provider -> keep it, ensure automatic is off
                 if let auto = effectiveAutomatic, auto.isUsing {
@@ -70,7 +64,7 @@ enum AutomaticSearchMigration {
                 for other in manualKeys where other.id != activeManual.id && other.isUsing {
                     other.isUsing = false
                 }
-            } else if hasConfiguredManualKeys {
+            } else if manualKeys.contains(where: { !$0.isUsing && $0.preservesCredentialSelection }) {
                 // User has configured manual keys, but NONE are active: user explicitly turned providers off!
                 // Do NOT force-enable automatic behind the user's back.
                 if let auto = effectiveAutomatic {
@@ -85,7 +79,7 @@ enum AutomaticSearchMigration {
                 // No manual keys are configured at all (Fresh install or clean legacy install).
                 // Ensure AUTOMATIC_KEYLESS is active as the default out-of-the-box provider.
                 if let auto = effectiveAutomatic {
-                    if !auto.isUsing && !allKeys.contains(where: { $0.isUsing }) {
+                    if !auto.isUsing && !manualKeys.contains(where: { $0.isUsing }) {
                         auto.isUsing = true
                     }
                 } else {
@@ -96,7 +90,7 @@ enum AutomaticSearchMigration {
             
             try context.save()
         } catch {
-            print("AutomaticSearchMigration reconciliation error: \(error.localizedDescription)")
+            print("AutomaticSearchMigration reconciliation failed")
         }
     }
 }

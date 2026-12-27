@@ -19,20 +19,19 @@ enum HanlinDefaultChatPolicy {
 
     private static func defaultModelIndex(in models: [AllModels],
                                           isEligible: (AllModels) -> Bool) -> Int? {
-        models.enumerated()
-            .filter { !$0.element.isHidden && !HanlinAppleModelCatalogAdapter.isNative($0.element)
-                && isEligible($0.element) }
-            .sorted {
-                let lhsPosition = $0.element.position ?? Int.max
-                let rhsPosition = $1.element.position ?? Int.max
-                if lhsPosition != rhsPosition { return lhsPosition < rhsPosition }
-                return ($0.element.name ?? "") < ($1.element.name ?? "")
-            }
-            .first?.offset
+        // Keep the first original index on ties, including legacy nil positions.
+        models.indices.filter { index in
+            let row = models[index]
+            return !row.isHidden && !HanlinAppleModelCatalogAdapter.isNative(row) && isEligible(row)
+        }.min { left, right in
+            let lhs = models[left], rhs = models[right]
+            let lp = lhs.position ?? Int.max, rp = rhs.position ?? Int.max
+            return lp == rp ? (lhs.name ?? "") < (rhs.name ?? "") : lp < rp
+        }
     }
 
     static func defaultModel(in models: [AllModels]) -> AllModels? {
-        orderedModels(models).first { !$0.isHidden && !HanlinAppleModelCatalogAdapter.isNative($0) }
+        defaultModelIndex(in: models).map { models[$0] }
     }
 
     /// Resolve only a NEW conversation's initial selection. Existing useModel
@@ -43,6 +42,7 @@ enum HanlinDefaultChatPolicy {
                                    selectedModelID: UUID? = nil) -> Int? {
         if let selectedModelID {
             guard let index = models.firstIndex(where: { $0.id == selectedModelID }),
+                  !models.dropFirst(index + 1).contains(where: { $0.id == selectedModelID }),
                   !models[index].isHidden, models[index].supportsTextGen else { return nil }
             let model = models[index]
             if HanlinCoreAIModelCatalogAdapter.isNative(model) {
@@ -90,7 +90,12 @@ enum HanlinDefaultChatPolicy {
     @MainActor
     static func creationModelIndex(in models: [AllModels], providers: [APIKeys],
                                    selectedModelID: UUID? = nil) -> Int? {
-        let downloaded = Set(models.compactMap { model -> String? in
+        let interval = HanlinOpeningMetrics.begin("ChatModelReadiness")
+        defer { interval.end() }
+        // An explicit model never falls back. Probing other local files and
+        // recursively validating unrelated CoreAI exports cannot change its admission.
+        let candidates = selectedModelID.map { id in models.filter { $0.id == id } } ?? models
+        let downloaded = Set(candidates.compactMap { model -> String? in
             guard model.company?.uppercased() == "LOCAL", !model.isHidden,
                   let rawName = model.name else { return nil }
             let name = rawName.components(separatedBy: "_agent_").first ?? rawName
@@ -100,7 +105,7 @@ enum HanlinDefaultChatPolicy {
         let readyCoreAIModelIDs: Set<UUID>
         if HanlinCoreAIModelCatalogAdapter.runtimeAvailable {
             // Reuse the original imported-resource checks before admitting a new conversation.
-            readyCoreAIModelIDs = Set(models.compactMap { model -> UUID? in
+            readyCoreAIModelIDs = Set(candidates.compactMap { model -> UUID? in
                 guard HanlinCoreAIModelCatalogAdapter.isNative(model), !model.isHidden,
                       (try? HanlinCoreAIModelCatalogAdapter.configuration(for: model)) != nil else { return nil }
                 return model.id

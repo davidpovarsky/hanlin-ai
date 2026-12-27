@@ -39,6 +39,13 @@ extension HanlinScriptingApplicationServices {
     var assistantServiceFactory: HanlinMiniAppAssistantServiceFactory? { nil }
 }
 
+/// A service with blocking preparation must recheck its generation immediately
+/// before the synchronous file commit, including after any credential reads.
+@MainActor
+protocol HanlinPreparedCompactPublisher: HanlinScriptingApplicationServices {
+    func publishCompactAgentConfig(ifCurrent: @MainActor () -> Bool) async throws
+}
+
 @MainActor
 @Observable
 final class HanlinScriptingPlatform {
@@ -351,7 +358,8 @@ final class HanlinScriptingPlatform {
         if let miniAppSessionOwner { return miniAppSessionOwner.currentApplicationServices }
         return applicationServices
     }
-    private var applicationServicesGeneration = UUID()
+    @ObservationIgnored private var applicationServicesGeneration = UUID()
+    @ObservationIgnored private var pendingCompactPublication: Task<Void, Never>?
     private let initialization: Initialization
     private let actionPresentationAllowed: Bool
     private let registersForegroundContinuation: Bool
@@ -1034,6 +1042,8 @@ final class HanlinScriptingPlatform {
 
     func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {
         guard miniAppSessionOwner == nil else { return }
+        pendingCompactPublication?.cancel()
+        pendingCompactPublication = nil
         self.applicationServices = applicationServices
         let generation = UUID()
         applicationServicesGeneration = generation
@@ -2787,15 +2797,42 @@ final class HanlinScriptingPlatform {
             return
         }
         guard let applicationServices else { return }
+        // Concurrent saves share a probe. The publisher fetches the latest
+        // models and verifies the current handles before committing.
+        if let pendingCompactPublication {
+            await pendingCompactPublication.value
+            return
+        }
+        // An explicit publication supersedes configure's still-queued initial one.
+        applicationServicesGeneration = UUID()
         commitCompactAgentConfig(using: applicationServices)
+        await pendingCompactPublication?.value
     }
 
-    /// A commit cannot suspend between checking the generation and writing its configuration.
     private func commitCompactAgentConfig(using applicationServices: any HanlinScriptingApplicationServices) {
+        if let publisher = applicationServices as? any HanlinPreparedCompactPublisher {
+            let generation = applicationServicesGeneration
+            pendingCompactPublication = Task { @MainActor [weak self] in
+                defer {
+                    if self?.applicationServicesGeneration == generation { self?.pendingCompactPublication = nil }
+                }
+                do {
+                    try Task.checkCancellation()
+                    try await publisher.publishCompactAgentConfig {
+                        self?.applicationServicesGeneration == generation && !Task.isCancelled
+                    }
+                } catch is CancellationError {
+                    return
+                } catch {
+                    Self.logger.error("Failed to publish compact agent config")
+                }
+            }
+            return
+        }
         do {
             try applicationServices.publishCompactAgentConfig()
         } catch {
-            Self.logger.error("Failed to publish compact agent config: \(Self.safeMessage(error), privacy: .public)")
+            Self.logger.error("Failed to publish compact agent config")
         }
     }
 
