@@ -1,6 +1,7 @@
 import Foundation
 import HanlinPlatformContracts
 import HanlinHostContracts
+import Observation
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -11,6 +12,46 @@ import Testing
 @MainActor
 @Suite("Per-message composer capabilities through the app", .serialized)
 struct HanlinComposerCapabilityIntegrationTests {
+    @Observable
+    final class ObservedSource { var number = 1 }
+
+    @Test
+    func aValueReadOnEveryDrawingPassIsComputedOnlyWhenItsSourceOrKeyChanges() {
+        let source = ObservedSource()
+        let value = HanlinObservedValue<String, Int>()
+        var computations = 0
+        func read(_ key: String) -> Int { value.value(for: key) { computations += 1; return source.number } }
+
+        for _ in 0..<50 { #expect(read("a") == 1) }
+        #expect(computations == 1, "Drawing again must not read the registries again")
+
+        var redraws = 0
+        withObservationTracking { _ = read("a") } onChange: { MainActor.assumeIsolated { redraws += 1 } }
+        source.number = 2
+        #expect(redraws == 1, "A view that read the kept value must still be drawn again")
+        #expect(read("a") == 2)
+        #expect(read("b") == 2)
+        #expect(computations == 3)
+    }
+
+    @Test
+    func theMountedCatalogFollowsASavedAgentRevision() throws {
+        let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self, AllModels.self, APIKeys.self, UserInfo.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let agent = try composerCatalogAgent(in: container.mainContext)
+        try container.mainContext.save()
+        #expect(HanlinComposerCapabilities.mountedCatalog(agentModels: [agent])
+            == HanlinComposerCapabilities.catalog(agentModels: [agent]))
+
+        var changed = try #require(try agent.agentProfileSnapshot())
+        changed.summary = "A later saved revision"
+        try agent.setAgentProfile(changed)
+        #expect(HanlinComposerCapabilities.mountedCatalog(agentModels: [agent])
+            == HanlinComposerCapabilities.catalog(agentModels: [agent]))
+        #expect(HanlinComposerCapabilities.mountedCatalog(agentModels: [])
+            == HanlinComposerCapabilities.catalog(agentModels: []))
+    }
+
     @Test
     func liveComposerCatalogIncludesCanonicalAgentAndWorkflowExportsAcrossReloadAndRevision() throws {
         let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self, AllModels.self, APIKeys.self, UserInfo.self,

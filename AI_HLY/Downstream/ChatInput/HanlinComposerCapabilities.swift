@@ -2,8 +2,41 @@ import CryptoKit
 import Foundation
 import HanlinLocalization
 import HanlinPlatformContracts
+import Observation
 #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
 import SwiftData
+#endif
+
+#if !HANLIN_ASSISTANT_CAPABILITIES_SDK
+/// A value computed from observable state and kept until that state, or the
+/// key, changes. Reading it in a view body subscribes the view to the change.
+@MainActor
+@Observable
+final class HanlinObservedValue<Key: Equatable, Value> {
+    private var revision = 0
+    @ObservationIgnored private var stored: (key: Key, value: Value)?
+
+    func value(for key: Key, _ make: () -> Value) -> Value {
+        _ = revision
+        if let stored, stored.key == key { return stored.value }
+        let value = withObservationTracking(make) { [weak self] in
+            // Registries change on the main actor. Forget the value before the
+            // change lands, so that nothing drawn after it can read the old one.
+            if Thread.isMainThread {
+                MainActor.assumeIsolated { self?.invalidate() }
+            } else {
+                Task { @MainActor in self?.invalidate() }
+            }
+        }
+        stored = (key, value)
+        return value
+    }
+
+    private func invalidate() {
+        stored = nil
+        revision &+= 1
+    }
+}
 #endif
 
 /// Projects existing registries into one picker. Reading this catalog does not
@@ -129,6 +162,40 @@ enum HanlinComposerCapabilities {
     static func catalog(in context: ModelContext,
                         toolPreparation: HanlinApplicationToolPreparation? = nil) throws -> [HanlinComposerCapabilityDescriptor] {
         catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()), toolPreparation: toolPreparation)
+    }
+
+    private static let mountedCatalogValue = HanlinObservedValue<MountedCatalogKey, [HanlinComposerCapabilityDescriptor]>()
+    private static let eligibilityValue = HanlinObservedValue<Bool, Eligibility>()
+
+    private struct MountedCatalogKey: Equatable {
+        let models: [PersistentIdentifier]
+        let locale: String
+    }
+
+    /// The picker's rows for a view body. A body runs on every frame of the
+    /// composer's animations, so the registries are read again only when one of
+    /// them changed. Sending keeps resolving a fresh `catalog(in:)`.
+    static func mountedCatalog(agentModels: [AllModels]) -> [HanlinComposerCapabilityDescriptor] {
+        let key = MountedCatalogKey(models: agentModels.map(\.persistentModelID), locale: Locale.current.identifier)
+        return mountedCatalogValue.value(for: key) { catalog(agentModels: agentModels) }
+    }
+
+    /// Which detached capability buttons have anything behind them.
+    struct Eligibility: Equatable {
+        var tools = false
+        var runtimes = false
+        var skills = false
+    }
+
+    static func eligibility(toolCatalogReady: Bool) -> Eligibility {
+        eligibilityValue.value(for: toolCatalogReady) {
+            let catalog = NativeToolCatalog.shared
+            let tools = toolCatalogReady ? catalog.allEntries().filter { catalog.isEffectivelyEnabled($0) } : []
+            return Eligibility(
+                tools: !tools.isEmpty,
+                runtimes: tools.contains { $0.categories.contains("runtime") && $0.categories.contains("code") },
+                skills: HanlinSkillCatalog.shared.allSkills().contains { SkillStore.shared.isSkillEnabled(id: $0.id) })
+        }
     }
 
     #else

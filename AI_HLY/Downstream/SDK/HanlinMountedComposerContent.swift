@@ -62,7 +62,7 @@ struct HanlinMountedComposerContent: View {
             availableWorkspaceSize: availableWorkspaceSize,
             readCurrentMessageState: endpoint.readCurrentMessageState,
             capabilityDraft: endpoint.capabilityDraft,
-            composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: capabilityModels)
+            composerCapabilities: HanlinComposerCapabilities.mountedCatalog(agentModels: capabilityModels)
         )
         .hanlinPresentationProfileStyle(endpoint.presentationProfile)
     }

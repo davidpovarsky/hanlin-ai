@@ -22,6 +22,17 @@ changing it. Do not undo what is recorded here without the owner's approval.
 - **Do not break:** do not edit or remove them until a new package is published. Guarded by
   `Scripts/SDK/tests/test_published_documentation_inputs.py`.
 
+## 2026-12-27: The composer no longer rereads every tool while it is drawn
+
+- **Before:** each drawing pass of the message field built the list of tools, skills, mini apps and agents again,
+  and read every tool's on/off setting several times. During an animation or a layout change this kept the main
+  thread busy, and on a slow device the whole app stopped responding while the chat was open.
+- **Now:** the views use `HanlinComposerCapabilities.mountedCatalog` and `eligibility`, which keep the result until
+  a registry, a setting, the models or the language changes.
+- **Why:** the lists almost never change while a chat is open.
+- **Do not break:** sending a message still resolves a fresh `catalog(in:)`. A new source of capabilities must be
+  observable, or the kept list will not follow it. Guarded by `HanlinComposerCapabilityIntegrationTests`.
+
 ## 2026-12-27: Closing a chat inside a host app
 
 - **Before:** when the host closed its panel, the chat view tried to save as it disappeared. The panel was already

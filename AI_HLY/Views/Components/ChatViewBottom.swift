@@ -1189,15 +1189,12 @@ struct ChatViewBottom: View {
     }
 
     private var detachedCapabilities: [HanlinDetachedCapability] {
-        let catalog = NativeToolCatalog.shared
-        let enabledEntries = toolCatalogReady ? catalog.allEntries().filter { catalog.isEffectivelyEnabled($0) } : []
-        let eligibleSkills = HanlinSkillCatalog.shared.allSkills().contains { SkillStore.shared.isSkillEnabled(id: $0.id) }
-        let eligibleRuntimes = enabledEntries.contains { $0.categories.contains("runtime") && $0.categories.contains("code") }
+        let eligible = HanlinComposerCapabilities.eligibility(toolCatalogReady: toolCatalogReady)
         return HanlinDetachedCapability.enabled(
             from: activeChips, mcpEnabled: capabilityMCPProvider.configuration.isEnabled,
             hasModel: currentModelSnapshot.hasModel,
             toolUseEnabled: ifToolUse && currentModelSnapshot.supportsToolUse,
-            toolsEligible: !enabledEntries.isEmpty, skillsEligible: eligibleSkills, runtimesEligible: eligibleRuntimes
+            toolsEligible: eligible.tools, skillsEligible: eligible.skills, runtimesEligible: eligible.runtimes
         )
     }
 
