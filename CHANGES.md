@@ -121,17 +121,22 @@ changing it. Do not undo what is recorded here without the owner's approval.
 
 **Save notifications in the embedded assistant**
 - **Before** — Every SwiftData save in the process scheduled agent work and compact configuration publication.
-- **Now** — Check the store and entity of inserted, updated and deleted identifiers before scheduling work.
-  Provider, model, agent and prompt changes from any context of the store still reach the main queue.
+- **Now** — On OS 27 and later, check the store and entity of inserted, updated and deleted identifiers.
+  Below OS 27 every save is still delivered because the store lookup is unavailable.
 - **Why** — Saving unrelated host or conversation data does not change these settings.
 - **Do not break** — Deliver uncertain notifications, including invalidations. Keep credential removals,
-  hidden models and changes to ordering, prompt policy and agent queues visible to the observer.
-  Keep main-queue delivery and synchronous publication from committed rows.
+  hidden models and changes to ordering, prompts and agent queues visible from any context of the store.
+  Keep main-queue delivery and synchronous publication from committed rows. The exact-count test uses a
+  private notification center so concurrent saves cannot affect it.
 
 **Preload during chat creation and application preparation**
-- **Before** — Both entry points rebuilt the catalogs and assigned unchanged fields on first opening.
-- **Now** — Share a completed preload while the store retains its native model and provider data.
-  Refresh only changed fields and save only when the context has changes.
-- **Why** — Opening an up-to-date catalog should neither rewrite it nor trigger another save notification.
-- **Do not break** — Seed empty, reset and replacement stores, retry incomplete passes and retain the
-  original checkpoints. Keep search reconciliation, cleanup and Home selection synchronous and in order.
+- **Before** — Checking for the native model and any provider skipped repairs after individual deletions
+  and missed pending edits. Warm scene changes also read the store again.
+- **Now** — First preparation and each chat creation run the full synchronous pass, including the original
+  pending-edit checkpoints. Only changed fields are assigned and clean contexts skip saving. Warm scene
+  changes reuse the existing preparation task without extra preload reads.
+- **Why** — Neither two surviving rows nor save notifications prove that all catalogs and credentials are
+  current. Opening the first chat can still scan the catalogs twice.
+- **Do not break** — Restore missing built-in providers and independently emptied search, tool, prompt
+  and user data. Retry incomplete passes at the next preload. Keep search reconciliation, cleanup and
+  Home selection synchronous and in order.

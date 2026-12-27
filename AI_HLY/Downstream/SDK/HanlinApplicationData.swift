@@ -27,7 +27,6 @@ extension MutableCollection {
 class AppDataManager: ObservableObject {
     let modelContainer: ModelContainer
     private var didAttemptRuntimeAcceptanceBootstrap = false
-    private var preloadedNativeID: PersistentIdentifier?
     
     /// Canonical model identities stay in the AI_Hanlin module so existing stores migrate unchanged.
     static var modelTypes: [any PersistentModel.Type] {
@@ -70,25 +69,6 @@ class AppDataManager: ObservableObject {
         return try ModelContainer(for: schema, configurations: [config])
     }
 
-    // An erase can leave the same container alive. Check the committed catalog
-    // marker and a provider without materializing either table or saving drafts.
-    @MainActor private func hasPreloadedCatalogs() -> Bool {
-        guard let preloadedNativeID else { return false }
-        let reader = ModelContext(modelContainer)
-        reader.autosaveEnabled = false
-        let nativeID = HanlinAppleModelCatalogAdapter.catalogID
-        var models = FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == nativeID })
-        models.fetchLimit = 1
-        var keys = FetchDescriptor<APIKeys>()
-        keys.fetchLimit = 1
-        do {
-            guard try reader.fetchIdentifiers(models).first == preloadedNativeID else { return false }
-            return try !reader.fetchIdentifiers(keys).isEmpty
-        } catch {
-            return false
-        }
-    }
-
     @MainActor func preloadDataIfNeeded() {
         if AgentRuntimeUIAcceptanceProvider.isEnabled {
             guard !didAttemptRuntimeAcceptanceBootstrap else { return }
@@ -96,8 +76,6 @@ class AppDataManager: ObservableObject {
             // Later SDK/lifecycle callers must not reset rows already in use.
             didAttemptRuntimeAcceptanceBootstrap = true
         }
-        guard !hasPreloadedCatalogs() else { return }
-        preloadedNativeID = nil
         let interval = HanlinOpeningMetrics.begin("PreloadData")
         defer { interval.end() }
         let context = modelContainer.mainContext
@@ -110,19 +88,15 @@ class AppDataManager: ObservableObject {
             AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
             return
         }
-        // Run every stage in order even after a failure. Only a complete pass
-        // can be shared by conversation creation and application preparation.
-        let nativeID = preloadModelDataIfNeeded(context: context)
-        let results = [
-            preloadAPIKeysIfNeeded(context: context),
-            preloadSearchKeysIfNeeded(context: context),
-            preloadToolKeysIfNeeded(context: context),
-            preloadUserInfoIfNeeded(context: context),
-            preloadPromptIfNeeded(context: context),
-            clearOrphanData(context: context)
-        ]
+        // Save notifications cannot account for pending edits or credential changes.
+        // Each chat needs the original checkpoints and synchronous reconciliation.
+        preloadModelDataIfNeeded(context: context)
+        preloadAPIKeysIfNeeded(context: context)
+        preloadSearchKeysIfNeeded(context: context)
+        preloadToolKeysIfNeeded(context: context)
+        preloadUserInfoIfNeeded(context: context)
+        preloadPromptIfNeeded(context: context)
+        clearOrphanData(context: context)
         AgentRuntimeUIAcceptanceProvider.configureIfRequested(context: context)
-        if !results.contains(false) { preloadedNativeID = nativeID }
     }
 }
-

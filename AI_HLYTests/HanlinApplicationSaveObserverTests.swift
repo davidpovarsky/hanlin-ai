@@ -17,14 +17,15 @@ struct HanlinApplicationSaveObserverTests {
 
     @Test func aSavePostedOffTheMainThreadRunsOnTheMainActor() async throws {
         let count = Count()
-        let observer = HanlinApplicationLifecycleState.observeModelSaves {
+        let center = NotificationCenter()
+        let observer = HanlinApplicationLifecycleState.observeModelSaves(center: center) {
             count.value += 1
             count.onMain = count.onMain && Thread.isMainThread
         }
         let postedOffMain = await Task.detached { () -> Bool in
             // Thread.isMainThread is unavailable in async code; this asks the same question of the current thread.
             let offMain = pthread_main_np() == 0
-            NotificationCenter.default.post(name: ModelContext.didSave, object: nil)
+            center.post(name: ModelContext.didSave, object: nil)
             return offMain
         }.value
         #expect(postedOffMain)
@@ -171,7 +172,7 @@ extension HanlinApplicationSaveObserverTests {
         #expect(relevant(nil))
     }
 
-    @Test func successfulPreloadIsSharedAndAColdPassOverCurrentRowsDoesNotSave() throws {
+    @Test func cleanPreloadsDoNotSaveAndAChangedSystemPriceIsRepairedOnce() throws {
         let container = try makeStore()
         let context = container.mainContext
         let manager = AppDataManager(modelContainer: container)
@@ -190,14 +191,21 @@ extension HanlinApplicationSaveObserverTests {
         #expect(count.value == 0)
         #expect(!context.hasChanges)
 
-        // A second catalog pass would restore this system field.
         let models = try context.fetch(FetchDescriptor<AllModels>())
         let row = try #require(models.first { $0.systemProvision })
+        let originalPrice = row.price
+        try #require(originalPrice != -1)
         row.price = -1
         try context.save()
+        try #require(row.price == -1)
         count.value = 0
         manager.preloadDataIfNeeded()
-        #expect(row.price == -1)
+        #expect(row.price == originalPrice)
+        #expect(count.value == 1)
+
+        count.value = 0
+        manager.preloadDataIfNeeded()
+        #expect(row.price == originalPrice)
         #expect(count.value == 0)
     }
 
@@ -251,5 +259,74 @@ extension HanlinApplicationSaveObserverTests {
         AppDataManager(modelContainer: second).preloadDataIfNeeded()
         #expect(try ModelContext(second).fetchCount(FetchDescriptor<APIKeys>()) > 0)
         #expect(try ModelContext(second).fetchCount(FetchDescriptor<AllModels>()) > 0)
+    }
+}
+
+extension HanlinApplicationSaveObserverTests {
+    @Test(arguments: [false, true])
+    func deletedBuiltInProviderIsReseededWhileOtherProvidersRemain(useSibling: Bool) throws {
+        let container = try makeStore()
+        let manager = AppDataManager(modelContainer: container)
+        manager.preloadDataIfNeeded()
+        let writer = useSibling ? ModelContext(container) : container.mainContext
+        let providers = FetchDescriptor<APIKeys>()
+        let before = try writer.fetch(providers)
+        let original = try #require(before.first { $0.company == "OPENAI" })
+        let endpoint = original.requestURL
+        original.requestURL = "https://example.invalid/custom"
+        original.from = .custom
+        try writer.save()
+        writer.delete(original)
+        try writer.save()
+        let remaining = try writer.fetch(providers)
+        try #require(!remaining.isEmpty)
+        try #require(!remaining.contains { $0.company == "OPENAI" })
+
+        manager.preloadDataIfNeeded()
+        let restored = try ModelContext(container).fetch(providers).filter { $0.company == "OPENAI" }
+        try #require(restored.count == 1)
+        #expect(restored[0].from == .system)
+        #expect(restored[0].requestURL == endpoint)
+    }
+
+    private func checkIndividualReseed<Row: PersistentModel>(_ type: Row.Type) throws {
+        let container = try makeStore()
+        let manager = AppDataManager(modelContainer: container)
+        manager.preloadDataIfNeeded()
+        let writer = ModelContext(container)
+        let descriptor = FetchDescriptor<Row>()
+        let originals = try writer.fetch(descriptor)
+        try #require(!originals.isEmpty)
+        for row in originals { writer.delete(row) }
+        try writer.save()
+        try #require(try writer.fetchCount(descriptor) == 0)
+
+        manager.preloadDataIfNeeded()
+        let count = try ModelContext(container).fetchCount(descriptor)
+        #expect(count == originals.count)
+    }
+
+    @Test func emptySearchCatalogIsReseeded() throws { try checkIndividualReseed(SearchKeys.self) }
+    @Test func emptyToolCatalogIsReseeded() throws { try checkIndividualReseed(ToolKeys.self) }
+    @Test func emptyPromptCatalogIsReseeded() throws { try checkIndividualReseed(PromptRepo.self) }
+    @Test func emptyUserCatalogIsReseeded() throws { try checkIndividualReseed(UserInfo.self) }
+
+    @Test func pendingCatalogEditsAreCheckpointedBeforeRepair() throws {
+        let container = try makeStore()
+        let manager = AppDataManager(modelContainer: container)
+        manager.preloadDataIfNeeded()
+        let context = container.mainContext
+        let providers = try context.fetch(FetchDescriptor<APIKeys>())
+        let removed = try #require(providers.first { $0.company == "OPENAI" })
+        let retained = try #require(providers.first { $0.company == "GOOGLE" })
+        retained.name = "My provider"
+        context.delete(removed)
+        try #require(context.hasChanges)
+
+        manager.preloadDataIfNeeded()
+        #expect(!context.hasChanges)
+        let durable = try ModelContext(container).fetch(FetchDescriptor<APIKeys>())
+        #expect(durable.contains { $0.company == "OPENAI" && $0.from == .system })
+        #expect(durable.contains { $0.company == "GOOGLE" && $0.name == "My provider" })
     }
 }

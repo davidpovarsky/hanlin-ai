@@ -129,10 +129,6 @@ extension HanlinApplicationContext {
         defer { interval.end() }
         if let task = applicationLifecycle.preparationTask {
             await task.value
-            // The runtime task outlives a store erase or an unsuccessful seed.
-            if !HanlinNativeA2UIAcceptanceProvider.isEnabled {
-                dataManager.preloadDataIfNeeded()
-            }
             return
         }
         let task = Task { @MainActor [self] in
