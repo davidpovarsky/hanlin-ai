@@ -1,5 +1,6 @@
 import AISDKProvider
 import Foundation
+import HanlinChatCore
 import HanlinChatPresentation
 import HanlinHostContracts
 import HanlinLocalization
@@ -39,6 +40,13 @@ struct HanlinApplicationEmbeddingTests {
         #expect(!HanlinHostedText.message(for: key).contains("made-up"))
         let request = APICallError(message: "max_tokens is too large", url: "https://example.com", requestBodyValues: nil, statusCode: 400)
         #expect(HanlinHostedText.message(for: request) == request.localizedDescription)
+        // OpenAI-compatible providers go through another engine with an error of its own.
+        let body = #"{"error":{"message":"Incorrect API key provided: made-up"}}"#
+        #expect(HanlinHostedText.message(for: HanlinChatError.serverError(statusCode: 401, message: body))
+            == HanlinHostedText.message(for: key))
+        #expect(HanlinHostedText.message(for: HanlinChatError.serverError(statusCode: 400,
+            message: #"{"error":{"message":"max_tokens is too large"}}"#)) == "max_tokens is too large")
+        #expect(!HanlinHostedText.message(for: HanlinChatError.networkFailure("Stream ended")).contains("Stream"))
     }
 
     private func container() throws -> ModelContainer {

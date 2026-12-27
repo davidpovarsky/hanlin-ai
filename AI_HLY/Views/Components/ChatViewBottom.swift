@@ -860,16 +860,28 @@ struct ChatViewBottom: View {
     }
 
     private var morphLayout: HanlinMorphGeometry.Layout {
+        morphLayout(accessoryNaturalHeight: hasComposerAccessories
+            ? max(measuredAttachmentPreviewHeight, attachmentOverheadHeightEstimate) : 0)
+    }
+
+    private func morphLayout(accessoryNaturalHeight: CGFloat) -> HanlinMorphGeometry.Layout {
         HanlinMorphGeometry.layout(
             availableHeight: morphAvailableHeight,
-            accessoryNaturalHeight: hasComposerAccessories
-                ? max(measuredAttachmentPreviewHeight, attachmentOverheadHeightEstimate) : 0,
+            accessoryNaturalHeight: accessoryNaturalHeight,
             capabilitiesHeight: showsDetachedCapabilities ? measuredCapabilitiesHeight : 0,
             naturalEditorHeight: compactEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
             isEditorExpanded: inputExpanded
         )
+    }
+
+    /// A quotation with one line of text and the name of its place.
+    private static let quotationHeight: CGFloat = 76
+
+    // Decided by the room there is, not by the measured height, which the short form itself changes.
+    private var showsCompactQuotation: Bool {
+        morphAvailableHeight > 0 && morphLayout(accessoryNaturalHeight: 0).accessoryLimit < Self.quotationHeight
     }
 
     private var morphComposer: some View {
@@ -982,7 +994,7 @@ struct ChatViewBottom: View {
 
     private var attachmentOverheadHeightEstimate: CGFloat {
         var overhead: CGFloat = 0
-        if chatRecord.quotationDraftData != nil { overhead += 76 }
+        if chatRecord.quotationDraftData != nil { overhead += showsCompactQuotation ? 32 : Self.quotationHeight }
         if !selectedImages.isEmpty { overhead += 108 }
         if !selectedDocumentURLs.isEmpty { overhead += 58 }
         if !selectedURLs.isEmpty { overhead += 48 }
@@ -1075,11 +1087,11 @@ struct ChatViewBottom: View {
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
             if let quotation = chatRecord.quotationDraft {
-                HanlinQuotationView(quotation: quotation) {
+                HanlinQuotationView(quotation: quotation, isCompact: showsCompactQuotation) {
                     chatRecord.quotationDraft = nil
                     do { try context.save() } catch { print("Failed to remove the quotation: \(error)") }
                 }
-                .padding(.top, 12)
+                .padding(.top, showsCompactQuotation ? 2 : 12)
                 .padding(.horizontal, 12)
             }
             imagePreviewSection

@@ -49,6 +49,8 @@ extension ChatMessages {
 /// One look for both places. With `onRemove` it is in the composer, short and removable.
 struct HanlinQuotationView: View {
     let quotation: HanlinQuotation
+    /// One line, for a window too low for the whole card. The card was cut through its text there.
+    var isCompact = false
     var onRemove: (() -> Void)?
     @State private var isExpanded = false
 
@@ -59,17 +61,20 @@ struct HanlinQuotationView: View {
             Capsule()
                 .fill(HanlinHostStyle.accent(or: .hanlinHLBlue))
                 .frame(width: 3)
-            VStack(alignment: .leading, spacing: 3) {
+            // In one line both parts share the width, so a long name of a place cannot hide the passage.
+            let texts = isCompact ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            texts {
                 if !quotation.source.isEmpty {
                     Text(quotation.source)
                         .font(HanlinTypography.footnote.weight(.semibold))
                         .foregroundStyle(HanlinHostStyle.accent(or: .hanlinHLBluefont))
-                        .lineLimit(2)
+                        .lineLimit(isCompact ? 1 : 2)
                 }
                 Text(quotation.text)
                     .font(HanlinTypography.subheadline)
                     .foregroundStyle(.primary)
-                    .lineLimit(lineLimit)
+                    .lineLimit(isCompact ? 1 : lineLimit)
             }
             .accessibilityElement(children: .combine)
             if let onRemove {
@@ -83,15 +88,16 @@ struct HanlinQuotationView: View {
                 }
                 .buttonStyle(.plain)
                 // The touch area is larger than the symbol and must not make the card taller.
-                .padding(-10)
+                .padding(isCompact ? -13 : -10)
                 .accessibilityLabel(Text(HanlinHostedText.string("Remove quotation")))
                 .accessibilityIdentifier("hanlin-quotation-remove")
             }
         }
         // Otherwise the bar at the side takes all the height it is offered.
         .fixedSize(horizontal: false, vertical: true)
-        .padding(12)
-        .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1), in: .rect(cornerRadius: 16))
+        .padding(.horizontal, 12)
+        .padding(.vertical, isCompact ? 6 : 12)
+        .background(HanlinHostStyle.accent(or: .hanlinHLBlue).opacity(0.1), in: .rect(cornerRadius: isCompact ? 12 : 16))
         .contentShape(.rect)
         .onTapGesture { if onRemove == nil { withAnimation { isExpanded.toggle() } } }
         .accessibilityElement(children: .contain)

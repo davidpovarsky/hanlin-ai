@@ -32,6 +32,19 @@ struct HanlinMorphComposerTests {
             toolbarHeight: 44) == 80)
     }
 
+    @Test("The room for accessories does not follow their own height")
+    func accessoryLimitIsStable() {
+        func layout(_ natural: CGFloat) -> HanlinMorphGeometry.Layout {
+            HanlinMorphGeometry.layout(availableHeight: 173, accessoryNaturalHeight: natural,
+                capabilitiesHeight: 0, naturalEditorHeight: 38, toolbarHeight: 44,
+                isPanelExpanded: false, isEditorExpanded: false)
+        }
+        // Otherwise the one-line quotation of a low window would grow and shrink without end.
+        #expect(layout(0).accessoryLimit == layout(1000).accessoryLimit)
+        #expect(layout(1000).accessoryHeight == layout(1000).accessoryLimit)
+        #expect(layout(0).accessoryLimit < 76)
+    }
+
     @Test("Keyboard resize uses the host viewport once and restores the same local layout")
     func keyboardViewportRoundTrip() {
         func layout(_ height: CGFloat) -> HanlinMorphGeometry.Layout {

@@ -1,4 +1,5 @@
 import AISDKProvider
+import HanlinChatCore
 import HanlinLocalization
 import Foundation
 import HanlinHostContracts
@@ -234,11 +235,27 @@ enum HanlinHostedText {
 
     /// Providers answer in English, and some repeat a part of the key they refused.
     private static func providerRefusal(_ error: any Error) -> String? {
+        // The engine of OpenAI-compatible providers reports the whole answer body as its error text.
+        switch error as? HanlinChatError {
+        case .serverError(let status, let body)?: return refusal(status: status) ?? providerMessage(in: body)
+        case .networkFailure?: return string("The connection to the provider was cut off. You can try again.")
+        default: break
+        }
         guard let call = error as? APICallError else {
             // A request that was tried more than once arrives inside another error.
             return (error as? any AISDKError)?.cause.flatMap(providerRefusal)
         }
-        switch call.statusCode {
+        return refusal(status: call.statusCode)
+    }
+
+    /// The provider's own sentence, without the JSON around it.
+    private static func providerMessage(in body: String) -> String? {
+        let answer = (try? JSONSerialization.jsonObject(with: Data(body.utf8))) as? [String: Any]
+        return (answer?["error"] as? [String: Any])?["message"] as? String
+    }
+
+    private static func refusal(status: Int?) -> String? {
+        switch status {
         case 401?, 403?: return string("The provider did not accept the key. Check the account on the providers screen.")
         case 402?: return string("The provider's account has no credit left.")
         case 404?: return string("This model is not available from the provider. Another model can be chosen.")

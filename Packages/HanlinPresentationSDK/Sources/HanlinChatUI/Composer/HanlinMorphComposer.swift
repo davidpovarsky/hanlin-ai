@@ -26,6 +26,9 @@ public enum HanlinMorphGeometry {
         public let editorMaximumHeight: CGFloat
         public let inputHeight: CGFloat
         public let accessoryHeight: CGFloat
+        /// The most the accessories may take. It does not depend on their own height,
+        /// so a view may choose a shorter form by it without changing it.
+        public let accessoryLimit: CGFloat
         public let hostOverhead: CGFloat
     }
 
@@ -54,6 +57,7 @@ public enum HanlinMorphGeometry {
             editorMaximumHeight: max(HanlinMorphStyle.editorMinimumHeight, editorAndAccessories - accessoryOverhead),
             inputHeight: editorHeight + HanlinMorphStyle.inputChromeHeight,
             accessoryHeight: accessoryHeight,
+            accessoryLimit: accessoryLimit,
             hostOverhead: capabilityOverhead + accessoryOverhead)
     }
 

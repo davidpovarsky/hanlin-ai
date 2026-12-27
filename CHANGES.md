@@ -3,6 +3,16 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it.
 
+## 2026-12-27, a waiting quotation in a low window
+- At the smallest window height the quotation card was cut through its text. When there is no room for the card it is now one line: the place, the passage and the remove button.
+- Keep the choice tied to `accessoryLimit`, which does not depend on the card's height. Tied to the measured height it would switch back and forth.
+- Test in `accessoryLimitIsStable`.
+
+## 2026-12-27, refusals of OpenAI-compatible providers
+- They arrive as `HanlinChatError`, which the readable refusals did not know, so the reader saw English and raw JSON, possibly with part of the key.
+- They now use the same texts by status. For other statuses only the provider's own sentence is shown, and a cut connection has a text of its own.
+- Test in `aSendErrorNeverShowsATypeName`.
+
 ## 2026-12-27, closing a hosted chat before its draft saves
 - A new session could open before the previous screen saved its last edits. Draining now saves the claimed text, including an intentional clear, to the original row before releasing the chat.
 - Keep the last composer ID in memory on that row so an older screen cannot overwrite the next draft after both sessions close. A late appearance cannot take over a new session.
