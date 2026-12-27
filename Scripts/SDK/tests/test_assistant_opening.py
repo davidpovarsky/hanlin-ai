@@ -107,9 +107,8 @@ class AssistantOpeningTests(unittest.TestCase):
             self.assertEqual(len(calls), code.count("defer { interval.end() }"), file)
 
     def test_views_publish_only_committed_settings(self):
-        app = ROOT / "AI_HLY"
-        platform = app / "Downstream/ScriptingPlatform"
-        for path in app.rglob("*.swift"):
+        platform = ROOT / "Downstream/ScriptingPlatform"
+        for path in ROOT.rglob("*.swift"):
             if platform in path.parents or path.name == "HanlinApplicationLifecycle.swift":
                 continue
             source = path.read_text(encoding="utf-8")
