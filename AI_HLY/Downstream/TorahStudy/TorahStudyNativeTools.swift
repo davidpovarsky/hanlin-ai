@@ -768,10 +768,10 @@ struct TorahOpenSourceTool: NativeTool {
         .init(
             name: name,
             title: RuntimeL10n.string("Open Torah Source"),
-            summary: RuntimeL10n.string("Open a verified passage in the Hanlin reader or in Maktabah."),
+            summary: RuntimeL10n.string("Open a verified passage in the Hanlin reader or in Maayanot."),
             categories: ["navigation", "torah", "reader"],
-            keywords: ["open", "reader", "maktabah", "hanlin", "פתח", "קורא"],
-            examples: ["Open in Maktabah", "Open here in Hanlin reader"],
+            keywords: ["open", "reader", "maayanot", "hanlin", "פתח", "קורא"],
+            examples: ["Open in Maayanot", "Open here in Hanlin reader"],
             systemImage: "arrow.up.forward.app",
             presentationProfile: RuntimeToolSupport.profile(
                 name: name,
@@ -786,11 +786,11 @@ struct TorahOpenSourceTool: NativeTool {
     func openAIToolSchema() -> [String: Any] {
         NativeToolSchema.function(
             name: name,
-            description: "Open a verified source passage in the local Hanlin reader ('hanlin') or launch Maktabah via deep link ('maktabah').",
+            description: "Open a verified source passage in the local Hanlin reader ('hanlin') or launch Maayanot via deep link ('maayanot').",
             parameters: NativeToolSchema.object(
                 properties: [
                     "locator": NativeToolSchema.string(description: "Source locator key."),
-                    "target": NativeToolSchema.string(description: "Target application: 'hanlin' (default) or 'maktabah'."),
+                    "target": NativeToolSchema.string(description: "Target application: 'hanlin' (default) or 'maayanot'."),
                     "highlight": NativeToolSchema.string(description: "Optional phrase to highlight upon navigation.")
                 ],
                 required: ["locator"]
@@ -805,12 +805,14 @@ struct TorahOpenSourceTool: NativeTool {
                 allowedKeys: ["locator", "target", "highlight"]
             )
             let locStr = try NativeToolJSON.strictRequiredString(arguments, "locator")
-            let target = (arguments["target"] as? String) ?? "hanlin"
+            // A skill or conversation written before the rename still asks for the old name.
+            let requestedTarget = (arguments["target"] as? String) ?? "hanlin"
+            let target = requestedTarget == "maktabah" ? "maayanot" : requestedTarget
             let highlight = arguments["highlight"] as? String
 
-            guard ["hanlin", "maktabah"].contains(target) else {
+            guard ["hanlin", "maayanot"].contains(target) else {
                 return RuntimeToolSupport.failure(
-                    HanlinHostServiceError.invalidRequest("Target '\(target)' is unsupported. Allowed targets: 'hanlin', 'maktabah'."),
+                    HanlinHostServiceError.invalidRequest("Target '\(target)' is unsupported. Allowed targets: 'hanlin', 'maayanot'."),
                     title: "Invalid Navigation Target"
                 )
             }
@@ -835,7 +837,7 @@ struct TorahOpenSourceTool: NativeTool {
                 highlightText: highlight
             )
 
-            let scheme = target == "maktabah" ? "maktabah" : "chavrusachat"
+            let scheme = target == "maayanot" ? "maayanot" : "chavrusachat"
             guard let deepLinkURL = link.url(scheme: scheme) else {
                 return RuntimeToolSupport.failure(
                     HanlinHostServiceError.invalidRequest("Unable to construct valid deep link for locator '\(locStr)'."),
@@ -844,7 +846,7 @@ struct TorahOpenSourceTool: NativeTool {
             }
             let deepLinkURLString = deepLinkURL.absoluteString
 
-            let actionTitle = target == "maktabah" ? "Open in Maktabah" : "Open in Hanlin"
+            let actionTitle = target == "maayanot" ? "Open in Maayanot" : "Open in Hanlin"
             let block = NativeUIBlock(
                 type: .card,
                 title: "Navigation Ready",
